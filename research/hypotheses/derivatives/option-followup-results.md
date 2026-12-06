@@ -20,3 +20,5 @@ The first training split, days 22–29, had zero matching futures. This follow-u
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 research/hypotheses/derivatives/option_followup.py data/raw/ascend_algo_round_3_data.zip
 ```
+
+**Later visual study, December 6.** Across days 22–36, the gap between the options-implied forward and the future mid predicted the future's later move, while the forward did not move toward the future. The test above used five-tick *changes* in call minus put; the gap *level* is a separate signal that is still untested as a trading rule. [Options figures](../../plots/options/README.md#3-who-closes-the-gap)
