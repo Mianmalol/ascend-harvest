@@ -14,4 +14,6 @@
 
 The research lead completed [issue 3](https://github.com/Mianmalol/ascend-harvest/issues/3). The recommended file is `research/baselines/round3_starter.py`, SHA-256 `ba627d1c06c1173d5b48157770b4ffe7b9ed68143daddef06c7f8beeb809824c`. The next decision is Marco's authorization to enter a version. The unchanged starter was restored to the editor for its final replays.
 
-Days 30–33 have been used for validation and 34–36 for the starter's final evaluation. Future research should label reuse of these days and reserve new days for fresh evaluation. A possible inventory-dependent CARROT adjustment is documented in the decision brief. Claude Code's saved login expired; Codex supplied the independent review.
+Days 30–33 have been used for validation and 34–36 for the starter's final evaluation. Future research should label reuse of these days and reserve new days for fresh evaluation. The [onboarding brief and data download](README.md) provide the competition rules, account name and frozen inputs.
+
+**Claude review, December 5.** After reconnecting, Claude Code read the notes and checked the saved CSVs. It independently reproduced the validation shortfall of 523.38, the 2/4 win count and the three-day starter sum of 193,523.92. It supports the starter for Monday. The small gap over four days leaves uncertainty about future performance. Codex performed the official replays and the separate code review. [Review scope and suggested next test](research/issue-3/review.md#claude-review-after-sign-in)
