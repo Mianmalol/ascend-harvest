@@ -1,7 +1,7 @@
-"""Daily official replay P&L: hybrid v2 against hybrid v2 plus option market making.
+"""Daily official replay P&L: hybrid v2 against an options arm (options v1 in the published figure).
 
     python3 research/plots/options-mm/plot_daily.py research/hypotheses/derivatives/options-mm/results/replays.csv \
-        <arm> research/plots/options-mm/daily-pnl.png
+        options_v1 research/plots/options-mm/daily-pnl.png
 """
 import sys
 
@@ -15,28 +15,28 @@ INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
 r = pd.read_csv(sys.argv[1])
 arm = sys.argv[2]
-v2 = r[r.arm == "v2"].set_index("day").pnl
+v2 = r[r.arm == "hybrid_v2"].set_index("day").pnl
 x = r[r.arm == arm].set_index("day")
 days = sorted(set(v2.index) & set(x.index))
 fig, (a, b) = plt.subplots(2, 1, figsize=(10, 6.6), sharex=True, gridspec_kw={"height_ratios": [1.25, 1]},
                            layout="constrained")
-fig.suptitle("Quoting every option one tick inside the bots adds P&L on every replayed day", fontsize=14,
+fig.suptitle("Options v1 beats the live hybrid v2 on every replayed day", fontsize=14,
              fontweight="bold", color=INK)
 for d in days:
     a.plot([d, d], [v2[d] / 1e3, x.pnl[d] / 1e3], color="#c7c7c7", lw=2, zorder=1)
 a.scatter(days, [v2[d] / 1e3 for d in days], s=60, color=BLUE, edgecolor="white", lw=1.2, zorder=3, label="Hybrid v2 (live entry)")
 a.scatter(days, [x.pnl[d] / 1e3 for d in days], s=60, color=ORANGE, edgecolor="white", lw=1.2, zorder=3,
-          label="Hybrid v2 + option market making")
+          label="Options v1: option market making + 3x quote sizes")
 a.set_ylabel("Day P&L (thousands)", color=MUTED)
 a.set_ylim(0, None)
 a.legend(frameon=False, loc="lower left", ncol=2)
 tot2, totx = v2[days].sum(), x.pnl[days].sum()
-a.set_title(f"Days {days[0]}–{days[-1]}: {totx:,.0f} vs {tot2:,.0f} ({totx - tot2:+,.0f})", loc="left", fontsize=11,
+a.set_title(f"Days {days[0]}–{days[-1]}: {totx:,.0f} vs {tot2:,.0f} ({totx - tot2:+,.0f}), official bot-only replays", loc="left", fontsize=11,
             color=INK)
 bottom_pos = [0.0] * len(days)
 bottom_neg = [0.0] * len(days)
-for col, color, name in (("opt_carrot", ORANGE, "CARROT options"), ("opt_potato", BLUE, "POTATO options"),
-                         ("opt_broccoli", AQUA, "BROCCOLI options")):
+for col, color, name in (("options_carrot", ORANGE, "CARROT options"), ("options_potato", BLUE, "POTATO options"),
+                         ("options_broccoli", AQUA, "BROCCOLI options")):
     vals = [x[col][d] / 1e3 for d in days]
     base = [bp if v >= 0 else bn for v, bp, bn in zip(vals, bottom_pos, bottom_neg)]
     b.bar(days, vals, bottom=base, color=color, width=0.72, edgecolor="white", lw=1, label=name)
