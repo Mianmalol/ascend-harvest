@@ -32,6 +32,25 @@ The lead ran the two official replay pairs. The reviewer independently compared 
 
 These checks use the exchange's bot-only fills and support execution equivalence there. Human competition can create different same-price fills. The lead decides speed selection using the separate CPU and P&L gates. For any new export discrepancy, compare the first differing timestamp, counterparty and product with the independent quote trace using that run's pre-tick positions.
 
+## Midpoint challenger economic review
+
+The reviewer independently calculated the complete eight-day comparison with the Python standard library from the raw signed fill exports, public price archive and official card CSV. The review used exact decimal arithmetic for scores and five-tick markout. All 16 arm/day summaries agreed with the author's calculation. Every crop's filled volume and final position matched its score card. Checking all traded products at the end of every tick found zero observed position-limit breaches. The fill stream cannot reveal rejected orders that never filled. [Day-by-day results](midpoint-daily.csv) · [Independent calculation](review_economic.py)
+
+| Days 22–29 | Incumbent | Midpoint | Paired difference |
+|---|---:|---:|---:|
+| Summed official portfolio P&L | 435,265.88 | 461,659.67 | +26,393.79 |
+| Three-crop official P&L | 139,120.97 | 165,509.15 | +26,388.18 |
+| Three-crop filled units | 145,927 | 161,996 | +16,069 |
+| Five-tick crop markout contribution | 235,814.0 | 253,152.0 | +17,338.0 |
+| Five-tick crop markout per labeled unit | 1.61665 | 1.56334 | −0.05331 |
+| Post-fill crop-ticks at a limit | 2,298 | 1,621 | −677 |
+
+Midpoint won seven days. Removing its best day, day 23 at +8,537.47, leaves +17,856.32. Its largest daily shortfall was 2,064.22 on day 29. It earned less markout per filled unit and traded enough additional volume to increase aggregate markout. The underlying data reuse supports keeping the candidate for shadow replays on days 37–39. The lead owns the decision on those three days together. If the advantage fails to carry forward, first compare filled units and markout per unit for each fixed policy.
+
+```sh
+python3 research/issue-6/review_economic.py data/raw/ascend_algo_round_3_data.zip data/raw/ascend-issue6-fills.zip research/issue-6/replays.csv research/issue-6/midpoint-daily.csv
+```
+
 ## Reproduce
 
 Use Python 3 with assertions enabled. The code loads the official data model from inside the market archive. Run from the integrated checkout. The archive names match the [private data release](https://github.com/Mianmalol/ascend-harvest/releases/tag/harvest-iii-day37-inputs).
