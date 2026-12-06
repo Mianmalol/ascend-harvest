@@ -1,6 +1,6 @@
 # Ascend Algo Challenge
 
-This repository holds Marco's research for the simulated Harvest market. Start with the [current research question](research/carrot-imbalance.md) and the [shared working instructions](AGENTS.md).
+This is Marco's shared research repository for the simulated Harvest market. Start with [the current decision and handoff](STATUS.md), then read the [shared working instructions](AGENTS.md). The [issue tracker](https://github.com/Mianmalol/ascend-harvest/issues) shows which questions are available to pick up.
 
 ## Round 3 snapshot, December 5, 2026
 
