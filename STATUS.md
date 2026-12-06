@@ -1,6 +1,6 @@
 # Day 37 research handoff
 
-**Current Day 37 choice — the optimized faster-center trader.** It averages the current midpoint with its 20-tick EMA for the three spot crops. Pricing earned 24,397.37 more than the starter on seven familiar bot-only days. Issue 6 reproduced all 5,498,439 ordered quotes on 150,000 archived ticks with actual incumbent inventory. The optimized version returned byte-identical fill files and identical P&L on both fixed official days, using about 35–39% less mean CPU per call. Marco owns the submission decision before Monday, December 7 at noon Eastern. The exchange draft was restored to the starter and showed **Not submitted yet**. [Exact Monday trader](research/issue-6/speed.py) · [Results, strategy walkthrough and next decision](research/issue-6/README.md)
+**Day 37 entry accepted.** Marco's submitted trader is optimized faster-center. The exchange showed **Submitted Dec 6, 12:46 AM ✓** for the Monday, December 7 noon Eastern run. The editor export matched the tested Python source byte-for-byte, SHA-256 `24b1ea6eefbb3cf6027a8c2c6484df825fd2079ffc3d615dff0758df43dcde1d`. Day 37 results are pending. [Exact submitted trader](research/issue-6/speed.py) · [Submission record](submissions/README.md) · [Strategy and tests](research/issue-6/README.md)
 
 ## Evidence so far
 
