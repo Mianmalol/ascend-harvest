@@ -1,6 +1,13 @@
 # Working together on Harvest
 
-Start with STATUS.md, then read README.md and the note for the issue you are taking. Check the latest main revision and open issues before starting a new investigation.
+Start with the [current decision](STATUS.md) and [submission ledger](submissions/README.md). Check the latest main revision and open issues, then read the evidence for the question you are taking.
+
+## Where work belongs
+
+- Find the market question in the [research index](research/README.md). Extend its folder under `research/hypotheses/`. Put fill reconstruction, queue and CPU/parity work under `research/execution/`. Create a topic only for a distinct question. Issues and reruns link back to that topic.
+- Keep the protocol, scripts, review and compact `results/` with the question. Rerun into a scratch directory to compare with published output. For a new data block, record the days, frozen revision, comparator, review scope and changes in the topic's evidence. Full market and fill archives go in the private release.
+- Give each runnable trader one home in the [strategy index](strategies/README.md). Record the comparator and day set. Use **baseline** for the reference, **validated** for a strategy that passed its stated replay criteria or a verified equivalent implementation, **underperforming** for a measured loss against its comparator, **mixed** for conflicting evidence and **forward-test** for a frozen challenger awaiting fresh days. A forecast stays with its hypothesis until someone implements and tests a trader.
+- Update the indexes and mark older decisions as superseded when the choice changes. Keep the live entry, immutable code revision and exchange acceptance in the submission ledger. From the checkout, run `python3 tools/check_research.py` after moving a file or updating the indexes.
 
 ## Coordinating work before Monday
 
