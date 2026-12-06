@@ -1,0 +1,2 @@
+train_rows,score_rows,own_mse,augmented_mse,mid_mse,gain_pct_own,own_wins,gain_pct_mid,mid_wins,own_minus_augmented_mse,paired_p025,paired_p975,passes
+5357,5110,9.811299466,9.808405869,9.844849871,0.02949250016,2,0.3701834268,3,0.00289359751,-0.01086020387,0.0172535533,False
