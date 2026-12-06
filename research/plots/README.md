@@ -1,6 +1,6 @@
 # Harvest plot gallery
 
-Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
+Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, and the futures-marks figure shows how the exchange scores futures. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
 
 | Spot returns | Spot and futures |
 |---|---|
@@ -16,6 +16,11 @@ Pick a question to see the full-size plot, its expected pattern, what actually h
 |---|---|
 | [![One future per crop, the one with 6–8 days to expiry, tracks the options-implied forward every day.](options/anchor-futures.png)](options/README.md#2-which-futures-follow-the-options) | [![Futures close part of their gap to the options-implied forward over the next 20–100 ticks.](options/futures-catch-up.png)](options/README.md#3-who-closes-the-gap) |
 | [Which futures follow the options?](options/README.md#2-which-futures-follow-the-options) **Departure, mechanical.** On all 45 crop-days the future with 6–8 days left tracked the put–call-parity forward within **0.04–0.24%**; the others wandered 0.15–7%. Ten option figures, days 22–36. | [Who closes the gap?](options/README.md#3-who-closes-the-gap) **Candidate signal.** Wandering futures closed a median **11%** of their gap to the options' forward within 100 ticks; the forward did not move toward them. |
+
+| Futures close marks |
+|---|
+| [![Futures with 7 or more days to expiry share one close mark per crop and day; their midpoints scatter around it.](futures-marks/close-marks.png)](futures-marks/README.md) |
+| [How does the exchange mark futures at the close?](futures-marks/README.md) **Departure.** Far futures (7+ days) of a crop shared one mark within **±4.4** on all 15 days, while their closing midpoints sat **±27** (shared, SD) and **±7** (per contract, SD) away from it. Hybrid v2 trades the per-contract part. |
 
 ## Adding a figure
 
