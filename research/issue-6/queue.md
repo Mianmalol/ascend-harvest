@@ -32,4 +32,4 @@ python3 research/issue-6/queue.py data/raw/ascend_algo_round_3_data.zip data/raw
 diff -u research/issue-6/queue-daily.csv /tmp/queue-daily.csv
 ```
 
-The reviewer question for the lead is whether treating buy improvements above the best bid and sell improvements below the best ask as inside reproduces every placement group and the paired break-even. The historical official speed tests and the forward challenger criteria govern the Day 37 decision.
+The reviewer question for the lead is whether treating buy improvements above the best bid and sell improvements below the best ask as inside reproduces every placement group and the paired break-even. The historical official speed tests and the forward challenger criteria govern the Day 37 decision. A separate check of both raw archives found that all 37,671 noncrop fill rows per arm matched in price, quantity, counterparty, timestamp, product and order across the seven days. All observed differences between arms therefore came from crop fills.
