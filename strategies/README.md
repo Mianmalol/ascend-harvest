@@ -1,6 +1,6 @@
 # Runnable Harvest traders
 
-**Marco’s Day 37 entry** was the optimized faster-center trader. The exchange accepted it on December 6, 2026 at 12:46 AM Eastern for the December 7 noon simulation. The submission ledger records the receipt and exact source revision. [Submitted Python file](validated/speed.py) · [Submission ledger](../submissions/README.md)
+**Marco’s Day 37 entry is hybrid v2.** The exchange accepted it on December 6, 2026 at 2:42 PM Eastern for the December 7 noon simulation, replacing the optimized faster-center entry from 12:46 AM. The submission ledger records the exact source revision and hash. [Submitted Python file](forward-test/harvest_hybrid_v2.py) · [Submission ledger](../submissions/README.md)
 
 | Outcome | Trader and evidence |
 |---|---|
