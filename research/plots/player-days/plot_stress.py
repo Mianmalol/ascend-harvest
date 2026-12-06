@@ -13,7 +13,7 @@ import pandas as pd
 
 BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
-TRADERS = (("hybrid_v2", "Hybrid v2", BLUE), ("options_v1", "Options v1 (live entry)", ORANGE))
+TRADERS = (("hybrid_v2", "Hybrid v2", BLUE), ("options_v1", "Options v1 (orders = live v1 fast)", ORANGE))
 SPOT = ("CARROT", "POTATO", "BROCCOLI", "VEGGIE_BASKET")
 
 res = sys.argv[1]

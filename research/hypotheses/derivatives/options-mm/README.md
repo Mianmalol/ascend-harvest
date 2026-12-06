@@ -2,7 +2,7 @@
 
 **Options v1 nearly doubles hybrid v2 in official bot-only replays: 1,815,912 against 940,588 on days 22–36 (+875,324, ahead on all 15 days, +784,335 without the best day).** It keeps hybrid v2's pricing, quotes every option one tick inside the bots (20 lots a side), and triples the spot, basket and futures quote sizes. Option market making alone, at 5 lots and no other change (`opt_v1`), added +623,887. Selling expensive options, the idea that started this study, has no edge under the exchange's daily marks. [Trader](../../../../strategies/forward-test/harvest_options_v1.py) · [Replays](results/replays.csv) · [Figures](../../../plots/options-mm/README.md) · [Earlier options charts](../../../plots/options/README.md)
 
-Claude Code (Opus 5.5) ran this study on December 6, 2026 at Marco's request. All 15 days had been used in earlier research, and the quote sizes were chosen on six of them (23, 26, 29, 32, 34, 36), so every number here is in-sample. No live submission was made.
+Claude Code (Opus 5.5) ran this study on December 6, 2026 at Marco's request. All 15 days had been used in earlier research, and the quote sizes were chosen on six of them (23, 26, 29, 32, 34, 36), so every number here is in-sample. At Marco's request, options v1 was submitted as the Day 37 entry on December 6 at 4:26 PM Eastern ([submission ledger](../../../../submissions/README.md)).
 
 ## How the exchange marks options at the close
 
