@@ -13,6 +13,14 @@ The checker fed each trader its own memory each tick. It checked both order and 
 
 The archive checks used each displayed price level. Day 36 supplied the prior tick's complete official incumbent fills and its accumulated positions to every trader. Day 29 used the declared flat path. The harness supplied a day observation and an empty market-trades dictionary. The three implementations do not use market trades or observation values for pricing. These shared-state tests determine whether the policy is implemented as intended. Official execution remains a separate check.
 
+## Reviewer rerun of the CPU benchmark
+
+The reviewer separately ran the speed author's original timing harness on the same machine, with the original 1,750 states on days 30–36 and eight interleaved repetitions. The median of per-repetition medians fell from 66.146 to 39.729 microseconds. The median of per-repetition p99s fell from 82.667 to 51.834 microseconds. Every repetition favored speed on both statistics, with paired improvements of 39.69–40.18% at the median and 34.55–37.80% at p99. This reproduces the timing criterion using the author's code. The separately written order comparison above addresses implementation parity. [Reviewer timings](review-cpu.csv) · [Author's measurements and design](speed.md)
+
+```sh
+python3 research/issue-6/speed_check.py data/raw/ascend_algo_round_3_data.zip data/raw/ascend-edge-study-fills.zip /tmp/issue6-cpu-review --days 30 31 32 33 34 35 36
+```
+
 ## Official fill export check
 
 The lead ran the two official replay pairs. The reviewer independently compared the ordered CSV records, including counterparties, and hashed the raw bytes of each complete export. On day 36 both also reproduced the full incumbent archive from the earlier study. The lead records official CPU and portfolio cards separately.
