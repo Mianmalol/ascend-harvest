@@ -9,7 +9,7 @@ import json
 import math
 import os
 from collections import defaultdict
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from pathlib import Path
 import random
 import statistics
@@ -171,7 +171,7 @@ def synthetic(model, traders):
     return ticks
 
 
-def compare_day(market, fills_zip, model, day, traders, samples):
+def compare_day(market, fills_zip, model, day, traders, samples, audit_fills=False):
     fills, source = load_fills(fills_zip, model, day)
     memories = ("", "")
     counts = dict(ticks=0, book_rows=0, result_keys=0, orders=0, own_fill_rows=0,
@@ -182,12 +182,17 @@ def compare_day(market, fills_zip, model, day, traders, samples):
         counts["own_fill_rows"] += sum(map(len, state.own_trades.values()))
         counts["ticks_with_inventory"] += int(any(state.position.values()))
         counts["ticks_at_any_limit"] += int(any(abs(q) == limit(p) for p, q in state.position.items()))
-        if source == "center fills" and (state.timestamp // 100 - day) % 40 == 0:
+        if samples is not None and source == "center fills" and (state.timestamp // 100 - day) % 40 == 0:
             samples.append((state, memories))
             counts["sampled_for_cpu"] += 1
         memories, (keys, orders) = compare(state, traders, memories)
         counts["result_keys"] += keys
         counts["orders"] += orders
+    if audit_fills:
+        counts["close_fill_rows"] = sum(map(len, fills.get(999900, {}).values()))
+        counts["export_fill_rows"] = sum(sum(map(len, trades.values())) for trades in fills.values())
+        if counts["own_fill_rows"] + counts["close_fill_rows"] != counts["export_fill_rows"]:
+            raise ValueError(f"Unreconciled incumbent fills on day {day}")
     return dict(day=day, inventory_path=source, **counts)
 
 
@@ -239,19 +244,38 @@ if __name__ == "__main__":
     parser.add_argument("output_directory", type=Path)
     parser.add_argument("--days", type=int, nargs="+", default=range(22, 37))
     parser.add_argument("--repeats", type=int, default=8)
+    parser.add_argument("--additional-fills", type=Path,
+                        help="Fall back to this archive for missing center fills; require coverage of every day.")
+    parser.add_argument("--parity-only", action="store_true", help="Skip sampling and timing.")
     args = parser.parse_args()
-    with ZipFile(args.market_zip) as market, ZipFile(args.fills_zip) as fills, open(os.devnull, "w") as sink:
+    with ExitStack() as stack:
+        market = stack.enter_context(ZipFile(args.market_zip))
+        sources = [stack.enter_context(ZipFile(args.fills_zip))]
+        if args.additional_fills:
+            sources.append(stack.enter_context(ZipFile(args.additional_fills)))
+        sink = stack.enter_context(open(os.devnull, "w"))
         model = load_model(market)
         traders = (trader("center", HERE.parent / "edge-study" / "center.py"), trader("speed", HERE / "speed.py"))
-        samples, daily = [], []
+        samples, daily = (None if args.parity_only else []), []
         with redirect_stdout(sink):
             count = synthetic(model, traders)
             print(f"Passed {count} synthetic parity ticks", file=sys.stderr, flush=True)
             for day in args.days:
-                daily.append(compare_day(market, fills, model, day, traders, samples))
-                print(f"Passed day {day}: {daily[-1]['orders']} orders", file=sys.stderr, flush=True)
+                archive = sources[0]
+                if args.additional_fills:
+                    name = f"center/day_{day}.csv"
+                    archive = next((a for a in sources if name in a.namelist()), None)
+                    if archive is None:
+                        raise ValueError(f"No incumbent fills export for day {day}")
+                row = compare_day(market, archive, model, day, traders, samples,
+                                  audit_fills=bool(args.additional_fills))
+                if args.additional_fills:
+                    row["fills_asset"] = Path(archive.filename).name
+                daily.append(row)
+                print(f"Passed day {day}: {row['orders']} orders", file=sys.stderr, flush=True)
             timings = benchmark(traders, samples, args.repeats) if samples else []
         args.output_directory.mkdir(parents=True, exist_ok=True)
-        write_rows(args.output_directory / "speed-parity.csv", daily)
+        parity_name = "speed-parity-filled.csv" if args.additional_fills else "speed-parity.csv"
+        write_rows(args.output_directory / parity_name, daily)
         if timings:
             write_rows(args.output_directory / "speed-cpu.csv", timings)
