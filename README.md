@@ -32,6 +32,8 @@ The initial dataset covers days 22–36. The archive contains one prices, trades
 gh release download harvest-iii-day37-inputs --repo Mianmalol/ascend-harvest --dir data/raw
 ```
 
+Issue 5 added 28 official basket comparisons and four repeat runs. The release asset `ascend-basket-flow-fills.zip` contains all 32 full fill exports. The study records Claude's review, the forecast and accounting checks, and the Day 37 decision. [Basket flow research and reproduction commands](research/basket-flow/README.md)
+
 For newly released days, use **Market data → all days (zip)** on the exchange. Later downloads may include more days.
 
 SHA-256 of the initial archive is `dbacf4b5c8d9ed980f30dacd706b81cb3aeb60d2dbecd79fdfca7bbe74837e04`. Store frozen input files as private release assets. Commit research scripts, compact results and the commands needed to reproduce them.
