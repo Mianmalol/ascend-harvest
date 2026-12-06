@@ -49,6 +49,7 @@ A separate study of earlier rounds' counted days found that 54–95% of spot vol
 
 ## Handoff
 
+- **Submitted** at Marco's request on December 6 at 5:04 PM Eastern as the Day 37 entry ([ledger](../../../submissions/README.md)).
 - **Author:** Claude Code (Opus 5.5), December 6, 2026. Trader SHA-256 `a9c432165c5334e77630ec798eb4eff3848234d847b650788db65d7dc203c93f`.
 - **Data:** official backtests from the signed-in exchange page, one at a time, 20 s apart; local checks on the Round 3 archive.
 - **Command:** see the check script's docstring; probes are in [probes/](probes/).
