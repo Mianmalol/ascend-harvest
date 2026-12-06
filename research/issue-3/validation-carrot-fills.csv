@@ -1,0 +1,5 @@
+day,starter_fills,variant_fills,buy_starter_units,buy_variant_units,buy_common_units,buy_lost_units,buy_gained_units,buy_price_gain,sell_starter_units,sell_variant_units,sell_common_units,sell_lost_units,sell_gained_units,sell_price_gain,common_units,lost_units,gained_units,price_gain,gain_per_common_unit,exposed_common_units,exposed_lost_units,exposed_gained_units,exposed_price_gain,exposed_gain_per_common_unit
+30,1298,1285,2882,2848,2826,56,22,5.000000,2949,2915,2908,41,7,-3.000000,5734,97,29,2.000000,0.000349,9,66,0,9.000000,1.000000
+31,1251,1238,2768,2735,2724,44,11,7.000000,2808,2772,2737,71,35,2.000000,5461,115,46,9.000000,0.001648,8,72,0,8.000000,1.000000
+32,1263,1238,2832,2758,2749,83,9,13.000000,2863,2791,2765,98,26,35.000000,5514,181,35,48.000000,0.008705,40,97,0,40.000000,1.000000
+33,1329,1308,3097,3036,3026,71,10,28.000000,3105,3044,3033,72,11,1.000000,6059,143,21,29.000000,0.004786,23,79,0,33.000000,1.434783
