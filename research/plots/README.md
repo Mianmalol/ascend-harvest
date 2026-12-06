@@ -1,6 +1,6 @@
 # Harvest plot gallery
 
-Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, the futures-marks figure shows how the exchange scores futures, and the options-mm set shows how options are scored and traded. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
+Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, the futures-marks figure shows how the exchange scores futures, the options-mm set shows how options are scored and traded, and the player-days figure replays both traders on earlier rounds' days with real players. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
 
 | Spot returns | Spot and futures |
 |---|---|
@@ -26,6 +26,11 @@ Pick a question to see the full-size plot, its expected pattern, what actually h
 |---|---|
 | [![Daily official replay P&L of hybrid v2 and options v1 on days 22-36; options v1 is higher on every day.](options-mm/daily-pnl.png)](options-mm/README.md#2-option-market-making-adds-pl-on-every-day) | [![Volatility inside the exchange's option close marks against the market's closing implied vol; dots straddle the diagonal.](options-mm/mark-vol.png)](options-mm/README.md#1-the-close-mark-uses-a-hidden-volatility) |
 | [Does quoting options pay?](options-mm/README.md#2-option-market-making-adds-pl-on-every-day) **Consistent, larger than expected.** Quoting every option one tick inside the bots, with larger spot and futures quotes, made **1,815,912** against hybrid v2's **940,588** on days 22–36, ahead on all 15 days. | [How does the exchange mark options?](options-mm/README.md#1-the-close-mark-uses-a-hidden-volatility) **Departure.** Black-76 at the options' own forward with a hidden volatility that sits **±12–14 vol points** from the market's (mean near zero); the market moves toward it overnight (r = 0.66). |
+
+| Player days |
+|---|
+| [![Daily replay P&L of hybrid v2 and options v1: positive on all 15 bot-only days, mostly negative on six earlier-round player days; on player days most spot volume printed inside the bots' spread.](player-days/stress-test.png)](player-days/README.md) |
+| [Do the traders still earn when other players are trading?](player-days/README.md) **Departure (retrospective).** In a local replay of the six earlier-round player days, hybrid v2 lost **64,902–126,795** and options v1 **113,802–216,708** across four fill assumptions, against **+58,491** and **+121,675** a day on bot-only days. On player days **43–89%** of spot volume printed inside the bots' spread. |
 
 ## Adding a figure
 
