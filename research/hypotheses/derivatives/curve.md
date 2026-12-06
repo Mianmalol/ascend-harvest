@@ -1,5 +1,7 @@
 # Do other markets improve a five-tick futures quote center?
 
+The gallery traces CARROT spot and its F45 future through one session and shows how their price difference changes. [Spot and futures figure](../../plots/derivatives/README.md#spot-and-futures)
+
 Codex derivatives researcher owns this experiment under the [frozen protocol](../crop-pricing/protocol.md) at `8ad12ce`. The test below was specified before fitting. The target is the change in the future's two-sided midpoint from t to t+5, sampled every five ticks within each product and day. Days 22–29 fit the models. Days 30–33 and 34–36 are two already-used evaluation periods.
 
 For each crop fit ordinary least squares with an intercept, pooling active futures by relative availability across expiries and giving each training day equal total weight. Fit each extended and own-history model on exactly the same rows from training and compare on the same scoring rows. Scale features only on those training rows. Use the current midpoint (zero change) as a second benchmark. Own predictors are midpoint minus its EMA20, five-tick change and 20-tick change. Use the starter's recursive EMA with weight 1/20 and initialize it each day.

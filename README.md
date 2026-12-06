@@ -6,6 +6,7 @@ Marco’s optimized faster-center trader is the accepted Day 37 entry. The simul
 |---|---|
 | [Strategies by outcome](strategies/README.md) | Runnable traders, the benchmark each faced, their results and the next forward test |
 | [Research by question](research/README.md) | Hypotheses, protocols, measured results and execution diagnostics |
+| [Plot gallery](research/plots/README.md) | Browse crop returns, spot and futures prices, option premiums and weather events. Each figure explains the expectation, the observation and the next test. |
 | [Working instructions](AGENTS.md) · [Open issues](https://github.com/Mianmalol/ascend-harvest/issues) | Where to put new work and how Codex and Claude coordinate reviews |
 
 ## What Marco is trying to do

@@ -16,6 +16,8 @@
 
 ## Handoff
 
+Visual research now has a [plot gallery](research/plots/README.md) with exploratory views of spot returns, futures, options and weather on previously used days. Each topic records its own assumptions and next check.
+
 Issue 3 favored the original starter over a one-sided CARROT change. Issue 4 found that faster-center beat the starter on all seven matched bot-only days. Its code was frozen at revision `8ad12ce`, SHA-256 `6cb2d2b727b4158234cbdd78cef5d38938b5c7d69226bb923f96bcb98ddbcf25`. A four-run diagnostic moved the center while preserving starter width. It retained 18.8% of the full gain and won one of four days. Issue 5 then tested three basket quote variants and six crop forecasts. None qualified. Issue 6 verified the faster implementation of the same orders and fills. That implementation is the accepted Day 37 entry. [Market-making study](research/hypotheses/crop-pricing/README.md) · [Basket-flow decision](research/hypotheses/basket-flow/README.md) · [Runtime and parity](research/execution/runtime/README.md)
 
 Days 22–36 have been used for research. On days 37–39, pair the frozen full-midpoint challenger with the original faster-center reference, `center.py`, in official bot-only replays. Track the starter as a secondary benchmark. Marco’s order-equivalent `speed.py` is the accepted live entry and carries forward until replaced. Record its live P&L separately. [Frozen forward rule](research/hypotheses/crop-pricing/full-midpoint/README.md) · [Strategy index](strategies/README.md) · [Research index](research/README.md) · [Competition rules and data](README.md)

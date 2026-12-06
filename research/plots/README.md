@@ -1,0 +1,22 @@
+# Harvest plot gallery
+
+Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. These first four figures use previously studied Round 3 data. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
+
+| Spot returns | Spot and futures |
+|---|---|
+| [![One-tick crop return distributions have a step at zero.](spot-returns/spot-returns.png)](spot-returns/README.md) | [![CARROT spot and its day-45 future through day 31, with their price difference.](derivatives/spot-futures.png)](derivatives/README.md#spot-and-futures) |
+| [How often does the midpoint stand still?](spot-returns/README.md) **Departure.** The continuous Gaussian reference predicts zero exact ties. On days 22–29, **23.4–27.4%** of one-tick crop returns were exactly zero. | [Does the future stay above spot?](derivatives/README.md#spot-and-futures) **Consistent with a variable basis.** On day 31, CARROT F45's midpoint moved both below and above spot. The gap (*future minus spot*) ranged from **−178.5 to +85.5**. |
+
+| Calls and puts | Weather and spot |
+|---|---|
+| [![Prices of a matched CARROT call and put plotted against spot and futures prices.](derivatives/calls-puts.png)](derivatives/README.md#calls-and-puts) | [![Daily differences in crop price moves before and after the start of rain or storm.](weather/weather-prices.png)](weather/README.md) |
+| [How do option premiums move with their underlying?](derivatives/README.md#calls-and-puts) **Consistent on day 31.** Higher spot prices generally coincided with higher call premiums and lower put premiums. Both tracked the same-expiry CARROT future more closely than spot. | [Do crops rise after rain begins?](weather/README.md) **Inconclusive.** On days 22–36, **238** distinct wet-weather onsets produced mixed daily results. POTATO's next 20-tick move averaged **0.47 price units less** than its preceding move. |
+
+## Adding a figure
+
+1. **Before looking**, write the market question, expected sign or shape, and what would surprise you. Specify the comparator, contracts, time window and days. Label an expectation formed after seeing the plot as retrospective.
+2. **Use the existing topic.** Give the figure a descriptive filename under `research/plots/<topic>/`. The topic README displays the figure next to its interpretation. Link the topic here and link the figure from its research note. Keep the same filename on reruns so shared GitHub links keep working.
+3. **Describe the observation in numbers.** Include units, sample size and coverage. Classify the result as **consistent with the expectation**, **a departure**, or **inconclusive**. Record a plausible alternative explanation and a specific follow-up that could distinguish it. Keep null findings visible.
+4. **Make it reproducible.** Link the input archive or existing results, give the generating command and include alt text. Run into a temporary output directory when comparing changes. Publish the compact figure and useful summaries alongside the code. Run `python3 tools/check_research.py` from the repository root to catch broken links and figures missing from their topic page.
+
+A price relationship seen at one instant can motivate a forecast. A forecast needs a signal available before the price move, and a trading rule needs a comparison after spreads, fills and inventory costs. Days 37–39 are reserved for the existing midpoint comparison. [Frozen forward test](../hypotheses/crop-pricing/full-midpoint/README.md)

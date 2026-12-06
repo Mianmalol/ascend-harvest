@@ -1,4 +1,4 @@
-"""Check local Markdown links, the strategy index and top-level research folder names."""
+"""Check local Markdown links and the research, strategy and plot indexes."""
 import os
 import re
 import subprocess
@@ -39,6 +39,33 @@ def local_links(document):
             yield number, destination, (base / path.lstrip("/")).resolve()
 
 
+def gallery_errors():
+    gallery = ROOT / "research/plots"
+    index = gallery / "README.md"
+    if not index.is_file():
+        return ["missing research/plots/README.md"]
+    topics = {target for _, _, target in local_links(index)}
+    errors = []
+    for topic in sorted(gallery.iterdir()):
+        if not topic.is_dir():
+            continue
+        figures = sorted(path for path in topic.iterdir()
+                         if path.suffix.lower() in {".png", ".svg", ".jpg", ".jpeg", ".webp"})
+        if not figures:
+            continue
+        card = topic / "README.md"
+        if not card.is_file():
+            errors.append(f"{topic.relative_to(ROOT)}: missing plot guide README.md")
+            continue
+        if card not in topics:
+            errors.append(f"research/plots/README.md: missing link to {card.relative_to(ROOT)}")
+        linked = {target for _, _, target in local_links(card)}
+        for figure in figures:
+            if figure not in linked:
+                errors.append(f"{card.relative_to(ROOT)}: missing link to {figure.name}")
+    return errors
+
+
 def main():
     # Include new working-tree notes and omit deleted files, ignored inputs and Git metadata.
     output = subprocess.check_output(
@@ -47,7 +74,7 @@ def main():
     )
     index = ROOT / "strategies/README.md"
     indexed = set()
-    errors = []
+    errors = gallery_errors()
     for name in sorted(set(output.split(b"\0")) - {b""}):
         document = ROOT / os.fsdecode(name)
         if not document.is_file():
@@ -71,7 +98,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print("Research links, strategy index and research folder names passed.")
+    print("Research links, plot gallery, strategy index and research folder names passed.")
     return 0
 
 

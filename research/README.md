@@ -1,5 +1,7 @@
 # Harvest research
 
+**Start with the [plot gallery](plots/README.md)** to explore how spot, futures, options and weather relate. Each figure links to its method and the hypothesis it informs.
+
 The next pricing decision is whether the three spot crops should quote at the current midpoint or halfway between it and the 20-tick EMA. The 50/50 blend is the accepted Day 37 entry. The full midpoint won seven of eight historical comparisons. Days 37–39 supply the first prospective test. [Frozen comparison and advancement rule](hypotheses/crop-pricing/full-midpoint/README.md) · [Submission ledger](../submissions/README.md)
 
 ## Findings by trading question

@@ -1,5 +1,7 @@
 # Matched CARROT options added little to the F45 forecast
 
+The gallery shows how a matched CARROT call and put were priced against spot and the F45 future on day 31. The forecast results below test whether options add information about a later price. [Calls and puts figure](../../plots/derivatives/README.md#calls-and-puts)
+
 Adding the recent change in call-minus-put prices reduced five-tick forecast MSE by **0.0295%** versus the future's own history. The rule required more than 2%. The option forecast beat the own-history forecast on two of three days and beat the current midpoint on all three. Keep the existing futures quote strategy. [Frozen specification](option-followup.md) · [Issue 4](https://github.com/Mianmalol/ascend-harvest/issues/4)
 
 | Scoring day | Common anchors / own eligible | Mean futures spread | Current-mid MSE | Own-history MSE | With options MSE | Gain over own, price² |

@@ -1,5 +1,7 @@
 # Twenty-tick spot fair value
 
+Two historical charts give context for the forecast. One shows the distribution of one-tick crop returns and the other measures price moves around the start of wet weather. [Spot returns](../../plots/spot-returns/README.md) · [Weather and crop prices](../../plots/weather/README.md)
+
 None of the nine crop/model comparisons passed the frozen 2% error-reduction threshold on days 30–33. Using the most recent midpoint made a much larger difference than fitting a forecast. Its mean squared error was 10.55 for CARROT, 11.03 for POTATO and 17.43 for BROCCOLI. The starter's unadjusted EMA20 had errors of 15.01, 15.38 and 24.39 respectively. This compares forecast centers before inventory adjustments. The official replays evaluate the orders those centers produce.
 
 The most consistent incremental signal was the other two crops' earlier returns for POTATO. They improved its own-history model on all seven evaluation days. The improvement was 0.85% on the four score days and 0.81% on the three consistency days. Of the 1,976 score anchors, the predicted sign was right 996 times, wrong 864 times and the midpoint finished unchanged 116 times. The average signed movement was +0.258 price units for a round-trip spread cost of 4.532. CARROT weather improved all four score days by 0.32% on average as measured by the ratio of equal-day errors, then lost 0.44% on the consistency block.
