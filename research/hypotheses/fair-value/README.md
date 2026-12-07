@@ -462,6 +462,32 @@ No exit improves on holding, and the earlier the exit the more it costs: leaving
 2. Susie, Thomas and Attis stay in the remembered table with their Day 37 evidence, as Marco asked, but by the episode count they are **just under the line**, not over it. They are followed on Day 38 only once that day's trades take them over (a few more leading episodes), and dropped if they do not lead.
 3. In the basket, the better-supported signal on a player day is that **someone took our quote**, whoever it was. That is the anonymous basket follower already measured; names add at most a little to it.
 
+## 15. Do the bots lead on both sides, and how do the one-lot quotes keep listening at the limit?
+
+Marco, December 7 about 6:00 to 6:12 PM ET: if we are all in at the limit, how does the one-lot detection stay on; if we stay one lot short and an uninformed trader takes that lot, we must pay the spread to get back to one short; do the bots that predict rises also predict falls; and does the signal count a trusted name lifting our ask as bullish.
+
+**The sign, which needs no test.** In `follow.py` a fill counts +1 when the bot bought from us, which is a trade at our ask, and −1 when it sold to us at our bid. A trusted name lifting our ask raises the crop's tally and we buy; a trusted name hitting our bid lowers it and we sell. Section 5's flipped control is this rule with the sign reversed, and it loses 117 to 134 thousand a day.
+
+**The limit problem, stated exactly.** The exchange refuses orders that could take a position past the limit. Long at the full limit we cannot rest a bid, and the bid is the quote that trusted *sellers* hit, which is the warning that the move is turning. So at the full limit we are deaf on exactly the side that matters. Holding one lot short keeps the bid alive until someone takes it, and most takers are uninformed (about 98% of the fills in a saved run).
+
+**Both parts below are fixed before either script is run**; only the simulation's check against rule v0 has been run.
+
+**15a. Both sides (`scripts/sides.py`).** The fills of B45 (crops and basket, 200 ticks), B16 (100), B04 (50), B29 (20) and B47 (futures, 1,000), pooled over the saved runs of days 22–36, split into fills where the bot bought and fills where it sold; by block and by crop; standard errors with each day as one observation. A bot **leads on both sides** if each side's mean is positive on at least 13 of 15 days and, for B45, B16 and B47, above the half-spread in both blocks. Expectation: symmetric; a bot that sees the price 200 ticks ahead sees falls as well as rises.
+
+**15b. Listening at the limit (`scripts/ears_limit.py`).** Rule v0 with the ears made explicit. Every fill in that day's saved run is treated as a taker arriving at our one-lot quote on that side and at that price. We receive it, one lot, and hear it, only if that quote could rest: the bid needs a position below the limit, the ask a position above minus the limit, and at most one fill per side, product and tick. Only received fills from B45 and B47 reach the tallies. The lots the ears trade are in the position and the profit.
+
+| | Variant |
+|---|---|
+| P | The paper model so far: full limit, every fill heard, ear lots not counted (rule v0) |
+| L0 | Full limit, no reserve: at the limit the ear on that side is off |
+| L1 | One lot short; when a taker uses the spare lot, stay deaf on that side until the position moves |
+| L1p | One lot short; when a taker uses the spare lot, hand it back at the bots' quote on the next tick (pay the spread) |
+| L2, L2p | The same with two lots short |
+
+Reported for each: profit per day by block, B45 and B47 fills heard and missed per day, lots handed back, and how much of the time a product sat at its limit. Expectation: L0 loses most of the profit, because it cannot hear the turn. One lot short alone helps little, because an uninformed taker uses the spare lot within a few ticks. Paying to get back is the best of the four, at a cost of about two points a lot handed back. I am unsure of the sizes.
+
+What this cannot show: the saved runs' quotes were larger than one lot and their prices were that trader's, so "the same takers arrive at our one-lot quote" is an assumption, the same one the paper model already makes.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.

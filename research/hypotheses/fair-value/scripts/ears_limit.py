@@ -1,0 +1,136 @@
+"""Section 15b: how do the one-lot quotes keep listening once we hold the limit? Variants fixed in the note before the run.
+
+usage: ears_limit.py check   (engine check: the paper model through this engine must equal follow-per-day.csv)
+       ears_limit.py         (writes ../results/ears-limit-by-day.csv, ears-limit-summary.csv)
+
+Rule v0 with the ears made explicit. Every fill in the saved run of that day is treated as a taker arriving at our
+one-lot quote on that side at that price. It is received (one lot, and heard) only if the quote could rest: the bid
+needs position < limit, the ask position > -limit, and one fill per side, product and tick. Only received fills from
+B45 and B47 reach the tallies. reserve = lots kept short of the limit by the follow orders. pay = when an ear fill
+takes the position past limit - reserve, give that lot back at the bots' quote on the next tick.
+"""
+import sys
+
+import numpy as np
+import pandas as pd
+
+import follow
+from common import CROPS, FUT_LIM, LIM, RESULTS, col, futs
+
+N, THR = follow.N, 0.5
+A200, A1000 = 0.5 ** (1 / 200), 0.5 ** (1 / 1000)
+
+
+def run(d, reserve=0, pay=False, ideal=False):
+    t, _ = follow.ears(d)
+    syms, lim, fam, crop = [], {}, {}, {}
+    for c in CROPS:
+        syms.append(c); lim[c] = LIM[c]; fam[c] = "spot"; crop[c] = c
+        for e, s in futs(d, c):
+            crop[s] = c
+            if e + 1 - d <= 1:
+                fam[s] = "expiring"                       # not traded by the rule; its B47 fills still count, as in rule v0
+                continue
+            syms.append(s); lim[s] = FUT_LIM[c]; fam[s] = "futures"
+    B = "VEGGIE_BASKET"
+    syms.append(B); lim[B] = LIM[B]; fam[B] = "basket"; crop[B] = None
+    bk = {s: [col(d, s, f).tolist() for f in ("b1", "a1", "bid_volume_1", "ask_volume_1")] for s in syms}
+    mid = {s: col(d, s) for s in syms}
+    by_tick = {}
+    for tk, s, sd, pr, cp in zip(t["tick"], t["product"], t["side"], t["price"], t["counterparty"]):
+        by_tick.setdefault(int(tk), []).append((s, int(sd), float(pr), cp))
+    pos = {s: 0 for s in syms}; cash = {s: 0.0 for s in syms}
+    A = {c: 0.0 for c in CROPS}; U = {c: 0.0 for c in CROPS}; Kb = 0.0
+    pend = []                                              # trusted fills received last tick: (family, crop, side)
+    st = dict(heard=0, missed=0, received=0, blocked=0, take_lots=0, giveback_lots=0, deaf_ticks=0, at_limit_ticks=0)
+    for i in range(N):
+        for c in CROPS:
+            A[c] *= A200; U[c] *= A1000
+        Kb *= A200
+        for f, c, sd in pend:
+            if f == "spot": A[c] += sd
+            elif f == "basket": Kb += sd
+            else: U[c] += sd
+        pend = []
+        K = Kb + 0.5 * (A["CARROT"] + A["POTATO"] + A["BROCCOLI"])
+        for s in syms:
+            sc = A[s] if fam[s] == "spot" else K if fam[s] == "basket" else U[crop[s]]
+            L, p = lim[s], pos[s]
+            b, a, bv, av = bk[s][0][i], bk[s][1][i], bk[s][2][i], bk[s][3][i]
+            tgt = None
+            if sc >= THR: tgt = L - reserve
+            elif sc <= -THR: tgt = -(L - reserve)
+            if tgt is not None:
+                if tgt > 0 and p < tgt and a == a:
+                    q = int(min(tgt - p, av)); pos[s] = p + q; cash[s] -= q * a; st["take_lots"] += q
+                elif tgt < 0 and p > tgt and b == b:
+                    q = int(min(p - tgt, bv)); pos[s] = p - q; cash[s] += q * b; st["take_lots"] += q
+            p = pos[s]
+            if pay and abs(p) > L - reserve:               # an ear fill pushed us past the reserve: hand the lot back
+                if p > 0 and b == b:
+                    q = int(min(p - (L - reserve), bv)); pos[s] = p - q; cash[s] += q * b; st["giveback_lots"] += q
+                elif p < 0 and a == a:
+                    q = int(min(-p - (L - reserve), av)); pos[s] = p + q; cash[s] -= q * a; st["giveback_lots"] += q
+            if not ideal and abs(pos[s]) >= L:
+                st["at_limit_ticks"] += 1
+        seen = set()
+        for s, sd, pr, cp in by_tick.get(i, ()):
+            trusted = (cp == "B45" and fam.get(s) in ("spot", "basket")) or (cp == "B47" and fam.get(s) in ("futures", "expiring"))
+            if ideal or fam.get(s) == "expiring":
+                got = True
+            elif s not in pos or (s, sd) in seen:
+                got = False
+            else:                                          # sd = +1: the taker buys from our ask (we go one shorter)
+                got = pos[s] > -lim[s] if sd > 0 else pos[s] < lim[s]
+            if got:
+                st["received"] += 1
+                if not ideal and fam.get(s) != "expiring":
+                    seen.add((s, sd)); pos[s] -= sd; cash[s] += sd * pr
+                if trusted:
+                    st["heard"] += 1
+                    pend.append(("futures" if fam[s] in ("futures", "expiring") else fam[s], crop[s], sd))
+            else:
+                st["blocked"] += 1
+                if trusted: st["missed"] += 1
+    out = dict(day=d, spot=0.0, futures=0.0, basket=0.0)
+    for s in syms:
+        m = mid[s]
+        v = cash[s] + pos[s] * follow.MARKS.get((d, s), m[~np.isnan(m)][-1])
+        out[fam[s]] += v
+    out["total"] = out["spot"] + out["futures"] + out["basket"]
+    out.update(st)
+    return out
+
+
+VARIANTS = [
+    ("P paper model: full limit, every fill heard, ear lots not counted (rule v0)", dict(ideal=True)),
+    ("L0 full limit, no reserve: an ear rests only where the limit allows", dict(reserve=0)),
+    ("L1 one lot short, stay deaf on a side that fills up", dict(reserve=1)),
+    ("L1p one lot short, pay the spread to get back to one short", dict(reserve=1, pay=True)),
+    ("L2 two lots short, stay deaf", dict(reserve=2)),
+    ("L2p two lots short, pay to get back", dict(reserve=2, pay=True)),
+]
+
+if __name__ == "__main__":
+    if "check" in sys.argv:
+        ref = pd.read_csv(f"{RESULTS}/follow-per-day.csv").set_index("day")["total"]
+        for d in (22, 29, 33):
+            print(d, round(run(d, ideal=True)["total"]), round(ref.loc[d]))
+        sys.exit()
+    days, by = range(22, 37), {}
+    for name, kw in VARIANTS:
+        by[name] = pd.DataFrame([run(d, **kw) for d in days]).set_index("day")
+        print(name, round(by[name].loc[22:29, "total"].mean()), round(by[name].loc[30:36, "total"].mean()), flush=True)
+    pd.DataFrame({k: v["total"].round(0) for k, v in by.items()}).to_csv(f"{RESULTS}/ears-limit-by-day.csv")
+    base, rows = by[VARIANTS[0][0]]["total"], []
+    for name, _ in VARIANTS:
+        R = by[name]
+        rows.append(dict(variant=name, total_22_29=round(R.loc[22:29, "total"].mean()), total_30_36=round(R.loc[30:36, "total"].mean()),
+                         spot=round(R["spot"].mean()), futures=round(R["futures"].mean()), basket=round(R["basket"].mean()),
+                         days_positive=int((R["total"] > 0).sum()), worst_day=round(R["total"].min()),
+                         trusted_heard=round(R["heard"].mean()), trusted_missed=round(R["missed"].mean()),
+                         fills_received=round(R["received"].mean()), fills_blocked=round(R["blocked"].mean()),
+                         take_lots=round(R["take_lots"].mean()), giveback_lots=round(R["giveback_lots"].mean()),
+                         product_ticks_at_limit=round(R["at_limit_ticks"].mean())))
+    S = pd.DataFrame(rows); S.to_csv(f"{RESULTS}/ears-limit-summary.csv", index=False)
+    pd.set_option("display.width", 300); print(S.to_string(index=False))
