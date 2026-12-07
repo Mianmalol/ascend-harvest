@@ -1,5 +1,6 @@
 variant,total_22_29,total_30_36,spot,futures,basket,days_positive,worst_day,trusted_heard,trusted_missed,fills_received,fills_blocked,take_lots,giveback_lots,product_ticks_at_limit
 "P paper model: full limit, every fill heard, ear lots not counted (rule v0)",81843,61231,13742,41891,16591,15,9065,220,0,9675,0,8854,0,0
+PE the same with the ear lots counted and no limit on them (added in section 16 to split the cost; not achievable),107195,85025,20139,55691,21019,15,25838,220,0,9675,0,9918,0,0
 "L0 full limit, no reserve: an ear rests only where the limit allows",31881,33587,8299,13349,11029,12,-12984,137,83,6036,3639,7602,0,154157
 "L1 one lot short, stay deaf on a side that fills up",57482,52282,12074,28130,14852,14,-1375,171,49,7731,1944,7250,0,73250
 "L1p one lot short, pay the spread to get back to one short",80178,58705,14070,39342,16746,15,4979,211,10,9524,151,10795,3056,0

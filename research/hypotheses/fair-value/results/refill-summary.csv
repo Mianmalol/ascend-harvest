@@ -1,0 +1,12 @@
+variant,total_22_29,total_30_36,days_positive,days_above_R0,trusted_heard,trusted_missed,fills_received,fills_skipped_while_pulled,ear_lots_vs_trusted_at_100,ear_lots_vs_others_at_100,giveback_lots
+R0 refill at once (the quote is back on the next tick; L1p of section 15),80178,58705,15,0,211,10,9524,0,-230,17968,3056
+R1 wait 1 tick before refilling,82872,56350,15,8,200,21,9076,460,-202,17508,2858
+R5 wait 5 ticks,61111,54763,14,2,169,52,7805,1761,-114,15755,2339
+R20 wait 20 ticks,50679,47756,15,0,116,104,5524,4086,-43,11635,1474
+"C20 refill at once, but wait 20 ticks when the same name took that quote twice within 20 ticks",73447,57760,15,3,186,34,8467,1085,-188,16164,2618
+C100 the same with a 100-tick wait,63714,48982,14,3,132,88,6314,3283,-118,12027,1864
+"T20 refill at once, but wait 20 ticks after a trusted name took it",79481,61434,15,8,203,17,9322,207,-202,18332,2972
+T200 the same with a 200-tick wait,68707,60192,15,6,168,52,8022,1541,-103,19542,2731
+"B1 one short, hand back only at the full limit, 2 lots of slack before buying back",86431,65280,15,15,211,10,9524,0,-230,17968,1775
+B1w the same with 4 lots of slack,87678,66909,15,15,211,10,9524,0,-230,17968,1246
+"B2 target two short, hand back only at the full limit, 2 lots of slack",88152,67640,15,15,211,10,9524,0,-230,17968,1238

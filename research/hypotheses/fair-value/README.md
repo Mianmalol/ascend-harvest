@@ -519,11 +519,11 @@ Every bot passes the rule on both sides, in both blocks (lowest block figure for
 | L2p two short, pay to get back | 77,806 | 56,880 | 15 | 4,965 | 211 / 10 | 3,056 |
 
 - **Going to the full limit with no spare lot costs half the profit or more**, as expected: 83 of the 220 trusted fills are never heard, and they are the ones on the turning side.
-- **Marco's concern is right about the mechanism and the answer is to pay.** An uninformed taker does use the spare lot, about 3,000 times a day across the 19 products. Handing that lot back at the bots' quote keeps the hearing at 211 of 220 and leaves the result within 1.7 and 2.5 thousand a day of the ideal. It is cheap because the lot was bought inside the spread from a trader who mostly knows nothing and is sold at the bots' bid, a point or two lower; it is not a full spread lost. Staying deaf instead costs 9 to 24 thousand a day.
+- **Marco's concern is right about the mechanism and the answer is to pay.** An uninformed taker does use the spare lot, about 3,000 times a day across the 19 products. Handing that lot back at the bots' quote keeps the hearing at 211 of 220 and leaves the result within 1.7 and 2.5 thousand a day of the ideal. Staying deaf instead ends 9 to 24 thousand a day below the paper model. *Corrected in section 16: I first wrote that paying is cheap, 2 thousand a day. That is a net figure. The one-lot quotes' own trades earn about 25 thousand a day on these days (benchmark PE: 107,195 and 85,025), and holding the position at exactly one short costs about 26 thousand of it back. Paying still beats staying deaf by 6 to 23 thousand, and a band around the target (16c) keeps 8 to 9 thousand more.*
 - **A second spare lot does not replace paying.** Two short and deaf (62.3 and 58.0) is better than one short and deaf, and far below one short and paying. With paying, the second lot only gives up position (−2.4 and −1.8 thousand).
 - The 10 trusted fills still missed are second fills on the same side in the same tick, which a one-lot quote cannot take.
 
-**What section 15 changes in the design.** Follow orders stop one lot short of the limit in every product that has ears. When a taker uses the spare lot, the next tick hands one lot back at the bots' quote, whoever the taker was, unless it was a trusted name, in which case the tally has moved and the follow rule decides. The paper figure for rule v0 with this in it is **80.2 and 58.7 thousand a day** in place of 81.8 and 61.2.
+**What section 15 changes in the design.** Follow orders stop one lot short of the limit in every product that has ears. When a taker uses the spare lot, the next tick hands one lot back at the bots' quote, whoever the taker was, unless it was a trusted name, in which case the tally has moved and the follow rule decides. The paper figure for rule v0 with this in it is **80.2 and 58.7 thousand a day** in place of 81.8 and 61.2, and 88.2 and 67.6 with the band of section 16c.
 
 ## 16. After a one-lot quote is taken: refill at once or wait?
 
@@ -558,11 +558,77 @@ A quote cannot refuse one taker and serve another, so a cooldown "for one name" 
 
 Expectation: several thousand a day better than R0 with the same hearing, because fewer lots cross the spread; I do not expect all of the 26 thousand back, since a wider band also holds a smaller position.
 
+### 16a result: back-to-back hits are rare from the bots that know, common from the bots that pay us, and cost a few hundred a day from players
+
+Bot days 22–36, one lot per fill, result 100 ticks later from our fill price (`results/repeats-bot-days.csv`):
+
+| Who took our quote | Fills a day | Repeats a day (share) | Result per lot: first hit / repeat | All their fills, per day | Their repeats, per day |
+|---|---|---|---|---|---|
+| B45 | 141 | 4.3 (3.0%) | −1.9 / −2.9 | −270 | −12 |
+| B16 | 159 | 3.8 (2.4%) | −2.4 / −4.5 | −388 | −17 |
+| B04 | 177 | 4.9 (2.8%) | −0.8 / −0.5 | −144 | −3 |
+| B29 | 146 | 4.5 (3.1%) | −0.2 / −0.3 | −23 | −1 |
+| B47 | 79 | 0.7 (0.8%) | +0.3 / −4.8 | +22 | −3 |
+| All other bots | 8,973 | 1,550 (17%) | +2.1 / +2.1 | +19,167 | +3,321 |
+
+The bots that know take about 800 a day from one-lot quotes in total, and 36 of it through repeats. That is what the information costs. The takers that know nothing hit the same quote again far more often, and each time they pay us the same 2 points.
+
+Day 37, our real fills with the basket maker left out (`results/repeats-day37.csv`); flow v5 quoted one lot in the basket and several to ten elsewhere:
+
+| Who, product | Fills (lots) | Repeats (share) | Per lot: first hit / repeat | As it was | At one lot per fill | Of which repeats |
+|---|---|---|---|---|---|---|
+| Attis, basket | 80 (80) | 24 (30%) | −7.6 / −13.7 | −757 | −757 | −329 |
+| Thomas, basket | 61 (61) | 21 (34%) | −4.9 / −7.0 | −345 | −345 | −148 |
+| Susie, basket | 57 (73) | 9 (16%) | −11.0 / −11.3 | −748 | −630 | −102 |
+| Look-ahead bots, basket | 44 (44) | 0 | −13.0 | −572 | −572 | 0 |
+| Susie, options | 162 (1,565) | 2 (1%) | −1.4 / −0.5 | −2,270 | −221 | −1 |
+| Other bots, options | 1,818 (7,031) | 111 (6%) | +0.7 / +0.1 | +5,256 | +1,142 | +14 |
+| Every fill of the day | | | | +129 | −960 | −371 |
+
+- **Marco's worry is real in the basket and small in money.** Attis and Thomas did take the same one-lot basket quote back to back (30% and 34% of their basket fills), and a repeat cost more than a first hit (13.7 against 7.6 a lot for Attis). The three players' repeats cost 580 on the day; all their basket hits cost 1.7 thousand. One lot per hit is what keeps it small.
+- **Susie's option trades were not repeats of one quote.** She took 29 different contracts, so a refill delay on one quote would not have stopped her. What made that expensive was ten lots a quote and the 500 ticks after (section 12c: −6.0 a lot at 500 ticks, −16.3 at the close); at one lot the first 100 ticks cost 221.
+- **On a player day the one-lot quotes do not pay for themselves** (−960 at one lot each), where on bot days they earn about 18 thousand. They are a cost of listening there, as section 8 said.
+
+### 16b result: refill at once; every wait and every cooldown fails the rule
+
+`results/refill-summary.csv`, `refill-by-day.csv`. Paper, per day, on top of section 15's handling.
+
+| Variant | Days 22–29 | Days 30–36 | Days above R0 | Trusted fills heard a day | Fills skipped while the quote was pulled |
+|---|---|---|---|---|---|
+| R0 refill at once | 80,178 | 58,705 | | 211 | 0 |
+| R1 wait 1 tick | 82,872 | 56,350 | 8 | 200 | 460 |
+| R5 wait 5 ticks | 61,111 | 54,763 | 2 | 169 | 1,761 |
+| R20 wait 20 ticks | 50,679 | 47,756 | 0 | 116 | 4,086 |
+| C20 wait 20 after the same name hits twice | 73,447 | 57,760 | 3 | 186 | 1,085 |
+| C100 wait 100 after the same name hits twice | 63,714 | 48,982 | 3 | 132 | 3,283 |
+| T20 wait 20 after a trusted name | 79,481 | 61,434 | 8 | 203 | 207 |
+| T200 wait 200 after a trusted name | 68,707 | 60,192 | 6 | 168 | 1,541 |
+
+No variant is better on both blocks. One tick of waiting and a 20-tick pause after a trusted hit are indistinguishable from refilling at once; everything longer loses, because a pulled quote hears nothing and the takers it misses are mostly the ones who pay. A cooldown after the same name hits twice is aimed at the wrong crowd on these days: 97% of those repeats are uninformed bots.
+
+### 16c result: a band around the target passes on every day
+
+| Variant | Days 22–29 | Days 30–36 | Days above R0 | Trusted fills heard | Lots handed back a day |
+|---|---|---|---|---|---|
+| R0 pinned at one short | 80,178 | 58,705 | | 211 | 3,056 |
+| B1 one short, 2 lots of slack | 86,431 | 65,280 | 15 of 15 | 211 | 1,775 |
+| B1w one short, 4 lots of slack | 87,678 | 66,909 | 15 of 15 | 211 | 1,246 |
+| **B2 target two short, hand back only at the full limit, 2 lots of slack** | **88,152** | **67,640** | 15 of 15 | 211 | 1,238 |
+
+Letting the position drift a few lots under the target instead of pinning it saves most of the lots that crossed the spread, with the same hearing: +8.0 and +8.9 thousand a day for B2, on all 15 days. These totals include what the one-lot quotes earn from uninformed takers, about 18 to 25 thousand a day at the saved run's quote prices (about one tick inside the bots' quotes). **That part is bot-day income and should not be expected on a live day** (16a). The follow part alone is what section 5 estimates.
+
+**What section 16 changes in the design.**
+
+1. A taken quote is replaced on the next tick. No waiting, no cooldown.
+2. What limits the damage from a name that keeps taking a quote is the size: one lot per tick per quote. On Day 37 that would have been about a thousand for the whole day against every taker.
+3. The follow orders aim two lots short of the limit; a lot is handed back only when a taker fills us to the full limit; a lot an ear sold is bought back only when the position is more than two lots under the target.
+4. Not testable on these days: a player who takes the quote on purpose to move us. The exposure per false signal is one lot plus the cost of following a name that has not earned trust, and an untrusted name does not move us at all.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
-- **Review of sections 12–14:** a second Claude agent (same model, separate context) on 87b5d27. Independent calculation: R0, W1, W3, W4, X1 and X2 at one look-ahead on all 15 days (largest difference 0.5 once the fading sum is written the same way), the Day 37 leads, episode counts and exact sign-flip *p* values of the four seeded families, and its own placebo for W1. Rerun: all 12 result tables of those sections, byte for byte. Read only: W2, G1, S1, S2, C1, the agreement table and section 12. Not checked: sections 11 and 15, the bootstrap intervals, the price cache against the raw files. No look-ahead found; an exit never adds to a position. Its corrections are marked in sections 12–14; its scripts are in `scripts/review2/` and its table is `results/review2.csv`. One knife-edge it found: a single fill puts a tally at exactly the threshold one half-life later, and whether that tick counts as beyond it depends on floating-point rounding; with a strict threshold rule v0 moves by +55 and −11 a day. One fault it found in `luck37.py`'s first table (a one-cluster sign flip reported 0.0 instead of 0.5) is fixed. **Sections 11 and 15 have not been reviewed by a second agent.**
+- **Review of sections 12–14:** a second Claude agent (same model, separate context) on 87b5d27. Independent calculation: R0, W1, W3, W4, X1 and X2 at one look-ahead on all 15 days (largest difference 0.5 once the fading sum is written the same way), the Day 37 leads, episode counts and exact sign-flip *p* values of the four seeded families, and its own placebo for W1. Rerun: all 12 result tables of those sections, byte for byte. Read only: W2, G1, S1, S2, C1, the agreement table and section 12. Not checked: sections 11 and 15, the bootstrap intervals, the price cache against the raw files. No look-ahead found; an exit never adds to a position. Its corrections are marked in sections 12–14; its scripts are in `scripts/review2/` and its table is `results/review2.csv`. One knife-edge it found: a single fill puts a tally at exactly the threshold one half-life later, and whether that tick counts as beyond it depends on floating-point rounding; with a strict threshold rule v0 moves by +55 and −11 a day. One fault it found in `luck37.py`'s first table (a one-cluster sign flip reported 0.0 instead of 0.5) is fixed. **Sections 11, 15 and 16 have not been reviewed by a second agent.**
 - **Revision:** 32f4096 on `claude/project-thread-dzxxwn` (reviewed); the review record was added in the following commit.
 - **Days:** bot-only 22–36 (round 3 zip in the private release); player days 1–3 and 19–21 (earlier-rounds zip); Day 37 (four files, kept out of the repository).
-- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `reliability.py`, `scorecard.py`, `players37.py`, `players37.py short`, `weights.py`, `luck37.py`, `exits.py`, `sides.py`, `ears_limit.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
+- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `reliability.py`, `scorecard.py`, `players37.py`, `players37.py short`, `weights.py`, `luck37.py`, `exits.py`, `sides.py`, `ears_limit.py`, `ears_limit.py refill`, `repeats.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
 - **Question for the reviewer:** does `follow.py` use anything a trader could not know at the tick it acts (the fill at tick *t* is first acted on at *t*+1 against that tick's quotes), and do the per-day totals in `results/follow-per-day.csv` reproduce from the fill exports?
