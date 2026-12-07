@@ -2,6 +2,7 @@
 
 usage: ears_limit.py check   (engine check: the paper model through this engine must equal follow-per-day.csv)
        ears_limit.py         (writes ../results/ears-limit-by-day.csv, ears-limit-summary.csv)
+       ears_limit.py refill  (section 16: refill delays and cooldowns on top of L1p; writes ../results/refill-*.csv)
 
 Rule v0 with the ears made explicit. Every fill in the saved run of that day is treated as a taker arriving at our
 one-lot quote on that side at that price. It is received (one lot, and heard) only if the quote could rest: the bid
@@ -21,7 +22,7 @@ N, THR = follow.N, 0.5
 A200, A1000 = 0.5 ** (1 / 200), 0.5 ** (1 / 1000)
 
 
-def run(d, reserve=0, pay=False, ideal=False):
+def run(d, reserve=0, pay=False, ideal=False, refill=0, cool_trusted=0, cool_repeat=0, repeat_window=20):
     t, _ = follow.ears(d)
     syms, lim, fam, crop = [], {}, {}, {}
     for c in CROPS:
@@ -42,7 +43,9 @@ def run(d, reserve=0, pay=False, ideal=False):
     pos = {s: 0 for s in syms}; cash = {s: 0.0 for s in syms}
     A = {c: 0.0 for c in CROPS}; U = {c: 0.0 for c in CROPS}; Kb = 0.0
     pend = []                                              # trusted fills received last tick: (family, crop, side)
-    st = dict(heard=0, missed=0, received=0, blocked=0, take_lots=0, giveback_lots=0, deaf_ticks=0, at_limit_ticks=0)
+    st = dict(heard=0, missed=0, received=0, blocked=0, take_lots=0, giveback_lots=0, deaf_ticks=0, at_limit_ticks=0,
+              ear_100_trusted=0.0, ear_100_others=0.0, pulled=0)
+    off_until, last_hit = {}, {}                           # section 16: a quote pulled for a while after it is taken
     for i in range(N):
         for c in CROPS:
             A[c] *= A200; U[c] *= A1000
@@ -80,12 +83,26 @@ def run(d, reserve=0, pay=False, ideal=False):
                 got = True
             elif s not in pos or (s, sd) in seen:
                 got = False
+            elif i <= off_until.get((s, sd), -1):          # the quote on that side is pulled
+                got = False; st["pulled"] += 1
             else:                                          # sd = +1: the taker buys from our ask (we go one shorter)
                 got = pos[s] > -lim[s] if sd > 0 else pos[s] < lim[s]
             if got:
                 st["received"] += 1
                 if not ideal and fam.get(s) != "expiring":
                     seen.add((s, sd)); pos[s] -= sd; cash[s] += sd * pr
+                    m = mid[s][min(i + 100, N - 1)]         # the one lot's own result 100 ticks later (for the report only)
+                    if m == m:
+                        st["ear_100_trusted" if trusted else "ear_100_others"] += -sd * (m - pr)
+                    wait = refill
+                    if cool_trusted and trusted:
+                        wait = max(wait, cool_trusted)
+                    prev = last_hit.get((s, sd))
+                    if cool_repeat and prev and prev[0] == cp and i - prev[1] <= repeat_window:
+                        wait = max(wait, cool_repeat)
+                    last_hit[(s, sd)] = (cp, i)
+                    if wait:
+                        off_until[(s, sd)] = i + wait
                 if trusted:
                     st["heard"] += 1
                     pend.append(("futures" if fam[s] in ("futures", "expiring") else fam[s], crop[s], sd))
@@ -111,7 +128,33 @@ VARIANTS = [
     ("L2p two lots short, pay to get back", dict(reserve=2, pay=True)),
 ]
 
+BASE = dict(reserve=1, pay=True)
+REFILL = [
+    ("R0 refill at once (the quote is back on the next tick; L1p of section 15)", dict(BASE)),
+    ("R1 wait 1 tick before refilling", dict(BASE, refill=1)),
+    ("R5 wait 5 ticks", dict(BASE, refill=5)),
+    ("R20 wait 20 ticks", dict(BASE, refill=20)),
+    ("C20 refill at once, but wait 20 ticks when the same name took that quote twice within 20 ticks", dict(BASE, cool_repeat=20)),
+    ("C100 the same with a 100-tick wait", dict(BASE, cool_repeat=100)),
+    ("T20 refill at once, but wait 20 ticks after a trusted name took it", dict(BASE, cool_trusted=20)),
+    ("T200 the same with a 200-tick wait", dict(BASE, cool_trusted=200)),
+]
+
 if __name__ == "__main__":
+    if "refill" in sys.argv:
+        days, rows, by = range(22, 37), [], {}
+        for name, kw in REFILL:
+            R = by[name] = pd.DataFrame([run(d, **kw) for d in days]).set_index("day")
+            rows.append(dict(variant=name, total_22_29=round(R.loc[22:29, "total"].mean()), total_30_36=round(R.loc[30:36, "total"].mean()),
+                             days_positive=int((R["total"] > 0).sum()), days_above_R0=int((R["total"] > by[REFILL[0][0]]["total"]).sum()),
+                             trusted_heard=round(R["heard"].mean()), trusted_missed=round(R["missed"].mean()),
+                             fills_received=round(R["received"].mean()), fills_skipped_while_pulled=round(R["pulled"].mean()),
+                             ear_lots_vs_trusted_at_100=round(R["ear_100_trusted"].mean()), ear_lots_vs_others_at_100=round(R["ear_100_others"].mean()),
+                             giveback_lots=round(R["giveback_lots"].mean())))
+            print(rows[-1], flush=True)
+        pd.DataFrame({k: v["total"].round(0) for k, v in by.items()}).to_csv(f"{RESULTS}/refill-by-day.csv")
+        pd.DataFrame(rows).to_csv(f"{RESULTS}/refill-summary.csv", index=False)
+        sys.exit()
     if "check" in sys.argv:
         ref = pd.read_csv(f"{RESULTS}/follow-per-day.csv").set_index("day")["total"]
         for d in (22, 29, 33):

@@ -525,6 +525,29 @@ Every bot passes the rule on both sides, in both blocks (lowest block figure for
 
 **What section 15 changes in the design.** Follow orders stop one lot short of the limit in every product that has ears. When a taker uses the spare lot, the next tick hands one lot back at the bots' quote, whoever the taker was, unless it was a trusted name, in which case the tally has moved and the follow rule decides. The paper figure for rule v0 with this in it is **80.2 and 58.7 thousand a day** in place of 81.8 and 61.2.
 
+## 16. After a one-lot quote is taken: refill at once or wait?
+
+Marco, December 7 about 6:25 PM ET: if a strategy decides our price is wrong it will take the same quote again and again, so do we replace a taken quote at once or wait. **Fixed here before either script is run**; only the simulation's check against rule v0 has been repeated.
+
+What is at stake on each side. A quote that is taken costs us one lot at a price somebody else chose to trade at. If the taker knows something, that lot loses about their lead. That is the price of the information, and with a one-lot quote it is one lot per hit however often they come. Against that, a quote that is not there hears nothing, and section 13 found that a trusted name's *repeated* hits are the strongest signal there is (a third same-side B45 fill within 200 ticks is right 87% of the time).
+
+**16a. How often it happens and what it costs (`scripts/repeats.py`).** A fill is a *repeat* if the previous fill on the same product and side came from the same name at most 20 ticks earlier. The result of a fill is what one lot on our side is worth 100 ticks later, from our fill price. On bot days 22–36 (the saved run per day): repeats per day and their result, for each look-ahead bot and for the rest. On Day 37 (our real fills, where flow v5 quoted ten lots on options and several on crops and futures): the same per player and family, both as it really was and as it would have been at one lot per fill.
+
+**16b. Refill delay (`scripts/ears_limit.py refill`).** On top of section 15's chosen handling (one lot short, hand the spare lot back), bot days 22–36:
+
+| | Variant |
+|---|---|
+| R0 | Refill at once: the quote is back on the next tick |
+| R1, R5, R20 | After a quote is taken, leave that side empty for 1, 5 or 20 ticks |
+| C20, C100 | Refill at once, except that when the same name takes the same quote twice within 20 ticks, leave it empty for 20 or 100 ticks |
+| T20, T200 | Refill at once, except after a trusted name took it: leave that side empty for 20 or 200 ticks (we already have the signal, so stop paying for it) |
+
+A quote cannot refuse one taker and serve another, so a cooldown "for one name" can only mean pulling the quote for everyone. Same pass rule as before: better than R0 on both blocks and on at least 10 of 15 days.
+
+**Expectations.** On bot days repeats by the same name are a few percent of fills and their cost is small, because one lot is one lot. Waiting loses: fewer trusted fills are heard and the uninformed takers who pay us are missed. R1 costs little, R20 several thousand a day. The trusted-name cooldown I am unsure about: it saves a few lots that lose about 6 each, and gives up the repeated hits that keep the tally alive. On Day 37 I expect Susie's option fills to be the case Marco describes, back to back and costly at ten lots each, and about a tenth of that at one lot.
+
+**What bot days cannot show.** A player who studies our quote and takes it deliberately is not in these days. Day 37 is the only evidence on that, and it is one day with a different trader's quotes.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
