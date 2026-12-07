@@ -15,7 +15,7 @@ CASES = [("B45", "spot", 200), ("B45", "basket", 200), ("B16", "spot", 100), ("B
 F = named_fills()
 rows, crops = [], []
 for bot, kind, h in CASES:
-    g = F[(F.counterparty == bot) & (F.kind == kind)].copy()
+    g = F[(F.counterparty == bot) & (F.kind == kind)].reset_index(drop=True)
     mv, half = np.full(len(g), np.nan), np.full(len(g), np.nan)
     for (d, sym), q in g.groupby(["day", "product"]):
         m, tk, s = col(d, sym), q["tick"].values, q["bot_side"].values

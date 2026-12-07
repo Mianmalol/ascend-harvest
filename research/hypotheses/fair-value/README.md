@@ -488,6 +488,41 @@ Reported for each: profit per day by block, B45 and B47 fills heard and missed p
 
 What this cannot show: the saved runs' quotes were larger than one lot and their prices were that trader's, so "the same takers arrive at our one-lot quote" is an assumption, the same one the paper model already makes.
 
+### 15a result: the bots lead equally whether they buy or sell
+
+`results/sides.csv`, `sides-by-crop.csv`. Days 22–36 pooled; the block figures are in the table file.
+
+| Bot, product, stopping tick | When it bought: move, right, days positive | When it sold: move, right, days positive | Half-spread |
+|---|---|---|---|
+| B45, crops, 200 | +6.21, 72.5%, 15 of 15 | +6.10, 71.8%, 15 of 15 | 2.8 |
+| B45, basket, 200 | +32.6, 73%, 14 of 15 | +28.6, 74%, 14 of 15 | 6.0 |
+| B16, crops, 100 | +3.65, 67%, 15 of 15 | +3.44, 67%, 15 of 15 | 2.8 |
+| B04, crops, 50 | +2.22, 64%, 15 of 15 | +2.23, 65%, 15 of 15 | 2.8 |
+| B29, crops, 20 | +1.71, 67%, 15 of 15 | +1.95, 69%, 15 of 15 | 2.7 |
+| B47, futures, 1,000 | +12.4, 64%, 14 of 15 | +10.8, 63%, 14 of 15 | 3.0 |
+
+Every bot passes the rule on both sides, in both blocks (lowest block figure for a bot that must clear the half-spread: B16's sells on days 22–29, +3.19 against 2.75). By crop and block no side has the opposite sign; the thinnest cells are B47's (POTATO sells on days 30–36 +1.4, BROCCOLI buys +3.7), which rest on about 80 fills each. A fall is predicted as well as a rise.
+
+### 15b result: keep one lot short and pay the spread to stay there
+
+`results/ears-limit-summary.csv`, `ears-limit-by-day.csv`. Paper, per day, with the one-lot quotes' own trades in the position and the profit.
+
+| Variant | Days 22–29 | Days 30–36 | Days positive | Worst day | B45 and B47 fills heard / missed a day | Lots handed back a day |
+|---|---|---|---|---|---|---|
+| P paper model (hears everything) | 81,843 | 61,231 | 15 | 9,065 | 220 / 0 | |
+| L0 full limit, no spare lot | 31,881 | 33,587 | 12 | −12,984 | 137 / 83 | |
+| L1 one short, stay deaf | 57,482 | 52,282 | 14 | −1,375 | 171 / 49 | |
+| **L1p one short, pay to get back** | **80,178** | **58,705** | 15 | 4,979 | 211 / 10 | 3,056 |
+| L2 two short, stay deaf | 62,282 | 57,984 | 14 | −1,176 | 183 / 37 | |
+| L2p two short, pay to get back | 77,806 | 56,880 | 15 | 4,965 | 211 / 10 | 3,056 |
+
+- **Going to the full limit with no spare lot costs half the profit or more**, as expected: 83 of the 220 trusted fills are never heard, and they are the ones on the turning side.
+- **Marco's concern is right about the mechanism and the answer is to pay.** An uninformed taker does use the spare lot, about 3,000 times a day across the 19 products. Handing that lot back at the bots' quote keeps the hearing at 211 of 220 and leaves the result within 1.7 and 2.5 thousand a day of the ideal. It is cheap because the lot was bought inside the spread from a trader who mostly knows nothing and is sold at the bots' bid, a point or two lower; it is not a full spread lost. Staying deaf instead costs 9 to 24 thousand a day.
+- **A second spare lot does not replace paying.** Two short and deaf (62.3 and 58.0) is better than one short and deaf, and far below one short and paying. With paying, the second lot only gives up position (−2.4 and −1.8 thousand).
+- The 10 trusted fills still missed are second fills on the same side in the same tick, which a one-lot quote cannot take.
+
+**What section 15 changes in the design.** Follow orders stop one lot short of the limit in every product that has ears. When a taker uses the spare lot, the next tick hands one lot back at the bots' quote, whoever the taker was, unless it was a trusted name, in which case the tally has moved and the follow rule decides. The paper figure for rule v0 with this in it is **80.2 and 58.7 thousand a day** in place of 81.8 and 61.2.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
