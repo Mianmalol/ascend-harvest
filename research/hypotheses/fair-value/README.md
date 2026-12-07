@@ -378,6 +378,37 @@ The 200-tick move after a B45 crop fill, by what came just before (days 22–29 
 
 **Limits.** All-in wins in a replay where prices ignore our size. On a live day prices may react to our own taking (section 10), and then scaling in could be right. W1's gain over rule v0, 6–8 thousand a day, is small beside the day-to-day spread of 60 thousand. These variants have not been reviewed by a second agent at the time of writing.
 
+## 14. Could the players' leads be luck, and how should a position be closed?
+
+Marco, December 7 about 5:52 PM ET: how do we know Attis and Susie were not just lucky, with a price that wandered and happened to go their way; and once we are fully in, do we exit when the signal weakens or on a clock, and all at once or in steps. **Both parts are fixed here before either script is run**; only the exit engine's check against rule v0 has been run.
+
+**14a. Luck (`scripts/luck37.py`, Day 37, description of one day).** For every name and product family with at least 30 scored fills, players and bots alike, the lead in half-spreads at the scorecard's horizon (section 11b), with:
+
+- a 95% interval from a bootstrap over **clusters**. A cluster is that name's fills in the family less than one horizon apart: their outcome windows overlap, so they are one observation, not several. Section 12's *t* values ignored this.
+- **Null A, the price just wandered:** each cluster gets a random direction. This is the question as Marco put it.
+- **Null B, anyone who hit our quotes then would look the same:** names are shuffled among all named fills in the same product.
+- **Null C, right about the day, not about the moment:** the name's whole series of fills is moved to another time of day, sides kept. A player who simply bought all day on a day that rose passes A and fails C.
+- **Both halves of the day** separately.
+- **The number of looks.** Each *p* value is multiplied by the number of name-families examined, since the best of many will look good by chance.
+- **Fills needed:** how many fills at this lead and this clustering it takes to be three standard errors from zero.
+
+A lead is called **unlikely to be luck within the day** if all three adjusted *p* values are under 0.01 and the lead is positive in both halves. Nothing here can show that it repeats on another day; one day is one draw of whatever that player was doing.
+
+Expectation: Susie's options pass. The three basket families pass A, and are less clear on B, because the big taker bots that hit our basket quote also score above zero (0.5 to 1.5 half-spreads in 12c); after counting the looks I do not expect all three to pass.
+
+**14b. Exits (`scripts/exits.py`, bot days 22–36, rule v0's entry in every variant).** A look-ahead is 200 ticks for spot and the basket and 1,000 for futures. "Quiet" means the tally is back inside the threshold. An exit only reduces the position.
+
+| | Variant |
+|---|---|
+| X0 | Hold until the confidence turns to the other side, then reverse (rule v0) |
+| X1 | Exit as soon as it is quiet (signal weakens) |
+| X2 | Exit all at once on a clock: 1, 2 or 5 look-aheads after it went quiet |
+| X3 | Exit in thirds, at 1, 2 and 3 look-aheads after it went quiet (same average time as X2 at 2) |
+
+Same pass rule as section 13: better than X0 on both blocks and on at least 10 of 15 days. Because an exit is about risk, the worst day and the spread of daily results are reported beside the mean.
+
+Expectation: X0 makes the most. After B45's 200 ticks the price does not come back (+6.2 at 200, +7.5 at 1,000 in section 4), so an exit pays half a spread to leave a position that is not expected to lose, and pays it again if the next signal is on the same side. Earlier exits cost more. Thirds and all-at-once at the same average time should be close. Exits should narrow the spread of daily results.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
