@@ -139,6 +139,39 @@ Failing T1 or T3 means it is not a candidate. Passing says it works against bots
 - **One live day.** Section 6 is 41 fills.
 - **Why the players' dips recover** is not explained here.
 
+## 11. Is the B29 and B45 lead reliable, and can a trader find the informed names during the day?
+
+Asked by Marco on December 7 after reading the proposal. **This section's tests and pass marks were committed before either script was run.** What had already been seen: the pooled paths of section 3 (so the expectations for B29 and B45 are informed, not blind) and Day 37's B45 fills as a group. Not yet seen: per-day error bars, the shuffled-name null, B29 on Day 37, and anything from the scorecard.
+
+**11a. Reliability (`scripts/reliability.py`).** Fills of B45 and B29, in crops and in the basket, pooled over the saved official runs of days 22–36. Move = (mid after *h* ticks − mid at the fill) × the bot's side, at the bot's own stopping tick (B45 200, B29 20) and also at 100 ticks for both.
+
+- Per day: fills, mean, 95% interval, share of fills that end the bot's way.
+- By block (22–29, 30–36): mean with a standard error that treats each day as one observation, since fills inside a day are not independent.
+- Null: within each day and product, shuffle the bot names among all named fills 2,000 times and take the same mean for the fills that land on the name. This asks whether any taker that hits our quote would look the same.
+- Stability: by crop, by third of the day, and by which saved run the fill came from (different quoting styles).
+- Day 37, test only: the same means for the fills we received live, and their difference from the fills of the big takers on that day.
+
+Called **reliable** if, for that bot and product family: the day-level *t* is at least 3 in each block separately, at least 13 of 15 days are positive, the real mean is above every shuffled mean, and no crop or third of the day has the opposite sign. Called **usable by taking** only if the mean at the stopping tick also exceeds the half-spread of the product. Day 37 is reported beside it and cannot make a bot reliable by itself.
+
+**11b. A live scorecard (`scripts/scorecard.py`).** Score v0, fixed here:
+
+- For each fill from name *N* in product *P* at tick *t*, with side *s* (+1 if *N* bought): wait *h* ticks, *h* = 100 for a crop or the basket and 500 for a future (one horizon per product family, nothing specific to a bot). Then *x* = *s* × (mid(*t*+*h*) − mid(*t*)) ÷ half the bots' spread at *t*. So *x* is how many half-spreads the price moved *N*'s way; above 1 would pay for crossing.
+- Per name and family keep the count, Σ*x* and Σ*x*². The score is *z* = Σ*x* ÷ √Σ*x*².
+- **Cold start:** every name starts empty. A name becomes *informed* when it has at least 10 scored fills and *z* ≥ 3, and is dropped again if *z* falls below 2.
+- **With priors:** a name starts with 30 pseudo-fills at its mean and variance from the other 14 bot days. Same thresholds.
+
+Evaluation, days 22–36, ears = the single saved run per day that `follow.py` uses (what one trader would really hear):
+
+- E1, detection from a cold start: on how many days each of B45, B16, B04, B29 (spot family) and B47 (futures) is flagged by ticks 2,500, 5,000 and 10,000.
+- E2, false alarms from a cold start: name-days on which any other name is ever flagged.
+- E3, with priors: share of the day the five stay flagged, and false alarms.
+- E4, value: rule v0 with "the names flagged at that moment" in place of fixed names, for both starts, against rule v0's 81,843 and 61,231.
+- E5, Day 37, test only, with our real fills: which names are flagged and when, for both starts. Players' option fills are scored on the crop's far futures at 500 ticks, with buying a call or selling a put counted as buying.
+
+Expectations written now: a cold start will be slow. B45 is right about two times in three, so it should need something like 50–100 fills, most of a day; B47 will not be found within a day. False alarms on fewer than 5% of name-days. With priors, E4 within 10% of rule v0. On Day 37 Thomas should be flagged from a cold start (121 fills).
+
+**Pass mark for "it can be done on the fly without knowing anything beforehand":** B45 flagged by tick 5,000 on at least 12 of 15 days, and false alarms on at most 5% of the other name-days. If that fails, the conclusion is that the scorecard needs the bot-day priors and the live part can only adjust them.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
