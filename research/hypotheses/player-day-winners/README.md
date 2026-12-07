@@ -1,6 +1,6 @@
 # Where the money goes on player days, and what we are still missing
 
-**Author:** Claude (lead agent for this thread), December 6–7, 2026. **Revision studied:** main at `17b536f`; the live Day 37 entry `strategies/forward-test/harvest_flow_v1.py` (SHA-256 `9b02aa18…8682`) was read and timed, not changed. **Status:** the live entry is unchanged and nothing was submitted. After Marco agreed to the build plan, a new trader, flow v2, was written and scored ([section 9](#9-flow-v2-the-basket-taker-built-and-scored)).
+**Author:** Claude (lead agent for this thread), December 6–7, 2026. **Revision studied:** main at `17b536f`; the live Day 37 entry `strategies/forward-test/harvest_flow_v1.py` (SHA-256 `9b02aa18…8682`) was read and timed, not changed. **Status:** after Marco agreed to the build plan, a new trader, flow v2, was written, scored and reviewed, and at his request submitted as the Day 37 entry on December 6 at 10:16 PM Eastern ([section 9](#9-flow-v2-the-basket-taker-built-and-scored)). Flow v1 itself was never edited.
 
 Marco's question: on the local player-day replays we are barely above water, far from 100,000 a day. What are we missing, which edges have we not found, and how do we cut CPU time by at least half?
 
@@ -218,7 +218,7 @@ A new entry would be submitted only on Marco's request.
 
 ## 9. Flow v2: the basket taker, built and scored
 
-Marco chose "probe first, then build" on December 6 at 9:35 PM Eastern. [`harvest_flow_v2.py`](../../../strategies/forward-test/harvest_flow_v2.py) (SHA-256 `c0cd0e03…92ff`) is flow v1 with one change: the basket is no longer quoted. Instead the trader holds +30 baskets when the basket's flow score is at 1.5 or more and −30 at −1.5 or less, taking the bots' best quote up to its displayed size. Its own fills do not feed the score. On a tick where it takes, it sends only that order. **It has not been submitted; flow v1 is still the Day 37 entry.**
+Marco chose "probe first, then build" on December 6 at 9:35 PM Eastern. [`harvest_flow_v2.py`](../../../strategies/forward-test/harvest_flow_v2.py) (SHA-256 `e22af188…b1b5`) is flow v1 with one change: the basket is no longer quoted. Instead the trader holds +30 baskets when the basket's flow score is at 1.5 or more and −30 at −1.5 or less, taking the bots' best quote up to its displayed size. Its own fills do not feed the score. On a tick where it takes, it sends only that order, unless the previous such take left the position unchanged. **Submitted as the Day 37 entry on December 6 at 10:16 PM Eastern at Marco's request** ([ledger](../../../submissions/README.md)).
 
 **What was fixed where.** The threshold 1.5 is the best of five on bot days 22–29 in [`follower-sim.csv`](results/follower-sim.csv) (+4,158 a day; 2.0 gave +3,163). No number comes from a player day. The idea of following flow did come from studying them (section 1).
 
@@ -244,6 +244,8 @@ Flow v2 is positive on all six days and ahead of flow v1 on five. Under the othe
 No errors and no rejected orders. The local replay of all 15 bot days gives 103,716 a day against 111,325 (−7,609), the same gap as these three official days (−7,574). [Official](results/flow-v2-official.csv)
 
 **CPU.** On ticks where it takes the basket the trader runs in 4–6 µs locally against 78 µs on other ticks of a 65-product day ([table](results/flow-v2-cpu.csv)); those are 3% of ticks on a bot day and 8% on a player day. Sending only the take on those ticks costs about 300 a day on player days and 2,200 on bot days in replay. The day's average barely moves (92 against 101 µs on day 36). Halving the average still needs one of the options schedules in section 7, each of which gives up bot-day option income; that choice is open.
+
+**Code review (second Claude agent, same model, commit `4cb6508`).** No exception, no limit breach and no wrong order on recorded days or on synthetic edge cases; the score matches the simulation's after the first 2,000 ticks. One finding changed the code: the lone-order path depended on sending a take, not on it filling, so on a day where faster takers always won, the trader would have skipped all its other quotes on thousands of ticks (5,114 on day 21). Since revision `e89d269` a take is sent alone only if the last take sent alone changed the position, and a zero-size order is never sent. The replay on all 21 days and the official day-36 backtest (91,123.81) are identical before and after the fix. Not fixed: on a tick where the take is sent alone, the other products' prints are not counted and their quotes pause for that tick.
 
 **The risk in plain terms.** The taker pays about 6 a lot in spread on 3,300–4,300 lots a day when players are present. If the flow score carries no information on a live day, that is a loss of about 20 thousand (the reviewer's wrong-day placebo). On the six player days it carried enough to earn 15 thousand a day after that cost.
 
