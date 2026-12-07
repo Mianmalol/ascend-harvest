@@ -289,6 +289,51 @@ Day 37 for the others who entered: Attis +175,734, Susie +168,650, Frank +51,751
 
 **Player days (test only, no setting is taken from them).** (a) Day 37: replay our actual fills in order and drop each option fill the guard would not have quoted, everything else unchanged. This is an estimate: later fills would have differed. It was computed for all caps before the cap was chosen (option legs at closing mids: −18,726 with no cap; −10,748, −7,302 and −6,161 with caps 4, 2 and 1), so the reader should know the choice rule above does not use it. Pass: the chosen arm recovers at least half of the loss. (b) Days 19–21, the earlier player days that had options: the chosen arm's replay total is not more than 1,000 a day below flow v5's.
 
+## 9. What the winners did on Day 37
+
+**Author:** Claude (lead agent), December 7. **Asked by Marco:** Susie and Attis seem to bet with a pattern in mind; find it. **Status:** research; one explanation measured, several ruled out, nothing built on it yet. Rules of evidence as before: anything fitted is fitted on bot days 22–29 and checked on 30–36; player days and Day 37 are test only. [Figure](../../plots/mechanism-anomalies/README.md#5-what-did-the-winners-do-on-the-first-live-day)
+
+![Day 37 by entrant, where the volume traded, our share, Susie's timing, the morning reopening at the mark, and reversal by kind of day](../../plots/mechanism-anomalies/live-day.png)
+
+**Where their money came from.** Day 37's results sum to +392 thousand over the seven entrants ([table](results/day37-entrants.csv)), so the bots lost about that much. The six others made 403 thousand, 11 thousand of it ours. For scale, the same bots pay our entries 90–110 thousand a day when we are alone with them. Most of what the winners earn is therefore the bots' money that we only collect when nobody else is there, not a bet against us.
+
+**How little of the day we saw.** Sorting the public tape by price against the bots' recorded quotes ([table](results/day37-volume.csv)):
+
+| | Lots traded | At the bots' quotes | 2 or more ticks inside | Ours | A bot day's total |
+|---|---|---|---|---|---|
+| Crops | 18–27 thousand each | 23–50% | 20–57% | 2–6% | 6–7 thousand |
+| Futures | 25–42 thousand a crop | 46–66% | 16–23% | 2–10% | 9–10 thousand |
+| Options | 9–20 thousand a crop | 16–28% | 34–46% | 13–27% | 8–12 thousand |
+| Basket | 20 thousand | 63% | 29% | 19% | 5 thousand |
+
+Two things stand out. Every one of our option fills was one tick inside the bots, while a third to a half of option volume traded two ticks inside: someone quotes closer to the middle and is served before us. And in CARROT and BROCCOLI futures 21–28 thousand lots traded at the bots' own quotes, two to three times a bot day's entire futures volume: players were taking the bots' futures quotes in size, which only pays for someone with a better fair value than the bots' quote.
+
+**How Susie timed her trades with us.** Her 78 option trades with us (31 in BROCCOLI, 47 in CARROT) sit at turns ([table](results/day37-susie-event-study.csv)). Signed in her direction and weighted by lots, the price the options follow (the forward read from call and put prices) was 18 higher 500 ticks before a BROCCOLI trade, 7 higher 50 ticks before, and 20–25 higher 500–600 ticks after. In CARROT it was 11 higher 1,000 ticks before and 9–12 higher 500–800 ticks after. She buys after a fall and sells after a rise, on several strikes at once, because options allow 50 lots each where a future allows 15 to 40.
+
+**Explanations tested for the timing.**
+
+| Explanation | Evidence | Verdict |
+|---|---|---|
+| Weather | On bot days the forward moves with temperature in the same window: 2.1–2.7 per degree in CARROT, 1.1–1.2 in POTATO, 2.0–2.5 in BROCCOLI (windows of 100 to 2,000 ticks). Temperature's distance from its own average does not forecast the forward: correlations within ±0.05 on days 22–29 and of the other sign on days 30–36. No other weather series or the maker inventory series shows anything. | Explains moves as they happen; no forecast |
+| Jumps in the forward | One-tick changes have fat tails (excess kurtosis 45–137; the crops' own prices have none in CARROT and POTATO). 44–73 jumps a day beyond 6 on days 22–29, shared across the three crops. The move over the next 300 ticks is −1.5 to −2.4 with a standard error of 0.8–2.0. | No fade, no follow-through |
+| Options against the matching future | The gap was inside ±1.8 at every one of her trades. | No arbitrage |
+| Prices snap back after a move | BROCCOLI's 1,000-tick moves are 56% of what a walk with no memory gives on bot days (range 22–96%), 38% on the six earlier player days (26–49%), 35% on Day 37. CARROT: 88% on bot days (36–174%), 53% on player days (32–71%), 66% on Day 37; rank test of player against bot days p = 0.055. POTATO and the basket: no clear difference ([by day](results/reversal-by-day.csv)). | Real in BROCCOLI on every kind of day; suggestive for CARROT on player days only |
+
+**Does fading pay?** One rule, settings from bot days: price against its 200-tick average, enter at one standard deviation (measured on days 22–29), leave when the price is back at the average, take the bots' quote for what it shows. BROCCOLI: −7,375 a day on days 22–29, −6,799 on days 30–36, −4,213 and −5,158 on the two blocks of player days. The opposite rule loses 9,603, 9,575, 12,250 and 13,456. The direction is right and the size is not: 2,500 lots a day at a half-spread of about 2.5 costs more than the reversal returns. It paid for Susie because she got in through quotes inside the spread (ours, at 1.5 to 2.5 from the middle), in size, and held for 500 ticks or more.
+
+**The marks.** Positions are paid at the exchange's fair value at the close, not at the last price. On Day 37 our futures were marked 49 below to 21 above their closing prices; BROCCOLI and CARROT options were marked 8 to 30 above theirs, calls and puts alike, which is a higher volatility in the mark than in the market; POTATO options 12 below at low strikes and 16 above at high ones. On bot days the far futures reopen the next morning at the previous close's mark: correlation 0.998 over 42 crop-days, largest miss 5.8 ([table](results/mark-reopen.csv)). So each day starts at fair value and the market is up to 85 from it by the close (standard deviation 26.9). The size of that gap at the close is not explained by the day's price move (correlation 0.24), the weather (|r| up to 0.53 over 15 days, not checked on other days) or the maker inventory series.
+
+**What this adds up to.** (1) We are a small part of a live day: the winners collect the bots' flow ahead of us and take the bots' futures quotes besides. (2) The one thing we can see a winner doing to us is fading BROCCOLI and CARROT moves through our option quotes. (3) We did not find a forecast she could have used beyond that: weather, jumps and parity do not provide one.
+
+**Candidate signals, in the order they will be tested.**
+1. Stop being the cheap way in: the options guard (section 8), and after it the same quotes shown only on the side that fades the last move in BROCCOLI, so the options bot's two-way flow builds the position Susie wanted.
+2. Quote where the volume is: two ticks inside in options, with the guard on. Needs the Day 37 files in the container to replay; the bot days cannot show who is served first.
+3. Take the bots' futures quotes when one far contract strays from the others. The mark pays long-cheap against short-rich inside a crop's far curve as an arbitrage ([futures study](../derivatives/futures-curve/README.md)); on Day 37 single contracts were 20 to 40 from their neighbours where bot days show 7.
+
+**Limits.** One live day. Susie's and Attis's trades are seen only where they hit our quotes; the tape has no names, so what they did against the bots is inferred from volume. The Day 37 tables were computed in the browser and the day's files are not yet in the container. Not reviewed by a second agent.
+
+**Reproduce.** Bot-day and earlier player-day tables: [`scripts/live/`](scripts/live) with `HARVEST_DATA` set (`forward.py` first; `temperature.py`, `forward_jumps.py`, `reversal.py`, `fade_rule.py`, `marks_reopen.py`, `tape_volume.py`).
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.

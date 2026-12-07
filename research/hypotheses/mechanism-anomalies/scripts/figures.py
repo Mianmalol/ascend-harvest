@@ -225,9 +225,110 @@ def follow():
     fig.savefig(os.path.join(OUT, "follow-informed.png"))
 
 
+def live():
+    """Day 37, the first live day: who earned, where the volume traded, how one winner timed her trades with us,
+    and two facts about prices that the bot-only days alone do not show."""
+    ent = pd.read_csv(os.path.join(RES, "day37-entrants.csv"))
+    vol = pd.read_csv(os.path.join(RES, "day37-volume.csv"))
+    ev = pd.read_csv(os.path.join(RES, "day37-susie-event-study.csv"))
+    mk = pd.read_csv(os.path.join(RES, "mark-reopen.csv")).dropna()
+    rv = pd.read_csv(os.path.join(RES, "reversal-by-day.csv"))
+    label = {"CARROT": "CARROT", "POTATO": "POTATO", "BROCCOLI": "BROCCOLI", "VEGGIE_BASKET": "Basket", "fut_CARROT": "CARROT futures",
+             "fut_POTATO": "POTATO futures", "fut_BROCCOLI": "BROCCOLI futures", "opt_CARROT": "CARROT options",
+             "opt_POTATO": "POTATO options", "opt_BROCCOLI": "BROCCOLI options"}
+    fig, axes = plt.subplots(2, 3, figsize=(15.5, 9.6))
+    # a. result by entrant
+    ax = axes[0, 0]
+    e = ent.sort_values("day37_pnl")
+    ax.barh(e.player, e.day37_pnl / 1000, color=[C[1] if n == "Marco" else C[0] for n in e.player], height=0.62)
+    for n, v in zip(e.player, e.day37_pnl / 1000):
+        ax.text(v + (4 if v >= 0 else -4), n, f"{v:+.1f}k", va="center", ha="left" if v >= 0 else "right", fontsize=9)
+    ax.axvline(0, color=MUTED, lw=1)
+    ax.set_xlim(-45, 215)
+    ax.set_xlabel("Day 37 profit, thousands")
+    ax.set_title("a. Day 37 by entrant (we are orange)", loc="left", fontsize=11, color=INK)
+    ax.grid(axis="y", visible=False)
+    # b. where the volume traded
+    ax = axes[0, 1]
+    order = list(vol.group)[::-1]
+    v = vol.set_index("group").loc[order]
+    left = np.zeros(len(v))
+    for col, c, lab in (("pct_at_bot_quotes", C[0], "at the bots' quotes"), ("pct_1_inside", C[2], "1 tick inside"),
+                        ("pct_2_inside", C[3], "2 ticks inside"), ("pct_3plus_inside", C[1], "3 or more inside")):
+        ax.barh([label[g] for g in order], v[col], left=left, color=c, height=0.62, label=lab, edgecolor="white", linewidth=1.5)
+        left += v[col].values
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("share of the day's traded lots (%)")
+    ax.set_title("b. Where Day 37's volume traded", loc="left", fontsize=11, color=INK)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.42, -0.36), ncol=2, fontsize=9)
+    ax.grid(axis="y", visible=False)
+    # c. our share
+    ax = axes[0, 2]
+    share = 100 * v.our_lots / v.lots
+    ax.barh([label[g] for g in order], share, color=C[1], height=0.62)
+    for g, sh, ours in zip(order, share, v.our_lots):
+        ax.text(sh + 0.8, label[g], f"{sh:.0f}%  ({ours:,} lots)", va="center", fontsize=9)
+    ax.set_xlim(0, 42)
+    ax.set_xlabel("our share of the day's traded lots (%)")
+    ax.set_title("c. How much of it we got", loc="left", fontsize=11, color=INK)
+    ax.grid(axis="y", visible=False)
+    # d. Susie's timing
+    ax = axes[1, 0]
+    for crop, c in (("BROCCOLI", C[2]), ("CARROT", C[1])):
+        g = ev[(ev.crop == crop) & (ev.series == "forward")].sort_values("offset_ticks")
+        ax.plot(g.offset_ticks, g.mean_signed_move, color=c, lw=2, label=f"{crop} (price the options follow)")
+        ax.text(g.offset_ticks.iloc[-1] + 15, g.mean_signed_move.iloc[-1], crop, color=INK, fontsize=9, va="center")
+    ax.axvline(0, color=MUTED, lw=1, ls=(0, (4, 3)))
+    ax.axhline(0, color=MUTED, lw=1)
+    ax.set_xlim(-1000, 1290)
+    ax.set_xlabel("ticks before and after her trade with us")
+    ax.set_ylabel("price against the trade price, in her direction")
+    ax.set_title("d. Susie's option trades with us: in at the turn", loc="left", fontsize=11, color=INK)
+    # e. reopen at the mark
+    ax = axes[1, 1]
+    for crop, c in (("CARROT", C[1]), ("POTATO", C[0]), ("BROCCOLI", C[2])):
+        g = mk[mk.crop == crop]
+        ax.plot(g.mark_minus_close_mid, g.next_open_minus_close_mid, "o", ms=8, color=c, mec="white", mew=1, label=crop)
+    lim = [-95, 85]
+    ax.plot(lim, lim, color=MUTED, lw=1, ls=(0, (4, 3)))
+    ax.set_xlim(lim)
+    ax.set_ylim(lim)
+    ax.set_xlabel("closing mark minus closing price (far futures)")
+    ax.set_ylabel("next day's opening price minus closing price")
+    ax.set_title("e. Each morning reopens at last night's mark (bot days)", loc="left", fontsize=11, color=INK)
+    ax.legend(loc="upper left", fontsize=9)
+    # f. reversal by kind of day
+    ax = axes[1, 2]
+    kinds = (("bot", "bot days 22-36", C[0]), ("player", "six earlier player days", C[2]), ("day37", "Day 37", C[1]))
+    syms = ("BROCCOLI", "CARROT", "POTATO", "VEGGIE_BASKET")
+    rng = np.random.default_rng(3)
+    for i, sym in enumerate(syms):
+        for k, (kind, lab, c) in enumerate(kinds):
+            g = rv[(rv.sym == sym) & (rv.kind == kind)]
+            xs = i + (k - 1) * 0.24 + rng.uniform(-0.05, 0.05, len(g))
+            ax.plot(xs, g.vr1000, "o", ms=9 if kind == "day37" else 7, color=c, mec="white", mew=1, label=lab if i == 0 else None)
+    ax.axhline(1, color=MUTED, lw=1, ls=(0, (4, 3)))
+    ax.set_xlim(-0.5, 3.5)
+    ax.set_ylim(0, 3.1)
+    ax.set_xticks(range(len(syms)))
+    ax.set_xticklabels([NAMES[s] for s in syms])
+    ax.set_ylabel("1,000-tick move size, no-memory walk = 1")
+    ax.set_title("f. Below the line, moves partly reverse", loc="left", fontsize=11, color=INK)
+    ax.legend(loc="upper left", fontsize=9, ncol=1)
+    ax.grid(axis="x", visible=False)
+    fig.suptitle(TITLE_LIVE, x=0.04, ha="left", fontsize=13)
+    fig.text(0.04, 0.012, "a to c: Day 37, the first live day. b sorts every trade on the public tape by its price against the bots' recorded quotes; trades inside the quotes were against a player's order.\n"
+             "d: average over her 78 option trades with us, weighted by lots; left of the line is before the trade. e: 42 crop-days from the close-mark probe; the dashed line is equality.\n"
+             "f: variance of 1,000-tick changes divided by 1,000 times the variance of one-tick changes, one dot per day. Quote noise alone pulls this somewhat below 1.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.9, bottom=0.14, wspace=0.42, hspace=0.5)
+    fig.savefig(os.path.join(OUT, "live-day.png"))
+
+
+TITLE_LIVE = "Day 37: the others took about 400 thousand, we saw 2 to 27% of the volume, and one winner bought our options at the turn"
 TITLE_FOLLOW = "Following the informed bots' names earns in the basket; the same rule on other names loses the spread"
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (quotes, jumps, bots, follow):
+    for fn in (quotes, jumps, bots, follow, live):
         fn()
