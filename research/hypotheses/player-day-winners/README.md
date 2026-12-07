@@ -10,7 +10,7 @@ Marco's question: on the local player-day replays we are barely above water, far
 2. **We have been on the paying side.** Quotes resting inside the bots' spread, which is what every one of our entries does, lost **34–92 thousand a day** as a group on all six player days. Flow v1 avoids most of that loss; it does not join the winning side. [Section 2](#2-where-the-money-went)
 3. **We could not find what tells the takers when to trade from the order book alone.** A forecast built from the basket's premium over its crops, the bots' two quote layers, trend and size imbalance, fitted on bot days, earns about nothing on player days (+0.3 and +2.4 thousand a day). Adding other traders' order flow to the same fit earns **+13.4 and +9.6 thousand a day** on the two player rounds, positive on all six days. So what we can copy today is the takers' direction, one tick late. [Section 3](#3-what-tells-the-takers-when-to-trade)
 4. **Joining them late still pays in simulation, at 10–16 thousand a day, not 100.** A rule that holds 30 baskets in the direction of recent one-way trading, taking the bots' quote, earned +16 thousand a day on both rounds, or +14 and +10 thousand if it loses every same-tick race for the bots' quote. Added to flow v1 in place of its basket quoting, that puts us near 15–19 thousand a day in replay terms: about third place on a day like day 21, and a fifth of the leaders' pace. [Section 4](#4-would-the-edge-survive-us-joining)
-5. **Nothing verified gets us to 100 thousand a day.** The open question that could change this is whether a player's own taking moves the bots' prices. The trade files cannot separate that from the takers having a signal we lack. Four official backtests on a fixed buying schedule can. [Section 6](#6-the-open-question-do-our-own-orders-move-the-bots-prices)
+5. **Nothing verified gets us to 100 thousand a day.** The open question that could change this is whether a player's own taking moves the bots' prices. The trade files cannot separate that from the takers having a signal we lack. Four official backtests on a fixed buying schedule showed that **a backtest cannot answer it either**: there the bots' prices are a fixed recording and our taking changed nothing. Only a live day can show it. [Section 6](#6-the-open-question-do-our-own-orders-move-the-bots-prices)
 6. **CPU: half of flow v1's time goes to options and a third to futures.** Priority is decided tick by tick, so the useful target is not the day's average but a few microseconds on the ticks where we race for a bot quote. A two-speed design does that and also halves the average. In what we can measure, speed is worth single-digit thousands a day; it is a tie-break, not the gap. [Section 7](#7-cpu-time)
 
 ## Terms
@@ -67,7 +67,7 @@ By day, the basket takers gained 14, 77, 57, 47, 128 and 113 thousand (200 ticks
 
 **Why the basket.** Crossing costs the half-spread and pays the move that follows. The basket's half-spread (6.0) is small next to how far it moves in 50 ticks (20.8): a ratio of 0.29, against 0.46–0.58 for the crops and 0.70–0.95 for options. Buying the same exposure through the crops costs 15.5. [Figure and table](../../plots/player-day-winners/README.md#3-which-product-is-cheapest-to-cross)
 
-**How they take.** On player days a print at the bots' basket quote empties the whole displayed size (about 5.5 baskets) 88–93% of the time, against 42–46% on bot days, and reaches the bots' second, worse price on 7–26% of those ticks. It happens on 308 to 2,042 ticks a day, using 2–12% of all the size the bots displayed.
+**How they take.** On player days a print at the bots' basket quote empties the whole displayed size (about 5.5 baskets) 88–93% of the time, against 42–46% on bot days, and more than the displayed size trades on 7–26% of those ticks. Part of that excess is priced beyond the bots' best price (5–11% of prints); the rest printed at the best price itself (2–13% of lots), so by Round 2 somebody else was also resting at the bots' price. It happens on 308 to 2,042 ticks a day, using 2–12% of all the size the bots displayed. [Table](results/take-size.csv) · [Script](scripts/take_size.py)
 
 **Options (Round 2 only).** On day 19 the takers of players' option quotes gained about 126 thousand (200 ticks later; 107 thousand at the close). On days 20–21 that fell to 11 thousand and 1 thousand, while taking of the bots' option quotes rose from 11 to 40–45 thousand lots a day and gained 20 and 34 thousand at the close. So day 19's option profit came from players' stale option quotes, and most of it was gone a day later. On bot days option takers lose 55–100 thousand a day at the close. [Table](results/money-flow-options.csv)
 
@@ -108,6 +108,11 @@ The book-only forecast's correlation with the next move falls from 0.21 (fit) to
 | Losing every same-tick race to the takers already in the file | +14,023 | +10,110 | | |
 | Thresholds 1.0, 1.5, 2.5, 3.0 | +9,798 to +15,446 | +14,542 to +20,396 | | |
 | Same rule in CARROT, POTATO, BROCCOLI | −1,936, +11,244, −4,680 | −1,138, −1,836, +1,541 | | |
+| Reviewer's placebo: the score with its sign flipped | −47,399 | −61,312 | | |
+| Reviewer's placebo: another day's score (30 pairings, none positive) | −21,144 | −18,870 | | |
+| Reviewer: acting 5 ticks later / 20 ticks later | +12,545 / +4,052 | +14,161 / −1,302 | | |
+
+The placebo with another day's score shows what a taker pays for trading on noise: about 20 thousand a day of spread on 3,150 lots. Before spread the true score earns +32 and +38 thousand a day against −1.7 and −0.5 for the wrong day's. The edge is gone within about 20 ticks, so a follower has to act within a few ticks of the flow. On Round 1, 22% of the follower's lots fill on a tick where the tape already shows somebody taking the same side; on Round 2, 51%.
 
 For scale, flow v1's whole replay is +6.1 thousand a day, of which its basket quoting is +2.9 thousand. Replacing that leg with the follower adds roughly 9–13 thousand a day.
 
@@ -143,7 +148,20 @@ The exchange says its bots react to who is trading. If a run of buying makes the
 
 **Readings, written before the run.** (1) The fair value our probe saw against the same ticks in the day's published file. With no impact they are identical. (2) Official P&L against the local replay of the same schedule, which assumes no impact (basket: −6,742). **Expectation:** little or no impact, because per-lot flow strength in the basket was the same on bot and player days. A shift of 3 or more in the basket in the direction of our trades (half its half-spread) would make impact a first-order effect and move rank 3 to the top.
 
-**Result:** pending. It needs the signed-in browser session.
+**Result (December 6, 9:45–9:55 PM Eastern): the official backtest replays a fixed recording, so it cannot show impact.** In all four runs every one of the 1,000 fair values the probe recorded, for all four spot products, equals the day's published price file, and the cash paid and received equals the local replay to the unit. [Table](results/impact-probe.csv) · [Local reference](scripts/probes/impact_local.py)
+
+| Product swung | Lots | Cash, official | Cash, local replay | Recorded prices against the file |
+|---|---:|---:|---:|---|
+| VEGGIE_BASKET | 510 | −202,012 | −202,012 | identical |
+| POTATO | 1,700 | −69,475 | −69,475 | identical |
+| CARROT | 1,360 | −95,322 | −95,322 | identical |
+| BROCCOLI | 680 | −97,024 | −97,024 | identical |
+
+Official P&L differs from the local figure only through the close mark (the hidden mark against our book estimate, 0.1 to 1.8 a lot), storage and interest.
+
+**What this settles.** Bot-only backtests of any taker are exact about fills at the bots' quotes and silent about price impact. The sentence on the site about bots reacting to who trades can only matter on a live day, where the simulation runs fresh with every player in it.
+
+**What it leaves open.** Whether live-day prices respond to taking. Two pieces of indirect evidence point different ways. On bot days the takers of the basket, who are bots trading at random, end the day about level (−2.7 thousand a day at the close on 5,362 lots), which means the price ends up moving by about the spread they paid: the recorded prices already contain a response to taking. And each lot of basket flow is followed by the same size of move on bot and player days ([order-flow study](../order-flow/README.md)). Against that, a single taker's round trip in such a market loses the spread, so impact alone cannot produce the 68 thousand a day the basket takers keep at the close; that needs timing. Day 37's live fills are the first direct look.
 
 ## 7. CPU time
 
@@ -158,7 +176,9 @@ The exchange says its bots react to who is trading. If a run of buying makes the
 | Without futures (50) | 75.1 µs | 60,463 |
 | Spot only (4) | 15.5 µs | 20,890 |
 
-Known floors from earlier probes: an empty trader costs 2.1 µs, returning orders is not timed, and reading the best prices of all 65 books costs 18.4 µs.
+Known floors from earlier probes: an empty trader costs 2.1 µs, returning orders is not timed, and reading the best prices of all 65 books costs 18.4 µs. The impact probe, which reads one book and sends one order on most ticks, measured 5.0–5.3 µs on the exchange; that is what a race tick can cost.
+
+**Position limits and remembered orders.** [`limit.py`](scripts/probes/limit.py), one official backtest: if the position plus all buy orders in a product could pass the limit, the exchange rejects every order in that product for the tick, the sells as well ([result](results/limit-probe.txt)). Orders re-sent from memory must therefore be re-sized against the current position, which is a cheap lookup.
 
 **First principles.**
 
@@ -188,7 +208,7 @@ Known floors from earlier probes: an empty trader costs 2.1 µs, returning order
 
 Nothing here is built. Order of work once Marco agrees:
 
-1. **Run the impact probe** (four backtests, research only). Its answer decides whether the plan below is the main line or a stopgap.
+1. ~~Run the impact probe.~~ Done: backtests replay fixed prices, so the follower below is the line to build and price impact stays a live-day question.
 2. **Read Day 37's live fills** after Monday noon Eastern, split by whether a bot or a player was on the other side, against the prediction in section 1.
 3. **Basket taker in place of flow v1's basket quoting**, frozen from bot-day fits only (the book-plus-flow forecast, or the simple flow-score rule with its threshold chosen on days 22–29), scored once on the six player days through the replay engine with "inside only" fills, then official bot-only backtests. Expected: +9 to +13 thousand a day over flow v1 if the simulation holds.
 4. **Two-speed CPU design** with the race-tick path, verified to send identical orders on ordinary ticks, then the rotation schedule with its P&L cost measured.
@@ -202,6 +222,8 @@ A new entry would be submitted only on Marco's request.
 - Fair value is our estimate from the book. Its noise can flatter inside prints, which is why the main claims rest on prints at the bots' quotes.
 - Profit marked 200 ticks later double-counts when positions flip quickly; profit marked at the close is noisy because it rides the day's drift. Both are shown.
 - The follower simulation ignores our effect on prices and other players' reaction to us, and has no model of the bots' reaction.
+- In `book_signal.py` the threshold picked on days 22–29 (12) is the top of its grid, so a higher one might have been chosen.
+- `money_flow.py` counts the distance from fair value as a cost even on the 5 basket prints (22 lots) where the bots' quote sat beyond fair value; takers' profit is understated by at most 15 a day.
 - CPU was timed on local Python 3.13; ratios carry over, absolute values run about 1.7 times higher on the exchange for the same interpreter version.
 - Six player days from two earlier rounds, with different products from Round 3 (no futures in either, no options in Round 1).
 
@@ -220,4 +242,12 @@ python3 cpu_by_family.py       # results/cpu-by-family.csv
 python3 figures.py             # research/plots/player-day-winners/*.png
 ```
 
-**Review status.** Author's own calculations only; no second agent has rerun them. **Question for the reviewer:** in `follower_sim.py`, does the flow score at tick *t* use any print from tick *t* itself? The claim is that it uses prints up to *t*−1 only, as flow v1 does. A one-tick leak would inflate every follower figure.
+**Review (second Claude agent, December 6, commit `38dc2e5`; a second agent of the same model, not another model).**
+
+- *Independent calculation* from the raw files of the basket takers' lots, spread paid and profit on the six player days: lots and spread match exactly; profit matches within 15 a day (0.03%), the cause being the `money_flow.py` convention listed under Limits.
+- *Independent calculation* of the share of takes that empty the displayed size: 87.8–93.2% on player days, 42.0–45.5% on days 34–36. The reviewer found the sentence about the bots' second price imprecise; it is corrected in section 2 and now has a script.
+- *Look-ahead audit and rerun of the same code:* the flow score at tick *t* uses prints from ticks before *t* only (rebuilt tick by tick, equal to 9e-16); fills use tick-*t* quotes and sizes; the fit and the threshold in `book_signal.py` use days 22–29 only; both result files reproduce byte for byte.
+- *Placebos:* in the section 4 table.
+- **Reviewer's proposed test:** run `follower_sim.py` frozen at `38dc2e5` (score 2.0, losing every race) once on Day 37's public files. The claim fails if its P&L is zero or less.
+
+The one-tick delay before a print becomes visible is the replay engine's convention; the files cannot confirm it.

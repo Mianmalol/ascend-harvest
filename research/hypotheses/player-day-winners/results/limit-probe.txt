@@ -1,0 +1,11 @@
+Official backtest, day 36, scripts/probes/limit.py (BROCCOLI, limit 40). Exchange CPU 3.7 us per call.
+
+tick  position  orders sent                         outcome
+100   0         buy 41 at the ask                   rejected
+200   0         buy 30 at the ask, buy 30 below it  both rejected (60 in total)
+300   0         buy 40 at the ask                   accepted, 8 filled (the size displayed)
+400   8         buy 33 at the ask, sell 5 at bid    both rejected (8 + 33 = 41), the sell too
+500   8         buy 32 at the ask, sell 5 at bid    accepted: bought 8 at 2430 and sold 5 at 2423 in the same tick
+
+Exchange message: "BROCCOLI: orders rejected, they could take your position past the +-40 limit (position 0)
+(happened 3 times; first shown)". rejected = 3.

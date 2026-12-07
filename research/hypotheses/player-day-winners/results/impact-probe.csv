@@ -1,0 +1,5 @@
+day,target,lots,official_cash,local_cash,official_product_pnl,official_storage,local_pnl_marked_at_book_fair,fair_samples,samples_equal_to_price_file,official_cpu_us
+36,VEGGIE_BASKET,510,-202012,-202012,-6763.16,26.84,-6742.0,1000,all four products,5.3
+36,POTATO,1700,-69475,-69475,-6505.59,8.42,-6375.0,1000,all four products,5.3
+36,CARROT,1360,-95322,-95322,-8444.75,18.16,-8282.0,1000,all four products,5.1
+36,BROCCOLI,680,-97024,-97024,-375.76,7.49,-364.0,1000,all four products,5.0
