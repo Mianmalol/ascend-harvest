@@ -107,6 +107,8 @@ From the recorded trades alone ([player days](results/tape-player-days.csv), [bo
 - Marks use the closing midpoint. The exchange marks at a hidden fair value, and option marks carry 10–30 per lot of noise (see the [options study](../../hypotheses/derivatives/options-mm/README.md)). Interest and storage are omitted.
 - Six days, all already published, and the traders were not tuned on them. No variant was tested here.
 
+**Later change (December 6, order-flow study).** `replay.py` gained `--hide-own`: the quantity that filled us is removed from the next tick's `market_trades`, as on the exchange, where our own fills appear only under `own_trades`. It is off by default, so the tables above are unchanged. Traders that read the trade tape, such as flow v1, are replayed with it on. [Order-flow study](../../hypotheses/order-flow/README.md)
+
 ## Reproduce
 
 Python 3 with no extra packages (the figure needs matplotlib and pandas). Unzip `ascend_algo_earlier_rounds.zip` into `data/raw/earlier` and the Round 3 archive into `data/raw/round_3`; the Round 3 `datamodel.py` serves both.

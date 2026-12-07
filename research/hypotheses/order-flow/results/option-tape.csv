@@ -1,0 +1,4 @@
+sample,where,lots_per_day,mean_half_spread,paid_from_mid,option_mid_move_50_ticks,crop_move_in_options_favour_50_ticks,taker_edge_per_day
+Round 2 player days 19-21,at the bots' quotes,31942,2.76,2.79,2.68,3.96,-3357
+Round 2 player days 19-21,inside the spread,131926,2.85,1.07,1.16,1.71,12441
+Round 3 bot days 30-36,at the bots' quotes,26830,2.85,3.0,0.01,-0.01,-80280

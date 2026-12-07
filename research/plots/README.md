@@ -1,6 +1,6 @@
 # Harvest plot gallery
 
-Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, the futures-marks figure shows how the exchange scores futures, the options-mm set shows how options are scored and traded, and the player-days figure replays both traders on earlier rounds' days with real players. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
+Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, the futures-marks figure shows how the exchange scores futures, the options-mm set shows how options are scored and traded, the player-days figure replays both traders on earlier rounds' days with real players, and the order-flow set shows where the spread money comes from, how the price moves after a trade, and the flow v1 trader built on it. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
 
 | Spot returns | Spot and futures |
 |---|---|
@@ -31,6 +31,16 @@ Pick a question to see the full-size plot, its expected pattern, what actually h
 |---|
 | [![Daily replay P&L of hybrid v2 and options v1: positive on all 15 bot-only days, mostly negative on six earlier-round player days; on player days most spot volume printed inside the bots' spread.](player-days/stress-test.png)](player-days/README.md) |
 | [Do the traders still earn when other players are trading?](player-days/README.md) **Departure (retrospective).** In a local replay of the six earlier-round player days, hybrid v2 lost **64,902–126,795** and options v1 **113,802–216,708** across four fill assumptions, against **+58,491** and **+121,675** a day on bot-only days. On player days **43–89%** of spot volume printed inside the bots' spread. |
+
+| What the bots pay for | What a trade says about the next move |
+|---|---|
+| [![Lots the bots' takers trade against a quote at each distance from fair value, flat to about 1.5 for the crops, and the daily spread that would earn alone.](order-flow/demand-curve.png)](order-flow/README.md#1-how-much-do-the-bots-trade-at-each-distance-from-fair-value) | [![Fair value move in the taker's direction after a print at the bots' quotes: small on bot days, larger than the half-spread for the basket on player days.](order-flow/event-study.png)](order-flow/README.md#2-does-the-price-keep-moving-after-someone-trades-at-the-bots-quote) |
+| [How much do the bots trade at each distance from fair value?](order-flow/README.md#1-how-much-do-the-bots-trade-at-each-distance-from-fair-value) **Departure (retrospective).** On day 36 bot takers traded **0.35–0.58** lots per tick and side in the crops at any quote within about 1.5 of fair value, worth about **60 thousand** a day across spot to a lone maker. | [Does the price keep moving after a trade at the bots' quote?](order-flow/README.md#2-does-the-price-keep-moving-after-someone-trades-at-the-bots-quote) **Departure in size.** Fifty ticks after a basket print the fair value had moved **9.7–11.1** in the taker's direction on player days against **1.7** on bot days and a half-spread of 5.7. |
+
+| A flow forecast across samples | Flow v1 against the live entry |
+|---|---|
+| [![Correlation of a drift forecast fitted on days 22-29 with the next 50-tick move, similar on later bot days and higher on player days.](order-flow/flow-signal.png)](order-flow/README.md#3-does-a-flow-forecast-fitted-on-bot-days-hold-elsewhere) | [![Local replay P&L per day of hybrid v2, the live entry and flow v1: flow v1 slightly lower on bot days and positive on player days where the other two lose.](order-flow/replay-pnl.png)](order-flow/README.md#4-does-flow-v1-stop-the-player-day-losses-and-at-what-cost-on-bot-days) |
+| [Does a flow forecast fitted on bot days hold elsewhere?](order-flow/README.md#3-does-a-flow-forecast-fitted-on-bot-days-hold-elsewhere) **Consistent, stronger on player days.** Fitted on days 22–29, the forecast's correlation with the next 50-tick move was **0.08–0.18** on bot days and **0.14–0.28** on the six player days. | [Does flow v1 stop the player-day losses?](order-flow/README.md#4-does-flow-v1-stop-the-player-day-losses-and-at-what-cost-on-bot-days) **Consistent with the aim (retrospective).** Local replay over six player days: flow v1 **+36k to +108k** against **−114k to −217k** for the live entry; **111k** against **122k** a day on bot days. Settings were chosen with those days visible. |
 
 ## Adding a figure
 

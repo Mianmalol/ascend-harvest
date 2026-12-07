@@ -1,0 +1,177 @@
+# Where the edge comes from: order flow, fair value and flow v1
+
+**Author:** Claude (Fable 5.2), December 6, 2026. **Status:** forward-test challenger, not submitted. **Trader:** [`harvest_flow_v1.py`](../../../strategies/forward-test/harvest_flow_v1.py), SHA-256 `f08827194ed1686acd30bd27d609c64c8776423d49de47c2cc85f9b590ed44ee`.
+
+Marco's question after the [player-day stress test](../../execution/player-days/README.md): the live entry loses on every earlier day that had real players, so does it have a real edge at all, where would a real one come from, how contested is it, and can our code hold it?
+
+## The answer in short
+
+1. **The live entry's bot-day profit is real but it is not an edge over players.** On bot-only days it collects the spread that the exchange's own random traders pay. That money goes to whoever shows the best price, so with players present it is competed down to a small fraction, and what still reaches a quote placed "one tick inside the bots" is mostly the flow that knows something.
+2. **Order flow tells you where the price goes next, and far more so on player days.** After someone trades at the bots' quote, the basket's fair value moves a further 9.7 to 11.1 in their direction over the next 50 ticks on player days, against a half-spread of 5.7. Anyone quoting there loses about 4 to 5 per lot. This is the mechanism behind the losses.
+3. **A quote that measures that flow and steps out of its way stops losing.** The new trader, flow v1, replays at **+36k to +108k** summed over the six player days (three fill assumptions), against **−114k to −217k** for the live entry. It is ahead of the live entry in all 18 day-and-assumption cells and positive in 13.
+4. **The cost is about 13% on bot-only days.** Official exchange backtests, days 22 to 36: flow v1 **1,571,975** against 1,815,912 for the live entry's orders and 940,588 for hybrid v2, with no errors or rejected orders. It is ahead of the live entry on 3 of 15 days and of hybrid v2 on all 15.
+5. **How strong is that evidence?** The flow relationship was fitted on bot days 22 to 29 only and held on later bot days and on all six player days, so that part is not a guess. The quote distances and guard thresholds were chosen with the six player days in view, so the player-day P&L is in-sample and the replay cannot model other players reacting to us. Day 37 is the first clean test.
+
+Terms used below. **Fair value**: the hidden price the exchange marks positions at; we estimate it from the order book. **Bots' quotes**: the buy and sell prices the exchange's market-making bots show; half the gap between them is the **half-spread**. **Taker**: whoever trades against a resting quote; the resting side is the **maker**. **Inside the spread**: a price better than the bots' quote. **Markout**: how far fair value moved in the taker's favour some ticks after a trade; a maker earns the distance of its quote from fair value minus the markout. **Player days**: days 1 to 3 (Round 1) and 19 to 21 (Round 2), the only days with real competitors on the tape. **Bot days**: days 22 to 36, generated with no players.
+
+## 1. Where money can come from
+
+The game is zero-sum between players and bots, so every unit of profit has a loser. There are three kinds.
+
+**The bots' takers.** The exchange runs traders that buy and sell at random. A probe trader that quoted at a rotating distance from fair value (official backtest, day 36) measured them directly:
+
+![Lots traded against our quote and the spread that earns per day, by distance of the quote from fair value.](../../plots/order-flow/demand-curve.png)
+
+They trade about 0.45 to 0.5 lots per tick and side in each crop at any price within roughly 1.5 of fair value, then fall away (CARROT 0.25 at 2.0, 0.06 at 2.75). The basket's takers keep trading at about 0.32 out to 3.25. Ten ticks after these trades fair value has not moved against the maker, so the full distance is profit. For a lone market maker that is about 13k a day in CARROT at 1.5, 9k in POTATO at 1.25, 17k in BROCCOLI at 2.0 and at least 22k in the basket: roughly **60k a day** across spot. Bot takers lose another **80k a day** at the bots' option quotes ([option tape](results/option-tape.csv)). This is the pie every backtest measures, and the losers lose by design.
+
+**Other players' stale quotes.** A player whose quote sits on the wrong side of fair value gives money to whoever trades against it. The live entry is on this list (section 2).
+
+**Makers standing in front of one-directional flow.** When trading runs one way, fair value follows it (section 3). Whoever keeps selling into persistent buying loses to the buyers. On player days this includes the bots' own basket quotes.
+
+How contested each one is:
+
+| Source | Who loses | Size | Competition seen on player days |
+|---|---|---|---|
+| Spread from bot takers, spot | random bot takers | about 60k a day if alone | 34 to 91% of crop volume printed inside the bots' spread (two thirds or more in five of six crop-and-round cells), half of that within 0.75 of fair value. At 0.5 from fair value a whole crop is worth about 5k a day, shared. [Tape distances](results/tape-distance.csv) |
+| Spread from bot takers, options | random bot takers | about 80k a day if alone | Round 2: 81% of option volume printed inside, 1.07 from the midpoint, and the price then moved 1.16 against the maker. Maker edge about zero. |
+| Spread from bot takers, futures | random bot takers | about 40k a day (hybrid v2, official) | Unknown. No earlier round had futures. |
+| Leaning with order flow | static makers, including bots | basket takers earned 4 to 5 per lot at 50 ticks | The flow itself is the competition. Position limits (±30 basket) cap a taker at roughly ±10k a day. |
+
+The leaderboard agrees with a top-heavy pool: after six counted days two players held +459k and +444k, the third +116k, and the other eight together were about −140k (read from the exchange on December 6). The exchange's "without these players" reruns moved other players by 100k to 200k, so the top entries are taking from the field as well as from the bots.
+
+## 2. Why the live entry loses with players present
+
+**Its price is set relative to the bots, not to fair value.** Options v1 fast quotes one tick inside the bots on spot, futures and every option. On bot days nobody is closer, so it gets all the random flow. On player days tighter quotes take the random flow first, and a trade only reaches one tick inside the bots when it is large or persistent enough to clear everything in front. Those are the trades after which the price keeps going.
+
+**Its centre lags.** The centre of its quotes is a 20-tick moving average (for crops, averaged with the current midpoint). Measured against the two-level fair value used below ([quote noise](results/quote-noise.csv)):
+
+| Product | Error of the 20-tick average (SD) | Error of the crop blend (SD) | Bots' half-spread |
+|---|---|---|---|
+| CARROT | 2.11 | 1.10 | 2.75 |
+| POTATO | 2.21 | 1.13 | 2.25 |
+| BROCCOLI | 2.74 | 1.42 | 3.24 |
+| Basket (average alone) | 9.28 | n/a | 5.98 |
+
+The basket centre is typically wrong by more than the bots' whole half-spread. In a rising market the entry keeps offering one tick inside the bots while its bid trails far below, so it sells all the way up.
+
+**The option book has the same problem.** In Round 2 players quoted options about one from the midpoint and earned nothing on average. Quoting further out, one tick inside the bots, the live entry only met the flow that had cleared them: its replayed option P&L over days 19 to 21 was −61.6k, −68.2k and −0.9k under the three fill assumptions, against +15.7k, −1.8k and +12.8k for flow v1.
+
+## 3. What order flow says about the next price move
+
+**Fair value estimate.** Each bot level's midpoint is fair value plus its own noise (SD 0.6 to 0.8 in crops, 1.8 in the basket). The mean of the two levels' midpoints halves that noise variance with no lag. Everything below uses it.
+
+**Event study.** Take every trade printed at or through a bot quote and follow fair value afterwards:
+
+![Fair value move in the taker's direction after a print at the bots' quotes, by product, for bot days and the two sets of player days.](../../plots/order-flow/event-study.png)
+
+| Move in the taker's direction after 50 ticks | Bot days 22 to 36 | Round 1 | Round 2 | Half-spread |
+|---|---|---|---|---|
+| Basket | 1.72 | 9.73 | 11.11 | 5.7 |
+| CARROT | 0.41 | 1.64 | 1.89 | 2.6 |
+| POTATO | 0.49 | 2.20 | 1.45 | 2.1 |
+| BROCCOLI | 0.73 | 3.21 | 3.42 | 3.1 |
+
+On bot days a taker pays the half-spread and gets almost nothing back. On player days basket takers get back twice what they paid, and BROCCOLI takers break even. The move builds gradually over 50 to 200 ticks and does not depend on trade size.
+
+**A forecast that transfers.** Raw lots do not transfer between samples, because flow is three to five times busier on player days. Dividing a running average of signed flow by its own running standard deviation does. A forecast of the next 50-tick move from that scaled flow plus four order-book terms, fitted on bot days 22 to 29 only:
+
+![Correlation of the forecast with the next 50-tick fair value change in four samples and four products.](../../plots/order-flow/flow-signal.png)
+
+| Correlation with the next 50-tick change | Days 22 to 29 (fit) | Days 30 to 36 | Round 1 | Round 2 |
+|---|---|---|---|---|
+| CARROT | 0.112 | 0.107 | 0.182 | 0.249 |
+| POTATO | 0.178 | 0.155 | 0.271 | 0.246 |
+| BROCCOLI | 0.090 | 0.083 | 0.140 | 0.250 |
+| Basket | 0.080 | 0.092 | 0.224 | 0.280 |
+
+It holds out of sample on bot days and is two to three times stronger on days it never saw. The slope of the flow term refitted in each sample stays close for the crops (CARROT 0.42, 0.44, 0.50, 0.58) and roughly doubles for the basket on player days (1.62, 1.84, 3.03, 3.05). [Flow signal](results/flow-signal.csv)
+
+**Basket takers on player days.** They arrive in runs (11 consecutive same-direction ticks in Round 2 against 2 on bot days), trade against the previous 200-tick move, and their direction correlates +0.44 to +0.51 with the basket's next 50 ticks and +0.37 to +0.45 with the three crops' combined move. [Basket takers](results/basket-takers.csv)
+
+**Is the flow informed, or does it push the price?** The exchange says bots react to who is trading, so persistent taking may simply move the bots. Price variance per tick is the same on bot and player days (basket 9.57 against 9.64 and 9.40 at five ticks) and long-horizon variance is lower on player days, so trading adds no extra noise, but this does not separate the two stories. [Variance ratio](results/variance-ratio.csv) The trader does not need to know: in both cases a quote in front of one-way flow loses.
+
+**Tested and set aside.** Weather, the basket's gap to its crops, a futures risk premium, the sign of flow instead of scaled lots, bigger quote sizes, and a cut-off that paused a product after its fills lost money (it never tripped on bot days and made Round 2 worse where it did). Futures flow shows no relation to the next move on bot days (correlations within ±0.03), and no player-day futures data exists.
+
+## 4. What flow v1 does
+
+| Rule | Reason |
+|---|---|
+| Centre every spot quote on the two-level fair value, shifted by the scaled-flow forecast and the order-book terms, minus an inventory lean | Removes the moving average's lag and leans the way flow says the price is going |
+| Quote a fixed distance from that centre (2.0 crops, 4.5 basket), never one tick inside the bots by rule | A price tied to fair value. Wider than the demand curve's optimum on purpose: the player-day tape punishes tight quotes with a centre this imprecise |
+| When fast scaled flow is beyond a threshold, do not quote the side that flow would hit (0.75 crops, 0.4 basket, 1.0 futures and options, in standard deviations) | The one-directional-flow guard. The single largest fix for the basket and options |
+| Futures: hybrid v2's rules with the guard. Options: one tick inside the bots, 10 lots, with a per-crop guard | Keeps the bot-day futures and option income, and stands down when option flow is one-way |
+| Skip any product it does not recognise, tolerate one-sided and missing books | The live entry raises an error on every tick if a new spot product appears. [Check](scripts/check_unknown_products.py): zero errors with an unknown spot product, an unknown crop's future and option, and one-sided or missing books |
+
+All coefficients on flow and the book come from bot days 22 to 29. The distances, sizes and guard thresholds were picked for being flat across nearby values, with the six player days in view.
+
+## 5. Results
+
+**Which part does the work?** Spot products only, local replay, thousands. Bot days are the 15-day sum; player rounds are three-day sums under each fill assumption (ours first, ours last, inside only; defined under Limits). [Ablation](results/ablation.csv)
+
+| Step | Bot days 22 to 36 | Round 1 | Round 2 |
+|---|---|---|---|
+| Hybrid v2's spot rules (the live entry's spot logic at smaller size) | 211.6 | −83.3 / −68.4 / −36.3 | −43.5 / −56.5 / −28.6 |
+| Two-level fair value, fixed distance | 373.9 | −47.5 / −35.0 / −14.2 | +10.5 / −58.4 / −11.9 |
+| + order-book terms | 373.1 | −48.6 / −36.2 / −17.3 | +6.7 / −52.6 / −11.0 |
+| + scaled flow forecast | 389.3 | +7.7 / −3.1 / +20.5 | +54.2 / +9.9 / −2.4 |
+| + one-directional-flow guard (flow v1) | 381.9 | +16.1 / +5.9 / +23.1 | +76.0 / +31.7 / +1.0 |
+
+A better fair value nearly doubles bot-day spot P&L but still loses on player days. The flow forecast is what turns the player days around, and the guard adds to it. The book terms do nothing measurable on their own.
+
+**Local replay, all products.** [Replays](results/replays.csv)
+
+![Replay P&L per day for hybrid v2, the live entry and flow v1 on bot days and the two sets of player days.](../../plots/order-flow/replay-pnl.png)
+
+| Thousands | Bot days 22 to 36 (sum) | Round 1 (ours first / ours last / inside only) | Round 2 |
+|---|---|---|---|
+| Hybrid v2 | 877.4 | −83.3 / −68.4 / −36.3 | −43.5 / −56.5 / −28.6 |
+| Options v1 fast (live) | 1,825.1 | −105.4 / −84.4 / −66.0 | −100.4 / −132.3 / −47.8 |
+| **Flow v1** | **1,669.9** | **+16.1 / +5.9 / +23.1** | **+91.8 / +29.9 / +13.7** |
+
+Flow v1 by player day (ours first / ours last / inside only): day 1 +7.8 / +1.5 / +8.4, day 2 +10.4 / +9.1 / +11.7, day 3 −2.1 / −4.7 / +3.0, day 19 −3.1 / −5.5 / −3.9, day 20 +60.1 / +22.9 / +12.0, day 21 +34.7 / +12.5 / +5.6. Most of the Round 2 gain is crop P&L on day 20 and shrinks sharply when we lose ties, so the honest range for Round 2 is +14k to +92k. On bot days flow v1 beats hybrid v2 on 15 of 15 days and the live entry on 3 of 15. Bot-day split: crops 272k, basket 110k, futures 597k, options 691k, against the live entry's 217k, 51k, 709k and 848k.
+
+**Official exchange backtests** of the exact file above, one at a time and spaced apart, bots only. [Per-day results](results/official-backtests.csv)
+
+| Day | Flow v1 | Options v1 (the live entry's orders) | Hybrid v2 | Flow v1 minus options v1 |
+|---|---:|---:|---:|---:|
+| 22 | 93.1 | 119.1 | 57.3 | -26.0 |
+| 23 | 162.2 | 142.9 | 51.9 | +19.3 |
+| 24 | 98.5 | 112.3 | 48.2 | -13.8 |
+| 25 | 108.4 | 140.4 | 68.5 | -32.0 |
+| 26 | 112.2 | 129.0 | 66.9 | -16.7 |
+| 27 | 112.2 | 116.2 | 52.5 | -4.0 |
+| 28 | 119.2 | 150.4 | 77.1 | -31.2 |
+| 29 | 101.9 | 127.6 | 68.9 | -25.6 |
+| 30 | 111.5 | 135.2 | 69.8 | -23.7 |
+| 31 | 81.4 | 72.7 | 49.3 | +8.6 |
+| 32 | 94.7 | 127.2 | 74.6 | -32.5 |
+| 33 | 71.7 | 60.6 | 31.7 | +11.1 |
+| 34 | 95.9 | 130.1 | 74.1 | -34.2 |
+| 35 | 104.7 | 123.6 | 74.0 | -19.0 |
+| 36 | 104.2 | 128.6 | 75.7 | -24.4 |
+| **Sum** | **1,572.0** | **1,815.9** | **940.6** | **-243.9** |
+
+Thousands. Flow v1 made **1,571,975** over the 15 days against 1,815,912 for options v1 (−13%) and 940,588 for hybrid v2 (+67%), with no tick errors and no rejected orders. It was ahead of options v1 on 3 of 15 days (23, 31 and 33, two of them that trader's weakest days) and ahead of hybrid v2 on all 15. Its worst day was 71.7k against 60.6k. By family: crops 247k, basket 157k, futures 562k, options 605k, against options v1's 321k, 96k, 661k and 738k, so the basket earns more at a third of the size and the other three give up 15 to 23%. The local replay of the same file totals 1,670k with a day-by-day correlation of 0.98 to these runs. Options v1 fast sends options v1's exact orders, so options v1's official results stand in for the live entry.
+
+## 6. Can the code hold the edge?
+
+- **Speed.** Flow v1 averaged about 100 µs per call on the exchange on days with 65 contracts (145 µs on days 22 to 33, which list 107) against 71 to 75 µs for the live entry on 65-contract days. Speed only decides who fills first among players quoting the same price. Under the "ours last" assumption, where we lose every such tie, flow v1 still replays at +5.9k and +29.9k, so the result does not rest on winning ties.
+- **What it does not do.** It does not take other players' mispriced quotes and it does not trade the basket against its crops. A basket taker limited to ±30 nets about ±10k a day after the spread, and there is no way to test taking against live quotes with a tape replay.
+- **What would beat it.** Players who quote 0.5 to 1 from fair value with a better fair value than ours take the random flow in front of us. On player days flow v1 trades little in spot (about 3k lots a day in Round 1) and its replay profit there is small. Its improvement over the live entry is mostly losses avoided.
+- **Where the upside is.** Futures and options are 77% of bot-day P&L. Whether that survives players is the open question: Round 2 says option makers compete the spread to zero, and no round has shown futures with players.
+
+## Limits
+
+- The local replay fills our quotes from the recorded tape. It cannot model the bots' demand at prices nobody quoted, other players reacting to us, or our own price impact. On bot days its 15-day totals were 877k against 941k official for hybrid v2, 1,825k against 1,816k for options v1 and 1,670k against 1,572k for flow v1. Family by family it is off by 6 to 30% of the official figure in either direction (flow v1's basket 110k against 157k official, hybrid v2's crops 194k against 277k).
+- Fill assumptions on player days. **Ours first**: a print at our price fills us before other players. **Ours last**: it fills us only after the players who actually traded. **Inside only**: as ours first, but prints at the bots' quotes never fill us, because the exchange matches bots first.
+- Six player days from rounds with different products: Round 1 had no derivatives, Round 2 had options but no futures. Guard thresholds and distances were chosen with these days visible.
+- The demand probe is one day (36). The option and futures guards have no bot-day evidence for or against beyond their cost (about 6 to 20% of futures P&L).
+
+## Handoff
+
+- **Tested revision:** `harvest_flow_v1.py` SHA-256 `f0882719…44ee`; comparators `harvest_options_v1_fast.py` (`a9c43216…`) and `harvest_hybrid_v2.py` (`87d1671c…`).
+- **Data:** Round 3 days 22 to 36 and earlier-round days 1 to 3 and 19 to 21 from the private release, unpacked under `$HARVEST_DATA` (see [`load.py`](scripts/load.py)).
+- **Commands** (from `scripts/`): `python3 quote_noise.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
+- **Review status:** written and run by one agent. No second reviewer has rerun it. Official backtests are the exchange's own engine; everything on player days is the local replay.
+- **No live submission occurred.** The Day 37 entry is still options v1 fast.
+- **Question for the reviewer:** rerun `flow_signal.py` with the fit window moved to days 30 to 36. Do the scaled-flow slopes on days 22 to 29 and on the six player days stay within the ranges above?

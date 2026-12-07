@@ -1,0 +1,4 @@
+sample,ticks_with_prints_per_day,lots_per_day,mean_run_of_same_direction,corr_direction_next50_basket,corr_direction_next50_components,mean_prior_200_tick_move_in_their_direction
+bot days 22-36,1177,5312,2.1,0.079,0.059,0.81
+Round 1 player days,931,5529,6.7,0.438,0.367,-12.24
+Round 2 player days,1638,11325,11.1,0.507,0.454,-13.53

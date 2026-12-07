@@ -1,0 +1,13 @@
+sample,product,lots_per_day,share_inside_spread,inside_within_0.75_of_fair,inside_within_1.25,inside_within_1.75
+Round 1 player days,CARROT,32433,0.91,0.587,0.8,0.939
+Round 1 player days,POTATO,29443,0.788,0.585,0.856,0.975
+Round 1 player days,BROCCOLI,18169,0.861,0.509,0.723,0.87
+Round 1 player days,VEGGIE_BASKET,17190,0.675,0.203,0.312,0.414
+Round 2 player days,CARROT,43921,0.659,0.505,0.757,0.921
+Round 2 player days,POTATO,62958,0.342,0.565,0.846,0.968
+Round 2 player days,BROCCOLI,29087,0.669,0.474,0.7,0.863
+Round 2 player days,VEGGIE_BASKET,24708,0.54,0.259,0.394,0.513
+bot days 22-36,CARROT,6958,0.0,,,
+bot days 22-36,POTATO,6733,0.0,,,
+bot days 22-36,BROCCOLI,5819,0.0,,,
+bot days 22-36,VEGGIE_BASKET,5453,0.0,,,

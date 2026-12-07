@@ -129,7 +129,7 @@ def side_of(price, bids, asks):
 
 
 def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, exclude=(), fills_out=None,
-        touch=True):
+        touch=True, hide_own=False):
     dm_spec = importlib.util.spec_from_file_location("datamodel", f"{datamodel_dir}/datamodel.py")
     dm = importlib.util.module_from_spec(dm_spec)
     dm_spec.loader.exec_module(dm)
@@ -192,6 +192,7 @@ def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, e
         cpu.append(time.perf_counter() - t0)
 
         own_now = {}
+        left = {}
         ticks_trades = tape.get(ts, {})
         for sym, orders in (result or {}).items():
             if not orders or sym not in book:
@@ -206,8 +207,9 @@ def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, e
             bids, asks = book[sym]
             ask_left = [list(x) for x in asks]
             bid_left = [list(x) for x in bids]
-            prints = [(p, q, side_of(p, bids, asks)) for p, q, _b, _s in ticks_trades.get(sym, ())
-                      if touch or not ((asks and p >= asks[0][0]) or (bids and p <= bids[0][0]))]
+            every = [[p, q, side_of(p, bids, asks)] for p, q, _b, _s in ticks_trades.get(sym, ())]
+            prints = [pr for pr in every
+                      if touch or not ((asks and pr[0] >= asks[0][0]) or (bids and pr[0] <= bids[0][0]))]
             buys_rest, sells_rest = [], []
             fills = []
             for o in orders:
@@ -238,7 +240,7 @@ def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, e
             # resting orders against the recorded taker flow, best-priced order first
             if sells_rest:
                 sells_rest.sort()
-                pool = [[p, q] for p, q, s in prints if s == 1]
+                pool = [pr for pr in prints if pr[2] == 1]
                 for order in sells_rest:
                     for pr in pool:
                         if pr[1] <= 0:
@@ -257,7 +259,7 @@ def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, e
                             break
             if buys_rest:
                 buys_rest.sort(reverse=True)
-                pool = [[p, q] for p, q, s in prints if s == -1]
+                pool = [pr for pr in prints if pr[2] == -1]
                 for order in buys_rest:
                     for pr in pool:
                         if pr[1] <= 0:
@@ -274,6 +276,8 @@ def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, e
                                 pr[1] -= take
                         if order[1] == 0:
                             break
+            if hide_own:
+                left[sym] = [(pr[0], pr[1]) for pr in every if pr[1] > 0]
             for px, q, how in fills:
                 position[sym] += q
                 cash[sym] -= px * q
@@ -289,6 +293,8 @@ def run(trader_path, prices, trades, obs, datamodel_dir, ties="us", share=1.0, e
                     fills_log.append((ts, sym, q, px, how))
         own_prev = own_now
         market_prev = {s: [dm.Trade(s, p, q, b, se, ts) for p, q, b, se in lst] for s, lst in ticks_trades.items()}
+        for s, lst in left.items():  # the exchange lists our fills under own_trades only
+            market_prev[s] = [dm.Trade(s, p, q, "", "", ts) for p, q in lst]
 
     pnl = {s: cash[s] + position[s] * last_mid.get(s, 0.0) for s in set(cash) | set(position)}
     if fills_out is not None:
@@ -322,9 +328,11 @@ def main():
     ap.add_argument("--exclude", default="", help="comma-separated symbols hidden from the trader's listings")
     ap.add_argument("--fills")
     ap.add_argument("--no-touch", action="store_true", help="prints at or past the recorded touch cannot fill us")
+    ap.add_argument("--hide-own", action="store_true",
+                    help="drop the quantity that filled us from the next tick's market_trades, as the exchange does")
     args = ap.parse_args()
     res = run(args.trader, args.prices, args.trades, args.obs, args.datamodel, args.ties, args.share,
-              tuple(s for s in args.exclude.split(",") if s), args.fills, not args.no_touch)
+              tuple(s for s in args.exclude.split(",") if s), args.fills, not args.no_touch, args.hide_own)
     print(json.dumps(res))
 
 
