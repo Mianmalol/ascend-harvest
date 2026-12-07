@@ -145,7 +145,7 @@ Written before any run of it.
 
 **What a pass would and would not mean.** It would show a bot-day gain over flow v1. It cannot be scored on the player days, since their files have no names, so it says nothing yet about a live day. It is not a submission candidate unless Marco asks, and the live entry stays flow v2.
 
-### Runs so far (December 7, about 3 AM ET): days 22–29, one run missing; the test is not scored yet
+### Days 22–29: both arms ahead of flow v1; chase chosen
 
 Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b1` ([`harvest_flow_v4.py`](../../../strategies/forward-test/harvest_flow_v4.py)), chase `1133afef…384af6` (the same file with `CHASE = True`). No errors or rejected orders in any run. On the day checked by product (day 23) crops, futures and options match flow v1 to the unit, so the difference is the basket. [Table](results/flow-v4-official.csv)
 
@@ -157,14 +157,13 @@ Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b
 | 25 | 108,405 | 88,230 | 112,297 | 116,217 |
 | 26 | 112,242 | 100,492 | 109,863 | 101,975 |
 | 27 | 112,152 | 95,443 | 121,113 | 118,599 |
-| 28 | 119,214 | 102,276 | 125,167 | not back |
+| 28 | 119,214 | 102,276 | 125,167 | 121,670 |
 | 29 | 101,942 | 94,339 | 103,674 | 105,495 |
-| Against flow v1, per day | | | **+4,211 ± 2,422** (6 of 8 up) | **+5,204 ± 3,659** (5 of 7 up) |
-| Basket leg, per day | 9,659 | | 13,883 | 14,964 (7 days) |
+| Against flow v1, per day | | | **+4,211 ± 2,422** (6 of 8 up) | **+4,861 ± 3,187** (6 of 8 up) |
+| Basket leg, per day | 9,659 | | 13,883 | 14,534 |
 
 - Both arms are ahead of flow v1 on the block the names were chosen on, by 4 to 5 thousand a day, about two standard errors for the lean arm and less for the chase arm. That is about half of the paper rule's 8 thousand, as expected for a trader that has to share the position limit with its own quotes.
-- **The arm is not chosen yet** because the chase arm's day 28 dropped its connection and its rerun was queued behind the other runs. On the seven days both have, chase leads lean by 1,242 a day.
-- **Days 30–36, the test, are not scored.** Their backtests were queued and at least four had finished, but the browser that runs them went offline before the last runs came back, and none of them has been read. They will be read only after the arm is fixed from the complete days 22–29.
+- **Arm chosen on days 22–29: chase**, by 650 a day, which is within noise. Fixed at 10:58 AM ET on December 7, once its day 28 rerun came back and before any day 30–36 result was read.
 
 ## What this does and does not show
 
