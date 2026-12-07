@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/tmp/review")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import numpy as np, pandas as pd
 from load import *
 from rule import run_day
@@ -33,7 +33,7 @@ def avail_min(d, sym):
     return np.minimum(a1, a2), np.minimum(b1, b2)
 
 if __name__ == "__main__":
-    base = pd.read_pickle("/tmp/review/mine_base.pkl")
+    base = pd.read_pickle(__import__("os").environ.get("REVIEW_SCRATCH", "/tmp/review") + "/mine_base.pkl")
     res = {"full displayed (author)": base}
     for name, fn in (("left after tape at that price", avail_after_tape), ("half displayed", avail_half), ("min(left after tape, half)", avail_min)):
         res[name] = pd.DataFrame([run_day(d, avail_fn=fn) for d in range(22, 37)]).set_index("day")
@@ -42,4 +42,4 @@ if __name__ == "__main__":
     for k, v in res.items():
         print(f"{k:32s} 22-29 {v.loc[22:29,'total'].mean():9.0f}  30-36 {v.loc[30:36,'total'].mean():9.0f}  days>0 {(v.total>0).sum()}/15  lots/day {v.lots.mean():.0f}"
               f" | fut {v.loc[22:29,'futures'].mean():.0f}/{v.loc[30:36,'futures'].mean():.0f} spot {v.loc[22:29,'spot'].mean():.0f}/{v.loc[30:36,'spot'].mean():.0f} basket {v.loc[22:29,'basket'].mean():.0f}/{v.loc[30:36,'basket'].mean():.0f}")
-    pd.to_pickle(res, "/tmp/review/realism.pkl")
+    pd.to_pickle(res, __import__("os").environ.get("REVIEW_SCRATCH", "/tmp/review") + "/realism.pkl")

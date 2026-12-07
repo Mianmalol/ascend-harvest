@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/tmp/review")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import numpy as np, pandas as pd
 from load import *
 from rule import run_day

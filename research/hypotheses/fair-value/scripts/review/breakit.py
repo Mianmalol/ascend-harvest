@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/tmp/review")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import numpy as np, pandas as pd
 from load import *
 from rule import run_day
@@ -23,7 +23,7 @@ for d in DAYS:
     for o in DAYS:
         if o == d: continue
         r = run_day(d, t=E[o]); r["ears_day"] = o; rows.append(r)
-W = pd.DataFrame(rows); W.to_pickle("/tmp/review/wrongday.pkl")
+W = pd.DataFrame(rows); W.to_pickle(__import__("os").environ.get("REVIEW_SCRATCH", "/tmp/review") + "/wrongday.pkl")
 out["wrong day"] = summarize("ears from each other day (mean of 14)", W)
 print("   wrong-day runs: %d, share positive %.2f, mean %.0f, sd across runs %.0f, min %.0f, max %.0f" %
       (len(W), (W.total > 0).mean(), W.total.mean(), W.total.std(), W.total.min(), W.total.max()))
@@ -78,4 +78,4 @@ for seed in range(10):
 Pl = pd.DataFrame(rows)
 out["placebo"] = summarize("placebo names, thinned to B45/B47's fill counts", Pl)
 print("   per-seed 15-day means:", Pl.groupby("seed").total.mean().round(0).tolist(), " lots/day %.0f" % Pl.lots.mean())
-pd.to_pickle(out, "/tmp/review/breakit.pkl")
+pd.to_pickle(out, __import__("os").environ.get("REVIEW_SCRATCH", "/tmp/review") + "/breakit.pkl")

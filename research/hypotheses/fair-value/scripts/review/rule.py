@@ -1,6 +1,6 @@
 """Independent implementation of rule v0 from the docstring + raw CSVs."""
 import sys
-sys.path.insert(0, "/tmp/review")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import numpy as np, pandas as pd
 from load import *
 
@@ -105,4 +105,4 @@ if __name__ == "__main__":
     for name, sl in (("22-29", slice(22, 29)), ("30-36", slice(30, 36))):
         print(name, "mine", round(mine.loc[sl, "total"].mean()), "author", round(auth.loc[sl, "total"].mean()),
               "| legs mine fut/spot/basket", [round(mine.loc[sl, k].mean()) for k in ("futures", "spot", "basket")])
-    mine.to_pickle("/tmp/review/mine_base.pkl")
+    mine.to_pickle(__import__("os").environ.get("REVIEW_SCRATCH", "/tmp/review") + "/mine_base.pkl")

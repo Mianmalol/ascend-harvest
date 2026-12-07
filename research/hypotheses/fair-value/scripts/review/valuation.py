@@ -1,10 +1,10 @@
 import sys
-sys.path.insert(0, "/tmp/review")
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import numpy as np, pandas as pd
 from load import *
 from rule import run_day, scores, simulate, MARKS
 
-base = pd.read_pickle("/tmp/review/mine_base.pkl")
+base = pd.read_pickle(__import__("os").environ.get("REVIEW_SCRATCH", "/tmp/review") + "/mine_base.pkl")
 mid = pd.DataFrame([run_day(d, mark="mid") for d in range(22, 37)]).set_index("day")
 liq = pd.DataFrame([run_day(d, mark="liquidate") for d in range(22, 37)]).set_index("day")
 tab = pd.DataFrame({"exchange_mark": base.total.round(0), "last_mid": mid.total.round(0), "liquidate_at_touch": liq.total.round(0),
