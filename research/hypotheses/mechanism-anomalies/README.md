@@ -185,7 +185,7 @@ Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b
 
 **Decision.** Flow v4 is recorded as **mixed**: a real average gain over flow v1 in both blocks that did not meet the day-count rule written beforehand. It is not a candidate to replace the live entry on this evidence. Its basket leg rests quotes all day, which is the behaviour that lost on the six player days, and it cannot be scored on those days because their files carry no names. The untested design that would fit a live day better is flow v2 with the informed count deciding the direction of its basket takes.
 
-**Lean arm on days 30–36 (not chosen).** Its reruns after the dropped connection are still coming in; two of seven days are back.
+**Lean arm on days 30–36 (not chosen).** +1,998 a day against flow v1 (standard error 4,951), ahead on 4 of 7 days: −8,077; +4,590; +8,035; +24,317; −17,451; −659; +3,232. It would not have passed either.
 
 ## What this does and does not show
 
