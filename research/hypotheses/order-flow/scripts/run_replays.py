@@ -1,16 +1,18 @@
 """Replay traders over the 15 bot days and the 6 player days; one CSV row per trader, day and fill assumption.
 
 usage: run_replays.py OUT.csv name=path[@HIDDEN,SYMBOLS] [name=path ...]
-Symbols after @ are hidden from that trader (hybrid v2 and options v1 raise on Round 1's SUNLIGHT_INDEX every
-tick, so they are replayed with it hidden, as in the player-day stress test). Data root: $HARVEST_DATA (see
+Symbols after @ are hidden from that trader: left out of its listings and dropped from the day's price and trade
+rows (hybrid v2, options v1 and speed.py raise on Round 1's SUNLIGHT_INDEX every tick, so they are replayed
+without it, as in the player-day stress test). Data root: $HARVEST_DATA (see
 load.py). Fill assumptions on player days:
   us      a print at our price fills us before other players; prints at the bots' quotes fill us when we are better
   others  a print at our price fills us only after the players who traded
   inside  as us, but prints at the bots' quotes never fill us
 Bot days have no other players, so only "us" is run. Our fills are removed from the next tick's tape.
 """
-import csv, os, sys
+import csv, os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
+import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.environ.get("HARVEST_REPLAY", os.path.join(HERE, "..", "..", "..", "execution", "player-days")))
 import replay
@@ -20,11 +22,26 @@ SCEN = {"us": ("us", 1.0, True), "others": ("others", 1.0, True), "inside": ("us
 BOT = list(range(22, 37)); PLAYER = [1, 2, 3, 19, 20, 21]
 
 
+def without(kind, rnd, day, hidden):
+    """The day's file, minus the hidden symbols' rows when the day has any."""
+    src = raw_path(kind, rnd, day)
+    if not hidden:
+        return src
+    df = pd.read_csv(src, sep=";", dtype=str, keep_default_na=False)
+    col = "product" if kind == "prices" else "symbol"
+    keep = ~df[col].isin(hidden)
+    if keep.all():
+        return src
+    dst = os.path.join(tempfile.gettempdir(), f"{kind}_{day}_without_{'_'.join(hidden)}_{os.getpid()}.csv")
+    df[keep].to_csv(dst, sep=";", index=False)
+    return dst
+
+
 def one(job):
     name, path, hidden, day, scen = job
     ties, share, touch = SCEN[scen]
     rnd = round_of(day)
-    res = replay.run(path, raw_path("prices", rnd, day), raw_path("trades", rnd, day), raw_path("observations", rnd, day),
+    res = replay.run(path, without("prices", rnd, day, hidden), without("trades", rnd, day, hidden), raw_path("observations", rnd, day),
                      DATAMODEL_DIR, ties, share, hidden, None, touch, True)
     g = {"crops": 0.0, "basket": 0.0, "futures": 0.0, "options": 0.0}
     vol = 0

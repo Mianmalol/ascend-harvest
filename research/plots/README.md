@@ -42,6 +42,11 @@ Pick a question to see the full-size plot, its expected pattern, what actually h
 | [![Correlation of a drift forecast fitted on days 22-29 with the next 50-tick move, similar on later bot days and higher on player days.](order-flow/flow-signal.png)](order-flow/README.md#3-does-a-flow-forecast-fitted-on-bot-days-hold-elsewhere) | [![Local replay P&L per day of hybrid v2, the live entry and flow v1: flow v1 slightly lower on bot days and positive on player days where the other two lose.](order-flow/replay-pnl.png)](order-flow/README.md#4-does-flow-v1-stop-the-player-day-losses-and-at-what-cost-on-bot-days) |
 | [Does a flow forecast fitted on bot days hold elsewhere?](order-flow/README.md#3-does-a-flow-forecast-fitted-on-bot-days-hold-elsewhere) **Consistent, stronger on player days.** Fitted on days 22–29, the forecast's correlation with the next 50-tick move was **0.08–0.18** on bot days and **0.14–0.28** on the six player days. | [Does flow v1 stop the player-day losses?](order-flow/README.md#4-does-flow-v1-stop-the-player-day-losses-and-at-what-cost-on-bot-days) **Consistent with the aim (retrospective).** Local replay over six player days: flow v1 **+36k to +108k** against **−114k to −217k** for the live entry; **111k** against **122k** a day on bot days. Settings were chosen with those days visible. |
 
+| Every model, every test day |
+|---|
+| [![Official bot-only backtest P&L by day for four models on days 22-36, and their local replay on six player days.](order-flow/models-by-day.png)](order-flow/README.md#5-how-does-flow-v1-compare-with-every-earlier-model-day-by-day) |
+| [How does flow v1 compare with every earlier model, day by day?](order-flow/README.md#5-how-does-flow-v1-compare-with-every-earlier-model-day-by-day) **Retrospective.** Official bot-only totals for days 22–36: options v1 **1,815,912**, flow v1 **1,571,975**, hybrid v2 **940,588**, speed.py **853,558**. In the player-day replay flow v1 is above zero on five of six days under the conservative fill assumption; hybrid v2 and speed.py are below zero on five of six and options v1 fast on all six. |
+
 ## Adding a figure
 
 1. **Before looking**, write the market question, expected sign or shape, and what would surprise you. Specify the comparator, contracts, time window and days. Label an expectation formed after seeing the plot as retrospective.
