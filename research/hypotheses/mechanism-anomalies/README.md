@@ -374,6 +374,8 @@ The rule asked for a negative gap on 6 of 8 days and two standard errors; days 2
 
 **Reproduce.** Replay flow v6 on each day with `replay.py … --fills` into one folder as `fills_v6_<day>_<us|inside>.csv`, then `python3 scripts/live/fade_fills.py FOLDER OUT.csv`.
 
+**Day 37's own fills (added later on December 7; reported only, the rule above was already decided).** The same classification on the option fills we really got on Day 37, with the thresholds from days 22–29 ([table](results/fade-fills-day37.csv)). BROCCOLI, price move after the fill at 500 ticks, a lot: against the fade −8.88 (514 lots), with it −1.65 (130 lots), neither −4.10 (1,635 lots). The sign is the predicted one, as on days 19–21. But splitting by who took the other side shows what carries it: fills against **players** lost 13.05 a lot when they stood against a fade and 14.33 when they stood on neither side (276 and 421 lots; players never filled us on the with-fade side), while fills against **bots** moved −3.59, −1.65 and −0.43 in the three classes. CARROT is the same in smaller numbers (players −4.53 and −6.35; bots −1.55 and +0.11). So on the live day the loss follows the counterparty, not the side of the fade, which is the case for scoring counterparties as they trade rather than quoting by price state. Fills made in the first 200 ticks are left out, as in the bot-day version. Not reviewed.
+
 ## 11. Does a tighter quote win more of the bots' flow?
 
 **Author:** Claude (lead agent), December 7. **Asked by Marco:** "a tighter quote would give us more bot trading, right? Because how the people generate a profit is by picking up the bot faster than us." **Status:** measured; tighter quotes fill more and earn less; not built.
