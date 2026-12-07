@@ -325,10 +325,81 @@ def live():
     fig.savefig(os.path.join(OUT, "live-day.png"))
 
 
+def takers():
+    """Day 37: orders that took the bots' quotes came right after a short dip and were ahead after paying the spread;
+    on bot days the same orders lose the spread. And what quoting closer to the middle did to the option leg."""
+    path = pd.read_csv(os.path.join(RES, "taker-path.csv"))
+    lev = pd.read_csv(os.path.join(RES, "takers-by-level.csv"))
+    d37 = pd.read_csv(os.path.join(RES, "day37-replays.csv"))
+    tq = pd.read_csv(os.path.join(RES, "tighter-quotes-replays.csv"))
+    v6 = pd.read_csv(os.path.join(RES, "flow-v6-replays.csv"))
+    kinds = ["basket", "crops", "futures", "options"]
+    names = {"basket": "Basket", "crops": "Crops", "futures": "Futures", "options": "Options"}
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.4))
+    # a. price path around a take
+    ax = axes[0]
+    for k, c in zip(kinds, C):
+        for days, ls, lw in (("day 37", "-", 2.0), ("bot days 34-36", (0, (3, 2)), 1.3)):
+            x = path[(path.kind == k) & (path.days == days)].sort_values("offset_ticks")
+            ax.plot(x.offset_ticks, x.mid_move_in_taker_direction, color=c, ls=ls, lw=lw, label=names[k] if days == "day 37" else None)
+    ax.axvline(0, color=MUTED, lw=1)
+    ax.axhline(0, color=MUTED, lw=1)
+    ax.set_xlabel("Ticks from the take")
+    ax.set_ylabel("Price minus the price at the take\n(sign flipped for sells, so a buyer reads it as is)")
+    ax.set_title("a. Price around an order that takes the bots' quote\n(solid: Day 37, dashed: bot days 34 to 36)", loc="left", fontsize=11, color=INK)
+    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    # b. taker's result after the spread, by horizon
+    ax = axes[1]
+    hs = ["result_1_per_lot", "result_5_per_lot", "result_20_per_lot", "result_100_per_lot", "result_500_per_lot", "result_close_per_lot"]
+    xs = np.arange(len(hs))
+    for k, c in zip(kinds, C):
+        for days, ls, lw in (("day 37", "-", 2.0), ("bot days 34-36", (0, (3, 2)), 1.3)):
+            r = lev[(lev.kind == k) & (lev.days == days) & (lev.level == "at bots")]
+            if len(r):
+                ax.plot(xs, r[hs].values[0], color=c, ls=ls, lw=lw, marker="o", ms=5 if days == "day 37" else 3.5)
+        r = lev[(lev.kind == k) & (lev.days == "day 37") & (lev.level == "at bots")]
+        ax.text(xs[-1] + 0.12, r[hs[-1]].values[0], names[k], color=INK, fontsize=9, va="center")
+    ax.axhline(0, color=MUTED, lw=1)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(["1", "5", "20", "100", "500", "close"])
+    ax.set_xlim(-0.3, len(hs) - 0.2)
+    ax.set_xlabel("Ticks after the take")
+    ax.set_ylabel("Taker's result per lot, after the spread paid")
+    ax.set_title("b. The taker is behind by the spread at first,\nahead after 100 ticks on Day 37, never on bot days", loc="left", fontsize=11, color=INK)
+    # c. option leg at 1, 2, 3 ticks inside
+    ax = axes[2]
+    x3 = [1, 2, 3]
+    arms = {1: "flow_v6_cap2", 2: "opt_in2", 3: "opt_in3"}
+    both = pd.concat([tq, v6])
+    bot = [both[(both.trader == arms[k]) & (both["round"] == 3)].options.mean() / 1000 for k in x3]
+    ax.plot(x3, bot, color=MUTED, lw=1.6, marker="o", ms=5)
+    ax.text(3.06, bot[-1], "Bot days 22 to 36", fontsize=9, color=INK, va="center")
+    for fills, c, lab in (("inside", C[0], "we win ties"), ("others", C[1], "we lose ties")):
+        y = [both[(both.trader == arms[k]) & (both["round"] == 2) & (both.fills == fills)].options.mean() / 1000 for k in x3]
+        ax.plot(x3, y, color=c, lw=1.6, marker="o", ms=5, ls=(0, (3, 2)))
+        ax.text(3.06, y[-1], f"Days 19 to 21, {lab}", fontsize=9, color=INK, va="center")
+        z = [d37[(d37.trader == {1: "flow_v6", 2: "opt_in2", 3: "opt_in3"}[k]) & (d37.fills == fills)].options.values[0] / 1000 for k in x3]
+        ax.plot(x3, z, color=c, lw=2.0, marker="o", ms=6)
+        ax.text(3.06, z[-1], f"Day 37, {lab}", fontsize=9, color=INK, va="center")
+    ax.axhline(0, color=MUTED, lw=1)
+    ax.set_xticks(x3)
+    ax.set_xlim(0.8, 4.6)
+    ax.set_xlabel("Option quotes: ticks inside the bots' quote")
+    ax.set_ylabel("Option leg per day, thousands")
+    ax.set_title("c. Quoting options closer to the middle:\nmore lots, less money, unless every tie is won", loc="left", fontsize=11, color=INK)
+    fig.suptitle(TITLE_TAKERS, x=0.012, ha="left", fontsize=13.5, color=INK, fontweight="bold")
+    fig.text(0.012, 0.012, "Day 37 from the exchange's price and trade files; bot days 34 to 36 have the same 65 products. A take is a print at or through the bots' best quote; its side is the side the "
+             "price is closer to.\nPanel c is a local replay of flow v6 with one change; option leg at closing prices. Panels a and b are lot-weighted averages over every such print.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.8, bottom=0.2, wspace=0.36)
+    fig.savefig(os.path.join(OUT, "takers.png"))
+
+
+TITLE_TAKERS = "Day 37's money was made by taking the bots' quotes after a short dip, not by resting closer to the middle"
 TITLE_LIVE = "Day 37: the others took about 400 thousand, we saw 2 to 27% of the volume, and one winner bought our options at the turn"
 TITLE_FOLLOW = "Following the informed bots' names earns in the basket; the same rule on other names loses the spread"
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (quotes, jumps, bots, follow, live):
+    for fn in (quotes, jumps, bots, follow, live, takers):
         fn()

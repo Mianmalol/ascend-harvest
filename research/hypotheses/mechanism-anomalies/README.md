@@ -376,7 +376,7 @@ The rule asked for a negative gap on 6 of 8 days and two standard errors; days 2
 
 ## 11. Does a tighter quote win more of the bots' flow?
 
-**Author:** Claude (lead agent), December 7. **Asked by Marco:** "a tighter quote would give us more bot trading, right? Because how the people generate a profit is by picking up the bot faster than us." **Status:** arms and readout written before the runs.
+**Author:** Claude (lead agent), December 7. **Asked by Marco:** "a tighter quote would give us more bot trading, right? Because how the people generate a profit is by picking up the bot faster than us." **Status:** measured; tighter quotes fill more and earn less; not built.
 
 **Mechanism.** Orders live for one tick. A bot that takes sends its order to the best price in the book; at one price the bots' own quotes are filled first, then players in order of the CPU time their code used that tick. So against other players the quote one tick closer to the middle takes the whole of a bot's order before the next price sees any of it, and at the same price the faster program does. What a tighter quote gives up is one tick of edge on every lot, and it sits closer to our own error in fair value and to anyone who knows more than we do.
 
@@ -385,6 +385,51 @@ The rule asked for a negative gap on 6 of 8 days and two standard errors; days 2
 **Predictions.** Bot days: no rival is inside the bots, so the same lots arrive at a worse price: about one tick on some 20 thousand option lots a day for the 2-tick arm. Player days: a quarter to a half of the volume printed two or more ticks inside the bots, ahead of our quotes, so the tighter arms fill more lots; whether that pays depends on who wins ties.
 
 **Readout.** Lots filled, edge per lot at the fill, and the leg's P&L, per day. "Tighter helps" means the tighter arm's leg beats the 1-tick arm on every player day it can be scored on (3 of 3 for options, at least 5 of 6 for crops) when we lose every tie at our price, the assumption that does not flatter a tighter quote. Bot days cannot show competition and decide nothing here, and no setting is chosen by this section: the player days have been looked at many times, so a setting taken from them would have its first clean test on a live day.
+
+**Result: tighter quotes fill more lots and earn less. Not built.** The four Day 37 files reached the container during this section (Marco approved the download), so Day 37 is scored too ([replays](results/tighter-quotes-replays.csv) · [Day 37](results/day37-replays.csv)).
+
+| Option leg, per day | 1 tick inside (flow v6) | 2 ticks | 3 ticks |
+|---|---|---|---|
+| Bot days 22–36 | 42,972 | 31,687 | 24,227 |
+| Days 19–21, we lose ties | −3,562 | −7,542 | −11,055 |
+| Days 19–21, we win ties, nothing at the bots' quotes | +3,066 | +535 | −4,578 |
+| Day 37, we lose ties | −3,774 | −11,845 | −14,485 |
+| Day 37, we win ties, nothing at the bots' quotes | −5,862 | +1,743 | −1,107 |
+
+Bot days behave as predicted: the same 46.6 thousand lots at one tick less. On days 19–21 the 2-tick arm fills more (17.6 against 12.7 thousand lots a day over all products, averaged over the six player days) and is worse on all three days under all three fill assumptions. On Day 37 it is better only if we win every tie at the new price. By the readout written beforehand, tighter option quotes do not help. Crops: quoting at 1.5 or 1.0 from the center instead of 2.0 costs 3,350 and 9,048 a day on bot days, beats flow v6 on 3 of 6 earlier player days when we lose ties (5 were required), and is worse on Day 37 under two of three assumptions for 1.5 and all three for 1.0.
+
+**Why.** What a resting quote keeps depends on who hits it ([by level and counterparty](results/day37-maker-by-level.csv)). On Day 37 our option quotes one tick inside kept +0.55 a lot after 500 ticks on the 6,915 lots that bots sent and lost 6.92 a lot on the 1,609 lots that players sent. A tighter quote invites more of both and keeps one tick less from each. Over the whole tape the resting side one tick inside lost about 1 a lot in crops, futures and options alike.
+
+**The Day 37 replay as a check on flow v6.** Flow v5 in this replay, under the assumption closest to what happened (lots within about 20% of the real ones in crops, futures and options): option leg −17,596 against −18,726 real. Flow v6: −5,862. Whole day, flow v6 against flow v5: +7,998 against −3,736; under the other two assumptions +5,058 against −5,886 and +7,179 against −15,022. The replay cannot use counterparty names, so its basket leg is flow v2's rule with the one-lot quotes (+14.4 thousand against +8.7 thousand real).
+
+## 12. Where Day 37's money was made: taking the bots' quotes after a dip
+
+**Author:** Claude (lead agent), December 7. **Status:** a description of one live day against three bot days; no rule fitted, nothing built. [Figure](../../plots/mechanism-anomalies/README.md#6-who-earned-on-day-37-takers-or-resting-quotes)
+
+![Price path around orders that take the bots' quotes, the taker's result by horizon, and the option leg at one, two and three ticks inside](../../plots/mechanism-anomalies/takers.png)
+
+Every print on the public tape was placed against the bots' recorded quotes, and the order that crossed (the taker) was followed forward ([by level](results/takers-by-level.csv) · [path](results/taker-path.csv)).
+
+| Orders that took the bots' quotes | Lots | Paid to cross, a lot | Result after 500 ticks, a lot | Total after 500 ticks | Bot days 34–36: result a lot, total a day |
+|---|---|---|---|---|---|
+| Basket | 11,505 | 5.75 | +8.49 | +97,648 | −2.85, −12,751 |
+| Crops | 23,594 | 2.31 | +3.44 | +81,272 | −2.03, −37,019 |
+| Futures | 59,262 | 2.74 | +2.56 | +151,466 | −2.92, −74,988 |
+| Options | 10,349 | 3.00 | +2.35 | +24,328 | −2.75, −73,812 |
+
+- **On bot days a taker pays the spread and never gets it back**, at any horizon from 1 tick to the close: about 199 thousand a day, which is what resting quotes collect and what our bot-day backtests measure.
+- **On Day 37 the same kind of order is ahead after 100 ticks and by 2.4 to 8.5 a lot after 500**: 355 thousand in total, 260 thousand at closing prices. The six other entrants made 403 thousand. Their money was made by taking, in every product group, with futures the largest.
+- **The takes come right after a short dip.** For a buy, the price was 3.4 to 4.7 higher 100 ticks earlier in crops, futures and options (8.8 in the basket), with most of the fall inside the last 20 ticks in futures and options, and it is 3.5 to 4.8 higher again 100 ticks later (12.3 in the basket). Nothing like this surrounds a take on bot days.
+- **They come in bursts and across a whole crop.** In the 20 ticks either side of a take the same product sees another 44 to 47 lots the same way in the basket and crops. In futures the five contracts of a crop trade in near-equal amounts, and the sibling contracts and the crop itself dipped and recovered with the contract taken (CARROT: contract −3.7, siblings −2.7, crop −1.3 over 100 ticks before; +3.5, +3.2, +2.0 after).
+- **Resting quotes inside the spread earned little or lost.** One tick inside: −1.0 to −1.5 a lot after 500 ticks. Two ticks inside: +0.9 in options, +2.3 in futures, −1.1 in crops.
+
+**What is not known.** What causes the dips, and how the takers time them. The simple fade rule of section 9 (price a standard deviation from its 200-tick average) loses on Day 37 as on every other day: −4,107 in BROCCOLI, −23,939 in CARROT, −27,752 in POTATO, −17,136 in the basket. So the winners act on something sharper: the dips are 20 ticks long and the rule's average is 200. The order flow just before a take is on the take's own side, so other takers are not pushing the price down; the fall is in the bots' quotes. Whether the recovery would happen without the takers (they forecast it) or happens because of them (the bots' quotes follow the buying) cannot be told from one day of an anonymous tape.
+
+**Limits.** One live day. The taker's side is inferred from the price's distance to the two quotes. Results are against mid prices, not the exchange's closing marks. Not reviewed by a second agent.
+
+**Next.** A dip rule whose threshold is set from bot days alone (a 20-tick move so large it almost never happens there), frozen, then scored once on the six earlier player days and on Day 37.
+
+**Reproduce.** `scripts/live/takers.py LIVE_DIR results/`, `scripts/live/maker_by_level.py`, `scripts/live/day37_replay.py`; the Day 37 files are not in the repository.
 
 ## What this does and does not show
 
