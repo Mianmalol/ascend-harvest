@@ -1,0 +1,129 @@
+sample,contract,ticks_from_jump,mean,count
+days 22-29,BROCCOLI,-5,-0.121,56
+days 22-29,BROCCOLI,-4,-0.08,56
+days 22-29,BROCCOLI,-3,0.08,56
+days 22-29,BROCCOLI,-2,-0.022,56
+days 22-29,BROCCOLI,-1,-0.049,56
+days 22-29,BROCCOLI,0,0.0,56
+days 22-29,BROCCOLI,1,25.214,56
+days 22-29,BROCCOLI,2,25.228,56
+days 22-29,BROCCOLI,3,25.161,56
+days 22-29,BROCCOLI,4,25.116,56
+days 22-29,BROCCOLI,5,25.027,56
+days 22-29,BROCCOLI,10,24.79,56
+days 22-29,BROCCOLI,20,24.188,56
+days 22-29,BROCCOLI,50,21.933,56
+days 22-29,BROCCOLI,100,20.955,56
+days 22-29,BROCCOLI,200,19.991,56
+days 22-29,VEGGIE_BASKET,-5,1.344,56
+days 22-29,VEGGIE_BASKET,-4,0.835,56
+days 22-29,VEGGIE_BASKET,-3,0.192,56
+days 22-29,VEGGIE_BASKET,-2,-0.196,56
+days 22-29,VEGGIE_BASKET,-1,0.04,56
+days 22-29,VEGGIE_BASKET,0,0.0,56
+days 22-29,VEGGIE_BASKET,1,24.866,56
+days 22-29,VEGGIE_BASKET,2,25.527,56
+days 22-29,VEGGIE_BASKET,3,25.737,56
+days 22-29,VEGGIE_BASKET,4,26.138,56
+days 22-29,VEGGIE_BASKET,5,26.321,56
+days 22-29,VEGGIE_BASKET,10,24.723,56
+days 22-29,VEGGIE_BASKET,20,24.357,56
+days 22-29,VEGGIE_BASKET,50,22.719,56
+days 22-29,VEGGIE_BASKET,100,23.656,56
+days 22-29,VEGGIE_BASKET,200,25.138,56
+days 22-29,farthest BROCCOLI future,-5,0.357,56
+days 22-29,farthest BROCCOLI future,-4,0.062,56
+days 22-29,farthest BROCCOLI future,-3,0.125,56
+days 22-29,farthest BROCCOLI future,-2,0.312,56
+days 22-29,farthest BROCCOLI future,-1,-0.027,56
+days 22-29,farthest BROCCOLI future,0,0.0,56
+days 22-29,farthest BROCCOLI future,1,25.062,56
+days 22-29,farthest BROCCOLI future,2,24.884,56
+days 22-29,farthest BROCCOLI future,3,24.911,56
+days 22-29,farthest BROCCOLI future,4,24.804,56
+days 22-29,farthest BROCCOLI future,5,24.848,56
+days 22-29,farthest BROCCOLI future,10,24.411,56
+days 22-29,farthest BROCCOLI future,20,23.58,56
+days 22-29,farthest BROCCOLI future,50,21.196,56
+days 22-29,farthest BROCCOLI future,100,19.438,56
+days 22-29,farthest BROCCOLI future,200,19.393,56
+days 22-29,nearest BROCCOLI future,-5,0.179,56
+days 22-29,nearest BROCCOLI future,-4,0.205,56
+days 22-29,nearest BROCCOLI future,-3,0.366,56
+days 22-29,nearest BROCCOLI future,-2,0.143,56
+days 22-29,nearest BROCCOLI future,-1,-0.08,56
+days 22-29,nearest BROCCOLI future,0,0.0,56
+days 22-29,nearest BROCCOLI future,1,25.25,56
+days 22-29,nearest BROCCOLI future,2,25.286,56
+days 22-29,nearest BROCCOLI future,3,25.304,56
+days 22-29,nearest BROCCOLI future,4,25.179,56
+days 22-29,nearest BROCCOLI future,5,25.018,56
+days 22-29,nearest BROCCOLI future,10,24.571,56
+days 22-29,nearest BROCCOLI future,20,23.955,56
+days 22-29,nearest BROCCOLI future,50,21.232,56
+days 22-29,nearest BROCCOLI future,100,20.562,56
+days 22-29,nearest BROCCOLI future,200,19.982,56
+days 30-36,BROCCOLI,-5,0.395,50
+days 30-36,BROCCOLI,-4,0.325,50
+days 30-36,BROCCOLI,-3,0.845,50
+days 30-36,BROCCOLI,-2,-0.085,50
+days 30-36,BROCCOLI,-1,0.04,50
+days 30-36,BROCCOLI,0,0.0,50
+days 30-36,BROCCOLI,1,28.42,50
+days 30-36,BROCCOLI,2,28.475,50
+days 30-36,BROCCOLI,3,28.51,50
+days 30-36,BROCCOLI,4,27.465,50
+days 30-36,BROCCOLI,5,28.185,50
+days 30-36,BROCCOLI,10,27.585,50
+days 30-36,BROCCOLI,20,26.285,50
+days 30-36,BROCCOLI,50,24.815,50
+days 30-36,BROCCOLI,100,22.895,50
+days 30-36,BROCCOLI,200,19.265,50
+days 30-36,VEGGIE_BASKET,-5,2.335,50
+days 30-36,VEGGIE_BASKET,-4,1.725,50
+days 30-36,VEGGIE_BASKET,-3,1.57,50
+days 30-36,VEGGIE_BASKET,-2,0.05,50
+days 30-36,VEGGIE_BASKET,-1,0.425,50
+days 30-36,VEGGIE_BASKET,0,0.0,50
+days 30-36,VEGGIE_BASKET,1,28.305,50
+days 30-36,VEGGIE_BASKET,2,27.865,50
+days 30-36,VEGGIE_BASKET,3,27.9,50
+days 30-36,VEGGIE_BASKET,4,26.325,50
+days 30-36,VEGGIE_BASKET,5,27.0,50
+days 30-36,VEGGIE_BASKET,10,25.085,50
+days 30-36,VEGGIE_BASKET,20,25.515,50
+days 30-36,VEGGIE_BASKET,50,20.725,50
+days 30-36,VEGGIE_BASKET,100,19.115,50
+days 30-36,VEGGIE_BASKET,200,11.105,50
+days 30-36,farthest BROCCOLI future,-5,0.8,50
+days 30-36,farthest BROCCOLI future,-4,0.93,50
+days 30-36,farthest BROCCOLI future,-3,1.32,50
+days 30-36,farthest BROCCOLI future,-2,0.31,50
+days 30-36,farthest BROCCOLI future,-1,0.25,50
+days 30-36,farthest BROCCOLI future,0,0.0,50
+days 30-36,farthest BROCCOLI future,1,28.76,50
+days 30-36,farthest BROCCOLI future,2,28.91,50
+days 30-36,farthest BROCCOLI future,3,28.97,50
+days 30-36,farthest BROCCOLI future,4,28.14,50
+days 30-36,farthest BROCCOLI future,5,28.62,50
+days 30-36,farthest BROCCOLI future,10,28.41,50
+days 30-36,farthest BROCCOLI future,20,26.64,50
+days 30-36,farthest BROCCOLI future,50,25.27,50
+days 30-36,farthest BROCCOLI future,100,22.15,50
+days 30-36,farthest BROCCOLI future,200,14.99,50
+days 30-36,nearest BROCCOLI future,-5,0.62,50
+days 30-36,nearest BROCCOLI future,-4,0.57,50
+days 30-36,nearest BROCCOLI future,-3,0.98,50
+days 30-36,nearest BROCCOLI future,-2,-0.08,50
+days 30-36,nearest BROCCOLI future,-1,0.05,50
+days 30-36,nearest BROCCOLI future,0,0.0,50
+days 30-36,nearest BROCCOLI future,1,28.65,50
+days 30-36,nearest BROCCOLI future,2,28.57,50
+days 30-36,nearest BROCCOLI future,3,28.56,50
+days 30-36,nearest BROCCOLI future,4,27.46,50
+days 30-36,nearest BROCCOLI future,5,28.14,50
+days 30-36,nearest BROCCOLI future,10,27.64,50
+days 30-36,nearest BROCCOLI future,20,26.37,50
+days 30-36,nearest BROCCOLI future,50,24.78,50
+days 30-36,nearest BROCCOLI future,100,22.05,50
+days 30-36,nearest BROCCOLI future,200,17.69,50

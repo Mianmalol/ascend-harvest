@@ -161,9 +161,9 @@ Flow v1 by player day (ours first / ours last / inside only): day 1 +7.8 / +1.5 
 
 Every fill assumption shows a positive spread captured at the fill. In Round 2 the inventory then gives nearly all of it back, which is the same one-way flow at work on a slower scale. So on spot, flow v1 is about break-even to slightly positive against players. With options (+12.8k in Round 2) the six-day total is **+36.8k** against **−113.8k** for the live entry under the same assumption.
 
-**Every model on every test day.** speed.py is added to the replay here; on the player days it coincides with hybrid v2, because the two differ only in futures and those days had none. [By day](results/models-by-day.csv)
+**Every model on every test day.** speed.py is added to the replay here; on the player days it coincides with hybrid v2, because the two differ only in futures and those days had none. Flow v2, the later trader that replaced flow v1 as the Day 37 entry, was added on December 6 at 11 PM Eastern: 1,388,610 on the 15 official bot days against flow v1's 1,571,975, and +18.1 thousand a day against +6.1 in the player-day replay with conservative fills ([its study](../player-day-winners/README.md#9-flow-v2-the-basket-taker-built-and-scored)). [By day](results/models-by-day.csv)
 
-![Left: official bot-only backtest P&L by day for speed.py, hybrid v2, options v1 and flow v1 on days 22 to 36. Right: local replay P&L of the same four on the six player days, with a dot at the conservative fill assumption and a line over the range.](../../plots/order-flow/models-by-day.png)
+![Left: official bot-only backtest P&L by day for speed.py, hybrid v2, options v1, flow v1 and flow v2 on days 22 to 36. Right: local replay P&L of the same five on the six player days, with a dot at the conservative fill assumption and a line over the range.](../../plots/order-flow/models-by-day.png)
 
 **Official exchange backtests**, one at a time and spaced apart, bots only. The 15 runs used the first revision of the trader (SHA-256 `f0882719…44ee`, commit `8599833`). The current file adds three guards from the review below and sends the same orders: identical fills and P&L in official reruns of days 22 and 36, and identical local replays on all 21 days. [Per-day results](results/official-backtests.csv)
 
