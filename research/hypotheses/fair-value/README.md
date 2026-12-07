@@ -340,6 +340,44 @@ Also, as description (`results/weights-agreement.csv`): the 200-tick move after 
 
 **Limit known in advance.** The replay cannot show the cost of size on a live day, where prices may react to our own taking. That is the case for scaling in, and nothing here can measure it.
 
+### 13 result: weights per name pass; waiting for agreement and scaling in both make less
+
+`results/weights-summary.csv`, `weights-by-day.csv`, `weights-agreement.csv`. Paper, per day.
+
+| Variant | Days 22–29 | Days 30–36 | Days above rule v0 | Worst day | Lots a day | By the pass rule |
+|---|---|---|---|---|---|---|
+| R0 rule v0 | 81,843 | 61,231 | | 9,065 | 8,854 | reference |
+| **W1 four voices, weighted by lead** | **89,761** | **66,866** | **13 of 15** | 19,577 | 11,982 | **improves** |
+| W2 four voices, equal weights | 82,194 | 65,672 | 9 | 20,405 | 18,764 | no (9 days) |
+| W3 B45 and B16, weighted | 86,363 | 67,334 | 11 | 16,133 | 10,840 | improves |
+| W4 B45 and B16, equal weights | 87,264 | 70,420 | 10 | 20,039 | 12,986 | improves |
+| G1 commit only while B45 and B16 agree | 73,592 | 59,224 | 3 | 2,740 | 7,071 | worse |
+| S1 scale in and hold, full at 1 / 2 / 4 fills | 80,673 / 71,937 / 46,956 | 60,033 / 51,395 / 33,013 | 3 / 2 / 0 | 8,076 / 4,156 / 1,975 | 8,322 / 6,339 / 3,693 | worse |
+| S2 position follows the tally, full at 1 / 2 / 4 | 58,181 / 39,907 / 21,294 | 40,413 / 27,127 / 15,091 | 0 | −12,656 / −13,454 / −8,783 | 16,367 / 12,817 / 7,435 | worse |
+| C1 one confidence per crop | 76,899 | 53,743 | 5 | −21,573 | 12,527 | worse |
+
+The 200-tick move after a B45 crop fill, by what came just before (days 22–29 / 30–36; the crop half-spread is 2.8):
+
+| Before the fill | Fills | Mean move | Share that end B45's way |
+|---|---|---|---|
+| B16, B04, B29 net agreed in the last 100 ticks | 318 / 290 | +6.5 / +6.9 | 74% / 76% |
+| They were silent | 348 / 325 | +6.8 / +5.8 | 75% / 71% |
+| They net disagreed | 299 / 250 | +4.3 / +5.9 | 64% / 70% |
+| B45's first fill in 200 ticks | 433 / 371 | +5.2 / +5.4 | 69% / 71% |
+| B45 had traded the same side once in the last 200 ticks | 251 / 259 | +6.9 / +8.1 | 73% / 78% |
+| B45 had traded the same side twice or more | 98 / 81 | **+10.5 / +10.6** | **88% / 86%** |
+| B45 had just traded the other side | 183 / 154 | +3.9 / +2.7 | 65% / 60% |
+
+- **Weights per name work, and they should be the measured lead.** Four voices weighted by lead add 7.9 and 5.6 thousand a day and beat rule v0 on 13 of 15 days, with weights taken from days 22–29 only. With equal weights the same four voices trade twice as much for a smaller gain, because B29 and B04, whose lead is under the half-spread, then move us by themselves. With lead as the weight they cannot: one B29 fill is worth 0.31 against a threshold of 0.5, so it only adds to what the others say. This also gives the threshold a meaning. In B45's units 0.5 is an expected move of about 3.1, just above the 2.8 it costs to cross the spread, so the rule reads: **add up the expected move each trusted name's recent trades imply, and act when the sum pays for crossing.**
+- **Waiting for agreement makes less.** B45 alone is right 71–75% of the time when the others are silent, the same as when they agree; even when they disagree it is right 64–70% and the move is 4.3–5.9, still above the cost. Standing aside until a second name confirms gives up those trades (G1: −8.2 and −2.0 thousand a day).
+- **How much B45 has committed is real information.** Marco's point about volume holds: a third same-side B45 fill within 200 ticks is followed by +10.5 and is right 86–88% of the time, twice the move of a first fill. **But scaling in does not pay in this replay**, because the first fill is already worth 5.2, nearly twice the cost, so holding less than the limit on it gives up money: full size at one fill's worth is the same as rule v0, at two it is 10 thousand a day lower, at four 28–35 lower. It is not steadier either: the spread of daily results falls only in step with the profit (my expectation here was wrong). The information in the streak is used by the tally in another way: after B45 trades the other side the tally nets out and the rule holds, which is the case where the move (2.7–3.9) is about the cost.
+- **Letting the position shrink as the tally fades** is the worst of the sizing choices (S2), the same finding as "flat when quiet".
+- **One confidence per crop is worse.** Mixing B45's 200-tick view and B47's 1,000-tick view into one score makes the futures follow short signals and the spot follow long ones (−4.9 and −7.5 thousand a day, with a losing day of −21.6 thousand). Confidence is per crop and per speed: a fast score for spot and the basket, a slow one for futures.
+
+**What this changes in the design.** The rule to build is W1: each trusted name has a weight equal to its measured lead and its own fade time; the weighted sum per crop is the confidence; at the threshold we take the full limit and hold it. A seeded player enters the same sum with the lead measured for it, which for the three players' basket trades is about 0.35–0.45 of B45's basket lead, so one player's basket trade alone does not move us and two agreeing do. That weighted form for players has **not** been run on Day 37 (12d used weight 1), to avoid a further look at the one live day; Day 38 tests it.
+
+**Limits.** All-in wins in a replay where prices ignore our size. On a live day prices may react to our own taking (section 10), and then scaling in could be right. W1's gain over rule v0, 6–8 thousand a day, is small beside the day-to-day spread of 60 thousand. These variants have not been reviewed by a second agent at the time of writing.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
