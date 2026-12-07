@@ -548,6 +548,16 @@ A quote cannot refuse one taker and serve another, so a cooldown "for one name" 
 
 **What bot days cannot show.** A player who studies our quote and takes it deliberately is not in these days. Day 37 is the only evidence on that, and it is one day with a different trader's quotes.
 
+**16c. Added after 16a and 16b were run, and stated before its own run: a band around the target.** Splitting section 15's result showed something I had described wrongly. The one-lot quotes' own trades earn about 25 thousand a day on bot days at the saved run's quote prices (benchmark PE: 107,195 and 85,025 with the ear lots counted and no limit on them, against 81,843 and 61,231 without), and keeping the position at exactly one lot short costs about 26 thousand of that back, in about 3,000 lots handed back and 1,900 lots bought again after an ear sold one. So "paying costs 2 thousand a day" was the net of two large numbers, not the cost of paying. The ranking in section 15 stands (paying beats staying deaf by 6 to 23 thousand). The question it opens is whether the position has to be pinned so tightly. Variants, on bot days, same pass rule against R0:
+
+| | Variant |
+|---|---|
+| B1 | One lot short; hand a lot back only at the full limit; do not buy back a lot an ear sold until the position is more than 2 lots under the target |
+| B1w | The same with 4 lots of slack |
+| B2 | Target two lots short; hand a lot back only at the full limit (to one short); 2 lots of slack below the target |
+
+Expectation: several thousand a day better than R0 with the same hearing, because fewer lots cross the spread; I do not expect all of the 26 thousand back, since a wider band also holds a smaller position.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.

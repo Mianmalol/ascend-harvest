@@ -22,7 +22,7 @@ N, THR = follow.N, 0.5
 A200, A1000 = 0.5 ** (1 / 200), 0.5 ** (1 / 1000)
 
 
-def run(d, reserve=0, pay=False, ideal=False, refill=0, cool_trusted=0, cool_repeat=0, repeat_window=20):
+def run(d, reserve=0, pay=False, ideal=False, count_ideal=False, band=0, pay_at_limit=False, refill=0, cool_trusted=0, cool_repeat=0, repeat_window=20):
     t, _ = follow.ears(d)
     syms, lim, fam, crop = [], {}, {}, {}
     for c in CROPS:
@@ -64,16 +64,17 @@ def run(d, reserve=0, pay=False, ideal=False, refill=0, cool_trusted=0, cool_rep
             if sc >= THR: tgt = L - reserve
             elif sc <= -THR: tgt = -(L - reserve)
             if tgt is not None:
-                if tgt > 0 and p < tgt and a == a:
+                if tgt > 0 and p < tgt and a == a and not (band and 0 < p and tgt - p <= band):
                     q = int(min(tgt - p, av)); pos[s] = p + q; cash[s] -= q * a; st["take_lots"] += q
-                elif tgt < 0 and p > tgt and b == b:
+                elif tgt < 0 and p > tgt and b == b and not (band and p < 0 and p - tgt <= band):
                     q = int(min(p - tgt, bv)); pos[s] = p - q; cash[s] += q * b; st["take_lots"] += q
             p = pos[s]
-            if pay and abs(p) > L - reserve:               # an ear fill pushed us past the reserve: hand the lot back
+            keep = L - 1 if pay_at_limit else L - reserve  # pay_at_limit: only a position at the full limit is cut, to one short
+            if pay and abs(p) > keep:                      # an ear fill pushed us past the reserve: hand the lot back
                 if p > 0 and b == b:
-                    q = int(min(p - (L - reserve), bv)); pos[s] = p - q; cash[s] += q * b; st["giveback_lots"] += q
+                    q = int(min(p - keep, bv)); pos[s] = p - q; cash[s] += q * b; st["giveback_lots"] += q
                 elif p < 0 and a == a:
-                    q = int(min(-p - (L - reserve), av)); pos[s] = p + q; cash[s] -= q * a; st["giveback_lots"] += q
+                    q = int(min(-p - keep, av)); pos[s] = p + q; cash[s] -= q * a; st["giveback_lots"] += q
             if not ideal and abs(pos[s]) >= L:
                 st["at_limit_ticks"] += 1
         seen = set()
@@ -89,7 +90,7 @@ def run(d, reserve=0, pay=False, ideal=False, refill=0, cool_trusted=0, cool_rep
                 got = pos[s] > -lim[s] if sd > 0 else pos[s] < lim[s]
             if got:
                 st["received"] += 1
-                if not ideal and fam.get(s) != "expiring":
+                if (not ideal or count_ideal) and fam.get(s) != "expiring" and s in pos:   # count_ideal: benchmark, ear lots counted, limit ignored
                     seen.add((s, sd)); pos[s] -= sd; cash[s] += sd * pr
                     m = mid[s][min(i + 100, N - 1)]         # the one lot's own result 100 ticks later (for the report only)
                     if m == m:
@@ -121,6 +122,7 @@ def run(d, reserve=0, pay=False, ideal=False, refill=0, cool_trusted=0, cool_rep
 
 VARIANTS = [
     ("P paper model: full limit, every fill heard, ear lots not counted (rule v0)", dict(ideal=True)),
+    ("PE the same with the ear lots counted and no limit on them (added in section 16 to split the cost; not achievable)", dict(ideal=True, count_ideal=True)),
     ("L0 full limit, no reserve: an ear rests only where the limit allows", dict(reserve=0)),
     ("L1 one lot short, stay deaf on a side that fills up", dict(reserve=1)),
     ("L1p one lot short, pay the spread to get back to one short", dict(reserve=1, pay=True)),
@@ -138,6 +140,9 @@ REFILL = [
     ("C100 the same with a 100-tick wait", dict(BASE, cool_repeat=100)),
     ("T20 refill at once, but wait 20 ticks after a trusted name took it", dict(BASE, cool_trusted=20)),
     ("T200 the same with a 200-tick wait", dict(BASE, cool_trusted=200)),
+    ("B1 one short, hand back only at the full limit, 2 lots of slack before buying back", dict(BASE, band=2)),
+    ("B1w the same with 4 lots of slack", dict(BASE, band=4)),
+    ("B2 target two short, hand back only at the full limit, 2 lots of slack", dict(reserve=2, pay=True, pay_at_limit=True, band=2)),
 ]
 
 if __name__ == "__main__":
