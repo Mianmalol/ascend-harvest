@@ -1,6 +1,6 @@
 # Mechanism anomalies: where the market departs from a naive model, and why
 
-**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** research only. A research trader, flow v4, is part-way through its test (section 5). Nothing was submitted. Flow v2 stays the Day 37 entry.
+**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** research only. A research trader, flow v4, gained about 4.7 thousand a day over flow v1 in official backtests but missed its pass rule by one day (section 5). Nothing was submitted. Flow v2 stays the Day 37 entry.
 
 **Days.** Discovery on bot days 22–29. Check on bot days 30–36, with the rule written down in section 4 before those days were read. The six player days were not used anywhere in this topic.
 
@@ -147,7 +147,7 @@ Written before any run of it.
 
 ### Days 22–29: both arms ahead of flow v1; chase chosen
 
-Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b1` ([`harvest_flow_v4.py`](../../../strategies/forward-test/harvest_flow_v4.py)), chase `1133afef…384af6` (the same file with `CHASE = True`). No errors or rejected orders in any run. On the day checked by product (day 23) crops, futures and options match flow v1 to the unit, so the difference is the basket. [Table](results/flow-v4-official.csv)
+Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b1` ([`harvest_flow_v4.py`](../../../strategies/mixed/harvest_flow_v4.py)), chase `1133afef…384af6` (the same file with `CHASE = True`). No errors or rejected orders in any run. On the day checked by product (day 23) crops, futures and options match flow v1 to the unit, so the difference is the basket. [Table](results/flow-v4-official.csv)
 
 | Day | Flow v1 | Flow v2 | Flow v4, lean | Flow v4, chase |
 |---|---:|---:|---:|---:|
@@ -164,6 +164,28 @@ Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b
 
 - Both arms are ahead of flow v1 on the block the names were chosen on, by 4 to 5 thousand a day, about two standard errors for the lean arm and less for the chase arm. That is about half of the paper rule's 8 thousand, as expected for a trader that has to share the position limit with its own quotes.
 - **Arm chosen on days 22–29: chase**, by 650 a day, which is within noise. Fixed at 10:58 AM ET on December 7, once its day 28 rerun came back and before any day 30–36 result was read.
+
+### Days 30–36, the test: the gain repeats on average but the pass rule is missed by one day
+
+| Day | Flow v1 | Flow v2 | Flow v4, chase | Against flow v1 | Basket leg (flow v1) |
+|---|---:|---:|---:|---:|---:|
+| 30 | 111,455 | 102,406 | 107,133 | −4,322 | 10,426 (14,760) |
+| 31 | 81,373 | 63,077 | 77,884 | −3,489 | 11,130 (14,613) |
+| 32 | 94,732 | 85,558 | 105,690 | +10,957 | 15,914 (4,909) |
+| 33 | 71,738 | 65,453 | 95,452 | +23,713 | 35,253 (11,510) |
+| 34 | 95,932 | 75,788 | 88,739 | −7,193 | 3,687 (10,892) |
+| 35 | 104,651 | 85,299 | 109,149 | +4,498 | 16,549 (12,038) |
+| 36 | 104,225 | 91,124 | 111,262 | +7,037 | 18,562 (11,501) |
+| Per day | 94,872 | 81,244 | 99,330 | **+4,457 ± 4,070** | 15,932 (11,460) |
+
+- **Pass rule: not met.** The chosen arm is above flow v1 on average, by +4,457 a day, but on 4 of the 7 days where 5 were required.
+- **The size repeats.** +4,861 a day on days 22–29 and +4,457 on days 30–36. Over all 15 days it is +4,673 a day with a standard error of 2,455, ahead on 10 of 15 days, and 1,642,062 in total against flow v1's 1,571,975. The gain comes on a few large days (23 and 33, the same two days that carried the paper rule) and the losing days cost 0.4 to 10 thousand.
+- **Against flow v2, the live entry,** it is +16,897 a day and ahead on 15 of 15 bot days. Most of that is flow v1's quoting income, which flow v2 gives up on purpose because resting basket quotes lost on the player days.
+- No errors or rejected orders. Crops, futures and options match flow v1.
+
+**Decision.** Flow v4 is recorded as **mixed**: a real average gain over flow v1 in both blocks that did not meet the day-count rule written beforehand. It is not a candidate to replace the live entry on this evidence. Its basket leg rests quotes all day, which is the behaviour that lost on the six player days, and it cannot be scored on those days because their files carry no names. The untested design that would fit a live day better is flow v2 with the informed count deciding the direction of its basket takes.
+
+**Lean arm on days 30–36 (not chosen).** Its reruns after the dropped connection are still coming in; two of seven days are back.
 
 ## What this does and does not show
 
