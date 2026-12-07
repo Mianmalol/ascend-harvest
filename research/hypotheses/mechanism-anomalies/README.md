@@ -467,6 +467,20 @@ Every print on the public tape was placed against the bots' recorded quotes, and
 
 **Reproduce.** `HARVEST_DATA=DATA_DIR scripts/live/dip_rule.py results/dip-rule.csv LIVE_DIR`.
 
+## 14. Does following the takers work on Day 37, and does it carry to futures?
+
+**Author:** Claude (lead agent), December 7. **Status:** part A scored (a frozen rule on a new day); part B written before its run.
+
+**Why.** Sections 12 and 13 leave one reading standing: the winners' takes are not timed on price, and on earlier player days the one thing that forecast the basket was the direction of recent taking itself ([player-day winners](../player-day-winners/README.md)). If the bots' quotes follow whoever is taking, the first takes of a burst mark the turn and a follower a few ticks behind still earns.
+
+**Part A: the frozen basket follower on Day 37.** The [follower simulation](../player-day-winners/scripts/follower_sim.py) is unchanged from revision 38dc2e5: hold ±30 baskets when the basket's slow flow score is beyond ±2.0, taking the bots' best quote, at most its displayed size a tick. The 2.0 was picked on days 1–3 and held on days 19–21. Day 37 is a day it has never seen. The tape is used twice: as published, and with our own takes removed (flow v5's basket takes follow the same score, so leaving them in flatters the rule).
+
+**Part B: the same rule on futures, written before running.** No earlier player day has futures, so Day 37 is the first and only look and Day 38 will be the test. Nothing is tuned: the score recipe, the 2.0 and the hold-to-limit rule are the basket's. Two arms, per contract with limits 30, 40 and 15 (CARROT, POTATO, BROCCOLI):
+- **Own flow:** each contract follows its own slow flow score.
+- **Crop flow:** every contract of a crop follows the score of the crop's pooled futures flow (the recipe of [futures_flow.py](../order-flow/scripts/futures_flow.py), slow speed), because section 12 found the takers trade all five contracts together.
+
+Readout: total after spread on time, 1, 3 and 5 ticks late, and when losing every same-tick race; the score flipped as a placebo; bot days 22–36 as the cost on a day without players. It counts as worth building only if it is positive on Day 37 on time and 3 ticks late in at least two of the three crops, the flipped score loses, and bot days cost less than a quarter of the Day 37 gain. One day cannot confirm it.
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
