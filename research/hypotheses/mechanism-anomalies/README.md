@@ -12,7 +12,7 @@ For each thing the exchange shows a trader, write down what the simplest model w
 |---|---|---|---|---|
 | Quote widths and sizes | One fixed width, or a bell shape | Flat ranges with half-weight ends, two layers | Two market-maker bots redraw width and size from a flat range every tick | No, but it says how to read fair value |
 | One-tick price changes | Normal steps | Normal for CARROT and POTATO; BROCCOLI has about 7 jumps a day of 14 to 44 | A separate jump process inside the BROCCOLI price | Small: a sixth of each jump fades |
-| Who trades with us | All takers alike | Every fill names the bot. Four big bots know nothing; five small ones trade ahead of moves | The simulation has noise traders and informed traders | Yes on days 22–29, see section 4 for the check |
+| Who trades with us | All takers alike | Every fill names the bot. Four big bots know nothing; five small ones trade ahead of moves | The simulation has noise traders and informed traders | Yes on paper: following them in the basket made about 9 thousand a day on days 22–29 and again on days 30–36 |
 
 [Figures with expectations, alternatives and tests](../../plots/mechanism-anomalies/README.md)
 
@@ -51,7 +51,7 @@ The tape shows no names. Our own fills do: in the backtest's fill list and, whil
 
 A probe trader (flow v2's file with the basket quoted as in flow v1, and a logger added) recorded, for every fill on days 22–29, the bot and where the fair value went afterwards. "Move" below is the change in fair value in the direction the bot traded, per lot. [All rows](results/bot-markouts.csv) · [probe](scripts/probes/bot_markouts.py)
 
-- **The four big takers know nothing.** They are more than 90% of the lots, and the price moves slightly against them: −0.3 to −1.5 after 100 ticks. This is the crowd that pays our spread on bot days.
+- **The four big takers know nothing.** They are 85% of the spot lots that take our quotes (91% in the basket), and the price moves slightly against them: −0.3 to −1.5 after 100 ticks, product by product. This is the crowd that pays our spread on bot days.
 - **B45 is informed everywhere.** Crops +2.0 to +2.7 after 100 ticks (positive on 8 of 8 days) and still growing at 500 (+4.4 to +7.0); basket +10.0 after 100 and +24.7 after 500.
 - **B29 is informed in the basket.** +8.7 after 20 ticks, +10.3 after 100, +21 after 500.
 - **B47 is informed in futures.** +2.0 after 100, +6.9 after 500, positive on 8 of 8 days.
@@ -106,14 +106,31 @@ For scale: resting basket quotes earn about 10,500 a day on bot days (flow v1), 
 - **Pass:** basket paper P&L above zero on average and on at least 5 of the 7 days, with the placebo below zero.
 - Reported without counting toward the pass: CARROT and POTATO under the same rule, the other five settings, the futures versions, and the per-lot table for B45, B29 and B47.
 
-RESULT_PLACEHOLDER
+### Result on days 30–36: the check passes
+
+Nothing was changed between the two blocks: same probe files, same names, same rule.
+
+| Days 30–36, per day | Basket | CARROT | POTATO | BROCCOLI |
+|---|---|---|---|---|
+| **Rule (500, 1.5)** | **+9,223 ± 4,946 (5/7)** | +5,051 ± 2,326 (6/7) | −64 ± 3,208 (2/7) | +411 (4/7) |
+| Other five settings, range | +6,956 to +11,130 (4 to 6 of 7) | +4,137 to +6,560 | −5,379 to +950 | +251 to +2,571 |
+| Placebo | −19,376 ± 3,409 (0/7) | −9,383 (1/7) | −18,707 (0/7) | −9,417 (0/7) |
+
+- **Basket: pass.** +9,223 a day against +8,265 on the days the rule was chosen on, positive on 5 of 7 days, placebo negative on all 7. By day: +6,990; −3,615; +14,265; +33,705; −5,790; +11,415; +7,590. Over all 15 days the rule averages +8,712 a day with a standard error of 2,949, positive on 11 days.
+- **CARROT holds, POTATO does not.** CARROT +5,051 a day (6 of 7); POTATO, which looked best on days 22–29, is at zero. Treat the crops as unproven.
+- **Futures.** CARROT's far futures following CARROT's informed fills made +11,184 ± 4,094 (5 of 7) after +5,739 ± 6,232; the other two crops are near zero in both blocks.
+- **Per lot, the same bots again.** Copying B45 in the basket one tick later made +31.8 per lot after 500 ticks and +32.3 after 2,000 (99 fills; +18.7 and +22.0 before). B29 basket +4.4 and +28.7 (+14.3 and +23.3 before). B47 futures +4.2 and +9.0, almost exactly the first block's +4.1 and +9.1. B45 CARROT +4.3 and +5.9, POTATO +3.5 and +1.2. B16 and B04, weak before, were positive in the basket this time (+13.0 and +9.7; +7.5 and +12.6). The big takers stayed at −5.7 to −8.4.
+
+**Reading.** The names are a real signal on bot days: it was found on one block, written down, and held on the next with a placebo that failed both times. Its size is modest. About 9 thousand a day in the basket on paper is the same order as what resting basket quotes earn on bot days (10,500 for flow v1), and the two compete for the same 30-lot limit. It is not yet a trader, and it has not been seen on a day with players.
+
+**Next step.** A trader that keeps flow v1's resting quotes (they are the ears, and they earn the big takers' spread) and leans its basket position the way B45 and B29 last traded, scored in official backtests on all 15 days against flow v1 and flow v2. It can only be tested on the exchange, because the price files carry no names. Then Day 37's live fills show whether the same codes trade on a live day.
 
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
 - The paper trade assumes the whole position is filled at the bots' best quote on the tick the count crosses. The inner basket quote shows 3 to 8 lots, so a real trader needs several ticks to reach 30. The signal lasts hundreds of ticks, so that should cost little, but it is not measured.
 - The official backtest replays recorded prices. It cannot show whether other players react to the same bots, or whether the bots are there, with the same codes and jobs, on a live day. Day 37's fills answer that at about 12:25 PM ET on December 7.
-- 24 bots were scored on four product groups and several horizons on the same eight days the informed set was picked from. Days 30–36 are the only check so far.
+- 24 bots were scored on four product groups and several horizons on the same eight days the informed set was picked from. Days 30–36 are the only check so far, and they were scored for seven settings at once; the pass rule named one of them beforehand.
 - B04 and B16 are in the set because their trades lead prices for 100 ticks, but following them does not pay for the spread. A set of B45 and B29 alone was not tested and would need fresh days.
 
 ## Reproduce

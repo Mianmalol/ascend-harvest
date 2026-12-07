@@ -280,6 +280,25 @@ Marco asked for this test on December 6 at 11:10 PM Eastern, on the basket first
 
 **Known weak points before starting.** Bot days reward quoting by construction, so they can choose between the arms but cannot show that switching beats always taking against players. Flow v1's quote distance and guard were chosen with the player days visible. The replay models neither races nor our effect on prices.
 
+**Result: not a candidate.** Both arms, all 21 days, local replay ([table](results/flow-v3-replays.csv); trader [`harvest_flow_v3.py`](../../../strategies/mixed/harvest_flow_v3.py), arm **hold** is the same file with `HOLD = True`). Per day:
+
+| Local replay, per day | Flow v1 (quotes) | Flow v2 (takes) | Switch, hold | Switch, release |
+|---|---:|---:|---:|---:|
+| Bot days 22–29, total | 120,507 | 113,077 | 114,829 | 114,517 |
+| Bot days 22–29, basket leg | 8,414 | 4,051 | 5,604 | 6,144 |
+| Bot days 30–36, total | 100,830 | 93,017 | 94,054 | 93,998 |
+| Bot days 30–36, basket leg | 6,028 | −649 | 1,174 | 1,568 |
+| Player days, "inside only", total | 6,139 | 18,076 | 18,148 | 18,195 |
+| Player days, days positive | 5 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
+
+- **Arm chosen on days 22–29:** hold, by 312 a day, which is within noise.
+- **Test (a) fails.** On days 30–36 the chosen arm recovers 1,037 of flow v1's 7,813 lead over flow v2, or 13% (24% on days 22–29). Half was required.
+- **Test (b) passes by a hair.** On the player days it makes 18,148 a day against 18,076 for flow v2, by day 3,668; 16,632; 17,945; 11,338; 21,703; 37,606. The 72 a day difference is noise. Under the other two fill assumptions it is 200 to 500 a day behind flow v2.
+
+**Why switching recovers so little.** The guess behind the test was that flow v2 loses on bot days because its quotes are missing. The replay says the loss is the takes themselves. On bot day 25 the release arm got 1,792 lots through its resting quotes and still took 2,352 lots at the bots' quote; the basket leg ended at −1,295. A take costs about 6 a lot, and on a bot day the score it follows carries too little information to earn that back. The same score fires about as often on a bot day as on a player day, because it is scaled by its own running size, so the switch cannot tell the two kinds of day apart. With players present the quotes add almost nothing either: on player day 20 the release arm was at its position limit on 73% of ticks and got 331 lots through quotes against 4,215 taken.
+
+**What this means for the live entry.** Nothing changes. The 12 thousand a day that flow v2 gives up in bot-only backtests is the price of not quoting the basket in an empty room, and a live day is not an empty room. The useful question is a different one: how to tell an informed trade from an uninformed one before following it. The [mechanism study](../mechanism-anomalies/README.md) found that the exchange names the counterparty on every fill, and that a few named bots are the informed ones. No official backtest of the switcher was run, since the local result was decisive and each run loads the exchange.
+
 ## Limits
 
 - The files have no names. "Takers" and "leaders" are matched by inference from sizes, days and the leaderboard.

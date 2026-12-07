@@ -159,7 +159,75 @@ def bots():
     fig.savefig(os.path.join(OUT, "bots.png"))
 
 
+def follow():
+    """Paper trade of the follow rule by day (informed names against placebo names), and the per-lot result by bot."""
+    d = pd.read_csv(os.path.join(RES, "bot-paper.csv"))
+    f = pd.read_csv(os.path.join(RES, "bot-follow.csv"))
+    v = d[d["product"] == "VEGGIE_BASKET"]
+    a = v[(v.half_life_ticks == 500) & (v.threshold == 1.5) & (v.bot_set == "informed")].set_index("day").paper_pnl / 1000
+    b = v[v.bot_set == "placebo"].set_index("day").paper_pnl / 1000
+    days = sorted(a.index)
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.5, 5.6), gridspec_kw={"width_ratios": [1.45, 1]})
+    x = np.arange(len(days))
+    ax.bar(x - 0.2, a.reindex(days), 0.36, color=C[1], label="following B04, B16, B29, B45, B47")
+    ax.bar(x + 0.2, b.reindex(days), 0.36, color=C[0], label="placebo: following B21, B38, B67")
+    ax.axhline(0, color=MUTED, lw=1)
+    cut = sum(1 for z in days if z < 30) - 0.5
+    if 0 < cut < len(days) - 1:
+        ax.axvline(cut, color=MUTED, lw=1, ls=(0, (4, 3)))
+        top = max(a.max(), 5) * 1.2
+        ax.text(cut - 0.15, top, "rule and names chosen here", ha="right", va="top", fontsize=9, color=MUTED)
+        ax.text(cut + 0.15, top, "check: nothing changed", ha="left", va="top", fontsize=9, color=MUTED)
+    for sample, lo, hi in (("days 22-29", 22, 29), ("days 30-36", 30, 36)):
+        g = a[(a.index >= lo) & (a.index <= hi)]
+        h = b[(b.index >= lo) & (b.index <= hi)]
+        if len(g):
+            xm = np.mean([days.index(z) for z in g.index])
+            ax.text(xm, min(b.min(), -5) * 1.13, f"mean {g.mean():+.1f}k a day, {int((g > 0).sum())} of {len(g)} days up\nplacebo {h.mean():+.1f}k",
+                    ha="center", va="top", fontsize=9, color=INK, linespacing=1.4)
+    ax.set_ylim(min(b.min(), -5) * 1.42, max(a.max(), 5) * 1.5)
+    ax.set_xticks(x)
+    ax.set_xticklabels([str(z) for z in days])
+    ax.set_xlabel("bot-only day")
+    ax.set_ylabel("basket paper P&L, thousands")
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda t, _: f"{t:+.0f}k" if t else "0"))
+    ax.set_title("Holding 30 baskets the way the named bots last traded", loc="left", fontsize=11, color=INK)
+    ax.legend(loc="upper left", ncol=2, fontsize=9, borderaxespad=0.2)
+    ax.grid(axis="x", visible=False)
+    pairs = [("B45", "VEGGIE_BASKET", "B45 basket"), ("B29", "VEGGIE_BASKET", "B29 basket"), ("B45", "POTATO", "B45 POTATO"),
+             ("B45", "CARROT", "B45 CARROT"), ("B47", "futures", "B47 futures"), ("B16", "VEGGIE_BASKET", "B16 basket"),
+             ("B04", "VEGGIE_BASKET", "B04 basket"), ("B13", "VEGGIE_BASKET", "B13 basket (big taker)"), ("B07", "VEGGIE_BASKET", "B07 basket (big taker)")]
+    y = np.arange(len(pairs))[::-1]
+    f = f.set_index(["sample", "bot", "product"])
+    for yi, (bot, prod, lab) in zip(y, pairs):
+        col = C[0] if "big" in lab else C[1]
+        vals = [f.follow_after_spread_2000.get((smp, bot, prod), np.nan) for smp in ("days 22-29", "days 30-36")]
+        if not np.isnan(vals).any():
+            bx.plot(vals, [yi, yi], color=col, lw=2, alpha=0.45, solid_capstyle="round")
+        bx.plot(vals[0], yi, "o", ms=9, color=col, mec="white", mew=1)
+        if not np.isnan(vals[1]):
+            bx.plot(vals[1], yi, "o", ms=9, mfc="white", mec=col, mew=2)
+    bx.axvline(0, color=MUTED, lw=1)
+    bx.set_yticks(y)
+    bx.set_yticklabels([p[2] for p in pairs])
+    bx.set_xlabel("per lot, 2,000 ticks after copying the bot at the best quote")
+    bx.set_title("Copying one bot, after paying the spread", loc="left", fontsize=11, color=INK)
+    bx.plot([], [], "o", ms=8, color=MUTED, mec="white", label="days 22 to 29")
+    bx.plot([], [], "o", ms=8, mfc="white", mec=MUTED, mew=2, label="days 30 to 36")
+    bx.legend(loc="lower right", fontsize=9)
+    bx.grid(axis="y", visible=False)
+    fig.suptitle(TITLE_FOLLOW, x=0.05, ha="left", fontsize=13)
+    fig.text(0.05, 0.02, "Paper trade inside the official bot-only backtest: a count of the named bots' trades against our quotes (buys minus sells, half-life 500 ticks); beyond 1.5 either way the\n"
+             "position is 30 baskets that way, entered at the bots' best quote. No orders were sent. The placebo runs the same rule on three big takers' names (threshold 0.5).\n"
+             "Right: orange bots were picked as informed on days 22 to 29; blue are two of the four big takers.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.86, bottom=0.24, wspace=0.42)
+    fig.savefig(os.path.join(OUT, "follow-informed.png"))
+
+
+TITLE_FOLLOW = "Following the informed bots' names earns in the basket; the same rule on other names loses the spread"
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (quotes, jumps, bots):
+    for fn in (quotes, jumps, bots, follow):
         fn()
