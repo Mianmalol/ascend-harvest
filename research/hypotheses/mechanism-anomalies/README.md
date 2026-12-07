@@ -1,6 +1,6 @@
 # Mechanism anomalies: where the market departs from a naive model, and why
 
-**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** flow v5, the tripwire (section 6), passed its test and was submitted as the Day 37 entry at Marco's request on December 7 at 11:44 AM ET. Flow v4 (section 5) gained about 4.7 thousand a day over flow v1 but missed its pass rule by one day. Flow v2 stays the Day 37 entry.
+**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** flow v5, the tripwire (section 6), passed its test and was submitted as the Day 37 entry at Marco's request on December 7 at 11:44 AM ET. **Day 37 live result (section 7): −11,232.** The basket made +8,715; the option quotes, unchanged since flow v1, lost 21,552, nearly all of it to one player. Flow v4 (section 5) gained about 4.7 thousand a day over flow v1 but missed its pass rule by one day.
 
 **Days.** Discovery on bot days 22–29. Check on bot days 30–36, with the rule written down in section 4 before those days were read. The six player days were not used anywhere in this topic.
 
@@ -229,15 +229,55 @@ By day on the test block: +3,385; +9,600; +16,413; +23,323; +14,618; +22,352; +1
 **Decision.** Marco chose to submit it ("let's use v5 I'll take the risk", December 7, 11:44 AM ET) and it is the Day 37 entry. See the [submission ledger](../../../submissions/README.md).
 
 **Still open.**
-- Whether the bot codes appear, and lead prices, on a live day with players. Day 37's fills answer this.
+- Whether the bot codes appear, and lead prices, on a live day with players. Answered in part by Day 37 (section 7): the codes appear and B45's basket fills led by about 24 a lot at 500 ticks, on 14 lots.
 - The informed list is fixed from days 22–29. Marco's requirement for the next version: keep score of every counterparty as the day goes, by where the price moves after its fills, and follow whoever is currently informed.
 - The names-only arm on all 15 days; five days are back (91,806; 172,121; 101,340; 109,876; 91,248 on days 22–26, with one 1-second tick on day 23 that the exchange timed out).
+
+## 7. Day 37, the first live day: −11,232, lost in the options
+
+**Source.** The exchange's Day 37 record for our entry (flow v5, run December 7 at noon ET) and the day's files (`own.csv`, our 4,512 fills with the counterparty named; `prices.csv`), read in the signed-in browser at 12:15 PM ET. Nothing was changed or submitted. No expectation for the option legs had been written down beforehand; the expectations on record were for the basket (the player-day replay, about 15 thousand a day) and for whether the bot codes would appear.
+
+**Official result by leg.** Zero errors, zero rejected orders.
+
+| Leg | Profit | Lots |
+|---|---|---|
+| Basket | +8,715 | 3,798 |
+| Crops | −286 | 2,851 |
+| Futures | +1,863 | 4,216 |
+| BROCCOLI options | −18,996 | 2,325 |
+| CARROT options | −4,871 | 3,786 |
+| POTATO options | +2,315 | 2,535 |
+| **Total** | **−11,232** | 19,511 |
+
+Day 37 for the others who entered: Attis +175,734, Susie +168,650, Frank +51,751, Thomas +7,785, Jerry −30, Arien −461. We were last of seven.
+
+**By counterparty.** Each fill valued at the product's closing mid price ([table](results/day37-by-counterparty.csv)). This sums to −8,870; the official figure marks at fair value and includes storage and interest, so the two differ by 2.4 thousand.
+
+| Counterparty | Lots | Our profit at the close | After 500 ticks |
+|---|---|---|---|
+| Susie | 2,547 | −21,518 | −9,617 |
+| Attis | 1,855 | −6,427 | −3,380 |
+| Thomas | 423 | +2,330 | −3,883 |
+| Frank, Arien | 296 | +422 | +425 |
+| All 24 bots | 14,390 | +16,324 | |
+
+**What lost the money.** Susie bought BROCCOLI calls from our quotes and sold us BROCCOLI puts, ten lots at a time on several strikes in the same tick (for example tick 4485: calls at 2125, 2375, 2500 and 2625 bought, puts at 2250 and 2500 sold). A bought call and a sold put together are a long position in the crop. Over the day we sold her 190 calls net and bought 85 puts net and finished short 151 calls and long 72 puts against 12 futures; BROCCOLI went from about 2,400 to 2,475. Loss to her: 15,685 on the calls and 4,857 on the puts, of which 7,169 was already there 500 ticks after her trades. In CARROT calls she traded both ways with good timing (−4,600 for us over 761 lots): at the 1000 strike she bought 100 from us at an average of 137 and sold us 100 at an average of 154, and across strikes she finished 157 calls long from us at prices below the close. CARROT call prices follow the day-45 forward, which ended the day higher although the crop itself fell from 1,114 to 1,055. Attis took 1,099 lots of POTATO futures (−2,250) and 50 lots of BROCCOLI options (−2,363).
+
+**Cause.** The option quotes are flow v1's, unchanged in flow v2 and flow v5: ten lots a side on every option, up to 50 lots per option, no hedge, and no change in price or size as the position grows. Against the options bot B61, which trades both ways at random, this earned 9,707 today. Against a player with a view on the crop it is the cheapest way in the market to build a position, and we hold the other side to the close. The tripwire change did not touch this code.
+
+**The basket and the tripwire.** Not the leak. Takes: 3,231 lots, 19,227 paid in spread; the position earned 25,325 from price moves; the one-lot quotes earned 2,641 at the fill on 567 lots. Rebuilding the informed count from the fills: it was beyond 1.5 on 2,614 ticks (26%), the basket position agreed with it on 99% of those, and the position earned 2,428 on those ticks against 22,897 on the others, where the flow score decided. So on this day the flow score carried the basket and the names added little.
+
+**Did the bots show up?** Yes, all of the informed list: B45 27 fills (14 in the basket), B29 13 (7), B04 24 (14), B16 17 (9), B47 14 (futures). B45's 14 basket lots moved 24 a lot in its favour after 500 ticks, the bot-day figure, on a very small sample; B29's seven moved 8. Players also hit the one-lot quotes: Thomas 61 lots that led by 17 a lot at 500 ticks, Attis 80 lots (2 a lot), Susie 73 lots (she lost 12 a lot). A fixed list of bot codes ignores all three.
+
+**What it does not show.** One day. The counterparty split uses closing mids, not the exchange's marks. Whether Susie knew where BROCCOLI was going or pushed it there cannot be told from our fills: the public tape carries no names. Flow v2 would have had the same option quotes; whether it would have lost the same amount was not run.
+
+**Next (owner Claude).** An options guard as a separate file, written down before testing: limit each crop's net option position to what its futures can offset, and stop quoting the side one counterparty keeps taking. Test on Day 37's files and the earlier player days, with the bot days as the cost check. Then the counterparty score Marco asked for, which now has to include players. Flow v5 stays the entry for the Tuesday, December 8 noon run unless Marco asks for a change.
 
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
 - The paper trade assumes the whole position is filled at the bots' best quote on the tick the count crosses. The inner basket quote shows 3 to 8 lots, so a real trader needs several ticks to reach 30. The signal lasts hundreds of ticks, so that should cost little, but it is not measured.
-- The official backtest replays recorded prices. It cannot show whether other players react to the same bots, or whether the bots are there, with the same codes and jobs, on a live day. Day 37's fills answer that at about 12:25 PM ET on December 7.
+- The official backtest replays recorded prices. It cannot show whether other players react to the same bots, or whether the bots are there, with the same codes and jobs, on a live day. Day 37's fills (section 7) show the same codes present on a live day.
 - 24 bots were scored on four product groups and several horizons on the same eight days the informed set was picked from. Days 30–36 are the only check so far, and they were scored for seven settings at once; the pass rule named one of them beforehand.
 - B04 and B16 are in the set because their trades lead prices for 100 ticks, but following them does not pay for the spread. A set of B45 and B29 alone was not tested and would need fresh days.
 

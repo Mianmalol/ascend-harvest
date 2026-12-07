@@ -1,6 +1,6 @@
 # Runnable Harvest traders
 
-**Marco’s Day 37 entry is flow v5, the tripwire.** The exchange accepted it on December 7, 2026 at 11:44 AM Eastern for that day's noon simulation, replacing flow v2 (accepted December 6 at 10:16 PM). It is flow v2 with one lot resting on each side of the basket to detect which bot is trading, and with the informed bots' fills setting the direction of the basket takes. The submission ledger records the exact source revision and hash. [Submitted Python file](forward-test/harvest_flow_v5.py) · [Submission ledger](../submissions/README.md)
+**Marco’s Day 37 entry is flow v5, the tripwire.** On Day 37 it finished at −11,232: basket +8,715, option quotes −21,552 ([result](../research/hypotheses/mechanism-anomalies/README.md#7-day-37-the-first-live-day-11232-lost-in-the-options)). The exchange accepted it on December 7, 2026 at 11:44 AM Eastern for that day's noon simulation, replacing flow v2 (accepted December 6 at 10:16 PM). It is flow v2 with one lot resting on each side of the basket to detect which bot is trading, and with the informed bots' fills setting the direction of the basket takes. The submission ledger records the exact source revision and hash. [Submitted Python file](forward-test/harvest_flow_v5.py) · [Submission ledger](../submissions/README.md)
 
 | Outcome | Trader and evidence |
 |---|---|
