@@ -1,6 +1,6 @@
 # Mechanism anomalies: where the market departs from a naive model, and why
 
-**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** research only. A research trader, flow v4, gained about 4.7 thousand a day over flow v1 in official backtests but missed its pass rule by one day (section 5). Nothing was submitted. Flow v2 stays the Day 37 entry.
+**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** flow v5, the tripwire (section 6), passed its test and was submitted as the Day 37 entry at Marco's request on December 7 at 11:44 AM ET. Flow v4 (section 5) gained about 4.7 thousand a day over flow v1 but missed its pass rule by one day. Flow v2 stays the Day 37 entry.
 
 **Days.** Discovery on bot days 22–29. Check on bot days 30–36, with the rule written down in section 4 before those days were read. The six player days were not used anywhere in this topic.
 
@@ -208,7 +208,30 @@ Marco's idea, December 7, written down before any run. Flow v4 kept flow v1's fu
 
 **Not tuned.** Lot size, distance, threshold, half-life, hold and refill are set once from the earlier sections. Nothing is searched.
 
-TRIPWIRE_RESULT
+### Result: passes both rules; submitted for Day 37 at Marco's request
+
+**Official backtests, primary arm, per day** ([table](results/flow-v5-official.csv)):
+
+| Block | Flow v5 | Flow v2 | Flow v1 | Flow v5 minus flow v2 | Days ahead of flow v2 |
+|---|---:|---:|---:|---:|---:|
+| Days 30–36, the test | 94,306 | 81,244 | 94,872 | **+13,062 ± 3,233** | **7 of 7** |
+| Days 22–29 (names picked here) | 109,279 | 102,488 | 113,483 | +6,791 ± 2,446 | 6 of 8 |
+| All 15 days | 102,292 | 92,574 | 104,798 | +9,718 ± 2,094 | 13 of 15 |
+
+By day on the test block: +3,385; +9,600; +16,413; +23,323; +14,618; +22,352; +1,745. 15-day total 1,534,376 against 1,388,610 (flow v2) and 1,571,975 (flow v1). The basket leg is 9,971 a day against flow v2's 847. No tick errors and no rejected orders on any of the 15 days; the longest tick took 4.2 ms. Exchange CPU averages 0.149 ms on the 107-product days and 0.103 ms on the 65-product days, about 8 to 10% above flow v2.
+
+**Player days, local replay, conservative fills** ([table](results/flow-v5-replays.csv)): 17,194 a day against flow v2's 18,076, a cost of 882, inside the 1,000 limit; positive on 6 of 6 days (2,434; 18,818; 16,832; 10,262; 19,808; 35,008). Under the other two fill assumptions it is 1,398 and 2,156 a day behind flow v2.
+
+**What the gain is made of.** Not only the names. Three things changed against flow v2: the informed count sets the direction part of the time; the two one-lot quotes earn a little from the big takers; and the 4-lot refill rule makes the trader take about 2,300 baskets a day instead of 3,300 to 4,300. In the local replay of the bot days, where no names exist, the trader is already 1,073 and 2,879 a day ahead of flow v2, so roughly a fifth of the official gain needs no names. The names-only arm is the cleaner read of the names and is still running.
+
+**Second-agent review** (same model, a separate agent, commit `c871119`, before submission): no blocking bug. It read the diff against flow v2, fuzzed the basket code 400 thousand times in both settings with no limit breach, and ran one replay. Notes: (1) the take no longer checks for a zero quantity, which matters only if the exchange ever showed a zero-size best level; (2) in the primary arm there is no hysteresis, so when the count fades through 1.5 while the flow score points the other way the basket flips 58 lots, which takes 8 to 20 ticks sent alone, the same mechanism as flow v2's flips; (3) B47 trades only futures, so it never enters a count taken over the four spot products; (4) the count is not reset on a day change, which does not arise in a one-day run.
+
+**Decision.** Marco chose to submit it ("let's use v5 I'll take the risk", December 7, 11:44 AM ET) and it is the Day 37 entry. See the [submission ledger](../../../submissions/README.md).
+
+**Still open.**
+- Whether the bot codes appear, and lead prices, on a live day with players. Day 37's fills answer this.
+- The informed list is fixed from days 22–29. Marco's requirement for the next version: keep score of every counterparty as the day goes, by where the price moves after its fills, and follow whoever is currently informed.
+- The names-only arm on all 15 days; five days are back (91,806; 172,121; 101,340; 109,876; 91,248 on days 22–26, with one 1-second tick on day 23 that the exchange timed out).
 
 ## What this does and does not show
 
