@@ -1,4 +1,4 @@
-"""Draw the four order-flow figures from results/*.csv into research/plots/order-flow/.
+"""Draw the five order-flow figures from results/*.csv into research/plots/order-flow/.
 
 usage: python3 figures.py [OUTDIR]
 """
@@ -129,9 +129,65 @@ def demand():
     fig.savefig(os.path.join(OUT, "demand-curve.png"))
 
 
+def models():
+    """Every model on every test day: official bot-only backtests (days 22-36) and the local player-day replay."""
+    d = pd.read_csv(os.path.join(RES, "models-by-day.csv"))
+    order = [("speed", "speed.py", C[3]), ("hybrid_v2", "hybrid v2", C[0]), ("options_v1", "options v1 / v1 fast", C[1]), ("flow_v1", "flow v1 (live)", C[2])]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.5, 5.6), gridspec_kw={"width_ratios": [1.6, 1]})
+    off = d[d.source == "official"]
+    ends = []
+    for key, label, c in order:
+        g = off[off.trader == key].sort_values("day")
+        top = key == "flow_v1"
+        ax.plot(g.day, g.pnl / 1000, color=c, lw=2.6 if top else 1.8, marker="o", ms=5 if top else 4, mec="white", mew=0.8,
+                label=label, zorder=3 if top else 2)
+        ends.append([g.pnl.sum(), g.pnl.iloc[-1] / 1000, f"{label.split(' (')[0].split(' /')[0]}  {g.pnl.sum() / 1e6:.2f}M"])
+    ends.sort()                                         # lowest 15-day total at the bottom
+    for i in range(1, len(ends)):                       # keep the end labels apart
+        ends[i][1] = max(ends[i][1], ends[i - 1][1] + 8)
+    for _, y, text in ends:
+        ax.text(36.35, y, text, fontsize=9, va="center", color=INK)
+    ax.text(36.35, ends[-1][1] + 10, "15-day total", fontsize=8.5, va="center", color=MUTED)
+    ax.set_xlim(21.5, 39.7)
+    ax.set_xticks(range(22, 37))
+    ax.set_ylim(0, 175)
+    ax.set_xlabel("day")
+    ax.set_ylabel("P&L per day (thousands)")
+    ax.set_title("Official exchange backtests, bots only", loc="left", fontsize=11, color=INK)
+    ax.grid(axis="x", visible=False)
+
+    rep = d[d.source == "replay"]
+    days = [1, 2, 3, 19, 20, 21]
+    pos = {day: i + (0.6 if day >= 19 else 0) for i, day in enumerate(days)}
+    w = 0.17
+    for j, (key, label, c) in enumerate(order):
+        for day in days:
+            g = rep[(rep.trader == key) & (rep.day == day)].set_index("fills").pnl / 1000
+            x = pos[day] + (j - 1.5) * w
+            bx.plot([x, x], [g.min(), g.max()], color=c, lw=2.2, solid_capstyle="round", zorder=2)
+            bx.plot([x], [g["inside"]], marker="o", ms=7, color=c, mec="white", mew=1.0, zorder=3)
+    bx.axhline(0, color=MUTED, lw=1)
+    bx.set_xticks([pos[day] for day in days])
+    bx.set_xticklabels([f"day {day}" for day in days])
+    bx.text(pos[2], -0.13, "Round 1: spot only", transform=bx.get_xaxis_transform(), ha="center", fontsize=9.5, color=MUTED)
+    bx.text(pos[20], -0.13, "Round 2: spot and options", transform=bx.get_xaxis_transform(), ha="center", fontsize=9.5, color=MUTED)
+    bx.set_title("Local replay of days with real players (not official)", loc="left", fontsize=11, color=INK)
+    bx.set_ylabel("replay P&L per day (thousands)")
+    bx.grid(axis="x", visible=False)
+    fig.text(0.05, 0.05, "Right panel. Dot: conservative fill assumption (prints at the bots' quotes never reach us). Line: range over three fill assumptions.\n"
+             "speed.py and hybrid v2 differ only in futures, which those days did not have, so they coincide. "
+             "Round 1's extra product is removed for the three older models, which raise an error on it.\n"
+             "Flow v1's settings were chosen with these six days visible.",
+             fontsize=8.5, color=MUTED, va="center", linespacing=1.5)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.045, 0.925), ncol=4, fontsize=10, handlelength=1.8)
+    fig.suptitle("Flow v1 against the earlier models on every test day", x=0.05, ha="left", fontsize=13.5)
+    fig.subplots_adjust(left=0.05, right=0.985, top=0.8, bottom=0.23, wspace=0.16)
+    fig.savefig(os.path.join(OUT, "models-by-day.png"))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (event_study, flow_signal, replays, demand):
+    for fn in (event_study, flow_signal, replays, demand, models):
         try:
             fn()
         except FileNotFoundError as exc:

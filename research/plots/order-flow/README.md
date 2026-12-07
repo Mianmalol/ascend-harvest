@@ -1,6 +1,6 @@
 # Order flow and fair value
 
-Four figures from the December 6 diagnosis of why the live entry loses on player days and what a quote tied to fair value and order flow does instead. Player days are Round 1 days 1–3 and Round 2 days 19–21; bot days are Round 3 days 22–36. [Study, tables and limits](../../hypotheses/order-flow/README.md)
+Five figures from the December 6 diagnosis of why the live entry loses on player days and what a quote tied to fair value and order flow does instead. Player days are Round 1 days 1–3 and Round 2 days 19–21; bot days are Round 3 days 22–36. [Study, tables and limits](../../hypotheses/order-flow/README.md)
 
 ## 1. How much do the bots trade at each distance from fair value?
 
@@ -57,3 +57,17 @@ Four figures from the December 6 diagnosis of why the live entry loses on player
 **Test.** Day 37 onward. Compare flow v1's official bot-only backtest of each new day with the live result of whichever trader is submitted, and split live fills by counterparty.
 
 **Reproduce.** `python3 research/hypotheses/order-flow/scripts/run_replays.py` with the arguments in the [study's handoff](../../hypotheses/order-flow/README.md#handoff), then `figures.py`; [results](../../hypotheses/order-flow/results/replays.csv).
+
+## 5. How does flow v1 compare with every earlier model, day by day?
+
+![Left: official bot-only backtest P&L by day on days 22 to 36; options v1 highest on most days, flow v1 second, hybrid v2 and speed.py lower. Right: local replay on six player days; the three earlier models are mostly below zero under every fill assumption, flow v1's conservative dot is above zero on five of six days.](models-by-day.png)
+
+**Expected · retrospective.** Drawn after the results in figure 4 were known, at Marco's request, to put all four models on one page. No new expectation was written.
+
+**Observed.** Official bot-only totals for days 22–36: options v1 1,815,912, flow v1 1,571,975, hybrid v2 940,588, speed.py 853,558. Flow v1 is ahead of options v1 on days 23, 31 and 33 and has the highest worst day (71.7 thousand against 60.6, 31.7 and 22.7). In the player-day replay under the conservative assumption, flow v1 makes +8.4, +11.7, +3.0, −3.9, +12.0 and +5.6 thousand on days 1, 2, 3, 19, 20 and 21; hybrid v2 and speed.py are negative on five of six days and options v1 fast on all six. speed.py and hybrid v2 coincide there because they differ only in futures.
+
+**Possible explanations.** As in figure 4: the flow lean and the guard avoid losing fills, or the settings are fitted to these six days.
+
+**Test.** Add each counted Round 3 day to both panels as it runs: the official bot-only backtest of all four models and the live result of the submitted one.
+
+**Reproduce.** `python3 research/hypotheses/order-flow/scripts/models_by_day.py`, then `figures.py`; [results](../../hypotheses/order-flow/results/models-by-day.csv).

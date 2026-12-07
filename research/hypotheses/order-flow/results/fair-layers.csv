@@ -1,0 +1,13 @@
+product,sample,sd_of_gap_between_layer_midpoints,gap_autocorrelation_1_tick,gap_autocorrelation_5_ticks,best_weight_on_layer_1,fair_move_sd_per_tick
+CARROT,bot days 22-36,1.08,0.78,0.4,0.5,0.69
+CARROT,Round 1 player days,1.07,0.78,0.4,0.45,0.7
+CARROT,Round 2 player days,1.08,0.78,0.41,0.47,0.68
+POTATO,bot days 22-36,0.87,0.74,0.38,0.46,0.72
+POTATO,Round 1 player days,0.87,0.74,0.38,0.53,0.7
+POTATO,Round 2 player days,0.87,0.74,0.38,0.42,0.67
+BROCCOLI,bot days 22-36,1.18,0.79,0.42,0.47,0.89
+BROCCOLI,Round 1 player days,1.17,0.78,0.4,0.55,0.83
+BROCCOLI,Round 2 player days,1.16,0.78,0.4,0.43,0.93
+VEGGIE_BASKET,bot days 22-36,2.62,0.83,0.43,0.48,3.06
+VEGGIE_BASKET,Round 1 player days,2.62,0.82,0.43,0.79,3.01
+VEGGIE_BASKET,Round 2 player days,2.6,0.82,0.43,0.56,2.9

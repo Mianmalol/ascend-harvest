@@ -58,7 +58,18 @@ The basket centre is typically wrong by more than the bots' whole half-spread. I
 
 ## 3. What order flow says about the next price move
 
-**Fair value estimate.** Each bot level's midpoint is fair value plus its own noise (SD 0.6 to 0.8 in crops, 1.8 in the basket). The mean of the two levels' midpoints halves that noise variance with no lag. Everything below uses it.
+**Fair value estimate.** The book names no bots. For each spot product it shows two layers of resting quotes per side on 95 to 97% of ticks and never a third: an inner layer (CARROT about 12 lots a side, 2.75 either side of its middle) and an outer one (25 lots, 6.3 either side), with the same sizes and widths on player days. The two layers' midpoints disagree by 1.08 (CARROT), 0.87 (POTATO), 1.18 (BROCCOLI) and 2.62 (basket) as a standard deviation, and the gap persists: its tick-to-tick autocorrelation is 0.74 to 0.83 and still 0.38 to 0.43 at five ticks. Each layer behaves like a market maker with its own slowly wandering view. Flow v1 uses the equal-weight mean of the two midpoints, (bid1 + ask1 + bid2 + ask2) / 4, and the single layer's midpoint when only one is shown. Everything below uses it.
+
+The weight on the inner layer that best predicts the two-layer mean 20 to 50 ticks later is 0.46 to 0.50 on bot days, so equal weights stand. Extra error of each alternative over the two-layer mean, as a standard deviation on bot days ([estimates](results/fair-estimators.csv), [layers](results/fair-layers.csv)):
+
+| Estimate | CARROT | POTATO | BROCCOLI | Basket |
+|---|---:|---:|---:|---:|
+| Inner midpoint alone | +0.54 | +0.47 | +0.63 | +1.36 |
+| Inner midpoint weighted by quote size | +0.81 | +0.62 | +0.97 | +1.87 |
+| Half 20-tick average, half inner midpoint (hybrid v2's crop centre) | +1.13 | +1.16 | +1.24 | +5.51 |
+| 20-tick average (hybrid v2's basket centre) | +2.14 | +2.23 | +2.56 | +10.14 |
+
+The two-layer mean's own error against the hidden mark cannot be read from the book, because an error both layers share leaves no trace in it. If the layers err independently it is about the first row.
 
 **Event study.** Take every trade printed at or through a bot quote and follow fair value afterwards:
 
@@ -85,6 +96,17 @@ On bot days a taker pays the half-spread and gets almost nothing back. On player
 | Basket | 0.080 | 0.092 | 0.224 | 0.280 |
 
 It holds out of sample on bot days and is two to three times stronger on days it never saw. The slope of the flow term refitted in each sample stays close for the crops (CARROT 0.42, 0.44, 0.50, 0.58) and roughly doubles for the basket on player days (1.62, 1.84, 3.03, 3.05). [Flow signal](results/flow-signal.csv)
+
+**How strong, in plain numbers.** Scaled flow alone against the next 50 ticks, for bot days / Round 1 / Round 2 ([all horizons](results/flow-strength.csv)):
+
+| | Move per 1 SD of scaled flow | Variance explained | When flow is 2+ SD one way: mean move, share of moves in its direction |
+|---|---|---|---|
+| CARROT | 0.43 / 0.54 / 0.57 | 0.8% / 3.0% / 5.6% | 0.71, 56% / 1.16, 60% / 1.66, 65% |
+| POTATO | 0.66 / 0.69 / 0.54 | 1.9% / 6.5% / 5.5% | 1.38, 60% / 1.82, 65% / 1.40, 63% |
+| BROCCOLI | 0.46 / 0.46 / 0.79 | 0.6% / 1.6% / 6.4% | 0.87, 53% / 1.33, 61% / 2.30, 65% |
+| Basket | 1.80 / 3.07 / 3.13 | 0.8% / 5.0% / 8.3% | 4.24, 57% / 8.58, 67% / 8.46, 68% |
+
+Flow of 2 SD or more occurs 6 to 7% of the time on bot days and 23 to 48% of the time on player days. Per lot the basket moves about the same in all three samples (1.2 to 1.4 per 10 net lots over 50 ticks), so the player-day difference is that flow runs one way for much longer. About a third of the 50-tick move arrives in the first 10 ticks, and on player days the explained variance peaks at 20 to 50 ticks and fades by 200.
 
 **Basket takers on player days.** They arrive in runs (11 consecutive same-direction ticks in Round 2 against 2 on bot days), trade against the previous 200-tick move, and their direction correlates +0.44 to +0.51 with the basket's next 50 ticks and +0.37 to +0.45 with the three crops' combined move. [Basket takers](results/basket-takers.csv)
 
@@ -139,6 +161,10 @@ Flow v1 by player day (ours first / ours last / inside only): day 1 +7.8 / +1.5 
 
 Every fill assumption shows a positive spread captured at the fill. In Round 2 the inventory then gives nearly all of it back, which is the same one-way flow at work on a slower scale. So on spot, flow v1 is about break-even to slightly positive against players. With options (+12.8k in Round 2) the six-day total is **+36.8k** against **−113.8k** for the live entry under the same assumption.
 
+**Every model on every test day.** speed.py is added to the replay here; on the player days it coincides with hybrid v2, because the two differ only in futures and those days had none. [By day](results/models-by-day.csv)
+
+![Left: official bot-only backtest P&L by day for speed.py, hybrid v2, options v1 and flow v1 on days 22 to 36. Right: local replay P&L of the same four on the six player days, with a dot at the conservative fill assumption and a line over the range.](../../plots/order-flow/models-by-day.png)
+
 **Official exchange backtests**, one at a time and spaced apart, bots only. The 15 runs used the first revision of the trader (SHA-256 `f0882719…44ee`, commit `8599833`). The current file adds three guards from the review below and sends the same orders: identical fills and P&L in official reruns of days 22 and 36, and identical local replays on all 21 days. [Per-day results](results/official-backtests.csv)
 
 | Day | Flow v1 | Options v1 (the live entry's orders) | Hybrid v2 | Flow v1 minus options v1 |
@@ -180,7 +206,7 @@ Thousands. Flow v1 made **1,571,975** over the 15 days against 1,815,912 for opt
 
 - **Tested revision:** `harvest_flow_v1.py` SHA-256 `9b02aa18…8682` (first revision `f0882719…44ee` for the 15 official runs, see section 5); comparators `harvest_options_v1_fast.py` (`a9c43216…`) and `harvest_hybrid_v2.py` (`87d1671c…`).
 - **Data:** Round 3 days 22 to 36 and earlier-round days 1 to 3 and 19 to 21 from the private release, unpacked under `$HARVEST_DATA` (see [`load.py`](scripts/load.py)).
-- **Commands** (from `scripts/`): `python3 quote_noise.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 fill_decomposition.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
+- **Commands** (from `scripts/`): `python3 quote_noise.py`, `fair_estimators.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `flow_strength.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX speed=…/validated/speed.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 fill_decomposition.py`; `python3 models_by_day.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
 - **Review status:** written and run by one agent (Claude, Fable 5.2). A second Claude agent reviewed commit `93f3353` read-only, see Review below. Nobody outside this session has rerun it. Official backtests are the exchange's own engine; everything on player days is the local replay.
 - **Live submission.** After reading this study Marco chose to replace options v1 fast. Claude submitted the file above on December 6 at 7:29 PM Eastern for the Day 37 run. [Submission ledger](../../../submissions/README.md)
 - **Question for the reviewer:** rerun `flow_signal.py` with the fit window moved to days 30 to 36. Do the scaled-flow slopes on days 22 to 29 and on the six player days stay within the ranges above?
