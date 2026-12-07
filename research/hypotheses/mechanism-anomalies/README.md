@@ -352,7 +352,7 @@ Two things stand out. Every one of our option fills was one tick inside the bots
 
 ## 10. Do our own option fills lose when they stand against a fade?
 
-**Author:** Claude (lead agent), December 7. **Status:** question and decision rule written before the measurement; no trader yet.
+**Author:** Claude (lead agent), December 7. **Status:** measured; null on bot days by the rule written beforehand; no trader built.
 
 **Why.** Section 9 leaves one usable pattern: a winner bought our calls after falls and sold them after rises, and BROCCOLI moves do partly reverse. A taker cannot use that (the spread is too wide), but we are the one resting the quotes. If the option fills we take against the fade are the ones that lose, the fix costs nothing to enter: after a fall, stop offering calls and bidding puts; after a rise, the reverse. The guard's switch already does exactly this for the exposure cap.
 
@@ -361,6 +361,18 @@ Two things stand out. Every one of our option fills was one tick inside the bots
 **Prediction.** BROCCOLI: against-fade fills end 1 to 3 a lot below with-fade fills at 500 ticks. CARROT and POTATO: no difference on bot days, where their prices show little reversal.
 
 **Decision rule.** Build the fading-side quotes only if, in BROCCOLI on days 22–29, the against-minus-with gap is negative on at least 6 of 8 days and its mean is at least two standard errors below zero across days, and the sign holds on days 30–36. Otherwise this is recorded as a null and nothing is built. Player days 19–21 and Day 37's fills are reported and decide nothing.
+
+**Result: a null on bot days; nothing is built.** Thresholds from days 22–29: 5.74 (BROCCOLI), 5.01 (CARROT), 5.40 (POTATO). About 600 BROCCOLI option lots a day fall in each of the two classes ([table](results/fade-fills.csv)).
+
+| BROCCOLI, 500 ticks after the fill, per lot | Against the fade | With the fade | Gap by day: mean ± standard error | Days negative |
+|---|---|---|---|---|
+| Days 22–29 (decides) | +1.42 | −2.20 | +2.92 ± 2.95 | 4 of 8 |
+| Days 30–36 | −3.17 | +2.54 | −3.92 ± 3.41 | 4 of 7 |
+| Player days 19–21 (reported only) | −3.00 | +1.60 | −5.59 ± 2.79 | 3 of 3 |
+
+The rule asked for a negative gap on 6 of 8 days and two standard errors; days 22–29 give the wrong sign. The prediction was wrong on bot days: with the options bot as the only counterparty, which side of a fade a fill lands on says nothing about what it earns, and the sign flips between the two blocks. CARROT and POTATO show no gap either (+2.85 ± 3.06 and +0.29 ± 0.57 on days 22–29). The three player days do show the predicted sign, about 500 lots a day ending 4.6 a lot worse when they stand against the fade, which is what Susie's trades on Day 37 look like from our side. That is three test days and cannot be the reason to build; it is the thing to check first on Day 37's own fills when they are in the container. The edge and fill counts are the same in every class (2.8 a lot on bot days), so the loss, where there is one, comes after the fill and not from the price we quoted.
+
+**Reproduce.** Replay flow v6 on each day with `replay.py … --fills` into one folder as `fills_v6_<day>_<us|inside>.csv`, then `python3 scripts/live/fade_fills.py FOLDER OUT.csv`.
 
 ## What this does and does not show
 
