@@ -273,6 +273,22 @@ Day 37 for the others who entered: Attis +175,734, Susie +168,650, Frank +51,751
 
 **Next (owner Claude).** An options guard as a separate file, written down before testing: limit each crop's net option position to what its futures can offset, and stop quoting the side one counterparty keeps taking. Test on Day 37's files and the earlier player days, with the bot days as the cost check. Then the counterparty score Marco asked for, which now has to include players. Flow v5 stays the entry for the Tuesday, December 8 noon run unless Marco asks for a change.
 
+## 8. Options guard (flow v6): a cap on each crop's option exposure
+
+**Author:** Claude (lead agent), December 7, after the Day 37 result. **Status:** rules written before the bot-day runs; not submitted.
+
+**Hypothesis.** Flow v1's option quotes look at one option at a time. A player who wants a position in a crop can take ten lots on every strike and leave us with the opposite position in the whole crop (section 7). Capping the crop's total exposure removes most of that loss and costs little on bot-only days, where the options bot trades both ways and the total rarely gets large.
+
+**Trader.** [`harvest_flow_v6.py`](../../../strategies/forward-test/harvest_flow_v6.py): flow v5 plus one number per crop, the exposure: futures position plus each option position times its delta (how much the option moves when the crop moves by one, read from the option prices as the fall in the call price from one strike to the next divided by the strike gap; a put's delta is the call's minus one). While the exposure is at or beyond the cap, the option quotes that would push it further are not sent. The cap is `OPT_CAP` times one futures contract's limit (15 BROCCOLI, 30 CARROT, 40 POTATO). With `OPT_CAP = 0` the file sends flow v5's orders: checked on day 36, identical fills.
+
+**Arms.** `OPT_CAP` 1, 2 and 4. Comparator: flow v5 (cap off).
+
+**Choice, on bot days 22–29, local replay.** The tightest cap whose eight-day total is at least 97% of flow v5's. Bot days measure the cost only; they contain no player who loads us up.
+
+**Check, on bot days 30–36.** The chosen arm keeps at least 95% of flow v5's total, in the local replay and again in official backtests.
+
+**Player days (test only, no setting is taken from them).** (a) Day 37: replay our actual fills in order and drop each option fill the guard would not have quoted, everything else unchanged. This is an estimate: later fills would have differed. It was computed for all caps before the cap was chosen (option legs at closing mids: −18,726 with no cap; −10,748, −7,302 and −6,161 with caps 4, 2 and 1), so the reader should know the choice rule above does not use it. Pass: the chosen arm recovers at least half of the loss. (b) Days 19–21, the earlier player days that had options: the chosen arm's replay total is not more than 1,000 a day below flow v5's.
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
