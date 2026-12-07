@@ -469,7 +469,9 @@ Every print on the public tape was placed against the bots' recorded quotes, and
 
 ## 14. Does following the takers work on Day 37, and does it carry to futures?
 
-**Author:** Claude (lead agent), December 7. **Status:** part A scored (a frozen rule on a new day); part B written before its run.
+**Author:** Claude (lead agent), December 7. **Status:** part A holds on a day the rule had never seen; part B fails its rule; part C is a description of one live day, made after A and B. Nothing built. [Figure](../../plots/mechanism-anomalies/README.md#7-do-the-bots-prices-follow-the-takers)
+
+![Price path of a crop's futures around the first tick of a burst of takes, what follows what in 20-tick windows on Day 37 against bot days, and the follower's paper result in the basket and in futures](../../plots/mechanism-anomalies/flow-response.png)
 
 **Why.** Sections 12 and 13 leave one reading standing: the winners' takes are not timed on price, and on earlier player days the one thing that forecast the basket was the direction of recent taking itself ([player-day winners](../player-day-winners/README.md)). If the bots' quotes follow whoever is taking, the first takes of a burst mark the turn and a follower a few ticks behind still earns.
 
@@ -480,6 +482,43 @@ Every print on the public tape was placed against the bots' recorded quotes, and
 - **Crop flow:** every contract of a crop follows the score of the crop's pooled futures flow (the recipe of [futures_flow.py](../order-flow/scripts/futures_flow.py), slow speed), because section 12 found the takers trade all five contracts together.
 
 Readout: total after spread on time, 1, 3 and 5 ticks late, and when losing every same-tick race; the score flipped as a placebo; bot days 22–36 as the cost on a day without players. It counts as worth building only if it is positive on Day 37 on time and 3 ticks late in at least two of the three crops, the flipped score loses, and bot days cost less than a quarter of the Day 37 gain. One day cannot confirm it.
+
+**Result A: the basket follower holds.** Day 37, on paper ([table](results/follow-futures.csv), rows for the basket): **+23,662** with our own takes removed from the tape, +18,614 with the tape as published. One tick late +23,022, three +20,262, five +17,628, twenty +6,988; losing every same-tick race +16,092; the score flipped −65,938. Days 1–3 gave +16.2 thousand a day and days 19–21 +16.3 thousand with the same rule. Flow v5's real basket leg on Day 37 was +8.7 thousand, so the live trader keeps under half of what the paper rule shows.
+
+**Result B: the futures follower fails its rule.** Day 37, all contracts of a crop together, our takes removed:
+
+| Crop | Own flow: on time | 3 ticks late | Flipped | Crop flow: on time | 3 ticks late | Same rule on a bot day (own flow) |
+|---|---|---|---|---|---|---|
+| CARROT | +13,882 | +7,106 | −76,691 | +6,217 | −4,760 | −14,190 |
+| POTATO | −6,806 | −10,206 | −43,531 | −8,974 | −11,253 | −13,733 |
+| BROCCOLI | +816 | −3,822 | −27,370 | +8,978 | +4,252 | −9,249 |
+
+One crop of three is positive on time and three ticks late in each arm, where the rule asked for two, and a bot day costs more than Day 37 pays. **The direction is right and the spread eats it:** half the gap between the rule and its flipped copy is what the direction earned before costs, 45 thousand in CARROT, 18 in POTATO and 14 in BROCCOLI, against 31, 25 and 13 thousand paid to cross on about 24 thousand lots. The basket earns 45 thousand the same way and pays 21.
+
+**Part C: what moves the futures price on a live day.** Described after A and B; not a registered test ([regressions](results/flow-response.csv) · [bursts](results/burst-path.csv)).
+
+- **The observations file publishes the makers' inventory.** On bot days the change in `oi_<contract>` equals minus the signed lots printed two ticks earlier (correlation −1.00). So lots taken from the makers, by side and contract, can be read exactly, two ticks late.
+- **On Day 37 the price follows the taking, and nothing else.** The next window's price change of a crop's futures was regressed on the last window's price change and the last window's taking together (everything standardised):
+
+| Window | Next price change on past taking, Day 37 (bot days: mean, largest of 45 crop-days) | Next price change on past price change, Day 37 | Next taking on past price change, Day 37 (bot days: range) |
+|---|---|---|---|
+| 5 ticks | +0.19 to +0.25 (0.00, +0.04) | −0.07 to −0.01 | −0.07 to −0.18 (−0.03 to +0.03) |
+| 20 ticks | +0.14 to +0.21 (−0.01, +0.07) | −0.05 to +0.02 | −0.17 to −0.24 (−0.10 to +0.06) |
+| 100 ticks | +0.18 to +0.28 (0.00, +0.19) | +0.04 to +0.13 | −0.18 to −0.37 (−0.23 to +0.20) |
+
+- **In lots:** each lot taken across a crop's futures is followed by 0.014 to 0.027 points on the crop's average futures price over the next window, so a hundred lots one way by about 1.4 to 2.7 points. On bot days the figure is zero to the third decimal: the bots' prices do not follow the bot takers.
+- **The takers trade against the last move.** A fall is followed by net buying from the makers, on every crop and at every window. That is the V of section 12 seen from the other side.
+- **Bursts.** A tick with 20 or more lots taken one way in a crop's futures, with none that way in the 20 ticks before, happened 143 times in CARROT, 116 in BROCCOLI and 34 in POTATO on Day 37 and once or twice a day on bot days. The price was 2.2 to 4.2 higher 100 ticks before, 0.3 to 0.7 higher one tick after, 3.1 to 3.9 higher 100 ticks after and 4.5 to 5.9 higher 500 ticks after; another 24 to 37 lots follow the same way in the next five ticks. The first taker of a burst is ahead by 1.8 to 2.7 a lot after the spread at 500 ticks; a follower one tick later by 1.4 to 2.0, and between −0.7 and +0.4 at 100 ticks.
+
+**Reading.** The three facts fit one mechanism. Price alone does not come back (section 13 and the middle column). The takers buy after a fall. The price then rises in step with how much they took. So the recovery after a dip is not something they forecast: it is the bots' prices following their own taking, which is what the site means by bots that react to who is trading. One entrant with 150 lots a crop moves the price 2 to 4 points and pays about 5.5 to get in and out. Two or three entrants buying the same dips move it far enough for each to be paid. That would also explain why they act together, across a whole crop, at ordinary-sized dips, and why a rule that buys dips on paper earns nothing: paper orders move no prices.
+
+**What is not shown.** That the taking causes the rise, as opposed to the takers knowing something that also moves the price: one day of anonymous flow cannot separate the two, though the bots' prices ignoring bot takers and following these points to the first. And whether our own takes would move the bots' prices the same way. No replay and no official backtest can show that, because both replay recorded prices; only a live day can.
+
+**What it means for a trader.** Following the flow is confirmed in the basket and is already live in flow v5. In futures a follower at this speed and size does not clear the spread. The part of the winners' money that comes from moving prices is open only to a trader that takes in size at the same moments they do, and its worth cannot be measured before a live day.
+
+**Limits.** One live day. Standardised coefficients share the same 10,000 ticks across windows and the three crops are not independent days. Bot days offer one or two bursts a day to compare with. The basket figure is a paper rule that fills the bots' displayed size; the live trader got under half. Not reviewed by a second agent.
+
+**Reproduce.** `scripts/live/follow_futures.py LIVE_DIR TAPE_37.csv CACHE_DIR results/follow-futures.csv` and `scripts/live/flow_response.py LIVE_DIR TAPE_37.csv CACHE_DIR results/`, with `TAPE_37.csv` the Day 37 tape without our own takes (written by `day37_replay.py`); figure by `scripts/figures.py`.
 
 ## What this does and does not show
 

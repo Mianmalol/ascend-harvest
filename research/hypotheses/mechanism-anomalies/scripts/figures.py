@@ -395,11 +395,91 @@ def takers():
     fig.savefig(os.path.join(OUT, "takers.png"))
 
 
+def flow():
+    """Day 37, futures: one-way bursts of takes start at a low point and the bots' prices follow them; price alone
+    does not come back; and what a follower of that flow keeps after the spread."""
+    bp = pd.read_csv(os.path.join(RES, "burst-path.csv"))
+    fr = pd.read_csv(os.path.join(RES, "flow-response.csv"))
+    ff = pd.read_csv(os.path.join(RES, "follow-futures.csv"))
+    crops = ["CARROT", "POTATO", "BROCCOLI"]
+    col = {c: C[ORDER.index(c)] for c in crops}
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.6))
+    # a. path around the first tick of a burst
+    ax = axes[0]
+    offs = sorted(int(c[4:]) for c in bp.columns if c.startswith("mid_"))
+    ends = []
+    for c in crops:
+        r = bp[(bp.day == 37) & (bp.crop == c)].iloc[0]
+        y = [r[f"mid_{j}"] / r.bursts for j in offs]
+        ax.plot(offs, y, color=col[c], lw=2.0, marker="o", ms=3.5)
+        ends.append((y[-1], c, int(r.bursts)))
+    at = None
+    for y, c, n in sorted(ends):                       # labels at the line ends, pushed apart where they would collide
+        at = y if at is None else max(y, at + 0.62)
+        ax.text(offs[-1] + 12, at, f"{c}\n{n} bursts", color=INK, fontsize=9, va="center")
+    ax.axvline(0, color=MUTED, lw=1)
+    ax.axhline(0, color=MUTED, lw=1)
+    ax.set_xlim(-215, 640)
+    ax.set_xlabel("Ticks from the first tick of the burst")
+    ax.set_ylabel("Crop's futures price minus the price at the burst\n(sign flipped for sells, so a buyer reads it as is)")
+    ax.set_title("a. A burst of one-way taking starts at the low\npoint; the price then climbs for 300 to 500 ticks", loc="left", fontsize=11, color=INK)
+    # b. what follows what, 20-tick windows
+    ax = axes[1]
+    rel = [("return_on_past_flow", "Next price change\non the last 20 ticks' taking"),
+           ("return_on_past_return", "Next price change\non the last 20 ticks' price change"),
+           ("flow_on_past_return", "Next taking\non the last 20 ticks' price change")]
+    w = fr[fr.window == 20]
+    yt, yl = [], []
+    for gi, (key, lab) in enumerate(rel):
+        for ci, c in enumerate(crops):
+            y = -(gi * 4 + ci)
+            b = w[(w.crop == c) & (w.day < 37)][key]
+            ax.plot([b.min(), b.max()], [y, y], color=MUTED, lw=5, alpha=0.45, solid_capstyle="round")
+            ax.plot([b.mean()], [y], marker="|", color=INK, ms=9, mew=1.4)
+            ax.plot([w[(w.crop == c) & (w.day == 37)][key].values[0]], [y], marker="o", ms=8, color=col[c], mec="white", mew=1.2)
+            yt.append(y); yl.append(c)
+        ax.text(-0.42, -(gi * 4) + 0.95, lab.replace("\n", " "), fontsize=9, color=INK, va="center")
+    ax.axvline(0, color=MUTED, lw=1)
+    ax.set_yticks(yt)
+    ax.set_yticklabels(yl, fontsize=8.5)
+    ax.set_ylim(-10.8, 1.6)
+    ax.set_xlim(-0.44, 0.34)
+    ax.set_xlabel("Standardised coefficient (0 = no relation)")
+    ax.set_title("b. Dots: Day 37. Grey bars: range of bot days 22 to 36.\nPrices follow taking; taking goes against the last move", loc="left", fontsize=11, color=INK)
+    # c. the follower's result on Day 37
+    ax = axes[2]
+    groups = [("VEGGIE_BASKET", "Basket"), ("CARROT", "CARROT\nfutures"), ("POTATO", "POTATO\nfutures"), ("BROCCOLI", "BROCCOLI\nfutures")]
+    d = ff[(ff.day == 37) & (ff.arm == "own")].copy()
+    d["grp"] = np.where(d["product"] == "VEGGIE_BASKET", "VEGGIE_BASKET", d.crop)
+    tot = d.groupby(["grp", "variant"]).pnl.sum() / 1000
+    bot = ff[(ff.day < 37) & (ff.arm == "own") & (ff.variant == "on time")].groupby(["crop", "day"]).pnl.sum().groupby("crop").mean() / 1000
+    for i, (g, lab) in enumerate(groups):
+        for k, (var, c) in enumerate((("on time", C[0]), ("3 ticks late", "#9ec5f4"))):
+            v = tot[(g, var)]
+            ax.bar(i + (k - 0.5) * 0.36, v, width=0.34, color=c, label=var.capitalize() if i == 0 else None)
+            ax.text(i + (k - 0.5) * 0.36, v + (0.8 if v >= 0 else -0.8), f"{v:+.0f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=8.5, color=INK)
+        if g in bot.index:
+            ax.plot([i - 0.38, i + 0.38], [bot[g], bot[g]], color=INK, lw=1.6, label="Same rule on a bot day (average)" if g == "CARROT" else None)
+    ax.axhline(0, color=MUTED, lw=1)
+    ax.set_xticks(range(len(groups)))
+    ax.set_xticklabels([lab for _, lab in groups], fontsize=9)
+    ax.set_ylabel("Day 37 result on paper, thousands")
+    ax.legend(frameon=False, fontsize=8.5, loc="upper right")
+    ax.set_title("c. Following the taking pays in the basket;\nin futures the spread eats most of it", loc="left", fontsize=11, color=INK)
+    fig.suptitle(TITLE_FLOW, x=0.012, ha="left", fontsize=13.5, color=INK, fontweight="bold")
+    fig.text(0.012, 0.012, "Day 37 from the exchange's price, trade and observation files; our own takes removed from the tape. Taking = lots bought from the makers minus lots sold to them, summed over a crop's "
+             "futures.\nA burst starts with 20 or more lots one way in one tick and none that way in the 20 ticks before. Panel c: the basket rule frozen on days 1 to 3 (score 2.0), unchanged, each contract on its own flow.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.8, bottom=0.2, wspace=0.34)
+    fig.savefig(os.path.join(OUT, "flow-response.png"))
+
+
+TITLE_FLOW = "Day 37: the bots' prices follow whoever is taking, and the takers buy after a fall. Price alone does not come back"
 TITLE_TAKERS = "Day 37's money was made by taking the bots' quotes after a short dip, not by resting closer to the middle"
 TITLE_LIVE = "Day 37: the others took about 400 thousand, we saw 2 to 27% of the volume, and one winner bought our options at the turn"
 TITLE_FOLLOW = "Following the informed bots' names earns in the basket; the same rule on other names loses the spread"
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (quotes, jumps, bots, follow, live, takers):
+    for fn in (quotes, jumps, bots, follow, live, takers, flow):
         fn()
