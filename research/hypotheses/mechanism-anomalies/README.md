@@ -433,7 +433,7 @@ Every print on the public tape was placed against the bots' recorded quotes, and
 
 ## 13. A dip rule with its trigger from bot days
 
-**Author:** Claude (lead agent), December 7. **Status:** rule, days and pass criterion written before any run.
+**Author:** Claude (lead agent), December 7. **Status:** fails its pass rule; not built. Rule, days and pass criterion were written before any run (commit b1cf988).
 
 **Where the idea comes from.** Section 12, which is Day 37. So Day 37 is in-sample for this rule and proves nothing about it. The six earlier player days (1–3 and 19–21) have not been looked at for this pattern and are the test. Bot days set the trigger and nothing else.
 
@@ -444,6 +444,28 @@ Every print on the public tape was placed against the bots' recorded quotes, and
 **Fill assumptions.** On time; one tick late; five ticks late. The late versions matter because on player days a take usually empties the bots' best level, so a slower entrant pays the next price.
 
 **Pass.** On the six test days, on time: the four products together positive on at least 4 of 6 days and positive on average, and still positive on average one tick late. Bot days 22–36 are reported as the cost on a day without the pattern; the prediction there is a loss of about the spread on a few hundred lots. Sensitivity (reported, not chosen from): triggers at the 2.5% and 0.5% levels.
+
+**Result: the rule fails.** Triggers from days 22–29 (the 20-tick change exceeded on 1% of ticks): BROCCOLI 21.5, CARROT 8.0, POTATO 8.5, basket 36.0 ([table](results/dip-rule.csv)).
+
+| Days | Four products, a day, on time | One tick late | Days positive | Lots a day |
+|---|---|---|---|---|
+| Bot days 22–29 (trigger set here) | −31,334 | −31,649 | 0 of 8 | 8,211 |
+| Bot days 30–36 | −29,787 | −30,077 | 0 of 7 | 8,623 |
+| **Player days 1–3, 19–21 (the test)** | **−21,886** | **−22,361** | **0 of 6** | 8,504 |
+| Day 37 (in-sample for the idea) | −29,292 | −29,498 | 0 of 1 | 9,091 |
+
+- **Test days, one by one:** −26,107, −44,419, −18,546, −17,829, −13,790, −10,624. The pass rule asked for 4 of 6 positive.
+- **By product on the test days, a day:** BROCCOLI +1,465, CARROT −10,777, POTATO −10,287, basket −2,287. BROCCOLI is the one product where a fall is followed by a rise on every kind of day (section 9), and even there the rule earns little more than nothing.
+- **Sensitivity, as registered.** A trigger hit on 2.5% of ticks: −37,198 a day on the test days. On 0.5%: −8,912 a day, 0 of 6 positive; Day 37 −16,204. Rarer triggers lose less only because they trade less.
+- **The rule does not find the winners' dips even on the day it was drawn from.** Day 37 loses as much as a bot day.
+
+**Why it fails.** The triggers are two to four times the size of the dips the winners bought (3 to 5 in crops, 9 to 10 in the basket, section 12). A move that large is a jump, and jumps do not come back (section 9: fat tails, no fade). The winners' dips are ordinary in size: a 4-point fall in CARROT happens thousands of times a day, and on bot days it is followed by nothing. As a further check, described after the result and not part of the registered test, the correlation between the last 20 or 100 ticks' change and the next 100 or 500 was computed by kind of day: CARROT −0.00 to +0.05 on Day 37 against +0.01 to +0.07 on bot days and −0.03 to −0.10 on player days 1–3 and 19–21; POTATO about zero everywhere; BROCCOLI −0.04 to −0.13 on every kind of day; basket positive everywhere. So price history at these scales does not tell a live day's turning points from any other tick. Whatever the winners time on, it is not the size of the recent move.
+
+**What stands.** Section 12's description: on Day 37, orders that took the bots' quotes were ahead by 2.4 to 8.5 a lot after 500 ticks, and they sat at the low point of a short dip. What is rejected is the reading that the dip itself is the signal.
+
+**Limits.** Fills assume the bots' displayed size at the best quote on each tick. One rule, one registered setting; the two sensitivity settings point the same way. Not reviewed by a second agent.
+
+**Reproduce.** `HARVEST_DATA=DATA_DIR scripts/live/dip_rule.py results/dip-rule.csv LIVE_DIR`.
 
 ## What this does and does not show
 
