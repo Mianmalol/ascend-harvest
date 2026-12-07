@@ -1,0 +1,5 @@
+product,noise_sd_of_one_level_midpoint,fair_move_sd_per_tick,error_sd_of_20_tick_average,error_sd_of_average_midpoint_blend,mean_half_spread
+CARROT,0.74,0.69,2.11,1.1,2.75
+POTATO,0.59,0.73,2.21,1.13,2.25
+BROCCOLI,0.82,0.9,2.74,1.42,3.24
+VEGGIE_BASKET,1.79,3.01,9.28,4.7,5.98

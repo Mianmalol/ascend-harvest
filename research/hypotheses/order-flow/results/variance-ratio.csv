@@ -1,0 +1,13 @@
+product,sample,days,variance_per_tick_at_5,ratio_at_50,ratio_at_200,ratio_at_1000
+CARROT,bot days 22-36,15,0.523,0.897,0.973,1.148
+CARROT,Round 1 player days,3,0.559,0.869,0.843,0.762
+CARROT,Round 2 player days,3,0.518,0.897,0.821,0.626
+POTATO,bot days 22-36,15,0.593,0.862,0.968,1.064
+POTATO,Round 1 player days,3,0.594,0.818,0.933,0.903
+POTATO,Round 2 player days,3,0.594,0.747,0.759,0.696
+BROCCOLI,bot days 22-36,15,0.906,0.874,0.753,0.664
+BROCCOLI,Round 1 player days,3,0.832,0.824,0.607,0.415
+BROCCOLI,Round 2 player days,3,1.019,0.84,0.705,0.473
+VEGGIE_BASKET,bot days 22-36,15,9.566,0.971,1.144,1.459
+VEGGIE_BASKET,Round 1 player days,3,9.635,0.94,1.014,0.997
+VEGGIE_BASKET,Round 2 player days,3,9.396,0.895,0.939,0.815
