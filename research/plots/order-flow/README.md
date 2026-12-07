@@ -50,7 +50,7 @@ Four figures from the December 6 diagnosis of why the live entry loses on player
 
 **Expected · retrospective.** No expectation was written down before the final replay, and the trader's settings were chosen while watching earlier replays of the same days. The design aim was to give up some bot-day P&L, by quoting wider and standing down under one-way flow, in exchange for losing less than the live entry on player days.
 
-**Observed · consistent with the aim.** Flow v1 replayed at 111.3 thousand a day on bot days against 121.7 for the live entry and 58.5 for hybrid v2. Over the six player days it made +107.9, +35.8 and +36.8 thousand under the three fill assumptions against −205.8, −216.7 and −113.8 for the live entry. It was ahead in all 18 day-and-assumption cells and positive in 13; days 3 and 19 were negative.
+**Observed · consistent with the aim.** Flow v1 replayed at 111.3 thousand a day on bot days against 121.7 for the live entry and 58.5 for hybrid v2. Over the six player days it made +107.9, +35.8 and +36.8 thousand under the three fill assumptions against −205.8, −216.7 and −113.8 for the live entry. It was ahead in all 18 day-and-assumption cells and positive in 13; days 3 and 19 were negative. The +107.9 figure leans on prints at the bots' quotes that would not have reached us, so +36.8 ("inside only") is the one to plan on.
 
 **Possible explanations.** The guard and the flow lean avoid the fills that lose. Alternatively the thresholds are fitted to these six days: they were chosen with the days visible, and the replay cannot show other players reacting.
 

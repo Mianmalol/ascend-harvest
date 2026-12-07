@@ -8,7 +8,7 @@ Marco's question after the [player-day stress test](../../execution/player-days/
 
 1. **The live entry's bot-day profit is real but it is not an edge over players.** On bot-only days it collects the spread that the exchange's own random traders pay. That money goes to whoever shows the best price, so with players present it is competed down to a small fraction, and what still reaches a quote placed "one tick inside the bots" is mostly the flow that knows something.
 2. **Order flow tells you where the price goes next, and far more so on player days.** After someone trades at the bots' quote, the basket's fair value moves a further 9.7 to 11.1 in their direction over the next 50 ticks on player days, against a half-spread of 5.7. Anyone quoting there loses about 4 to 5 per lot. This is the mechanism behind the losses.
-3. **A quote that measures that flow and steps out of its way stops losing.** The new trader, flow v1, replays at **+36k to +108k** summed over the six player days (three fill assumptions), against **−114k to −217k** for the live entry. It is ahead of the live entry in all 18 day-and-assumption cells and positive in 13.
+3. **A quote that measures that flow and steps out of its way stops losing, in replay.** The new trader, flow v1, replays at **+36k to +108k** summed over the six player days (three fill assumptions), against **−114k to −217k** for the live entry. It is ahead of the live entry in all 18 day-and-assumption cells and positive in 13. The figure to plan on is the low end, about **+37k**, or roughly +6k a day where the live entry loses 19k to 36k a day (section 5). That is losses avoided, not yet a proven profit against players.
 4. **The cost is about 13% on bot-only days.** Official exchange backtests, days 22 to 36: flow v1 **1,571,975** against 1,815,912 for the live entry's orders and 940,588 for hybrid v2, with no errors or rejected orders. It is ahead of the live entry on 3 of 15 days and of hybrid v2 on all 15.
 5. **How strong is that evidence?** The flow relationship was fitted on bot days 22 to 29 only and held on later bot days and on all six player days, so that part is not a guess. The quote distances and guard thresholds were chosen with the six player days in view, so the player-day P&L is in-sample and the replay cannot model other players reacting to us. Day 37 is the first clean test.
 
@@ -128,7 +128,16 @@ A better fair value nearly doubles bot-day spot P&L but still loses on player da
 | Options v1 fast (live) | 1,825.1 | −105.4 / −84.4 / −66.0 | −100.4 / −132.3 / −47.8 |
 | **Flow v1** | **1,669.9** | **+16.1 / +5.9 / +23.1** | **+91.8 / +29.9 / +13.7** |
 
-Flow v1 by player day (ours first / ours last / inside only): day 1 +7.8 / +1.5 / +8.4, day 2 +10.4 / +9.1 / +11.7, day 3 −2.1 / −4.7 / +3.0, day 19 −3.1 / −5.5 / −3.9, day 20 +60.1 / +22.9 / +12.0, day 21 +34.7 / +12.5 / +5.6. Most of the Round 2 gain is crop P&L on day 20 and shrinks sharply when we lose ties, so the honest range for Round 2 is +14k to +92k. On bot days flow v1 beats hybrid v2 on 15 of 15 days and the live entry on 3 of 15. Bot-day split: crops 272k, basket 110k, futures 597k, options 691k, against the live entry's 217k, 51k, 709k and 848k.
+Flow v1 by player day (ours first / ours last / inside only): day 1 +7.8 / +1.5 / +8.4, day 2 +10.4 / +9.1 / +11.7, day 3 −2.1 / −4.7 / +3.0, day 19 −3.1 / −5.5 / −3.9, day 20 +60.1 / +22.9 / +12.0, day 21 +34.7 / +12.5 / +5.6. Most of the Round 2 gain under "ours first" is crop P&L on days 20 and 21. On bot days flow v1 beats hybrid v2 on 15 of 15 days and the live entry on 3 of 15. Bot-day split: crops 272k, basket 110k, futures 597k, options 691k, against the live entry's 217k, 51k, 709k and 848k.
+
+**Which fill assumption to plan on.** "Inside only". Under "ours first", three quarters of flow v1's Round 2 spot fills (37k of 50k lots) come from prints at the bots' quotes. Round 2 POTATO printed about 41k lots a day at the bots' quotes against 6.7k on bot days, so most of those prints were players taking, and the exchange matches a player's taking order against the bots before any player quote. Those fills would not have reached us. Splitting spot P&L into the spread captured at the fill and what the inventory then did ([fill decomposition](results/fill-decomposition.csv), thousands, three-day sums):
+
+| Spot only, inside only | P&L | Spread captured at the fill | Inventory carried to the close | Lots |
+|---|---:|---:|---:|---:|
+| Round 1 | +23.1 | +17.5 | +5.6 | 11.1k |
+| Round 2 | +1.0 | +14.3 | −13.4 | 12.4k |
+
+Every fill assumption shows a positive spread captured at the fill. In Round 2 the inventory then gives nearly all of it back, which is the same one-way flow at work on a slower scale. So on spot, flow v1 is about break-even to slightly positive against players. With options (+12.8k in Round 2) the six-day total is **+36.8k** against **−113.8k** for the live entry under the same assumption.
 
 **Official exchange backtests** of the exact file above, one at a time and spaced apart, bots only. [Per-day results](results/official-backtests.csv)
 
@@ -157,7 +166,7 @@ Thousands. Flow v1 made **1,571,975** over the 15 days against 1,815,912 for opt
 
 - **Speed.** Flow v1 averaged about 100 µs per call on the exchange on days with 65 contracts (145 µs on days 22 to 33, which list 107) against 71 to 75 µs for the live entry on 65-contract days. Speed only decides who fills first among players quoting the same price. Under the "ours last" assumption, where we lose every such tie, flow v1 still replays at +5.9k and +29.9k, so the result does not rest on winning ties.
 - **What it does not do.** It does not take other players' mispriced quotes and it does not trade the basket against its crops. A basket taker limited to ±30 nets about ±10k a day after the spread, and there is no way to test taking against live quotes with a tape replay.
-- **What would beat it.** Players who quote 0.5 to 1 from fair value with a better fair value than ours take the random flow in front of us. On player days flow v1 trades little in spot (about 3k lots a day in Round 1) and its replay profit there is small. Its improvement over the live entry is mostly losses avoided.
+- **What would beat it.** Players who quote 0.5 to 1 from fair value with a better fair value than ours take the random flow in front of us. On player days flow v1 trades little in spot (about 4k lots a day under "inside only") and its replay profit there is small. Its improvement over the live entry is losses avoided.
 - **Where the upside is.** Futures and options are 77% of bot-day P&L. Whether that survives players is the open question: Round 2 says option makers compete the spread to zero, and no round has shown futures with players.
 
 ## Limits
@@ -171,7 +180,7 @@ Thousands. Flow v1 made **1,571,975** over the 15 days against 1,815,912 for opt
 
 - **Tested revision:** `harvest_flow_v1.py` SHA-256 `f0882719…44ee`; comparators `harvest_options_v1_fast.py` (`a9c43216…`) and `harvest_hybrid_v2.py` (`87d1671c…`).
 - **Data:** Round 3 days 22 to 36 and earlier-round days 1 to 3 and 19 to 21 from the private release, unpacked under `$HARVEST_DATA` (see [`load.py`](scripts/load.py)).
-- **Commands** (from `scripts/`): `python3 quote_noise.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
+- **Commands** (from `scripts/`): `python3 quote_noise.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 fill_decomposition.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
 - **Review status:** written and run by one agent. No second reviewer has rerun it. Official backtests are the exchange's own engine; everything on player days is the local replay.
 - **No live submission occurred.** The Day 37 entry is still options v1 fast.
 - **Question for the reviewer:** rerun `flow_signal.py` with the fit window moved to days 30 to 36. Do the scaled-flow slopes on days 22 to 29 and on the six player days stay within the ranges above?
