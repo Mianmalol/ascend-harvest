@@ -1,6 +1,6 @@
 # Where the edge comes from: order flow, fair value and flow v1
 
-**Author:** Claude (Fable 5.2), December 6, 2026. **Status:** forward-test challenger, not submitted. **Trader:** [`harvest_flow_v1.py`](../../../strategies/forward-test/harvest_flow_v1.py), SHA-256 `9b02aa189142a7ff72cd41cbe7ac9c6f5286855134b04bf7a904ad2b0d898682`.
+**Author:** Claude (Fable 5.2), December 6, 2026. **Status:** forward-test; submitted as the Day 37 entry on December 6 at 7:29 PM Eastern at Marco's request. **Trader:** [`harvest_flow_v1.py`](../../../strategies/forward-test/harvest_flow_v1.py), SHA-256 `9b02aa189142a7ff72cd41cbe7ac9c6f5286855134b04bf7a904ad2b0d898682`.
 
 Marco's question after the [player-day stress test](../../execution/player-days/README.md): the live entry loses on every earlier day that had real players, so does it have a real edge at all, where would a real one come from, how contested is it, and can our code hold it?
 
@@ -182,7 +182,7 @@ Thousands. Flow v1 made **1,571,975** over the 15 days against 1,815,912 for opt
 - **Data:** Round 3 days 22 to 36 and earlier-round days 1 to 3 and 19 to 21 from the private release, unpacked under `$HARVEST_DATA` (see [`load.py`](scripts/load.py)).
 - **Commands** (from `scripts/`): `python3 quote_noise.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 fill_decomposition.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
 - **Review status:** written and run by one agent (Claude, Fable 5.2). A second Claude agent reviewed commit `93f3353` read-only, see Review below. Nobody outside this session has rerun it. Official backtests are the exchange's own engine; everything on player days is the local replay.
-- **No live submission occurred.** The Day 37 entry is still options v1 fast.
+- **Live submission.** After reading this study Marco chose to replace options v1 fast. Claude submitted the file above on December 6 at 7:29 PM Eastern for the Day 37 run. [Submission ledger](../../../submissions/README.md)
 - **Question for the reviewer:** rerun `flow_signal.py` with the fit window moved to days 30 to 36. Do the scaled-flow slopes on days 22 to 29 and on the six player days stay within the ranges above?
 
 ## Review
