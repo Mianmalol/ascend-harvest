@@ -1,0 +1,146 @@
+# Fair value from first principles, and a compact way to trade it
+
+**Status: research and a proposal. No trader has been built and nothing was submitted.** Flow v5 remains the live entry. Written by Claude (Fable 5.2) on December 7, 2026, at Marco's request to stop adding layers, work out what fair value really is in this market, and design a simple strategy from what the research folder already knows. [Figures](../../plots/fair-value/README.md)
+
+**In one paragraph.** The price the exchange pays us at is, to within a couple of points, the bots' own midpoint, so a cleverer estimate of fair value *now* is worth almost nothing. The money is in where the midpoint will be a few hundred ticks *later*. No price, weather or order-book series we tested forecasts that. The exchange gives it away another way: five named bots trade on the price a fixed number of ticks ahead (20, 50, 100, 200 and about 1,000), every fill we receive names the bot, and one such fill predicts the whole crop (spot, all five futures and the basket). A rule fixed before it was run, "go to the limit across the crop in the direction B45 and B47 last traded, by taking the bots' quotes", made **+81.8 thousand a day on days 22–29 and +61.2 thousand on days 30–36 on paper, positive on 15 of 15 days**, and loses 117–134 thousand a day when its direction is flipped. On Day 37, with the 41 such fills we really heard, the same rule made +12.3 thousand on paper. The proposal is a trader of about 100 lines that listens with one-lot quotes and follows, with no option quotes and no resting size.
+
+Terms: a *tick* is one exchange step (10,000 a day). A *fill* is one trade of ours. A *taker* trades against a quote that is already resting; a *maker* is the one resting. *Spread* is the gap between the best buy and sell quotes, and crossing it is the cost of taking. A *close mark* is the hidden price the exchange values our end-of-day position at. *Far futures* are a crop's futures with seven or more days to expiry.
+
+## 1. What was asked, and what was written down before measuring
+
+Three questions, in this order: what does the exchange itself treat as each product's value; how can a trader observe it, and where does our estimate fall short; and what is the simplest strategy that follows from the answers.
+
+Bot-only days 22–36 were used to look. The names and look-ahead lengths in section 3 were read from all 15 of those days and are the same in both halves (days 22–29 and 30–36), which is the only out-of-sample check available for them. The follow rule in section 5 was written before its first run and nothing in it was tuned afterwards; its variants are reported as sensitivity, not as choices. Days with real players (1–3, 19–21 and Day 37) were used as tests only.
+
+## 2. Fair value now: the bots' midpoint is already it
+
+| Product | What the exchange marks it to | How far the bots' midpoint is from that | Evidence |
+|---|---|---|---|
+| CARROT, POTATO, BROCCOLI (spot) | The crop's own closing level. The future that expires today settles there. | **0.7** (standard deviation), 1.8 at most, 15 expiring contracts | `results/fair-now.csv`, `spot_settle` |
+| Basket | 2 CARROT + 3 POTATO + 1 BROCCOLI plus a slow premium of 0 to 35 that carries over the night | Nothing to add: the gap to the components was tested and [retired](../basket-relative-value/README.md) | [Basket gap](../basket-relative-value/README.md) |
+| Far futures | One hidden level per crop and day, shared by every far contract | **27** shared by the crop's far contracts (the mark is 8 below the midpoint on average), plus **7** per contract | `results/fair-now.csv`; [futures curve](../derivatives/futures-curve/README.md) |
+| Near futures | Between spot and the far level | Not separately marked in our data | [Futures curve](../derivatives/futures-curve/README.md) |
+| Options | Black-76 on the options' own forward with a hidden volatility | Forward within 2; volatility 4.5–14 points off, no lasting bias | [Options study](../derivatives/options-mm/README.md) |
+
+Two consequences. First, for spot and the basket there is nothing to estimate: the midpoint is the mark, and every "better centre" we built (averages, two-level midpoints, flow shifts) was arguing over one or two points while the price moves hundreds in a day. Second, the one large gap, 27 points on far futures at the close, is not predicted by anything we have: not the day's move, weather, makers' inventory (`oi_` columns), the ratio between CARROT and POTATO far levels (it moves by 9 basis points, standard deviation), or the net direction of B47's trading that day (correlation +0.26 on 45 crop-days). It disappears overnight, since the next open equals the mark.
+
+Across products there is one common driver. CARROT's and POTATO's far levels move together (correlation 0.997 over 100 ticks), CARROT spot follows that driver and POTATO spot follows CARROT with a delay: CARROT's last 100–200 ticks correlate **+0.13 to +0.18** with POTATO's next 100–200 on both halves of the bot days and on both earlier player rounds, but only +0.02 on Day 37 (`results/lead-lag.csv`). It is too small to pay the spread by itself and it did not show on the one live day, so it is recorded and not used.
+
+## 3. Fair value ahead: five bots trade on the future price
+
+![After-trade price paths of five bots on days 22-29 and 30-36. Each rises steadily and then goes flat: B29 at 20 ticks, B04 at 50, B16 at 100, B45 at 200; B47 in futures keeps rising past 1,000. A big taker, B07, stays at zero.](../../plots/fair-value/look-ahead.png)
+
+Every fill names the bot on the other side ([how this was found](../mechanism-anomalies/README.md)). Taking all fills a quoting trader received in saved official backtests, the price after each bot's trade was followed tick by tick, in the bot's direction, starting from the midpoint at the fill.
+
+| Bot | Trades | Price moves its way until | Move by then, days 22–29 / 30–36 | Days positive |
+|---|---|---|---|---|
+| B29 | crops | 20 ticks | +1.9 / +1.7 | 15 of 15 |
+| B04 | crops | 50 ticks | +2.3 / +2.2 | 15 of 15 |
+| B16 | crops | 100 ticks | +3.3 / +3.8 | 15 of 15 |
+| B45 | crops | 200 ticks | +6.1 / +6.2 | 15 of 15 |
+| B45 | basket | 200 ticks | +33.0 / +27.5 | 15 of 15 |
+| B47 | futures | about 1,000–2,000 ticks | +12.5 / +10.6 at 1,000; +14.8 / +13.9 at 2,000 | 15 of 15 |
+| B07, B13, B21, B38 (85% of spot lots) | crops | never | −0.1 to +0.2 at 200 ticks | 6–11 of 15 |
+| B66, B67 (bulk of futures lots) | futures | never | −0.2 to 0.0 at 200 ticks | 3–8 of 15 |
+
+The path is a straight rise that stops at a fixed tick, the same in both halves. That is what a bot that is shown the price a fixed number of ticks ahead and trades towards it would leave behind; a bot reacting to something public would leave a curve that fades. The paths are noisy one fill at a time (B45's crop fills end ahead of their own fill price 64% of the time), so the information is in the count of fills, not in any single one. Two more roles: B71 only ever sells futures and the price drifts up after it (a hedger, −17.6 after 4,000 ticks), and B33 trades only at BROCCOLI jump ticks, too fast to follow. Full roster: `results/roster.csv`; paths: `results/horizons.csv`.
+
+**These bots cannot be picked out of the public tape.** The tape is anonymous, and print size does not separate them: prints of every size from 1 to 12 lots lead the price by the same 0.7–1.8 in crops after 200 ticks and by −0.1 to +0.7 in futures (`results/tape-size.csv`). The names on our own fills are the only channel, so to hear a bot it has to trade with us.
+
+## 4. One fill speaks for the whole crop
+
+| A fill by | says this about, after | same crop, spot | same crop, near futures | same crop, far futures | basket |
+|---|---|---|---|---|---|
+| B45 in a crop | 200 ticks | +6.2 | +4.4 | +4.1 | +15.2 |
+| B16 in a crop | 100 ticks | +3.6 | +2.5 | +2.1 | +8.1 |
+| B47 in a future | 1,000 ticks | +3.6 | +8.9 | +11.1 | +14.9 |
+
+Days 22–36; by block and by crop in `results/reach.csv`. A B47 fill in a CARROT future is worth +16.1 on CARROT's far futures after 1,000 ticks, in BROCCOLI +10.2, in POTATO +7.5. A B45 fill in POTATO says little about POTATO futures (+1.3), which fits section 2: POTATO spot is the one series that does not follow the common driver.
+
+This is what the earlier work missed. [Flow v4 and flow v5](../mechanism-anomalies/README.md) used the names to lean 30 baskets. The same fill is information about the crop's whole capacity at once: 40 to 100 lots of spot, 75 to 200 lots across its five futures, and the basket.
+
+## 5. A fixed rule that follows them: 61–82 thousand a day on paper
+
+![Left: paper profit per bot-only day by leg, positive on all 15 days, from 9 to 239 thousand. Right: mean profit falls from 82 and 61 thousand a day when every fill is heard to 35 and 18 thousand when one in five is heard.](../../plots/fair-value/follow.png)
+
+**Rule v0**, written before the first run (the full text is the docstring of `scripts/follow.py`). *Ears*: the fills a quoting trader really received in one saved official backtest of that day. *Scores*: for each crop, add +1 when B45 buys that crop's spot from us and −1 when it sells, and let the sum fade with a half-life of 200 ticks; do the same for B47 in the crop's futures with a half-life of 1,000 ticks. The half-lives are the two bots' own look-ahead lengths. The basket score is B45's basket fills plus half the three crop scores. *Position*: when a score is beyond ±0.5, hold the full limit that way; in between, keep what we have. The spot score steers the crop's spot, the futures score every future of the crop except the one expiring today, the basket score the basket. *Orders*: take the bots' best quote, up to the size shown, starting the tick after the fill. Futures left at the close are valued at the exchange's own close marks.
+
+| Variant | Days 22–29, per day | Days 30–36, per day | Days positive |
+|---|---|---|---|
+| **Rule v0** | **+81,843** | **+61,231** | **15 of 15** |
+| of which futures / crops / basket | 46,844 / 14,908 / 20,092 | 36,231 / 12,409 / 12,590 | |
+| Direction flipped | −133,815 | −117,312 | 0 of 15 |
+| Placebo names (B07, B13 in spot; B66, B67 in futures) | −119,480 | −91,141 | 2 of 15 |
+| 3 ticks late | +81,495 | +60,602 | 15 of 15 |
+| 10 ticks late | +79,514 | +59,435 | 15 of 15 |
+| 50 ticks late | +65,710 | +50,959 | 15 of 15 |
+| Half-lives halved / doubled | +80,674 / +66,769 | +69,498 / +55,520 | 14 of 15 each |
+| Threshold 1.0 | +67,588 | +49,550 | 14 of 15 |
+| Flat when quiet, not hold | +63,285 | +40,794 | 12 of 15 |
+| B16 added to the spot names | +84,383 | +69,892 | 15 of 15 |
+| Hear 1 fill in 2 / 4 / 5 / 10 | +58,280 / +39,133 / +34,826 / +24,708 | +37,233 / +21,561 / +18,165 / +12,384 | 13–14 of 15 |
+
+The rule trades about 8,900 lots a day and pays about 27 thousand a day in spread, against about 99 thousand a day earned by its positions before that cost. It is not a speed trade: acting 10 ticks late costs 3%, because the information lasts 200 to 1,000 ticks. The day-to-day spread is wide: the median day is +65 thousand, the worst +9 thousand and the best +239 thousand (day 23, a trending day when the futures leg held one direction). Per day: `results/follow-per-day.csv`; variants: `results/follow-controls.csv`.
+
+**What this is and is not.** It is an offline estimate on recorded prices, which is also what the official backtest replays (prices there do not react to us). The ears are real official-backtest fills. It is not an official backtest: fills are assumed at the bots' displayed size, and the ears came from a trader that quoted five to thirty lots, not one. The names and the two half-lives were read from the same 15 days.
+
+## 6. Day 37, the live day, as a test
+
+Nothing was fitted here (`scripts/day37.py`, `results/day37-follow.csv`, `results/day37-counterparties.csv`).
+
+- **Same rule, our real fills as ears: +12,252 on paper** (futures +13,801, basket +7,737, crops −9,286); flipped −28,813; 10 ticks late +12,940. Flow v5's quotes heard B45 27 times and B47 14 times, against about 220 a day in the bot-day runs, because other players' quotes sat between ours and the bots'. The bot-day estimate thinned to one fill in five gives +18 to +35 thousand, so the live figure is in line with hearing less, not with the bots having stopped knowing.
+- **The bots still led.** B45's 27 fills: +9.6 after 100 ticks, +18.1 after 200. B16, B04 and B29 together (54 fills): +11.3 after 100 (standard error 3.0). B47's 14 fills show nothing before 2,000 ticks (+6.4), too few to read. With so few ears the result is fragile: adding B16 to the spot names turns the day's paper total to −3,987.
+- **Players carry information too, and they buy dips.** Thomas's 121 fills against us were followed by +8.5 after 100 ticks and +17.1 after 500; Susie's 162 option fills by +14.4 on the crop's far futures after 500; Attis's 257 fills by +5.0 after 100. Each of them traded after the price had moved 2 to 8 points against them over the previous 100–200 ticks, which the bots do not do (their fills are not preceded by a dip on bot days or on Day 37). So the players' timing is not explained by following these bots, and the cause the [mechanism note](../mechanism-anomalies/README.md#14-does-following-the-takers-work-on-day-37-and-does-it-carry-to-futures) left open stays open. A scorecard that learns from every named counterparty would pick the players up without needing the cause. Their fills with us are also part of bursts across the crop: in the tick Thomas traded with us, 32 more lots were taken the same way in that crop's spot and futures, and 8–17 a tick over the next three (`results/day37-taking-after.csv`).
+
+## 7. Where the money is made and lost
+
+| Source | Bot-only days | Days with players | Evidence |
+|---|---|---|---|
+| Resting quotes with size, hit by the big takers that know nothing | The whole of our backtest profit: 90–120 thousand a day | Gone. 60–90% of spot volume prints inside the bots' spread at other players' quotes; our share of crop volume was 2–6% on Day 37 | [Order flow](../order-flow/README.md), [player days](../../execution/player-days/README.md) |
+| Resting quotes with size, hit by those who know | A cost hidden inside the profit: 2–6 a lot in crops, 30 in the basket, 12 in futures | The main loss. Day 37: −21.6 thousand in option quotes to one player | Section 3; [Day 37](../mechanism-anomalies/README.md#7-day-37-the-first-live-day-11232-lost-in-the-options) |
+| Taking the bots' quotes with no information | Loses the spread at every horizon | Loses | [CARROT imbalance](../carrot-imbalance/README.md), [dip rule](../mechanism-anomalies/README.md#13-a-dip-rule-with-its-trigger-from-bot-days) |
+| Taking the bots' quotes in the direction the informed just traded | +61–82 thousand a day on paper (section 5) | +12 thousand on paper with the few fills heard on Day 37; orders that took the bots' quotes, in bursts across a whole crop, made about +355 thousand after spread (marked 500 ticks later) | Sections 5–6; [takers](../mechanism-anomalies/README.md#12-where-day-37s-money-was-made-taking-the-bots-quotes-after-a-dip) |
+| Following other players' one-way basket taking | About nothing | +16 to +24 thousand a day on paper; +8.7 thousand live | [Player-day winners](../player-day-winners/README.md) |
+
+Read as one argument: the price now is public and already fair, so quoting around a better estimate of it only earns while nobody competes. Profit that survives players comes from the price *later*, and the only two readings of that we have found are who is trading (named bots built to know, and players who show they know) and which way players are taking. Both are heard, not computed. The risk sits in the other direction: any resting size is an offer to exactly those counterparties.
+
+## 8. Proposed design: listen and follow (not built)
+
+About 100 lines, no pricing model, no option code.
+
+1. **Ears.** One lot on each side of every crop, the basket and each future, at the tightest price that is still inside the bots' quotes. One lot cannot lose more than one lot's move, so the ears are a cost of information, not a source of income. On Day 37 trades inside the bots' spread happened mostly 0.75–1.25 from the bots' midpoint in the crops (15% within 0.25), 0.25–2.25 in futures and 2–6 in the basket (`results/day37-inside-prints.csv`), so ears further out than that hear little.
+2. **Scorecard.** For every counterparty name, bot or player, keep a running average of where the price went after they traded with us, measured at the horizon in section 3. Start from the bot-day values (B45 and B16 in spot, B47 in futures positive, B71 negative, everyone else zero) and update during the day, so a name that stops leading loses its weight and a player who keeps leading gains one. This is the "keep tracking who is informed, no fixed list" requirement.
+3. **Follow.** Rule v0 with the scorecard's weights in place of the fixed names: per crop, a fast score for spot and basket and a slow one for futures; beyond the threshold hold the limit across the crop by taking the bots' best quote; otherwise hold.
+4. **Nothing else.** No option quotes (Day 37's loss), no resting size, no fair-value model. The trader reads 19 order books instead of 65, so its CPU time should be a fraction of flow v5's.
+
+It gives up the 90–110 thousand a day that resting quotes earn in bot-only backtests, so **its official backtest number will be lower than flow v5's**. That number is not the game: the same entry made −11 thousand on the one live day.
+
+## 9. Test rule for the build, written before any trader exists
+
+If Marco asks for the build, the trader is tested as follows and the outcome is recorded here whichever way it falls.
+
+- **T1, official backtests, bot-only days 30–36:** mean at least **40,000 a day** (two thirds of the paper figure) and positive on at least **6 of 7** days. Days 22–29 are reported beside it.
+- **T2, hearing:** the one-lot ears receive at least **150 fills a day** from B45 and B47 together on days 30–36 (the paper estimate's ears received about 220).
+- **T3, control:** the same trader with its direction flipped loses on each of days 31, 33 and 36.
+- **T4, CPU:** mean exchange time per call at most **30 µs**.
+- **T5, scorecard, reported only:** what the trader earns when every name starts at zero.
+- **Forward check on Day 38**, whatever entry is live: rule v0 unchanged on that day's own named fills is positive and its flipped copy negative.
+
+Failing T1 or T3 means it is not a candidate. Passing says it works against bots; whether it is submitted is Marco's decision, and the live question in section 10 is not answered by any backtest.
+
+## 10. Limits and what is not known
+
+- **Hearing on a live day** is the main unknown. Profit falls roughly in proportion to the share of informed fills we hear, and that share depends on other players' quotes and on who is faster at an equal price. It cannot be backtested.
+- **Whether others follow the same bots is not visible.** After B45 or B47 traded with us on Day 37, other traders' taking in that crop shows no pattern (41 events, `results/day37-taking-after.csv`). The rule does not need to be first (section 5), but each bot quote can only be taken once per tick.
+- **Whether prices react to our own taking on a live day** is open; the official backtest replays fixed prices. The [registered Day 38 test](../mechanism-anomalies/README.md#14-does-following-the-takers-work-on-day-37-and-does-it-carry-to-futures) addresses it.
+- **Close-mark noise.** Holding up to 150–200 far futures a crop into the close adds a random ±27 a lot, a few thousand a day either way.
+- **One live day.** Section 6 is 41 fills.
+- **Why the players' dips recover** is not explained here.
+
+## Handoff
+
+- **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** see the review section below when it is filled in; until then nothing here has been checked by a second agent.
+- **Revision:** the commit that adds this file on `claude/project-thread-dzxxwn`.
+- **Days:** bot-only 22–36 (round 3 zip in the private release); player days 1–3 and 19–21 (earlier-rounds zip); Day 37 (four files, kept out of the repository).
+- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
+- **Question for the reviewer:** does `follow.py` use anything a trader could not know at the tick it acts (the fill at tick *t* is first acted on at *t*+1 against that tick's quotes), and do the per-day totals in `results/follow-per-day.csv` reproduce from the fill exports?
