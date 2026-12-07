@@ -111,7 +111,7 @@ Read as one argument: the price now is public and already fair, so quoting aroun
 About 100 lines, no pricing model, no option code.
 
 1. **Ears.** One lot on each side of every crop, the basket and each future, at the tightest price that is still inside the bots' quotes. One lot cannot lose more than one lot's move, so the ears are a cost of information, not a source of income. On Day 37 trades inside the bots' spread happened mostly 0.75–1.25 from the bots' midpoint in the crops (15% within 0.25), 0.25–2.25 in futures and 2–6 in the basket (`results/day37-inside-prints.csv`), so ears further out than that hear little.
-2. **Scorecard.** For every counterparty name, bot or player, keep a running average of where the price went after they traded with us, measured at the horizon in section 3. Start from the bot-day values (B45 and B16 in spot, B47 in futures positive, B71 negative, everyone else zero) and update during the day, so a name that stops leading loses its weight and a player who keeps leading gains one. This is the "keep tracking who is informed, no fixed list" requirement.
+2. **Scorecard.** For every counterparty name, bot or player, keep a running average of where the price went after they traded with us, measured at the horizon in section 3. Start from the bot-day values (B45 and B16 in spot, B47 in futures positive, B71 negative, everyone else zero) and update during the day, so a name that stops leading loses its weight and a player who keeps leading gains one. This is the "keep tracking who is informed, no fixed list" requirement. *Updated by sections 11 and 12: the reliable bots are a fixed list carried from day to day, three players are seeded per product family, and only new players are scored from zero.*
 3. **Follow.** Rule v0 with the scorecard's weights in place of the fixed names: per crop, a fast score for spot and basket and a slow one for futures; beyond the threshold hold the limit across the crop by taking the bots' best quote; otherwise hold.
 4. **Nothing else.** No option quotes (Day 37's loss), no resting size, no fair-value model. The trader reads 19 order books instead of 65, so its CPU time should be a fraction of flow v5's.
 
@@ -281,10 +281,39 @@ One practical point: Susie's option trades were heard on Day 37 only because flo
 
 Expectation: the basket part adds between 0 and 10 thousand, because a lead of 2 to 2.6 half-spreads barely pays for crossing the spread in and out; the option part adds about 20 thousand, as the flat-when-quiet column of 12b already suggests. **The test is Day 38**, with the seed table frozen as above and nothing else changed: v0p on that day's own named fills must beat the bots-only rule v0 and its players-flipped copy must do worse than bots-only. If our entry on Day 38 does not quote options, the option family cannot be tested that day and stays unconfirmed.
 
+### 12d result: on Day 37 the players add 33 thousand on paper, nearly all of it from Susie's option trades
+
+Run after the commit that states the rule (`python3 scripts/players37.py short`, `results/players37-short.csv`). Paper, closing mids, Day 37, our real fills.
+
+| Run | Total | Crops | Futures | Basket | Lots traded |
+|---|---|---|---|---|---|
+| Bots only (rule v0; reproduces section 6) | +12,252 | −9,286 | +13,801 | +7,737 | 2,765 |
+| Bots and the four seeded player families | **+45,423** | −9,286 | +39,460 | +15,249 | 8,967 |
+| Same, players' direction flipped | −59,079 | −9,286 | −20,707 | −29,086 | 8,281 |
+| Same, 10 ticks late | +34,733 | −8,705 | +35,589 | +7,849 | 8,967 |
+| Seeded player families only | +41,041 | 0 | +26,370 | +14,671 | 6,627 |
+| Seeded player families only, flipped | −94,497 | 0 | −56,184 | −38,313 | 6,643 |
+| Bots and only Susie's options | +37,911 | −9,286 | +39,460 | +7,737 | 7,115 |
+| Bots and only Thomas's basket | +16,051 | −9,286 | +13,801 | +11,536 | 4,205 |
+| Bots and only Susie's basket | +9,589 | −9,286 | +13,801 | +5,074 | 3,841 |
+| Bots and only Attis's basket | +3,864 | −9,286 | +13,801 | −651 | 4,549 |
+
+- **The option family carries it.** Susie's option trades add 25.7 thousand through the futures, close to the expectation of about 20. It survives a 10-tick delay and loses when flipped.
+- **The basket family is small and mixed**, as expected: +7.5 thousand with all three players together, but one at a time it is +3.8 thousand (Thomas), −2.7 (Susie) and **−8.4 (Attis)**. Attis's basket trades do lead for 100 ticks (12a), yet following them alone loses, because a lead of about 2.5 half-spreads is nearly all spent on crossing the spread in and out, and his signals often arrive while we are already positioned by another name. Ten ticks late the basket gain is gone (+7.8 thousand against the bots' +7.7).
+- **This is the favourable case by construction.** The four families were picked because they led on this day at these horizons, and the rule then follows them on the same day at the same horizons. The 33 thousand is an upper bound on one day, not an estimate. Day 38, with the table frozen, is the test stated above.
+
+**What this changes in the design of section 8.**
+
+1. **Bots: a fixed list carried in the file.** B45 and B16 in crops and the basket, B47 in futures, each with its own measured look-ahead (section 3). B29 stays out (lead under the half-spread, section 11). The list is refreshed between days from the saved runs, not relearned inside a day. The in-day score can still switch a listed bot off if it turns (score under 2), which costs nothing when the bot behaves.
+2. **Players: seeded per name and product family, and followed for a shorter time than the bots.** Seeds from Day 37: Susie (options, basket), Thomas (basket), Attis (basket). A player's basket trade moves us in the basket for about 100 ticks and then lets go; Susie's option trades move us in that crop's futures for about 500.
+3. **New players: from zero, same rule.** At least 10 scored fills on our resting quotes, score at least 3, mean lead at least one half-spread; dropped under 2 or under half a half-spread. On Day 37 this rule, from nothing, would have found Susie's options by tick 3,511.
+4. **Open choice: one-lot option quotes as ears.** They are the only way to hear the one player signal that paid. On Day 37 they would have cost about 1 to 2.6 thousand against Susie and earned about as much from B61, and they bring back the reading of 65 order books.
+5. **A seeded name can be used against us.** A player who works out that we follow one-lot trades can trade one lot to move us. The exposure per false signal is the basket limit for 100 ticks, about two half-spreads on 30 lots, and the in-day score drops a name whose trades stop leading; it is a cost to watch on Day 38, not a reason to leave the names out.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
 - **Revision:** 32f4096 on `claude/project-thread-dzxxwn` (reviewed); the review record was added in the following commit.
 - **Days:** bot-only 22–36 (round 3 zip in the private release); player days 1–3 and 19–21 (earlier-rounds zip); Day 37 (four files, kept out of the repository).
-- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
+- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `reliability.py`, `scorecard.py`, `players37.py`, `players37.py short`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
 - **Question for the reviewer:** does `follow.py` use anything a trader could not know at the tick it acts (the fill at tick *t* is first acted on at *t*+1 against that tick's quotes), and do the per-day totals in `results/follow-per-day.csv` reproduce from the fill exports?
