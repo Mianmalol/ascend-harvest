@@ -660,6 +660,32 @@ So B45 does not take only the best quote: four times in ten its order is bigger 
 
 **A live day is a different problem, and bot days cannot measure it.** Other players quote inside that. On Day 37, of the crop lots that traded inside the bots' spread, 46% traded within 0.75 of the mid and 76% within 1.25 (`results/day37-inside-prints.csv`). Flow v5's crop quotes sat about 2 out and were taken by B45 13 times, against about 125 on a bot day; its one-lot basket quote was taken 14 times, against 16. Proposed, untested: a **front** quote of one lot, one tick better than the best price showing on that side whoever it belongs to, never closer to the mid than a small floor; and a **back** quote of one lot, one tick inside the bots, which is where a sweep lands after it has cleared the tighter quotes. Day 38's fills, by the distance of the quote that was hit, are the first measurement of this.
 
+## 18. The build: `harvest_listen_v1.py`
+
+Marco asked for the build on December 7 at 6:44 PM Eastern ("can you hammer in the code?"). This section was written before the trader file existed, with one exception stated below. Nothing here is a submission; flow v5 stays the live entry until Marco asks otherwise.
+
+### What is built
+
+One new file, `strategies/forward-test/harvest_listen_v1.py`. It reads the three crops, the basket and every future (19 books; no options) and does four things each tick.
+
+- **Listen.** One lot rests on each side of every product, one tick inside the bots' quote (section 17), refilled the tick after it is taken (section 16b).
+- **Tally.** A fill from a trusted bot on a crop or basket quote adds its weight to that bot's fading tally, plus when the bot bought from us and minus when it sold: B45 and B16 at 1, B04 and B29 at one third, each with its own half-life (200, 100, 50 and 20 ticks; section 3). B47's fills on a crop's futures feed a separate tally with a half-life of 1,000 ticks. A crop's confidence is the sum of its spot tallies; the basket's is its own tallies plus half of the three crops'; a crop's futures use the B47 tally (rule v0's structure, section 5).
+- **Follow.** Confidence at or beyond 0.5 either way sets the side. The position goes to two lots short of the limit on that side by taking the bots' best quote, never more than the size shown, and stays until the confidence passes 0.5 the other way (section 14b). No top-up while within two lots of the aim; one lot is handed back only at the full limit (section 16c, variant B2). The future expiring today is listened to and not traded.
+- **Score the players.** A name that is not a bot code is scored on its fills against our resting quotes only: the move its way after 100 ticks (500 for futures) in half-spreads, counted by episode (fills less than one horizon apart share one outcome; section 14a). It is followed once it has at least 10 episodes, at least 5 of them today, an episode score of 3 or more and a mean lead of one half-spread or more, and dropped below a score of 2 or a mean of 0.5 (the thresholds of section 11). Susie, Thomas and Attis start with their Day 37 basket episodes as a prior, which leaves them just under the line. A followed player's fill adds 0.4 to a separate tally that fades with a half-life of 100 ticks (500 for futures), so the position it causes is given back when that tally fades and the bots' side takes over again (section 12d). On bot days this part does nothing, because every counterparty is a bot code.
+
+Two switches stay off: `FLIP` (the control) and `FRONT` (a tighter quote for live days, untested, section 17).
+
+**Stated after its run:** the weights (B45 and B16 at 1, B04 and B29 at one third) were told to Marco at about 7 PM before any run with them. I ran them through section 13's paper engine before writing this section: 90,972 a day on days 22–29 and 70,365 on days 30–36, against 89,761 / 66,866 for W1, 87,264 / 70,420 for W4 and 81,843 / 61,231 for rule v0. That figure did not choose anything; it is recorded here because it was seen first.
+
+Two choices are new in the build and rest on no test: a seeded player needs 5 episodes today before it can be followed, and a followed player's weight is 0.4 (its basket lead in half-spreads against B45's).
+
+### Checks, in order
+
+1. **H1, the file does what the paper rule says (local).** `scripts/replay_named.py` runs the real trader file on the recorded books, fills its marketable orders at the bots' displayed quotes, applies the exchange's limit rule (all of a product's orders refused when the buys or the sells could pass the limit), and delivers each fill of that day's saved official run as a taker arriving at our resting quote on that side, one lot per side, product and tick, when our price is at least as good. These are section 15b's assumptions. With the voices cut back to rule v0's (B45, B47) the trader's crops, basket and traded futures must come within **5%** of variant B2's paper figure on each block (88,152 on days 22–29, 67,640 on days 30–36), with no refused order and no error. This checks the code, not the idea. The build as specified is then reported the same way, and Day 37 is replayed once with that day's own named fills (in-sample for the three names; reported only).
+2. **Review.** A second agent reads the same commit and reruns H1.
+3. **Official backtests, section 9's rule, unchanged.** T1: days 30–36, mean at least 40,000 a day and positive on at least 6 of 7 (days 22–29 reported beside it). T2: at least 150 fills a day heard from B45 and B47 together. T3: with `FLIP = -1` it loses on each of days 31, 33 and 36. T4: at most 30 µs per call. T5, reported only: with no trusted names and every name scored from zero.
+4. **B04 and B29, settled officially.** The same file with only B45 and B16 as spot voices (W4) is run on days 22–29. B04 and B29 stay unless that version's mean is higher there; days 30–36 are reported for both and decide nothing.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
