@@ -624,11 +624,47 @@ Letting the position drift a few lots under the target instead of pinning it sav
 3. The follow orders aim two lots short of the limit; a lot is handed back only when a taker fills us to the full limit; a lot an ear sold is bought back only when the position is more than two lots under the target.
 4. Not testable on these days: a player who takes the quote on purpose to move us. The exposure per false signal is one lot plus the cost of following a name that has not earned trust, and an untrusted name does not move us at all.
 
+## 17. Where should the one-lot quotes sit to be taken by B45?
+
+Marco, December 7 about 6:38 PM ET. **This section is description, written together with its results; nothing in it is a test, and no rule was tuned.** `scripts/sentinels.py`; every saved official run of days 22–36; tables `results/sentinel-distance.csv`, `sentinel-runs.csv`, `sentinel-sweep.csv`, `sentinel-lead.csv`. The saved runs do not record how long a quote sat at each distance, so fills by distance are read as a ratio to the plain takers (B07, B13, B21, B38 in spot; B66, B67 in futures), whose own rate by distance the [day-36 probe](../order-flow/README.md) measured: flat at about 0.45 to 0.5 lots a tick inside 1.5 of fair value in the crops, half that at 2.0, almost nothing at 2.75.
+
+**B45 is not choosy about the price, inside about 1.75 of the mid.**
+
+| Distance of our quote from the bots' mid, crops | under 0.75 | 0.75–1.25 | 1.25–1.75 | 1.75–2.25 | 2.25–2.75 | 2.75 and over |
+|---|---|---|---|---|---|---|
+| B45 fills per 100 plain-taker fills | 2.8 | 2.7 | 3.0 | 3.3 | 4.1 | 6.2 |
+| B16 | 2.5 | 3.3 | 3.5 | 3.7 | 4.3 | 5.9 |
+| B45's move after 200 ticks, when hit there | +6.8 | +6.4 | +5.5 | +6.6 | +5.9 | +6.6 |
+
+Inside 1.75 B45 arrives in a fixed proportion to the plain takers, and their rate is flat there, so a quote nearer the mid is not hit by B45 more often. Further out the plain takers fall away faster than B45 does. The signal is as good at every distance. In the futures B47 shows the same pattern (1.5 to 2.0 per 100 out to 2.75, 2.7 beyond).
+
+**Too wide does lose it.** The same seven days were run at two widths:
+
+| Saved run | Crop quotes, distance from the mid (10th to 90th percentile of fills) | B45 fills a day | B16 | B04 | B29 | Plain takers |
+|---|---|---|---|---|---|---|
+| edge-study/center | 1.00 to 2.50 | 125 | 141 | 156 | 129 | 3,730 |
+| edge-study/width | 1.50 to 3.00 | 81 | 73 | 74 | 55 | 1,782 |
+
+Half a point wider costs a third of B45's fills and half of everyone else's. The longer a bot's look-ahead, the less it minds the distance.
+
+**B45 and B47 sweep past the best price.** Their orders also exist in the recorded bot-only tape at the same tick (95% of B45's fills have such a print):
+
+| | B45 | B47 | B16 | B04 | B29 | Plain takers |
+|---|---|---|---|---|---|---|
+| Print went beyond the bots' best price | 38% | 59% | 23% | 8% | 3% | 8% |
+| Print larger than the size shown at the best price | 40% | 60% | 25% | 10% | 5% | 9% |
+
+So B45 does not take only the best quote: four times in ten its order is bigger than the front of the book and walks on. A sweep is not a stronger signal for B45 (+6.5 against +6.3), and is for B47 (+13.6 against +8.8 at 1,000 ticks). Almost all the fills in the saved runs were on quotes exactly one tick inside the bots' quote (10th to 90th percentile of the gap: 1 to 1), and 6% were on quotes no better than the bots' own, which is a sweep reaching us.
+
+**What this says for bot days.** The best place is the widest that still hears everything: one tick inside the bots' quote, about 1.8 from the mid in the crops, 2.2 in the futures and 5 in the basket. Tighter gives away edge on some 9,000 uninformed fills a day and hears no more; wider hears less.
+
+**A live day is a different problem, and bot days cannot measure it.** Other players quote inside that. On Day 37, of the crop lots that traded inside the bots' spread, 46% traded within 0.75 of the mid and 76% within 1.25 (`results/day37-inside-prints.csv`). Flow v5's crop quotes sat about 2 out and were taken by B45 13 times, against about 125 on a bot day; its one-lot basket quote was taken 14 times, against 16. Proposed, untested: a **front** quote of one lot, one tick better than the best price showing on that side whoever it belongs to, never closer to the mid than a small floor; and a **back** quote of one lot, one tick inside the bots, which is where a sweep lands after it has cleared the tighter quotes. Day 38's fills, by the distance of the quote that was hit, are the first measurement of this.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
-- **Review of sections 12–14:** a second Claude agent (same model, separate context) on 87b5d27. Independent calculation: R0, W1, W3, W4, X1 and X2 at one look-ahead on all 15 days (largest difference 0.5 once the fading sum is written the same way), the Day 37 leads, episode counts and exact sign-flip *p* values of the four seeded families, and its own placebo for W1. Rerun: all 12 result tables of those sections, byte for byte. Read only: W2, G1, S1, S2, C1, the agreement table and section 12. Not checked: sections 11 and 15, the bootstrap intervals, the price cache against the raw files. No look-ahead found; an exit never adds to a position. Its corrections are marked in sections 12–14; its scripts are in `scripts/review2/` and its table is `results/review2.csv`. One knife-edge it found: a single fill puts a tally at exactly the threshold one half-life later, and whether that tick counts as beyond it depends on floating-point rounding; with a strict threshold rule v0 moves by +55 and −11 a day. One fault it found in `luck37.py`'s first table (a one-cluster sign flip reported 0.0 instead of 0.5) is fixed. **Sections 11, 15 and 16 have not been reviewed by a second agent.**
+- **Review of sections 12–14:** a second Claude agent (same model, separate context) on 87b5d27. Independent calculation: R0, W1, W3, W4, X1 and X2 at one look-ahead on all 15 days (largest difference 0.5 once the fading sum is written the same way), the Day 37 leads, episode counts and exact sign-flip *p* values of the four seeded families, and its own placebo for W1. Rerun: all 12 result tables of those sections, byte for byte. Read only: W2, G1, S1, S2, C1, the agreement table and section 12. Not checked: sections 11 and 15, the bootstrap intervals, the price cache against the raw files. No look-ahead found; an exit never adds to a position. Its corrections are marked in sections 12–14; its scripts are in `scripts/review2/` and its table is `results/review2.csv`. One knife-edge it found: a single fill puts a tally at exactly the threshold one half-life later, and whether that tick counts as beyond it depends on floating-point rounding; with a strict threshold rule v0 moves by +55 and −11 a day. One fault it found in `luck37.py`'s first table (a one-cluster sign flip reported 0.0 instead of 0.5) is fixed. **Sections 11, 15, 16 and 17 have not been reviewed by a second agent.**
 - **Revision:** 32f4096 on `claude/project-thread-dzxxwn` (reviewed); the review record was added in the following commit.
 - **Days:** bot-only 22–36 (round 3 zip in the private release); player days 1–3 and 19–21 (earlier-rounds zip); Day 37 (four files, kept out of the repository).
-- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `reliability.py`, `scorecard.py`, `players37.py`, `players37.py short`, `weights.py`, `luck37.py`, `exits.py`, `sides.py`, `ears_limit.py`, `ears_limit.py refill`, `repeats.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
+- **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `reliability.py`, `scorecard.py`, `players37.py`, `players37.py short`, `weights.py`, `luck37.py`, `exits.py`, `sides.py`, `ears_limit.py`, `ears_limit.py refill`, `repeats.py`, `sentinels.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
 - **Question for the reviewer:** does `follow.py` use anything a trader could not know at the tick it acts (the fill at tick *t* is first acted on at *t*+1 against that tick's quotes), and do the per-day totals in `results/follow-per-day.csv` reproduce from the fill exports?

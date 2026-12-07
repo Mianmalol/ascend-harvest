@@ -1,0 +1,50 @@
+bot,family,split,group,fills,mean_move,share_right
+B04,basket,distance of our quote from the mid,"[4, 5)",105,7.61,0.695
+B04,basket,distance of our quote from the mid,"[5, 6)",79,9.34,0.671
+B04,basket,distance of our quote from the mid,"[6, 99)",95,9.12,0.695
+B04,basket,its order in the bot-only tape,stopped at the best price,192,10.17,0.698
+B04,basket,its order in the bot-only tape,went beyond the best price,104,7.38,0.712
+B04,spot,distance of our quote from the mid,"[0.0, 0.75)",103,2.59,0.699
+B04,spot,distance of our quote from the mid,"[0.75, 1.25)",422,2.15,0.673
+B04,spot,distance of our quote from the mid,"[1.25, 1.75)",702,2.14,0.647
+B04,spot,distance of our quote from the mid,"[1.75, 2.25)",745,2.08,0.655
+B04,spot,distance of our quote from the mid,"[2.25, 2.75)",463,2.41,0.613
+B04,spot,distance of our quote from the mid,"[2.75, 9.0)",149,2.74,0.624
+B04,spot,its order in the bot-only tape,stopped at the best price,2228,2.27,0.653
+B04,spot,its order in the bot-only tape,went beyond the best price,112,3.37,0.679
+B16,basket,distance of our quote from the mid,"[4, 5)",92,9.61,0.674
+B16,basket,distance of our quote from the mid,"[5, 6)",99,14.76,0.707
+B16,basket,distance of our quote from the mid,"[6, 99)",117,14.51,0.718
+B16,basket,its order in the bot-only tape,stopped at the best price,127,12.22,0.693
+B16,basket,its order in the bot-only tape,went beyond the best price,194,14.6,0.711
+B16,spot,distance of our quote from the mid,"[0.0, 0.75)",76,3.19,0.645
+B16,spot,distance of our quote from the mid,"[0.75, 1.25)",333,4.13,0.718
+B16,spot,distance of our quote from the mid,"[1.25, 1.75)",615,3.33,0.689
+B16,spot,distance of our quote from the mid,"[1.75, 2.25)",625,3.68,0.664
+B16,spot,distance of our quote from the mid,"[2.25, 2.75)",394,3.7,0.657
+B16,spot,distance of our quote from the mid,"[2.75, 9.0)",163,2.46,0.583
+B16,spot,its order in the bot-only tape,stopped at the best price,1755,3.62,0.672
+B16,spot,its order in the bot-only tape,went beyond the best price,335,4.04,0.699
+B29,spot,distance of our quote from the mid,"[0.0, 0.75)",116,1.64,0.69
+B29,spot,distance of our quote from the mid,"[0.75, 1.25)",394,1.81,0.698
+B29,spot,distance of our quote from the mid,"[1.25, 1.75)",628,2.0,0.694
+B29,spot,distance of our quote from the mid,"[1.75, 2.25)",539,1.64,0.683
+B29,spot,distance of our quote from the mid,"[2.25, 2.75)",346,1.98,0.688
+B29,spot,distance of our quote from the mid,"[2.75, 9.0)",99,1.49,0.525
+B29,spot,its order in the bot-only tape,stopped at the best price,1662,2.01,0.703
+B29,spot,its order in the bot-only tape,went beyond the best price,23,4.96,0.826
+B45,spot,distance of our quote from the mid,"[0.0, 0.75)",85,6.82,0.765
+B45,spot,distance of our quote from the mid,"[0.75, 1.25)",287,6.38,0.753
+B45,spot,distance of our quote from the mid,"[1.25, 1.75)",526,5.45,0.703
+B45,spot,distance of our quote from the mid,"[1.75, 2.25)",554,6.63,0.742
+B45,spot,distance of our quote from the mid,"[2.25, 2.75)",358,5.92,0.679
+B45,spot,distance of our quote from the mid,"[2.75, 9.0)",163,6.62,0.73
+B45,spot,its order in the bot-only tape,stopped at the best price,1296,6.27,0.733
+B45,spot,its order in the bot-only tape,went beyond the best price,584,6.48,0.712
+B47,futures,distance of our quote from the mid,"[0.75, 1.25)",93,11.09,0.688
+B47,futures,distance of our quote from the mid,"[1.25, 1.75)",216,15.66,0.685
+B47,futures,distance of our quote from the mid,"[1.75, 2.25)",260,8.62,0.585
+B47,futures,distance of our quote from the mid,"[2.25, 2.75)",232,10.95,0.655
+B47,futures,distance of our quote from the mid,"[2.75, 9.0)",260,12.03,0.604
+B47,futures,its order in the bot-only tape,stopped at the best price,421,8.82,0.606
+B47,futures,its order in the bot-only tape,went beyond the best price,626,13.57,0.655
