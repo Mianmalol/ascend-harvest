@@ -159,7 +159,7 @@ class Trader:
         self.expo = []          # per crop: futures position plus option positions times delta
         self.ocap = ()          # per capped crop: (option flow record, crop slot, cap)
         self.copts = ()         # per crop slot: its option symbols
-        self.ladders = ()       # per crop: ((strike, call index, put index), ...) by strike
+        self.ladders = ()       # per crop and expiry: ((strike, call index, put index), ...) by strike
         self.blocked = ()       # crop slots whose options are not quoted this tick
         self.xn = 0             # ticks until the next exact recomputation
 
@@ -175,7 +175,7 @@ class Trader:
             if kind in ("call", "put"):
                 if lst.underlying in FUTURE_LIMITS and expiry is not None and expiry - day >= OPT_MIN_DTE:
                     options.append((sym, lst.underlying, 1 if kind == "call" else -1))
-                    strikes[sym] = getattr(lst, "strike", None)
+                    strikes[sym] = (expiry, getattr(lst, "strike", None))
             elif kind == "future":
                 if lst.underlying in FUTURE_LIMITS and expiry is not None:
                     futures.setdefault(lst.underlying, []).append((expiry, sym))
@@ -243,9 +243,13 @@ class Trader:
         ladder = {}
         for sym, c, g in options:
             crop_of[sym] = c
-            k = strikes.get(sym)
-            if k is not None:
-                ladder.setdefault(c, {}).setdefault(k, [None, None])[0 if g > 0 else 1] = index[sym]
+            series, k = strikes[sym]
+            try:
+                k = float(k)
+            except (TypeError, ValueError):
+                continue                                  # no usable strike: the option keeps its starting weight
+            # one ladder per crop and expiry: a delta is read from the neighbouring strikes of the same expiry
+            ladder.setdefault((c, series), {}).setdefault(k, [None, None])[0 if g > 0 else 1] = index[sym]
         self.xi = tuple(slot[crop_of[sym]] for sym in self.all)
         self.w = [1.0] * self.nfut + [0.5 * g for _, _, g in options]
         self.expo = [0.0] * len(crops)
