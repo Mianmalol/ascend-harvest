@@ -187,6 +187,29 @@ Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b
 
 **Lean arm on days 30–36 (not chosen).** +1,998 a day against flow v1 (standard error 4,951), ahead on 4 of 7 days: −8,077; +4,590; +8,035; +24,317; −17,451; −659; +3,232. It would not have passed either.
 
+## 6. The tripwire: flow v2 that listens (flow v5)
+
+Marco's idea, December 7, written down before any run. Flow v4 kept flow v1's full basket quotes, which is the behaviour that lost on the player days. The tripwire keeps flow v2, the live entry, and adds only enough quoting to hear the informed bots.
+
+**Trader.** [`harvest_flow_v5.py`](../../../strategies/forward-test/harvest_flow_v5.py), flow v2 with three changes in the basket and none elsewhere:
+- One lot rests on each side of the basket, 4.5 from fair value (flow v1's basket distance, where the probes heard the bots). The quotes are there to detect, not to earn.
+- The count of informed fills is the one from section 4 (B04, B16, B29, B45, B47 against our four spot quotes; half-life 500 ticks; threshold 1.5).
+- Takes aim at 29 baskets instead of 30, so both one-lot quotes always fit, and start only when the position is 4 or more lots from where it should be, so a single tripwire fill is not chased.
+
+**Primary arm, fixed in advance: "first".** While the count is beyond the threshold, it sets the direction of the basket takes. Otherwise flow v2's own rule applies (the flow score at 1.5). On a day with no informed fills it is flow v2 plus two one-lot quotes. SHA-256 `5d2a67f1…b8fc7f`.
+
+**Diagnostic arm: "names".** Only the count moves the basket; the flow score is ignored. It shows what the names earn by themselves as real orders. SHA-256 `72213efb…9ac30c` (the same file with `FOLLOW = "names"`).
+
+**Comparator.** Flow v2's official backtest of the same day; flow v1 and flow v4 shown beside it.
+
+**Test.** Days 30–36 for the primary arm. Days 22–29 are reported but are the days the names were picked on. **Pass:** above flow v2 on average and on at least 5 of the 7 test days.
+
+**Player days.** Their files carry no names, so there the primary arm is flow v2 plus the tripwire quotes. One local replay of the six player days, conservative fills, prices those quotes: **pass** if it stays within 1,000 a day of flow v2's 18,076.
+
+**Not tuned.** Lot size, distance, threshold, half-life, hold and refill are set once from the earlier sections. Nothing is searched.
+
+TRIPWIRE_RESULT
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
