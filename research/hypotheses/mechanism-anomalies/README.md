@@ -431,6 +431,20 @@ Every print on the public tape was placed against the bots' recorded quotes, and
 
 **Reproduce.** `scripts/live/takers.py LIVE_DIR results/`, `scripts/live/maker_by_level.py`, `scripts/live/day37_replay.py`; the Day 37 files are not in the repository.
 
+## 13. A dip rule with its trigger from bot days
+
+**Author:** Claude (lead agent), December 7. **Status:** rule, days and pass criterion written before any run.
+
+**Where the idea comes from.** Section 12, which is Day 37. So Day 37 is in-sample for this rule and proves nothing about it. The six earlier player days (1–3 and 19–21) have not been looked at for this pattern and are the test. Bot days set the trigger and nothing else.
+
+**Rule, per product.** Signal: the mid price now minus the mid 20 ticks ago. Trigger: the size that the absolute 20-tick change exceeds on 1% of ticks on bot days 22–29 (one number per product). When the price has fallen by the trigger or more, buy to the position limit by taking the bots' best offer, as much as it shows each tick; when it has risen by as much, sell to the limit the same way. Hold until the opposite trigger, or go flat 500 ticks after the last trigger by taking. The 20 and the 500 are read off Day 37's picture (the dip lasts about 20 ticks, the takers' result peaks near 500) and are not tuned further.
+
+**Products.** Basket, CARROT, POTATO, BROCCOLI on every day; they are the only products that exist on all six test days. Futures and options are reported on Day 37 only, as description.
+
+**Fill assumptions.** On time; one tick late; five ticks late. The late versions matter because on player days a take usually empties the bots' best level, so a slower entrant pays the next price.
+
+**Pass.** On the six test days, on time: the four products together positive on at least 4 of 6 days and positive on average, and still positive on average one tick late. Bot days 22–36 are reported as the cost on a day without the pattern; the prediction there is a loss of about the spread on a few hundred lots. Sensitivity (reported, not chosen from): triggers at the 2.5% and 0.5% levels.
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
