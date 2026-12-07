@@ -409,6 +409,59 @@ Same pass rule as section 13: better than X0 on both blocks and on at least 10 o
 
 Expectation: X0 makes the most. After B45's 200 ticks the price does not come back (+6.2 at 200, +7.5 at 1,000 in section 4), so an exit pays half a spread to leave a position that is not expected to lose, and pays it again if the next signal is on the same side. Earlier exits cost more. Thirds and all-at-once at the same average time should be close. Exits should narrow the spread of daily results.
 
+### 14a result: no player's lead passes the bar on one day; Susie's option trades come closest, and in the basket any taker of our quote led
+
+`results/luck37.csv` (as stated above, 21 name-families) and `results/luck37-posthoc.csv` (two corrections made after the first run, below). **By the rule fixed beforehand, no name-family passes.**
+
+Two faults in the stated method showed in the first run, and are corrected in a second table that is labelled post hoc:
+
+1. Chain-linked clusters collapse a dense series into almost nothing (Susie's 153 option fills became 5 clusters, Attis's 110 futures fills one), so for futures and options a cluster is instead a fixed block of one horizon per crop.
+2. The basket pool for Null B included B02, the basket's maker, whose 601 fills are trades where *we* were the taker and which average −1.7. That pulled the shuffled mean below zero and made everyone else look good. Null B is repeated among the names that took our quotes.
+
+| Name and family | Fills | Separate episodes | Lead, half-spreads (95% interval) | Episode score | Null A: price wandered | Null B: any taker of our quote (their mean) | First / second half of day | Fills needed for 3 standard errors |
+|---|---|---|---|---|---|---|---|---|
+| Susie, options | 153 | 26 | 4.26 (2.2 to 6.5) | 2.97 | 0.0006 | under 0.0002 (0.27) | 5.4 / 3.3 | 156 |
+| Thomas, basket | 60 | 28 | 1.86 (0.9 to 2.9) | 2.75 | 0.002 | 0.29 (1.49) | 1.8 / 2.0 | 71 |
+| Susie, basket | 57 | 25 | 2.62 (1.1 to 3.9) | 2.60 | 0.0006 | 0.035 (1.41) | 1.7 / 3.4 | 76 |
+| Attis, basket | 79 | 26 | 2.58 (0.6 to 4.7) | 2.07 | 0.014 | 0.015 (1.36) | 2.0 / 3.3 | 166 |
+| B13, basket (a taker bot with no lead on bot days) | 118 | 32 | 0.95 (0.4 to 1.6) | 2.78 | 0.002 | 0.93 (1.68) | 1.1 / 0.8 | 138 |
+| B21, basket (the same) | 57 | 33 | 1.47 (0.2 to 2.9) | 2.09 | 0.016 | 0.53 (1.53) | 1.0 / 1.9 | 118 |
+| Thomas, futures | 43 | 15 | 4.56 (−0.4 to 8.8) | 1.59 | 0.054 | 0.011 (0.80) | 0.3 / 4.8 | 153 |
+| Attis, futures | 110 | 29 | 1.39 (−0.7 to 3.4) | 1.33 | 0.096 | 0.11 (0.74) | 0.7 / 2.0 | 563 |
+| Attis, crops | 60 | 33 | 0.00 (−0.9 to 1.0) | 0.00 | 0.51 | 0.57 (0.16) | −0.1 / 0.1 | n/a |
+
+The *p* values are before multiplying by the 20 name-families in the table's run; multiplied, only Susie's options stay small (0.012 and under 0.004). Null C (same trades at another time of day), from the first run: Susie's options under 0.0002, Susie's basket 0.002, Attis's basket 0.003, Thomas's basket 0.05; its draws are not independent of each other, so it is weaker than it looks.
+
+- **A wandering price is unlikely for the basket trades taken one name at a time** (1 chance in 70 for Attis, 1 in 500 or less for Susie and Thomas), and each leads in both halves of the day. But twenty name-families were examined, and at Attis's level about one in four such searches turns up a result that good from nothing.
+- **In the basket the lead belongs to the act, not the name.** Everyone who took our one-lot basket quote on Day 37 was followed by a move of about 1.5 half-spreads its way within 100 ticks, taker bots included: B13, which knows nothing on bot days, scores as well against a wandering price as Thomas does. Against that pool Thomas is indistinguishable (*p* 0.29), and Susie and Attis are ahead of it at a level (0.035, 0.015) that does not survive twenty looks. This agrees with the earlier finding that following anonymous one-way basket taking paid on player days.
+- **Susie's option trades are the strongest case**: 4.3 half-spreads over 26 crop-blocks, far above the other option takers at the same quotes (0.3), positive in both halves, a wandering price at 0.0006. Probably not luck inside the day. Still one day, and one player's view of two crops.
+- **Episodes, not fills, are the unit.** Fills in a burst share one outcome. Counted by episode none of the four seeded families reaches the score of 3 that section 12c gave them by counting fills (2.1 to 2.8, and 2.97 for Susie's options).
+- **The contrast with the bots** is the number of days: B45's lead is positive on 15 of 15 days with a day-level *t* of 17 to 18 (section 11a). A player has one day.
+- **What settles it** is more days. At these leads a basket family needs about 70 to 170 fills to be three standard errors clear and has 57 to 79, so Day 38 roughly doubles the evidence: the same lead again and the two days together pass; no lead and the name is dropped.
+
+### 14b result: holding until the confidence turns makes the most; no exit made the days steadier
+
+`results/exits-summary.csv`, `exits-by-day.csv`. Paper, per day.
+
+| Variant | Days 22–29 | Days 30–36 | Days above X0 | Worst day | Spread of daily results | Lots a day |
+|---|---|---|---|---|---|---|
+| X0 hold until it turns, then reverse | 81,843 | 61,231 | | 9,065 | 62,459 | 8,854 |
+| X1 exit as soon as it is quiet | 63,285 | 40,794 | 1 | −18,620 | 59,177 | 17,046 |
+| X2 all at once, 1 look-ahead after quiet | 76,580 | 58,916 | 5 | 9,827 | 60,166 | 11,232 |
+| X2 all at once, 2 look-aheads | 79,743 | 60,328 | 2 | 7,998 | 62,753 | 9,802 |
+| X2 all at once, 5 look-aheads | 81,724 | 61,201 | 2 | 9,065 | 62,377 | 8,929 |
+| X3 in thirds at 1, 2, 3 look-aheads | 79,297 | 60,658 | 4 | 10,057 | 61,919 | 10,122 |
+
+No exit improves on holding, and the earlier the exit the more it costs: leaving when the signal weakens gives up 18.6 and 20.4 thousand a day and creates losing days. Thirds and all-at-once at the same average time are the same within a thousand. The expectation that exits would steady the results was wrong: the spread of daily results is 59 to 63 thousand in every row and the worst day is about the same. The reason holding wins is in section 4: after an informed bot's look-ahead the price stays where it went, so leaving pays half a spread for nothing, and pays it again when the next signal says the same.
+
+**Exit rule for the design.** For positions driven by the bots: no clock and no tiers; hold the limit until the confidence passes the threshold on the other side, then reverse in one go (which is an exit and an entry at once). For positions driven by a player, whose lead is gone after its window and sometimes reverses (12a), let go when the window ends, all at once, back to what the bots say (rule v0p). Two things this replay cannot price: carrying the limit into the close, where far futures are marked ±27 a lot from their mid (section 10), and prices reacting to our own exit on a live day.
+
+**What section 14 changes in the design.**
+
+1. The scorecard counts **episodes**: fills by one name in one family less than a horizon apart are one observation.
+2. Susie, Thomas and Attis stay in the remembered table with their Day 37 evidence, as Marco asked, but by the episode count they are **just under the line**, not over it. They are followed on Day 38 only once that day's trades take them over (a few more leading episodes), and dropped if they do not lead.
+3. In the basket, the better-supported signal on a player day is that **someone took our quote**, whoever it was. That is the anonymous basket follower already measured; names add at most a little to it.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.

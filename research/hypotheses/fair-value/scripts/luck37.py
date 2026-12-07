@@ -95,3 +95,36 @@ pd.set_option("display.width", 300)
 print("name-families looked at:", looks)
 print(R[["name", "family", "fills", "clusters", "mean_x", "lo95", "hi95", "z_clusters", "p_wandered", "p_any_taker", "p_timing",
          "null_any_taker_mean", "first_half", "second_half", "fills_for_3_se", "passes"]].to_string(index=False))
+
+# ---- Added AFTER the run above, for two faults it showed (labelled post hoc in the note) -------------------------------
+# 1. Chain-linked clusters collapse a dense series into one cluster (Attis futures 110 fills = 1 cluster), so for futures
+#    and options the cluster is now a fixed block: (crop, tick // horizon).
+# 2. The basket pool for null B contained B02, the basket's maker, whose 601 fills are trades where WE were the taker; they
+#    drag the shuffled mean below zero. Null B is repeated among the names that took our quotes (B02 left out).
+rows = []
+for (name, fam), g in S.groupby(["counterparty", "fam"]):
+    if len(g) < MIN_FILLS or name == "B02":
+        continue
+    h, x = int(g["h"].iloc[0]), g["x"].values
+    key = g["product"].map(crop_of).astype(str) + "/" + (g["tick"] // h).astype(str) if fam in ("futures", "options") else pd.Series(
+        np.concatenate([[0], np.cumsum(np.diff(g.sort_values("tick")["tick"].values) >= h)]), index=g.sort_values("tick").index).astype(str)
+    cs = g["x"].groupby(key).sum().values
+    cn = g["x"].groupby(key).size().values
+    k, obs = len(cs), x.mean()
+    idx = rng.integers(0, k, size=(DRAWS, k))
+    boot = cs[idx].sum(axis=1) / cn[idx].sum(axis=1)
+    nullA = (rng.choice([-1.0, 1.0], size=(DRAWS, k)) * cs).sum(axis=1) / len(x)
+    pool = S[(S.fam == fam) & S["product"].isin(g["product"].unique()) & (S.counterparty != "B02")]
+    px, pp, mine = pool["x"].values, pool["product"].values, (pool["counterparty"] == name).values
+    groups = [np.where(pp == p)[0] for p in np.unique(pp)]
+    take = [int(mine[i].sum()) for i in groups]
+    nullB = np.array([sum(px[rng.choice(i, size=n, replace=False)].sum() for i, n in zip(groups, take) if n) / mine.sum() for _ in range(DRAWS)])
+    zc = cs.sum() / np.sqrt((cs ** 2).sum())
+    rows.append(dict(name=name, family=fam, fills=len(x), clusters=k, mean_x=round(obs, 2), lo95=round(np.percentile(boot, 2.5), 2),
+                     hi95=round(np.percentile(boot, 97.5), 2), z_clusters=round(zc, 2), p_wandered=(nullA >= obs - 1e-12).mean(),
+                     p_any_taker=(nullB >= obs - 1e-12).mean(), null_any_taker_mean=round(nullB.mean(), 2),
+                     others_mean=round(px[~mine].mean(), 2), fills_for_3_se=round(len(x) * (3 / zc) ** 2) if zc > 0 else np.nan))
+P = pd.DataFrame(rows).sort_values("z_clusters", ascending=False)
+P.to_csv(f"{RESULTS}/luck37-posthoc.csv", index=False)
+print("post hoc: fixed blocks for futures and options, basket pool without the maker; looks:", len(P))
+print(P.to_string(index=False))
