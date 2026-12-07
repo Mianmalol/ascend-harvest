@@ -125,6 +125,28 @@ Nothing was changed between the two blocks: same probe files, same names, same r
 
 **Next step.** A trader that keeps flow v1's resting quotes (they are the ears, and they earn the big takers' spread) and leans its basket position the way B45 and B29 last traded, scored in official backtests on all 15 days against flow v1 and flow v2. It can only be tested on the exchange, because the price files carry no names. Then Day 37's live fills show whether the same codes trade on a live day.
 
+## 5. A trader that sends the orders: flow v4
+
+Written before any run of it.
+
+**Hypothesis.** Flow v1's resting basket quotes earn the big takers' spread (about 10,500 a day officially) and are also how we hear the informed bots. If the basket's inventory target follows the informed bots instead of sitting at zero, the same quotes should keep most of that income and add part of the 9 thousand a day the paper rule made.
+
+**Trader.** Flow v1 with one change, in the basket only. The count of informed fills is the paper rule's (B04, B16, B29, B45, B47 on the four spot products; half-life 500 ticks; threshold 1.5; the direction is kept until the count passes the threshold the other way). The basket is quoted as in flow v1 around a target of +30 or −30 instead of zero. Crops, futures and options are flow v1's, order for order.
+
+**Two arms.**
+- **Lean:** only the quotes move; the position gets to the target through fills from the big takers.
+- **Chase:** on a change of direction the trader first takes the bots' best basket quote, up to the size shown, until it is within 4 lots of the target, then quotes as in the lean arm. This is the closer copy of the paper rule.
+
+**Comparator.** Flow v1's official backtest of the same day. Flow v2's is shown beside it.
+
+**Days and choice.** Official backtests only, because the price files carry no names. Both arms on days 22–29; the arm with the higher mean total is chosen. Its result on days 30–36 is the test; the other arm's is reported as not chosen.
+
+**Pass.** On days 30–36 the chosen arm's total is above flow v1's on average and on at least 5 of the 7 days.
+
+**What a pass would and would not mean.** It would show a bot-day gain over flow v1. It cannot be scored on the player days, since their files have no names, so it says nothing yet about a live day. It is not a submission candidate unless Marco asks, and the live entry stays flow v2.
+
+FLOWV4_RESULT
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
