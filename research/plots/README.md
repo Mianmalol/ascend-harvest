@@ -44,8 +44,8 @@ Pick a question to see the full-size plot, its expected pattern, what actually h
 
 | Every model, every test day |
 |---|
-| [![Official bot-only backtest P&L by day for four models on days 22-36, and their local replay on six player days.](order-flow/models-by-day.png)](order-flow/README.md#5-how-does-flow-v1-compare-with-every-earlier-model-day-by-day) |
-| [How does flow v1 compare with every earlier model, day by day?](order-flow/README.md#5-how-does-flow-v1-compare-with-every-earlier-model-day-by-day) **Retrospective.** Official bot-only totals for days 22–36: options v1 **1,815,912**, flow v1 **1,571,975**, hybrid v2 **940,588**, speed.py **853,558**. In the player-day replay flow v1 is above zero on five of six days under the conservative fill assumption; hybrid v2 and speed.py are below zero on five of six and options v1 fast on all six. |
+| [![Official bot-only backtest P&L by day for five models on days 22-36, and their local replay on six player days.](order-flow/models-by-day.png)](order-flow/README.md#5-how-do-flow-v1-and-flow-v2-compare-with-every-earlier-model-day-by-day) |
+| [How do flow v1 and flow v2 compare with every earlier model, day by day?](order-flow/README.md#5-how-do-flow-v1-and-flow-v2-compare-with-every-earlier-model-day-by-day) **A departure for flow v2 on bot days; the rest retrospective.** Official bot-only totals for days 22–36: options v1 **1,815,912**, flow v1 **1,571,975**, flow v2 **1,388,610**, hybrid v2 **940,588**, speed.py **853,558**. Flow v2 is behind flow v1 on all 15 bot days by **12,224** a day, against 7,600 expected. In the player-day replay under the conservative fill assumption flow v2 is above zero on six of six days (**18.1 thousand** a day against 6.1 for flow v1); hybrid v2 and speed.py are below zero on five of six and options v1 fast on all six. |
 
 | Who wins on player days | Following the takers |
 |---|---|

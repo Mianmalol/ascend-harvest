@@ -13,6 +13,7 @@ RES = os.path.join(HERE, "..", "results")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "..", "plots", "order-flow")
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 C = ["#257de0", "#f47230", "#00b894", "#f2a600"]          # fixed categorical order, validated for light surfaces
+C5 = "#ee7fac"                                            # fifth slot of the same order, validated with the four above
 NAMES = {"CARROT": "CARROT", "POTATO": "POTATO", "BROCCOLI": "BROCCOLI", "VEGGIE_BASKET": "Basket"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
                      "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False,
@@ -132,13 +133,14 @@ def demand():
 def models():
     """Every model on every test day: official bot-only backtests (days 22-36) and the local player-day replay."""
     d = pd.read_csv(os.path.join(RES, "models-by-day.csv"))
-    order = [("speed", "speed.py", C[3]), ("hybrid_v2", "hybrid v2", C[0]), ("options_v1", "options v1 / v1 fast", C[1]), ("flow_v1", "flow v1 (live)", C[2])]
+    order = [("speed", "speed.py", C[3]), ("hybrid_v2", "hybrid v2", C[0]), ("options_v1", "options v1 / v1 fast", C[1]),
+             ("flow_v1", "flow v1", C[2]), ("flow_v2", "flow v2 (live)", C5)]         # a model keeps its colour when another is added
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.5, 5.6), gridspec_kw={"width_ratios": [1.6, 1]})
     off = d[d.source == "official"]
     ends = []
     for key, label, c in order:
         g = off[off.trader == key].sort_values("day")
-        top = key == "flow_v1"
+        top = key == "flow_v2"
         ax.plot(g.day, g.pnl / 1000, color=c, lw=2.6 if top else 1.8, marker="o", ms=5 if top else 4, mec="white", mew=0.8,
                 label=label, zorder=3 if top else 2)
         ends.append([g.pnl.sum(), g.pnl.iloc[-1] / 1000, f"{label.split(' (')[0].split(' /')[0]}  {g.pnl.sum() / 1e6:.2f}M"])
@@ -159,11 +161,11 @@ def models():
     rep = d[d.source == "replay"]
     days = [1, 2, 3, 19, 20, 21]
     pos = {day: i + (0.6 if day >= 19 else 0) for i, day in enumerate(days)}
-    w = 0.17
+    w = 0.15
     for j, (key, label, c) in enumerate(order):
         for day in days:
             g = rep[(rep.trader == key) & (rep.day == day)].set_index("fills").pnl / 1000
-            x = pos[day] + (j - 1.5) * w
+            x = pos[day] + (j - (len(order) - 1) / 2) * w
             bx.plot([x, x], [g.min(), g.max()], color=c, lw=2.2, solid_capstyle="round", zorder=2)
             bx.plot([x], [g["inside"]], marker="o", ms=7, color=c, mec="white", mew=1.0, zorder=3)
     bx.axhline(0, color=MUTED, lw=1)
@@ -177,10 +179,11 @@ def models():
     fig.text(0.05, 0.05, "Right panel. Dot: conservative fill assumption (prints at the bots' quotes never reach us). Line: range over three fill assumptions.\n"
              "speed.py and hybrid v2 differ only in futures, which those days did not have, so they coincide. "
              "Round 1's extra product is removed for the three older models, which raise an error on it.\n"
-             "Flow v1's settings were chosen with these six days visible.",
+             "Flow v1's settings were chosen with these six days visible. Flow v2 is flow v1 with one new basket rule: the idea came from these six days, "
+             "its one threshold from bot days 22 to 29.",
              fontsize=8.5, color=MUTED, va="center", linespacing=1.5)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.045, 0.925), ncol=4, fontsize=10, handlelength=1.8)
-    fig.suptitle("Flow v1 against the earlier models on every test day", x=0.05, ha="left", fontsize=13.5)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.045, 0.925), ncol=5, fontsize=10, handlelength=1.8)
+    fig.suptitle("Flow v2 against flow v1 and the earlier models on every test day", x=0.05, ha="left", fontsize=13.5)
     fig.subplots_adjust(left=0.05, right=0.985, top=0.8, bottom=0.23, wspace=0.16)
     fig.savefig(os.path.join(OUT, "models-by-day.png"))
 

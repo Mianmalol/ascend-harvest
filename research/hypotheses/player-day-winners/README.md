@@ -233,15 +233,30 @@ Marco chose "probe first, then build" on December 6 at 9:35 PM Eastern. [`harves
 
 Flow v2 is positive on all six days and ahead of flow v1 on five. Under the other two fill assumptions the six-day totals are 180,511 against 107,862 and 122,487 against 35,786. The replay gives the taker the bots' whole displayed size; the "losing every race" simulation in section 4 suggests a third to two thirds less on Round 2 if faster takers are always ahead. Our own effect on prices is not modelled.
 
-**Bot days.** Flow v2 earns less when no players are present, because it gives up the basket's quoting income there.
+**Bot days.** Flow v2 earns less when no players are present, because it gives up the basket's quoting income there. All 15 official bot-only backtests (days 22, 29 and 36 before the submission, the other 12 on December 6 from 10:44 PM Eastern, after it):
 
-| Official backtest | Flow v1 | Flow v2 | Basket leg v1 → v2 | Exchange CPU v1 → v2 |
-|---|---:|---:|---:|---:|
-| Day 22 | 93,142 | 91,125 | 7,524 → 11,336 | 145 → 135 µs |
-| Day 29 | 101,942 | 94,339 | 5,922 → 3,138 | 153 → 147 µs |
-| Day 36 | 104,225 | 91,124 | 11,501 → −808 | 101 → 92 µs |
+| Official backtest, day | Flow v1 | Flow v2 | Flow v2 minus flow v1 | Basket leg v1 → v2 | Exchange CPU v1 → v2 |
+|---|---:|---:|---:|---:|---:|
+| 22 | 93,142 | 91,125 | −2,017 | 7,524 → 11,336 | 145 → 135 µs |
+| 23 | 162,221 | 156,615 | −5,606 | 14,906 → 15,567 | 147 → 143 µs |
+| 24 | 98,550 | 91,383 | −7,167 | 8,289 → 3,953 | 140 → 136 µs |
+| 25 | 108,405 | 88,230 | −20,175 | 13,122 → −5,405 | 145 → 136 µs |
+| 26 | 112,242 | 100,492 | −11,750 | 7,314 → −1,963 | 138 → 132 µs |
+| 27 | 112,152 | 95,443 | −16,709 | 11,095 → −1,066 | 153 → 138 µs |
+| 28 | 119,214 | 102,276 | −16,938 | 9,098 → −3,908 | 159 → 146 µs |
+| 29 | 101,942 | 94,339 | −7,603 | 5,922 → 3,138 | 153 → 147 µs |
+| 30 | 111,455 | 102,406 | −9,049 | 14,760 → 6,366 | 152 → 142 µs |
+| 31 | 81,373 | 63,077 | −18,296 | 14,613 → −1,185 | 150 → 141 µs |
+| 32 | 94,732 | 85,558 | −9,175 | 4,909 → −2,433 | 151 → 142 µs |
+| 33 | 71,738 | 65,453 | −6,285 | 11,510 → 5,482 | 111 → 100 µs |
+| 34 | 95,932 | 75,788 | −20,144 | 10,892 → −8,109 | 100 → 96 µs |
+| 35 | 104,651 | 85,299 | −19,351 | 12,038 → −8,261 | 98 → 95 µs |
+| 36 | 104,225 | 91,124 | −13,101 | 11,501 → −808 | 101 → 92 µs |
+| **All 15** | **1,571,975** | **1,388,610** | **−183,365** | 157,493 → 12,704 | 136 → 128 µs |
 
-No errors and no rejected orders. The local replay of all 15 bot days gives 103,716 a day against 111,325 (−7,609), the same gap as these three official days (−7,574). [Official](results/flow-v2-official.csv)
+No errors and no rejected orders on any day. Flow v2 is behind flow v1 on all 15 days, by 12,224 a day on average. The basket leg accounts for 9,653 of that (847 a day against 10,500) and the other three legs for 2,568, from the ticks on which only the take is sent. [Official](results/flow-v2-official.csv) · [chart with every model](../../plots/order-flow/README.md#5-how-do-flow-v1-and-flow-v2-compare-with-every-earlier-model-day-by-day)
+
+**Correction to the figure given when flow v2 was submitted.** At that point only days 22, 29 and 36 had been run officially (276,588 against 299,309, a gap of 7,574 a day), and the local replay of all 15 bot days gave nearly the same gap (103,716 a day against 111,325, −7,609). The full official set puts the bot-day cost at **12,224 a day**, about 4,600 more. Two reasons: the local replay credits a resting basket quote with less of the bots' taking than the exchange does (flow v1's basket leg is 7,301 a day in the replay and 10,500 officially), so it understated what flow v2 gives up; and the three days run first averaged a smaller gap than the other twelve (13,387). The player-day replay figures above do not change. Whether the same replay bias also affects them cannot be checked, because no official backtest exists for a player day.
 
 **CPU.** On ticks where it takes the basket the trader runs in 4–6 µs locally against 78 µs on other ticks of a 65-product day ([table](results/flow-v2-cpu.csv)); those are 3% of ticks on a bot day and 8% on a player day. Sending only the take on those ticks costs about 300 a day on player days and 2,200 on bot days in replay. The day's average barely moves (92 against 101 µs on day 36). Halving the average still needs one of the options schedules in section 7, each of which gives up bot-day option income; that choice is open.
 
