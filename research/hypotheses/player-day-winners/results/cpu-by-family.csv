@@ -1,0 +1,5 @@
+case,products,local_cpu_us,replay_pnl
+all 65 products,65,94.6,104908
+without options,19,47.0,65335
+without futures,50,75.1,60463
+spot only,4,15.5,20890

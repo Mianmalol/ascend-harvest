@@ -1,0 +1,31 @@
+day,product,where,prints,lots,paid,payer_pnl_50,payer_pnl_200,payer_pnl_1000,payer_pnl_close
+19,options,at the bots' quotes,1543,11067,26460.5,-327.5,886.5,7848.5,2020.5
+19,options,"inside, exactly 10 lots",5517,55170,42325.0,22455.0,33805.0,22315.0,13625.0
+19,options,"inside, other sizes",21909,114435,107614.5,54235.5,91761.5,55084.5,92987.5
+20,options,at the bots' quotes,5036,39720,112100.0,-15172.0,11085.0,-11241.0,19753.0
+20,options,"inside, exactly 10 lots",4810,48100,70930.0,8120.0,18200.0,28720.0,3890.0
+20,options,"inside, other sizes",9919,54949,51655.5,-13779.5,-6873.5,-11904.5,5599.5
+21,options,at the bots' quotes,6346,45039,128483.5,5429.5,40461.5,57150.5,34476.5
+21,options,"inside, exactly 10 lots",5208,52080,79070.0,-17650.0,3220.0,30080.0,2790.0
+21,options,"inside, other sizes",15694,71044,70040.0,-16057.0,-1955.0,-17431.0,-3730.0
+30,options,at the bots' quotes,7133,27537,87264.0,-88346.2,-89859.2,-82291.2,-96664.5
+30,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+30,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
+31,options,at the bots' quotes,6906,26430,78046.0,-76230.0,-74626.0,-69745.0,-54774.0
+31,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+31,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
+32,options,at the bots' quotes,6970,26639,75804.2,-77296.8,-76994.8,-76392.0,-69632.0
+32,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+32,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
+33,options,at the bots' quotes,6724,25804,71948.8,-73695.2,-74136.5,-69408.0,-91484.5
+33,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+33,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
+34,options,at the bots' quotes,7515,28983,89180.5,-89151.5,-89376.5,-99034.5,-99752.5
+34,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+34,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
+35,options,at the bots' quotes,7312,28316,82760.0,-77875.0,-77879.0,-86899.0,-83690.0
+35,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+35,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
+36,options,at the bots' quotes,7214,27244,79828.0,-80634.0,-82671.0,-78743.0,-71314.0
+36,options,"inside, exactly 10 lots",0,0,0.0,0.0,0.0,0.0,0.0
+36,options,"inside, other sizes",0,0,0.0,0.0,0.0,0.0,0.0
