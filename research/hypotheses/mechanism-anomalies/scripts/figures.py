@@ -416,13 +416,13 @@ def flow():
     at = None
     for y, c, n in sorted(ends):                       # labels at the line ends, pushed apart where they would collide
         at = y if at is None else max(y, at + 0.62)
-        ax.text(offs[-1] + 12, at, f"{c}\n{n} bursts", color=INK, fontsize=9, va="center")
+        ax.text(offs[-1] + 12, at, f"{c}\n{n} such ticks", color=INK, fontsize=9, va="center")
     ax.axvline(0, color=MUTED, lw=1)
     ax.axhline(0, color=MUTED, lw=1)
     ax.set_xlim(-215, 640)
-    ax.set_xlabel("Ticks from the first tick of the burst")
-    ax.set_ylabel("Crop's futures price minus the price at the burst\n(sign flipped for sells, so a buyer reads it as is)")
-    ax.set_title("a. A burst of one-way taking starts at the low\npoint; the price then climbs for 300 to 500 ticks", loc="left", fontsize=11, color=INK)
+    ax.set_xlabel("Ticks from the tick of heavy one-way taking")
+    ax.set_ylabel("Crop's futures price minus the price at that tick\n(sign flipped for sells, so a buyer reads it as is)")
+    ax.set_title("a. Heavy one-way taking sits at a low point; 300 to\n500 ticks later the price is back where it was before", loc="left", fontsize=11, color=INK)
     # b. what follows what, 20-tick windows
     ax = axes[1]
     rel = [("return_on_past_flow", "Next price change\non the last 20 ticks' taking"),
@@ -445,7 +445,7 @@ def flow():
     ax.set_ylim(-10.8, 1.6)
     ax.set_xlim(-0.44, 0.34)
     ax.set_xlabel("Standardised coefficient (0 = no relation)")
-    ax.set_title("b. Dots: Day 37. Grey bars: range of bot days 22 to 36.\nPrices follow taking; taking goes against the last move", loc="left", fontsize=11, color=INK)
+    ax.set_title("b. Dots: Day 37. Grey bars: range of bot days 22 to 36.\nPrice goes with past taking; taking goes against the last move", loc="left", fontsize=11, color=INK)
     # c. the follower's result on Day 37
     ax = axes[2]
     groups = [("VEGGIE_BASKET", "Basket"), ("CARROT", "CARROT\nfutures"), ("POTATO", "POTATO\nfutures"), ("BROCCOLI", "BROCCOLI\nfutures")]
@@ -468,13 +468,13 @@ def flow():
     ax.set_title("c. Following the taking pays in the basket;\nin futures the spread eats most of it", loc="left", fontsize=11, color=INK)
     fig.suptitle(TITLE_FLOW, x=0.012, ha="left", fontsize=13.5, color=INK, fontweight="bold")
     fig.text(0.012, 0.012, "Day 37 from the exchange's price, trade and observation files; our own takes removed from the tape. Taking = lots bought from the makers minus lots sold to them, summed over a crop's "
-             "futures.\nA burst starts with 20 or more lots one way in one tick and none that way in the 20 ticks before. Panel c: the basket rule frozen on days 1 to 3 (score 2.0), unchanged, each contract on its own flow.",
+             "futures.\nHeavy taking: 20 or more lots one way in one tick, no other such tick that way in the 20 before. Panel c: the basket rule frozen on days 1 to 3 (score 2.0), unchanged, each contract on its own flow.",
              fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
     fig.subplots_adjust(left=0.065, right=0.985, top=0.8, bottom=0.2, wspace=0.34)
     fig.savefig(os.path.join(OUT, "flow-response.png"))
 
 
-TITLE_FLOW = "Day 37: the bots' prices follow whoever is taking, and the takers buy after a fall. Price alone does not come back"
+TITLE_FLOW = "Day 37: futures prices move with recent taking, and the takers buy after a fall. Price alone does not come back"
 TITLE_TAKERS = "Day 37's money was made by taking the bots' quotes after a short dip, not by resting closer to the middle"
 TITLE_LIVE = "Day 37: the others took about 400 thousand, we saw 2 to 27% of the volume, and one winner bought our options at the turn"
 TITLE_FOLLOW = "Following the informed bots' names earns in the basket; the same rule on other names loses the spread"
