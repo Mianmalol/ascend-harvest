@@ -1,6 +1,6 @@
 # Where the money goes on player days, and what we are still missing
 
-**Author:** Claude (lead agent for this thread), December 6–7, 2026. **Revision studied:** main at `17b536f`; the live Day 37 entry `strategies/forward-test/harvest_flow_v1.py` (SHA-256 `9b02aa18…8682`) was read and timed, not changed. **Status:** research only. No trader was written or edited and nothing was submitted. A build plan is proposed in [section 8](#8-recommended-build-plan) and waits for Marco's agreement.
+**Author:** Claude (lead agent for this thread), December 6–7, 2026. **Revision studied:** main at `17b536f`; the live Day 37 entry `strategies/forward-test/harvest_flow_v1.py` (SHA-256 `9b02aa18…8682`) was read and timed, not changed. **Status:** the live entry is unchanged and nothing was submitted. After Marco agreed to the build plan, a new trader, flow v2, was written and scored ([section 9](#9-flow-v2-the-basket-taker-built-and-scored)).
 
 Marco's question: on the local player-day replays we are barely above water, far from 100,000 a day. What are we missing, which edges have we not found, and how do we cut CPU time by at least half?
 
@@ -216,6 +216,37 @@ Nothing here is built. Order of work once Marco agrees:
 
 A new entry would be submitted only on Marco's request.
 
+## 9. Flow v2: the basket taker, built and scored
+
+Marco chose "probe first, then build" on December 6 at 9:35 PM Eastern. [`harvest_flow_v2.py`](../../../strategies/forward-test/harvest_flow_v2.py) (SHA-256 `c0cd0e03…92ff`) is flow v1 with one change: the basket is no longer quoted. Instead the trader holds +30 baskets when the basket's flow score is at 1.5 or more and −30 at −1.5 or less, taking the bots' best quote up to its displayed size. Its own fills do not feed the score. On a tick where it takes, it sends only that order. **It has not been submitted; flow v1 is still the Day 37 entry.**
+
+**What was fixed where.** The threshold 1.5 is the best of five on bot days 22–29 in [`follower-sim.csv`](results/follower-sim.csv) (+4,158 a day; 2.0 gave +3,163). No number comes from a player day. The idea of following flow did come from studying them (section 1).
+
+**Player days, local replay, "inside only" fills.** [Table](results/flow-v2-replays.csv)
+
+| Day | 1 | 2 | 3 | 19 | 20 | 21 | Mean |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Flow v1 | 8,401 | 11,679 | 3,018 | −3,852 | 11,972 | 5,618 | 6,139 |
+| Flow v2 | 2,394 | 20,002 | 18,149 | 10,549 | 19,871 | 37,494 | **18,076** |
+| of which basket, v1 | 1,898 | 9,342 | 2,180 | −78 | 5,430 | −1,619 | 2,859 |
+| of which basket, v2 | −4,139 | 18,564 | 18,107 | 14,660 | 14,770 | 28,564 | 15,088 |
+
+Flow v2 is positive on all six days and ahead of flow v1 on five. Under the other two fill assumptions the six-day totals are 180,511 against 107,862 and 122,487 against 35,786. The replay gives the taker the bots' whole displayed size; the "losing every race" simulation in section 4 suggests a third to two thirds less on Round 2 if faster takers are always ahead. Our own effect on prices is not modelled.
+
+**Bot days.** Flow v2 earns less when no players are present, because it gives up the basket's quoting income there.
+
+| Official backtest | Flow v1 | Flow v2 | Basket leg v1 → v2 | Exchange CPU v1 → v2 |
+|---|---:|---:|---:|---:|
+| Day 22 | 93,142 | 91,125 | 7,524 → 11,336 | 145 → 135 µs |
+| Day 29 | 101,942 | 94,339 | 5,922 → 3,138 | 153 → 147 µs |
+| Day 36 | 104,225 | 91,124 | 11,501 → −808 | 101 → 92 µs |
+
+No errors and no rejected orders. The local replay of all 15 bot days gives 103,716 a day against 111,325 (−7,609), the same gap as these three official days (−7,574). [Official](results/flow-v2-official.csv)
+
+**CPU.** On ticks where it takes the basket the trader runs in 4–6 µs locally against 78 µs on other ticks of a 65-product day ([table](results/flow-v2-cpu.csv)); those are 3% of ticks on a bot day and 8% on a player day. Sending only the take on those ticks costs about 300 a day on player days and 2,200 on bot days in replay. The day's average barely moves (92 against 101 µs on day 36). Halving the average still needs one of the options schedules in section 7, each of which gives up bot-day option income; that choice is open.
+
+**The risk in plain terms.** The taker pays about 6 a lot in spread on 3,300–4,300 lots a day when players are present. If the flow score carries no information on a live day, that is a loss of about 20 thousand (the reviewer's wrong-day placebo). On the six player days it carried enough to earn 15 thousand a day after that cost.
+
 ## Limits
 
 - The files have no names. "Takers" and "leaders" are matched by inference from sizes, days and the leaderboard.
@@ -240,6 +271,7 @@ python3 mark_vol_trend.py DIR  # results/mark-vol-trend.csv (DIR = Round 3 raw f
 python3 staleness.py           # results/quote-staleness.csv
 python3 cpu_by_family.py       # results/cpu-by-family.csv
 python3 figures.py             # research/plots/player-day-winners/*.png
+python3 ../../order-flow/scripts/run_replays.py OUT.csv flow_v2=../../../../strategies/forward-test/harvest_flow_v2.py   # results/flow-v2-replays.csv
 ```
 
 **Review (second Claude agent, December 6, commit `38dc2e5`; a second agent of the same model, not another model).**

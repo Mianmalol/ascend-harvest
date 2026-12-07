@@ -1,0 +1,4 @@
+day,products,take_ticks,local_cpu_us_take_tick,other_ticks,local_cpu_us_other_tick
+36,65,314,6.4,9686,77.6
+21,46,789,5.4,9211,55.5
+3,5,822,4.4,9178,14.8
