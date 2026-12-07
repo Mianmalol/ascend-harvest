@@ -1,6 +1,6 @@
 # Where the edge comes from: order flow, fair value and flow v1
 
-**Author:** Claude (Fable 5.2), December 6, 2026. **Status:** forward-test challenger, not submitted. **Trader:** [`harvest_flow_v1.py`](../../../strategies/forward-test/harvest_flow_v1.py), SHA-256 `f08827194ed1686acd30bd27d609c64c8776423d49de47c2cc85f9b590ed44ee`.
+**Author:** Claude (Fable 5.2), December 6, 2026. **Status:** forward-test challenger, not submitted. **Trader:** [`harvest_flow_v1.py`](../../../strategies/forward-test/harvest_flow_v1.py), SHA-256 `9b02aa189142a7ff72cd41cbe7ac9c6f5286855134b04bf7a904ad2b0d898682`.
 
 Marco's question after the [player-day stress test](../../execution/player-days/README.md): the live entry loses on every earlier day that had real players, so does it have a real edge at all, where would a real one come from, how contested is it, and can our code hold it?
 
@@ -139,7 +139,7 @@ Flow v1 by player day (ours first / ours last / inside only): day 1 +7.8 / +1.5 
 
 Every fill assumption shows a positive spread captured at the fill. In Round 2 the inventory then gives nearly all of it back, which is the same one-way flow at work on a slower scale. So on spot, flow v1 is about break-even to slightly positive against players. With options (+12.8k in Round 2) the six-day total is **+36.8k** against **−113.8k** for the live entry under the same assumption.
 
-**Official exchange backtests** of the exact file above, one at a time and spaced apart, bots only. [Per-day results](results/official-backtests.csv)
+**Official exchange backtests**, one at a time and spaced apart, bots only. The 15 runs used the first revision of the trader (SHA-256 `f0882719…44ee`, commit `8599833`). The current file adds three guards from the review below and sends the same orders: identical fills and P&L in official reruns of days 22 and 36, and identical local replays on all 21 days. [Per-day results](results/official-backtests.csv)
 
 | Day | Flow v1 | Options v1 (the live entry's orders) | Hybrid v2 | Flow v1 minus options v1 |
 |---|---:|---:|---:|---:|
@@ -178,9 +178,19 @@ Thousands. Flow v1 made **1,571,975** over the 15 days against 1,815,912 for opt
 
 ## Handoff
 
-- **Tested revision:** `harvest_flow_v1.py` SHA-256 `f0882719…44ee`; comparators `harvest_options_v1_fast.py` (`a9c43216…`) and `harvest_hybrid_v2.py` (`87d1671c…`).
+- **Tested revision:** `harvest_flow_v1.py` SHA-256 `9b02aa18…8682` (first revision `f0882719…44ee` for the 15 official runs, see section 5); comparators `harvest_options_v1_fast.py` (`a9c43216…`) and `harvest_hybrid_v2.py` (`87d1671c…`).
 - **Data:** Round 3 days 22 to 36 and earlier-round days 1 to 3 and 19 to 21 from the private release, unpacked under `$HARVEST_DATA` (see [`load.py`](scripts/load.py)).
 - **Commands** (from `scripts/`): `python3 quote_noise.py`, `tape_distance.py`, `event_study.py`, `flow_signal.py`, `variance_ratio.py`, `option_tape.py`, `futures_flow.py`; `python3 run_replays.py ../results/replays.csv flow_v1=…/harvest_flow_v1.py options_v1_fast=…/harvest_options_v1_fast.py@SUNLIGHT_INDEX hybrid_v2=…/harvest_hybrid_v2.py@SUNLIGHT_INDEX`; `python3 ablation.py`; `python3 fill_decomposition.py`; `python3 figures.py`; `python3 check_unknown_products.py`. The two probes under `scripts/probes/` are traders to paste into the exchange's backtest for day 36.
-- **Review status:** written and run by one agent. No second reviewer has rerun it. Official backtests are the exchange's own engine; everything on player days is the local replay.
+- **Review status:** written and run by one agent (Claude, Fable 5.2). A second Claude agent reviewed commit `93f3353` read-only, see Review below. Nobody outside this session has rerun it. Official backtests are the exchange's own engine; everything on player days is the local replay.
 - **No live submission occurred.** The Day 37 entry is still options v1 fast.
 - **Question for the reviewer:** rerun `flow_signal.py` with the fit window moved to days 30 to 36. Do the scaled-flow slopes on days 22 to 29 and on the six player days stay within the ranges above?
+
+## Review
+
+A second Claude agent reviewed the trader at commit `93f3353` without editing it, using its own harnesses and its own tape replay (December 6).
+
+- **Independent calculation.** Written from the raw CSVs without this folder's scripts, the basket's move in the taker's direction 50 ticks after a print at the bots' quotes came to 1.719, 9.729 and 11.111 (17,558, 2,780 and 4,878 events) against the 1.72, 9.73 and 11.11 reported here. Half-spread at those ticks 5.85, 5.62 and 5.70.
+- **Code.** No blocker for live use. Synthetic states confirmed the sign conventions: buying flow, including our own passive sells, withholds the ask and selling flow the bid; a call bought or a put sold withholds the call ask and the put bid; the centre moves up under buying flow and down when long. Its own replay of days 22, 35, 2 and 20 saw no exceptions, no limit breaches and no orders crossing the bots.
+- **Fixed after the review.** Three inputs raised on every tick: a derivative on a known crop without an expiry day, traderData whose stored value is not a dictionary, and a book level with zero volume on both sides. None occurs in the data. The current file guards all three, [`check_unknown_products.py`](scripts/check_unknown_products.py) covers them, and the orders are unchanged (section 5). The live entry raises on the first of them.
+- **Left as is.** After a mid-day restart only the near-futures average is restored, so flow and variance restart from their priors. On an option book three ticks wide the ask sits at the bots' ask instead of one tick inside (inherited from options v1). The flow coefficients are the fit rounded by up to 0.03. A spot tick with a one-sided book skips that tick's flow update.
+- **Reviewer's caution.** The basket figure is sound in sign but less precise than three digits suggest: by day it ranges from −0.07 to 3.02 on bot days and 7.7 to 12.4 on player days, and on player days the events arrive in runs with overlapping 50-tick windows, so they are not independent.

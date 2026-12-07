@@ -112,12 +112,13 @@ class Trader:
         spot = []
         for sym, lst in listings.items():
             kind = getattr(lst, "kind", None)
+            expiry = getattr(lst, "expiryDay", None)
             if kind in ("call", "put"):
-                if lst.underlying in FUTURE_LIMITS and lst.expiryDay - day >= OPT_MIN_DTE:
+                if lst.underlying in FUTURE_LIMITS and expiry is not None and expiry - day >= OPT_MIN_DTE:
                     options.append((sym, lst.underlying, 1 if kind == "call" else -1))
             elif kind == "future":
-                if lst.underlying in FUTURE_LIMITS:
-                    futures.setdefault(lst.underlying, []).append((lst.expiryDay, sym))
+                if lst.underlying in FUTURE_LIMITS and expiry is not None:
+                    futures.setdefault(lst.underlying, []).append((expiry, sym))
             elif sym in SPOT_LIMITS:
                 spot.append(sym)
         self.spot_syms = tuple(s for s in SPOT_LIMITS if s in spot)
@@ -189,7 +190,9 @@ class Trader:
         if td != self.memo:
             try:
                 fair = json.loads(td)["fair"] if td else {}
-            except (ValueError, KeyError, TypeError):
+            except Exception:
+                fair = {}
+            if not isinstance(fair, dict):
                 fair = {}
             self.ema = [fair.get(s) for s in self.s_syms]
         od = state.order_depths
@@ -277,11 +280,14 @@ class Trader:
         bv1 = buys[bb]
         av1 = -sells[ba]
         b1, b2, b3, b4 = BOOK_BETA[sym]
-        drift = FLOW_BETA[sym] * z + b1 * (f - f1) + b2 * (f1 - f2) + b3 * (bv1 - av1) / (bv1 + av1)
+        drift = FLOW_BETA[sym] * z + b1 * (f - f1) + b2 * (f1 - f2)
+        if bv1 + av1:
+            drift += b3 * (bv1 - av1) / (bv1 + av1)
         if two:
             bv2 = buys[bids[1]]
             av2 = -sells[asks[1]]
-            drift += b4 * (bv2 - av2) / (bv2 + av2)
+            if bv2 + av2:
+                drift += b4 * (bv2 - av2) / (bv2 + av2)
         st[0] = f
         st[1] = f1
         st[2] = bb

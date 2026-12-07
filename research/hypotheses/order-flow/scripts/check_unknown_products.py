@@ -1,4 +1,5 @@
-"""An unknown spot product, a future or option on an unknown crop, a one-sided book and a missing book must not raise.
+"""An unknown spot product, a future or option on an unknown crop, a derivative without an expiry day, a one-sided,
+missing or zero-volume book and malformed traderData must not raise.
 
 usage: HARVEST_DATAMODEL=<folder with datamodel.py> python3 check_unknown_products.py TRADER.py [TRADER.py ...]
 """
@@ -24,6 +25,8 @@ listings = {
     "CARROT_C45_1100": L("CARROT_C45_1100", "CARROT_C45_1100", "X", "CARROT", "call", 1100, 45),
     "CARROT_P45_1100": L("CARROT_P45_1100", "CARROT_P45_1100", "X", "CARROT", "put", 1100, 45),
     "PUMPKIN_C50_10": L("PUMPKIN_C50_10", "PUMPKIN_C50_10", "X", "PUMPKIN", "call", 10, 50),
+    "CARROT_C_1200": L("CARROT_C_1200", "CARROT_C_1200", "X", "CARROT", "call", 1200, None),   # no expiry day
+    "CARROT_FX": L("CARROT_FX", "CARROT_FX", "X", "CARROT", "future", None, None),
 }
 def books(t):
     b = {
@@ -34,11 +37,13 @@ def books(t):
         "PUMPKIN_F40": depth([(55, 5)], [(65, 5)]),
         "CARROT_C45_1100": depth([(60, 10)], [(68, 10)]), "CARROT_P45_1100": depth([(40, 10)], [(48, 10)]),
         "PUMPKIN_C50_10": depth([(40, 10)], [(48, 10)]),
+        "CARROT_C_1200": depth([(20, 10)], [(26, 10)]), "CARROT_FX": depth([(1101, 10)], [(1109, 10)]),
     }
     if t == 2: b["CARROT_P45_1100"] = depth([], [(48, 10)])          # one-sided option
     if t == 3: b["CARROT_F42"] = depth([(1102, 10)], [])              # one-sided future
     if t == 4: del b["CARROT_F45"]                                    # missing book
     if t == 5: b["CARROT"] = depth([(1110, 20)], [])                  # one-sided spot
+    if t == 6: b["CARROT"] = depth([(1110, 0), (1107, 0)], [(1116, 0), (1119, 0)])   # zero-volume levels
     return b
 for path in sys.argv[1:]:
     tr = load(path); td = ""; errs = 0; seen = set()
@@ -46,6 +51,7 @@ for path in sys.argv[1:]:
         own = {"CARROT": [dm.Trade("CARROT", 1112, 3, "SUBMISSION", "B07", (t - 1) * 100)], "CARROT_C45_1100": [dm.Trade("CARROT_C45_1100", 61, 2, "B66", "SUBMISSION", (t - 1) * 100)]} if t else {}
         mkt = {"CARROT": [dm.Trade("CARROT", 1116, 4, "", "", (t - 1) * 100)], "PUMPKIN": [dm.Trade("PUMPKIN", 60, 1, "", "", 0)], "CARROT_F42": [dm.Trade("CARROT_F42", 1110, 2, "", "", 0)], "CARROT_P45_1100": [dm.Trade("CARROT_P45_1100", 48, 2, "", "", 0)]} if t else {}
         for k in listings: own.setdefault(k, []); mkt.setdefault(k, [])
+        if t == 7: td = '{"fair": null}'                              # malformed traderData
         st = dm.TradingState(td, t * 100, listings, books(t), own, mkt, {"CARROT": 5}, dm.Observation({"day": 37}, {}))
         try:
             res, _, td = tr.run(st)
