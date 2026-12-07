@@ -217,6 +217,70 @@ All four point the right way and beat the big takers on the same day, and none i
 3. A name is followed only if its lead exceeds one half-spread. That keeps B45, B16 and B47, and leaves B29 out.
 4. Only fills on our own resting quotes are scored.
 
+## 12. Marco's direction: a fixed list for the bots, three seeded players, scoring for new ones
+
+Marco, December 7 about 5:40 PM ET, after section 11: the bots behave the same from day to day, so keep the reliable ones as a fixed list; use the from-zero scoring for real players; seed Susie, Thomas and Attis as known and let the scoring find new ones; and say exactly what we trade when an informed name moves.
+
+**What we trade on a signal.** The same direction, not the same order. When a trusted name buys one lot from one of our one-lot quotes, +1 is added to a tally for that crop, and the tally fades with time. While the tally is beyond the threshold we buy at the bots' best offer, tick after tick, up to the size shown, until we hold the position limit, in more than the product they traded: a B45 fill in CARROT moves us in CARROT spot and in the basket, and a B47 fill in one CARROT future moves us in every CARROT future. Their order was one lot at our price; ours is the limit at the bots' price. We never copy their price or size, and we do not track their midpoint: the only input is which side of our quote they took. We reverse when the tally turns the other way.
+
+**The seeds are chosen on the one live day.** Susie, Thomas and Attis are named because of what they did on Day 37, so everything below is in-sample for the choice of names and cannot confirm it. This is the one place where a live day picks something, at Marco's request. Day 38 is the first test of these names, and a seeded name stays under the same scoring as a new one, so it is dropped by the same rule if it stops leading.
+
+**12a. Did their trades with us lead the price?** (`scripts/players37.py`, `results/players37-paths.csv`.) Move = (mid after *h* ticks − mid at the fill) × the player's side, on the product traded; option trades are measured on the crop's far futures, with buying a call or selling a put counted as buying. The *t* values treat fills as independent, which they are not (fills come in bursts), so they overstate.
+
+| Player, what they traded with us | Fills (lots) | Fall into the trade, last 100 ticks | After 100 ticks | *t* | After 200 | After 500 | *t* | After 1,000 | After 2,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| Susie, crops | 90 (909) | 2.6 | +1.3 | 2.0 | +0.7 | +1.8 | 0.9 | −4.2 | −6.8 |
+| Susie, basket | 57 (73) | 11.4 | **+14.8** | 4.8 | +1.3 | −12.3 | −1.0 | −4.6 | −28.6 |
+| Susie, options (move of the crop's far futures) | 162 (1,565) | 4.2 | **+6.1** | 7.4 | +6.7 | **+14.4** | 6.0 | +12.8 | +10.5 |
+| Thomas, basket | 61 (61) | 5.6 | **+10.8** | 3.7 | +14.0 | +20.4 | 1.7 | +10.1 | +14.0 |
+| Thomas, futures | 57 (340) | 2.3 | +6.3 | 2.9 | +6.7 | +12.8 | 2.5 | −0.5 | −24.6 |
+| Attis, crops | 60 (530) | 1.9 | +0.1 | 0.2 | +0.8 | +1.8 | 0.9 | +0.3 | +0.1 |
+| Attis, basket | 80 (80) | 6.9 | **+14.5** | 4.6 | +7.0 | +4.0 | 0.4 | −2.2 | −0.9 |
+| Attis, futures | 117 (1,195) | −0.4 | +1.1 | 1.2 | +3.2 | +2.6 | 1.5 | +1.5 | +0.7 |
+| Frank, crops (not chosen; for comparison) | 43 (215) | 6.3 | −0.5 | −0.4 | −0.2 | −3.3 | −1.4 | +1.7 | +1.3 |
+
+So **Attis led, but only through his basket trades and only for about 100 ticks**: +14.5 against a basket half-spread of about 6, gone by 500 ticks. His 60 crop trades and 117 futures trades with us show nothing. Susie's basket trades look the same and then reverse. All three players' basket trades come after a fall and catch the bounce, the V shape already described in the [taker study](../mechanism-anomalies/README.md); this is a different thing from the bots, whose fills are not preceded by a fall and whose lead keeps building to their stopping tick. The one player signal with a long reach is **Susie's option trades**: the crop's far futures are 14 higher after 500 ticks and still 10 higher after 2,000.
+
+**12b. Rule v0, unchanged, with their fills as the ears** (`results/players37-follow.csv`; paper, closing mids, Day 37). A player's crop and basket fills feed the fast tally (half-life 200), futures and option fills the slow one (1,000).
+
+| Whose fills are followed | As written | Direction flipped | Flat when quiet | 10 ticks late |
+|---|---|---|---|---|
+| Susie | −15,027 | −25,912 | +3,941 | −17,429 |
+| Thomas | −16,982 | +4,293 | +380 | −18,091 |
+| Attis | −23,816 | −27,816 | −20,326 | −25,503 |
+| Frank (not chosen; for comparison) | +6,812 | −25,273 | −28,178 | +8,794 |
+| Susie, Thomas and Attis | −2,609 | −85,263 | +362 | −5,152 |
+| B45 and B47 (section 6) | +12,252 | −28,813 | +523 | +12,940 |
+| B45, B47 and the three players | +16,793 | −98,573 | +16,920 | +13,315 |
+
+Following any one of the three with the bots' rule **loses**. Together they net to about zero, and adding them to the bots adds 4.5 thousand. The direction is not wrong (flipped, the three together lose 85 thousand); the hold is. The rule keeps a position for hundreds of ticks after a signal whose value is gone in 100, pays the spread on 6–8 thousand lots, and sits through the reversal. The one leg that pays is the futures leg driven by Susie's option trades (+22.0 thousand as written, −30.1 flipped, +22.2 ten ticks late). The size of the noise in this table is shown by Frank, whose trades show no lead in 12a and who still scores +6.8 thousand as written: on one day, a single name's figure of ±10–25 thousand means little.
+
+**12c. The seed table, by the same rule as the bots** (`results/players37-seeds.csv`). Score v1 of section 11b at the end of Day 37 (at least 10 scored fills, score at least 3, mean lead at least one half-spread), with one change: crops and the basket are scored separately, because 12a shows they differ.
+
+| Name and family | Scored fills | Mean lead, half-spreads | Score | Seeded |
+|---|---|---|---|---|
+| Susie, options | 153 | 4.26 | 5.58 | yes |
+| Susie, basket | 57 | 2.62 | 4.27 | yes |
+| Attis, basket | 79 | 2.58 | 4.00 | yes |
+| Thomas, basket | 60 | 1.86 | 3.29 | yes |
+| Thomas, futures | 43 | 4.56 | 2.25 | no (score under 3) |
+| Susie, crops | 82 | 0.56 | 1.75 | no |
+| Attis, futures | 110 | 1.39 | 1.31 | no |
+| Attis, crops | 60 | 0.00 | 0.00 | no |
+
+No other name passes on Day 37. So all three of Marco's names qualify, each through the basket, and Susie also through options.
+
+One practical point: Susie's option trades were heard on Day 37 only because flow v5 quoted ten lots on every option, which is also where it lost 21.6 thousand. The design in section 8 has no option quotes and would not hear them. One-lot option quotes would have: her 162 fills were spread over 29 contracts, and one lot each would have cost about 1.0 thousand marked 500 ticks later (2.6 thousand at the close), while the option-taking bot B61 paid 0.7 to 2.9 thousand on the same one-lot basis (`results/players37-option-ears.csv`). The price is reading all 65 order books again, and it assumes she would still take a one-lot quote.
+
+**12d. Rule v0p for seeded and newly found players, stated before it is run.** Written after seeing 12a to 12c, so it is a proposal shaped by Day 37 and its Day 37 figure is a description, not a test.
+
+- Only the name-families that pass 12c are followed: a player's basket fills move the basket only, and Susie's option fills move every future of that crop.
+- A player's tally fades with a half-life equal to the horizon the family is scored at in section 11b: **100 ticks** for the basket and crops, **500** for futures and options. The bots keep 200 and 1,000.
+- The players' tally is added to the bots' tally for the same product. While the sum is beyond the threshold it sets the side. When it fades, the position goes back to whatever rule v0 holds for the bots alone (flat if the bots have said nothing). So a player moves us only for as long as their own lead has been shown to last.
+- Controls: the players' direction flipped with the bots unchanged; 10 ticks late; players only; one family at a time.
+
+Expectation: the basket part adds between 0 and 10 thousand, because a lead of 2 to 2.6 half-spreads barely pays for crossing the spread in and out; the option part adds about 20 thousand, as the flat-when-quiet column of 12b already suggests. **The test is Day 38**, with the seed table frozen as above and nothing else changed: v0p on that day's own named fills must beat the bots-only rule v0 and its players-flipped copy must do worse than bots-only. If our entry on Day 38 does not quote options, the option family cannot be tested that day and stays unconfirmed.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
