@@ -264,6 +264,22 @@ No errors and no rejected orders on any day. Flow v2 is behind flow v1 on all 15
 
 **The risk in plain terms.** The taker pays about 6 a lot in spread on 3,300–4,300 lots a day when players are present. If the flow score carries no information on a live day, that is a loss of about 20 thousand (the reviewer's wrong-day placebo). On the six player days it carried enough to earn 15 thousand a day after that cost.
 
+## 10. Switching: quote the basket while flow is quiet, take when it turns one way
+
+Marco asked for this test on December 6 at 11:10 PM Eastern, on the basket first. This part was written before any switching run.
+
+**Why it might work.** A resting basket quote earns the bots' spread when the takers are uninformed (10,500 a day for flow v1 on official bot days) and is run over when flow is one way. A take pays the spread and earns only when flow carries information (847 a day on bot days, 15,088 in the player-day replay). The flow score separates the two states on the fly, so one trader could quote in the first state and take in the second.
+
+**The rule, with no new number.** The score is flow v2's: the slow average of other traders' signed basket prints divided by its own running size. At 1.5 or more the trader takes toward +30, at −1.5 or less toward −30, exactly as flow v2, and rests nothing. Between the two it quotes the basket exactly as flow v1 does (same centre, distance 4.5, size 4, inventory lean, and flow v1's short-term guard). Fills on our resting quotes count as flow, as in flow v1; fills from our own takes do not, as in flow v2. Everything outside the basket is flow v2 unchanged.
+
+**One design choice, two arms.** After a take the trader holds up to 30 baskets. Arm **release** lets the quotes work that position off as soon as the score drops under 1.5. Arm **hold** withholds the quote that would reduce a taken position until the score changes sign, which is closer to flow v2's "keep it until the flow turns". The arm is chosen on bot days 22–29 by total local-replay P&L. Days 30–36 check it. The player days are then scored once for the chosen arm; the other arm's player-day result is reported but cannot change the choice.
+
+**Comparators.** Flow v1 (always quotes) and flow v2 (only takes), same replay harness, same days. On player days the fill assumption to plan on is "inside only".
+
+**What counts as success.** (a) On bot days 30–36 the chosen arm beats flow v2 by at least half of flow v1's lead over flow v2. (b) On the six player days its mean is at least flow v2's and it is positive on five or more. Passing (a) alone makes it a bot-day improvement, not a candidate for the live entry. Then official bot-only backtests of the chosen arm, because the local replay under-credits a resting basket quote (section 9).
+
+**Known weak points before starting.** Bot days reward quoting by construction, so they can choose between the arms but cannot show that switching beats always taking against players. Flow v1's quote distance and guard were chosen with the player days visible. The replay models neither races nor our effect on prices.
+
 ## Limits
 
 - The files have no names. "Takers" and "leaders" are matched by inference from sizes, days and the leaderboard.
