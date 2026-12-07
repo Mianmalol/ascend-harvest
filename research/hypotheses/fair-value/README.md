@@ -39,11 +39,11 @@ Every fill names the bot on the other side ([how this was found](../mechanism-an
 | B16 | crops | 100 ticks | +3.3 / +3.8 | 15 of 15 |
 | B45 | crops | 200 ticks | +6.1 / +6.2 | 15 of 15 |
 | B45 | basket | 200 ticks | +33.0 / +27.5 | 15 of 15 |
-| B47 | futures | about 1,000–2,000 ticks | +12.5 / +10.6 at 1,000; +14.8 / +13.9 at 2,000 | 15 of 15 |
+| B47 | futures | no sharp stop: still rising at 1,000, flat somewhere between 1,000 and 3,000 | +12.5 / +10.6 at 1,000; +14.8 / +13.9 at 2,000; +18.9 / +11.8 at 3,000 | 15 of 15 at 1,000; 14 of 15 at 2,000 |
 | B07, B13, B21, B38 (85% of spot lots) | crops | never | −0.1 to +0.2 at 200 ticks | 6–11 of 15 |
 | B66, B67 (bulk of futures lots) | futures | never | −0.2 to 0.0 at 200 ticks | 3–8 of 15 |
 
-The path is a straight rise that stops at a fixed tick, the same in both halves. That is what a bot that is shown the price a fixed number of ticks ahead and trades towards it would leave behind; a bot reacting to something public would leave a curve that fades. The paths are noisy one fill at a time (B45's crop fills end ahead of their own fill price 64% of the time), so the information is in the count of fills, not in any single one. Two more roles: B71 only ever sells futures and the price drifts up after it (a hedger, −17.6 after 4,000 ticks), and B33 trades only at BROCCOLI jump ticks, too fast to follow. Full roster: `results/roster.csv`; paths: `results/horizons.csv`.
+For the four spot bots the path is a straight rise that stops at a fixed tick, the same in both halves. That is what a bot that is shown the price a fixed number of ticks ahead and trades towards it would leave behind; a bot reacting to something public would leave a curve that fades. B47's path has no such corner, so its look-ahead is only known to be long (1,000 ticks or more) and the 1,000-tick half-life used below is a judgement, not a measurement. The paths are noisy one fill at a time (B45's crop fills end ahead of their own fill price 64% of the time), so the information is in the count of fills, not in any single one. Two more roles: B71 only ever sells futures and the price drifts up after it (a hedger, −17.6 after 4,000 ticks), and B33 trades only at BROCCOLI jump ticks, too fast to follow. Full roster: `results/roster.csv`; paths: `results/horizons.csv`.
 
 **These bots cannot be picked out of the public tape.** The tape is anonymous, and print size does not separate them: prints of every size from 1 to 12 lots lead the price by the same 0.7–1.8 in crops after 200 ticks and by −0.1 to +0.7 in futures (`results/tape-size.csv`). The names on our own fills are the only channel, so to hear a bot it has to trade with us.
 
@@ -70,7 +70,7 @@ This is what the earlier work missed. [Flow v4 and flow v5](../mechanism-anomali
 | **Rule v0** | **+81,843** | **+61,231** | **15 of 15** |
 | of which futures / crops / basket | 46,844 / 14,908 / 20,092 | 36,231 / 12,409 / 12,590 | |
 | Direction flipped | −133,815 | −117,312 | 0 of 15 |
-| Placebo names (B07, B13 in spot; B66, B67 in futures) | −119,480 | −91,141 | 2 of 15 |
+| Placebo names (B07, B13 in spot; B66, B67 in futures; 6,944 fills a day against 220, so not matched in count) | −119,480 | −91,141 | 2 of 15 |
 | 3 ticks late | +81,495 | +60,602 | 15 of 15 |
 | 10 ticks late | +79,514 | +59,435 | 15 of 15 |
 | 50 ticks late | +65,710 | +50,959 | 15 of 15 |
@@ -82,7 +82,9 @@ This is what the earlier work missed. [Flow v4 and flow v5](../mechanism-anomali
 
 The rule trades about 8,900 lots a day and pays about 27 thousand a day in spread, against about 99 thousand a day earned by its positions before that cost. It is not a speed trade: acting 10 ticks late costs 3%, because the information lasts 200 to 1,000 ticks. The day-to-day spread is wide: the median day is +65 thousand, the worst +9 thousand and the best +239 thousand (day 23, a trending day when the futures leg held one direction). Per day: `results/follow-per-day.csv`; variants: `results/follow-controls.csv`.
 
-**What this is and is not.** It is an offline estimate on recorded prices, which is also what the official backtest replays (prices there do not react to us). The ears are real official-backtest fills. It is not an official backtest: fills are assumed at the bots' displayed size, and the ears came from a trader that quoted five to thirty lots, not one. The names and the two half-lives were read from the same 15 days.
+**What this is and is not.** It is an offline estimate on recorded prices, which is also what the official backtest replays (prices there do not react to us). The ears are real official-backtest fills. It is not an official backtest: fills are assumed at the bots' displayed size, and the ears came from a trader that quoted five to thirty lots, not one. The names and the two half-lives were read from the same 15 days, and B45 and B47 also rank top on days 22–29 alone, so the days 30–36 figure, 61 thousand, is the cleaner one. The mean leans on two trending days: days 23 and 33 are 38% of the 15-day total, and without each block's best day the rule makes 59 and 42 thousand a day. The futures leg is 58% of the total. "Written before the first run" describes this session's order of work; the rule and its results arrive in one commit, and an [earlier basket-only rule](../mechanism-anomalies/README.md) on the same names had already been run on these days, so the claim cannot be checked from the history.
+
+**Second-agent review (same model, separate agent, on commit 32f4096).** The reviewer wrote its own implementation from the rule's text and the raw files and matched all 15 daily totals and lot counts to rounding, found no look-ahead (a fill stamped at tick *t* has a matching public print at *t* in 96.6% of cases, and the rule first acts at *t*+1), and added four controls that all lose about the spread: other days' ears on this day's prices −23 and −32 thousand a day, fill times shifted by 1,000–9,000 ticks −33 and −31, sides shuffled −20 and −26, and placebo names thinned to the informed bots' fill counts −22 and −20. With conservative fills (what the tape left of the displayed size that tick, and never more than half of it) the rule makes 80 and 60 thousand a day, 15 of 15. Valued at closing mids instead of close marks it makes 77 and 61 thousand. Its cautions are folded into this note; the two that remain open are that none of the saved exports contains a real order that crossed to the bots' quote, and that B47's fills are the same in every saved run, so the futures leg rests on one style of quoting. Table: `results/review.csv`; scripts: `scripts/review/`.
 
 ## 6. Day 37, the live day, as a test
 
@@ -133,14 +135,14 @@ Failing T1 or T3 means it is not a candidate. Passing says it works against bots
 - **Hearing on a live day** is the main unknown. Profit falls roughly in proportion to the share of informed fills we hear, and that share depends on other players' quotes and on who is faster at an equal price. It cannot be backtested.
 - **Whether others follow the same bots is not visible.** After B45 or B47 traded with us on Day 37, other traders' taking in that crop shows no pattern (41 events, `results/day37-taking-after.csv`). The rule does not need to be first (section 5), but each bot quote can only be taken once per tick.
 - **Whether prices react to our own taking on a live day** is open; the official backtest replays fixed prices. The [registered Day 38 test](../mechanism-anomalies/README.md#14-does-following-the-takers-work-on-day-37-and-does-it-carry-to-futures) addresses it.
-- **Close-mark noise.** Holding up to 150–200 far futures a crop into the close adds a random ±27 a lot, a few thousand a day either way.
+- **Close-mark noise.** Holding 75–200 far futures a crop into the close adds a random ±27 a lot. On one day (day 22) the marks added 21 thousand over closing mids; over 15 days it nets to +4 and 0 thousand a day by block.
 - **One live day.** Section 6 is 41 fills.
 - **Why the players' dips recover** is not explained here.
 
 ## Handoff
 
-- **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** see the review section below when it is filled in; until then nothing here has been checked by a second agent.
-- **Revision:** the commit that adds this file on `claude/project-thread-dzxxwn`.
+- **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
+- **Revision:** 32f4096 on `claude/project-thread-dzxxwn` (reviewed); the review record was added in the following commit.
 - **Days:** bot-only 22–36 (round 3 zip in the private release); player days 1–3 and 19–21 (earlier-rounds zip); Day 37 (four files, kept out of the repository).
 - **Commands:** `python3 scripts/build_cache.py OUT ROUND3_DIR FILLS_DIR [DAY37_DIR] [EARLIER_DIR]`, then with `HARVEST_NPZ=OUT` and `HARVEST_FILLS=FILLS_DIR`: `fair_now.py`, `oracles.py`, `tape_size.py`, `follow.py`, `day37.py`, `figures.py`. `FILLS_DIR` holds the fill exports of the saved official backtests (release assets of the basket-flow, edge-study, issue 6 and day-37-validation runs).
 - **Question for the reviewer:** does `follow.py` use anything a trader could not know at the tick it acts (the fill at tick *t* is first acted on at *t*+1 against that tick's quotes), and do the per-day totals in `results/follow-per-day.csv` reproduce from the fill exports?

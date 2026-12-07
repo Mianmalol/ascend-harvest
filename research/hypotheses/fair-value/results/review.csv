@@ -1,0 +1,11 @@
+check,days_22_29_per_day,days_30_36_per_day,note
+author rule v0,81843,61231,results/follow-per-day.csv
+reviewer independent implementation from raw CSVs,81843,61231,all 15 days and lot counts match to rounding
+final position at last mid instead of close marks,77426,61484,
+final position liquidated at the closing quote,75534,59588,
+conservative fills: min(displayed minus same-tick tape volume at that price; half displayed),80332,59861,15 of 15 days positive
+ears from other days applied to this day's prices (210 runs),-23465,-31584,break-it control
+fill times shifted by 1000-9000 ticks (10 seeds),-32897,-31337,break-it control
+sides shuffled within day bot and crop,-20491,-25917,break-it control
+placebo names thinned to the informed bots' fill counts,-22353,-19850,break-it control
+rule v0 without each block's best day,59445,42316,days 23 and 33 are 38% of the 15-day total
