@@ -1,0 +1,165 @@
+"""Draw the mechanism-anomaly figures from results/*.csv into research/plots/mechanism-anomalies/.
+
+usage: python3 figures.py [OUTDIR]
+"""
+import os, sys
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, "..", "results")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "..", "plots", "mechanism-anomalies")
+INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+C = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]          # fixed categorical order, validated for light surfaces
+NAMES = {"VEGGIE_BASKET": "Basket", "CARROT": "CARROT", "POTATO": "POTATO", "BROCCOLI": "BROCCOLI"}
+ORDER = ["VEGGIE_BASKET", "CARROT", "POTATO", "BROCCOLI"]
+D1 = "days 22-29"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
+                     "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
+                     "axes.axisbelow": True, "legend.frameon": False, "figure.dpi": 100, "savefig.dpi": 200})
+
+
+def quotes():
+    """Spread and size of each quote level, and print sizes on the tape: flat tops where a naive model has one value."""
+    q = pd.read_csv(os.path.join(RES, "quote-structure.csv"))
+    q = q[q["sample"] == D1]
+    tp = pd.read_csv(os.path.join(RES, "tape-sizes.csv"))
+    tp = tp[tp["sample"] == D1]
+    fig, axes = plt.subplots(3, 4, figsize=(13.5, 8.6))
+    for j, p in enumerate(ORDER):
+        for i, kind in enumerate(("spread", "size")):
+            ax = axes[i, j]
+            for lvl, c in ((1, C[0]), (2, C[1])):
+                g = q[(q["product"] == p) & (q.kind == kind) & (q.level == lvl) & (q.share >= 0.004)]
+                ax.bar(g.value, g.share * 100, width=0.82, color=c, label=f"{'inner' if lvl == 1 else 'outer'} quote" if (i, j) == (0, 0) else None)
+            ax.set_title(f"{NAMES[p]}: {'bid-to-ask width' if kind == 'spread' else 'lots shown per quote'}", loc="left", fontsize=10, color=INK)
+            ax.grid(axis="x", visible=False)
+            ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True, nbins=7))
+            if j == 0:
+                ax.set_ylabel("share of ticks (%)")
+        ax = axes[2, j]
+        g = tp[(tp["product"] == p) & (tp.value <= 16)]
+        ax.bar(g.value, g.share * 100, width=0.82, color=C[2], label="prints" if j == 0 else None)
+        ax.set_title(f"{NAMES[p]}: lots per trade on the tape", loc="left", fontsize=10, color=INK)
+        ax.grid(axis="x", visible=False)
+        ax.set_xlabel("lots")
+        if j == 0:
+            ax.set_ylabel("share of trades (%)")
+    h1, l1 = axes[0, 0].get_legend_handles_labels()
+    h2, l2 = axes[2, 0].get_legend_handles_labels()
+    fig.legend(h1 + h2, l1 + l2, loc="upper left", bbox_to_anchor=(0.045, 0.945), ncol=3, fontsize=10, handlelength=1.4)
+    fig.suptitle("The bots draw their quote widths and sizes from flat ranges, and each taker has its own size range", x=0.05, ha="left", fontsize=13)
+    fig.text(0.05, 0.015, "Bot days 22 to 29. A naive model has one width and one size per product. Instead every width in a range is equally likely, and half as likely at the two ends,\n"
+             "which is the mark of a width drawn evenly from a continuous range and then rounded. The two quote levels show sizes from two separate flat ranges (orange is drawn in front where they overlap).\n"
+             "Trade sizes step down in stairs, as a mix of takers with different maximum sizes would.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.87, bottom=0.15, wspace=0.18, hspace=0.42)
+    fig.savefig(os.path.join(OUT, "quotes-and-sizes.png"))
+
+
+def jumps():
+    """One-tick changes against a normal curve, and what is left of a BROCCOLI jump later."""
+    t = pd.read_csv(os.path.join(RES, "tick-changes.csv"))
+    t = t[t["sample"] == D1]
+    d = pd.read_csv(os.path.join(RES, "jump-decay.csv"))
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.5, 5.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    for p, c in (("CARROT", C[0]), ("BROCCOLI", C[1])):
+        g = t[t["product"] == p]
+        ax.plot(g.change, g.ticks, ls="none", marker="o", ms=4.5, color=c, mec="white", mew=0.5, label=p, zorder=3)
+        sd, n = g.robust_sd.iloc[0], g.total.iloc[0]
+        x = np.linspace(-45, 45, 2001)
+        ax.plot(x, n * 0.25 * np.exp(-x * x / (2 * sd * sd)) / (sd * np.sqrt(2 * np.pi)), color=c, lw=1.4, alpha=0.6)
+    ax.set_yscale("log")
+    ax.set_ylim(0.6, 40000)
+    ax.set_xlim(-45, 45)
+    ax.set_xlabel("change in fair value from one tick to the next")
+    ax.set_ylabel("number of ticks (log scale)")
+    ax.set_title("One-tick price changes; lines are the normal curve each product would follow", loc="left", fontsize=11, color=INK)
+    j = pd.read_csv(os.path.join(RES, "jumps.csv"))
+    ax.annotate(f"{len(j)} BROCCOLI jumps of {j.change.abs().min():.0f} to {j.change.abs().max():.0f}\nin 15 days, about 7 a day\n(the dots here are days 22 to 29);\nnone in CARROT or POTATO", (27, 3), xytext=(6, 500), fontsize=9.5, color=INK,
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
+    ax.legend(loc="upper left", fontsize=10, handletextpad=0.3)
+    for s, c in (("days 22-29", C[0]), ("days 30-36", C[1])):
+        g = d[(d["sample"] == s) & (d.ticks_after <= 400)]
+        bx.fill_between(g.ticks_after, (g.share_remaining - g.standard_error) * 100, (g.share_remaining + g.standard_error) * 100, color=c, alpha=0.14, lw=0)
+        bx.plot(g.ticks_after, g.share_remaining * 100, color=c, lw=2, marker="o", ms=5, mec="white", mew=0.8, label=f"{s} ({g.jumps.iloc[0]} jumps)")
+        last = g.iloc[-1]
+        bx.annotate(f"{last.share_remaining * 100:.0f}%", (last.ticks_after, last.share_remaining * 100), xytext=(6, 0), textcoords="offset points", fontsize=9, va="center")
+    bx.axhline(100, color=MUTED, lw=1, ls=(0, (4, 3)))
+    bx.text(400, 101.5, "a jump that simply stays", fontsize=8.5, color=MUTED, ha="right")
+    bx.set_xscale("log")
+    bx.set_xticks([1, 5, 10, 20, 50, 100, 200, 400])
+    bx.set_xticklabels(["1", "5", "10", "20", "50", "100", "200", "400"])
+    bx.set_xlim(0.85, 560)
+    bx.set_ylim(40, 110)
+    bx.set_xlabel("ticks after the jump (log scale)")
+    bx.set_ylabel("share of the jump still in the price (%)")
+    bx.set_title("After a BROCCOLI jump part of it fades (band: one standard error)", loc="left", fontsize=11, color=INK)
+    bx.legend(loc="lower left", fontsize=9.5)
+    fig.suptitle("BROCCOLI's price jumps, and about a seventh of each jump is given back within 50 ticks", x=0.05, ha="left", fontsize=13)
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.84, bottom=0.12, wspace=0.17)
+    fig.savefig(os.path.join(OUT, "broccoli-jumps.png"))
+
+
+def bots():
+    """Price move after each bot's trade, in the bot's direction: most takers know nothing, a few trade ahead of moves."""
+    b = pd.read_csv(os.path.join(RES, "bot-markouts.csv"))
+    crops = b[b["product"].isin(["CARROT", "POTATO", "BROCCOLI"]) & ~b.bot.isin(["B33", "B76", "B78", "B26"])]
+    rows = []
+    for bot, g in crops.groupby("bot"):
+        w = g.lots / g.lots.sum()
+        rows.append((bot, g.lots.sum() / 8, (w * g.move_100).sum(), np.sqrt(((w * g.se_move_100) ** 2).sum()), (w * g.move_500).sum(), np.sqrt(((w * g.se_move_500) ** 2).sum())))
+    r = pd.DataFrame(rows, columns=["bot", "lots_day", "m100", "se100", "m500", "se500"]).sort_values("m100")
+    informed = {"B04", "B16", "B29", "B45"}
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.5, 5.4), gridspec_kw={"width_ratios": [1, 1.1]})
+    y = np.arange(len(r))
+    col = [C[1] if x in informed else C[0] for x in r.bot]
+    ax.barh(y, r.m100, xerr=r.se100, color=col, height=0.62, error_kw=dict(ecolor=INK, lw=1, capsize=2.5))
+    ax.axvline(0, color=MUTED, lw=1)
+    ax.set_yticks(y)
+    ax.set_yticklabels([f"{x}  ({l:,.0f} lots a day)" for x, l in zip(r.bot, r.lots_day)])
+    for yi, v, s in zip(y, r.m100, r.se100):
+        ax.text(v + (s + 0.08) * (1 if v >= 0 else -1), yi, f"{v:+.1f}", va="center", ha="left" if v >= 0 else "right", fontsize=9)
+    ax.set_xlim(-1.6, 3.9)
+    ax.set_xlabel("price move in the bot's direction 100 ticks after it trades with us (per lot)")
+    ax.set_title("The three crops: bots that take our quotes", loc="left", fontsize=11, color=INK)
+    ax.grid(axis="y", visible=False)
+    hs = [5, 20, 100, 500]
+    v = b[b["product"] == "VEGGIE_BASKET"].set_index("bot")
+    for bot, c, lab in (("B45", C[1], "B45"), ("B29", C[3], "B29"), ("B16", C[2], "B16"), ("B04", C[4], "B04")):
+        vals = [v.loc[bot, f"move_{h}"] for h in hs]
+        bx.plot(range(4), vals, color=c, lw=2, marker="o", ms=5.5, mec="white", mew=0.8)
+        bx.text(3.08, vals[-1], lab, color=INK, fontsize=9, va="center")
+    noise = v.loc[["B07", "B13", "B21", "B38"]]
+    w = noise.lots / noise.lots.sum()
+    vals = [(w * noise[f"move_{h}"]).sum() for h in hs]
+    bx.plot(range(4), vals, color=C[0], lw=2.6, marker="o", ms=6, mec="white", mew=0.8)
+    bx.text(3.08, vals[-1], "B07, B13, B21, B38\n(92% of the lots)", color=INK, fontsize=9, va="center")
+    bx.axhline(0, color=MUTED, lw=1)
+    bx.axhline(5.9, color=MUTED, lw=1, ls=(0, (4, 3)))
+    bx.text(-0.15, 12.6, "dashed: cost of crossing\nthe basket spread once", fontsize=8.5, color=MUTED, va="center")
+    bx.set_xticks(range(4))
+    bx.set_xticklabels([f"{h} ticks" for h in hs])
+    bx.set_xlim(-0.2, 4.15)
+    bx.set_xlabel("time after the bot trades with us")
+    bx.set_ylabel("basket price move in the bot's direction (per lot)")
+    bx.set_title("The basket: the same four bots, by how long after", loc="left", fontsize=11, color=INK)
+    bx.grid(axis="x", visible=False)
+    fig.suptitle("Every fill names the bot on the other side: four small bots trade ahead of price moves, the big ones do not", x=0.05, ha="left", fontsize=13)
+    fig.text(0.05, 0.02, "Official bot-only backtests of days 22 to 29 with flow v1's quotes, 8 days. Orange: bots whose trades were followed by a move their way on 6 to 8 of the 8 days. Blue: no such move.\n"
+             "Error bars: one standard error from the eight daily means. Lots a day: what each bot traded against our quotes.\n"
+             "Not shown: B33, which trades only at the tick of a BROCCOLI jump (+21 to +25 at once), and the futures bot B47 (+2.0 at 100 ticks, +6.9 at 500).",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(left=0.13, right=0.985, top=0.86, bottom=0.24, wspace=0.2)
+    fig.savefig(os.path.join(OUT, "bots.png"))
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    for fn in (quotes, jumps, bots):
+        fn()

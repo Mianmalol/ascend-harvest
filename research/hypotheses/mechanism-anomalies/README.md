@@ -1,0 +1,129 @@
+# Mechanism anomalies: where the market departs from a naive model, and why
+
+**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** research only. No trader was built and nothing was submitted. Flow v2 stays the Day 37 entry.
+
+**Days.** Discovery on bot days 22–29. Check on bot days 30–36, with the rule written down in section 4 before those days were read. The six player days were not used anywhere in this topic.
+
+## Method
+
+For each thing the exchange shows a trader, write down what the simplest model would give, plot what is actually there, and name the mechanism that would produce the difference. Then ask whether that mechanism leaves money for somebody who knows about it.
+
+| What we see | Simplest model | What is there | Mechanism | Money in it? |
+|---|---|---|---|---|
+| Quote widths and sizes | One fixed width, or a bell shape | Flat ranges with half-weight ends, two layers | Two market-maker bots redraw width and size from a flat range every tick | No, but it says how to read fair value |
+| One-tick price changes | Normal steps | Normal for CARROT and POTATO; BROCCOLI has about 7 jumps a day of 14 to 44 | A separate jump process inside the BROCCOLI price | Small: a sixth of each jump fades |
+| Who trades with us | All takers alike | Every fill names the bot. Four big bots know nothing; five small ones trade ahead of moves | The simulation has noise traders and informed traders | Yes on days 22–29, see section 4 for the check |
+
+[Figures with expectations, alternatives and tests](../../plots/mechanism-anomalies/README.md)
+
+## 1. Quotes and sizes come from flat ranges
+
+On every tick each spot book holds exactly two bid levels and two ask levels. The bid-to-ask width of the inner pair is spread evenly over a short range, with the two end values half as common as the rest: 9 to 15 for the basket, 4 to 7 for CARROT, 3 to 6 for POTATO, 5 to 8 for BROCCOLI. The outer pair does the same over 21 to 29, 10 to 15, 8 to 12 and 11 to 17. Sizes are flat too: 3 to 8 and 8 to 19 lots for the basket, 6 to 18 and 15 to 36 for CARROT, 8 to 20 and 19 to 41 for POTATO, 4 to 12 and 10 to 26 for BROCCOLI. Days 30–36 give the same ranges. [Table](results/quote-structure.csv)
+
+**Cause.** A flat histogram whose end bars are half height is what a number drawn evenly from a continuous range looks like after rounding to whole ticks. Two bots (the fills name them: B02 inside and B09 outside for the basket) each draw a width and a size afresh and place the quote around their own view of fair value. Nothing about the width or the size responds to recent trading.
+
+**What it is worth.** Nothing directly: a flat draw carries no forecast. It confirms that the centre of each layer is that bot's view of fair value plus noise, which is why the mean of the two layers' midpoints is the best read of fair value (already used since flow v1). It also means the cost of crossing the spread changes from tick to tick by up to 3 for the basket for no reason, so a taker that is not in a race can wait for a narrow tick. That is not measured here.
+
+Trade sizes on the tape are a staircase rather than one smooth curve: each taker bot has its own size range, and the tape is their mixture. [Table](results/tape-sizes.csv)
+
+## 2. BROCCOLI jumps
+
+CARROT and POTATO one-tick changes sit on a normal curve (excess kurtosis 0.1 to 0.2). BROCCOLI does not (486): it has 59 changes larger than 10 on days 22–29 and 52 on days 30–36, about 7.4 a day. They are 14 to 44 in size (mean 25 and 28), up and down equally often, and the wait between them is exponential with a mean near 1,200 ticks, which is what a process with no memory gives. Weather, pest alerts and the price path before a jump do not predict the time or the direction. The basket, BROCCOLI futures and BROCCOLI options all move in the same tick, so there is no slower contract to trade against. [Jumps](results/jumps.csv) · [linked contracts](results/jump-linked.csv)
+
+**Cause.** A jump term added to BROCCOLI's hidden price. One bot, B33, trades only at those ticks and takes whatever stale quote is left: its trades are followed by 21 to 25 of price move within 5 ticks.
+
+**What it is worth.** Part of each jump fades. The share of the jump still there is 0.87 and 0.86 after 50 ticks, 0.85 and 0.79 after 100 and 0.81 and 0.66 after 200 (days 22–29 and days 30–36, standard error 0.03 to 0.09). On a 25-point jump that is 3 to 8 points against a BROCCOLI spread of 5 to 8, seven times a day, with a limit of 40: a few hundred a day at best. The other side is a cost we already pay: B33 takes about 60 lots a day from our quotes at the jump tick, roughly 1.2 thousand a day, and a quote cannot dodge a jump it cannot see coming. [Fade](results/jump-decay.csv)
+
+## 3. Every fill names the bot on the other side
+
+The tape shows no names. Our own fills do: in the backtest's fill list and, while the trader runs, in `own_trades`, where the other side is a short code such as `B45`. Twelve official backtests of flow v2 showed 24 codes with fixed jobs:
+
+| Job | Bots |
+|---|---|
+| Basket market makers | B02 (inner quote), B09 (outer quote) |
+| Big spot takers | B07, B13, B21, B38 |
+| Small spot takers | B04, B16, B29, B45 |
+| BROCCOLI and basket, at jump ticks only | B33 |
+| One-sided spot | B76 (only buys from us), B78 (only sells to us) |
+| CARROT spot and CARROT options | B26 |
+| Futures | B66, B67 (most of the volume), B19, B47, B75, B71 (only sells), B73 (only buys) |
+| Options | B61 (most of the volume), B52, B57 |
+
+A probe trader (flow v2's file with the basket quoted as in flow v1, and a logger added) recorded, for every fill on days 22–29, the bot and where the fair value went afterwards. "Move" below is the change in fair value in the direction the bot traded, per lot. [All rows](results/bot-markouts.csv) · [probe](scripts/probes/bot_markouts.py)
+
+- **The four big takers know nothing.** They are more than 90% of the lots, and the price moves slightly against them: −0.3 to −1.5 after 100 ticks. This is the crowd that pays our spread on bot days.
+- **B45 is informed everywhere.** Crops +2.0 to +2.7 after 100 ticks (positive on 8 of 8 days) and still growing at 500 (+4.4 to +7.0); basket +10.0 after 100 and +24.7 after 500.
+- **B29 is informed in the basket.** +8.7 after 20 ticks, +10.3 after 100, +21 after 500.
+- **B47 is informed in futures.** +2.0 after 100, +6.9 after 500, positive on 8 of 8 days.
+- **B16 and B04 are informed for a short while.** B16 crops +2.6 to +3.6 after 100 (8 of 8 days), B04 +1.6 to +1.9; both fade by 500.
+
+**Cause.** This is the textbook way to build a simulated market: market makers, a crowd of noise traders and a few informed traders who can see where the hidden price is going. The earlier finding that "the bots' takers are uninformed" was the average over a crowd that is nine parts noise. The informed bots' advantage keeps growing for hundreds of ticks, which a stale quote cannot explain (the quote noise is only 1 to 3 wide), so they appear to know the direction of the hidden price, not only its current level.
+
+**Why this is a mechanism and not a pattern.** The label is given by the exchange, not fitted. The test in section 4 uses a placebo: the same rule fed with the names of three noise bots.
+
+## 4. Does following the informed bots pay after the spread?
+
+### Days 22–29: per lot
+
+A second probe marked each fill as if we had traded the same way one tick later at the bots' best quote, and measured the result 500 and 2,000 ticks on. This is after paying the spread. [All rows](results/bot-follow.csv) · [probe](scripts/probes/bot_follow.py)
+
+| Bot and product | Fills | Lots | After 500 ticks | After 2,000 ticks | Days positive (500 / 2,000) |
+|---|---|---|---|---|---|
+| B45 basket | 116 | 423 | +18.7 | +22.0 | 5 / 5 of 8 |
+| B29 basket | 113 | 320 | +14.3 | +23.3 | 6 / 5 |
+| B45 POTATO | 136 | 915 | +4.4 | +11.0 | 6 / 6 |
+| B45 CARROT | 204 | 1,363 | +3.5 | +2.3 | 6 / 4 |
+| B45 BROCCOLI | 238 | 1,088 | +1.2 | +1.4 | 5 / 4 |
+| B47 futures | 477 | 3,028 | +4.1 | +9.1 | 6 / 7 |
+| B16, all four spot | 728 | 3,625 | −2.2 to +2.0 | −2.3 to +13.2 | mixed |
+| B04, all four spot | 744 | 3,104 | −2.1 to −1.6 | −2.1 to +1.6 | mixed |
+| Big takers (B07, B13), basket | 4,372 | 13,549 | −7.3 to −8.8 | −7.5 to −11.7 | 0 / 1 |
+
+B45's crop trades also lead the basket: 1,000 ticks after a B45 fill in POTATO the basket had moved +52.7 per lot in the same direction, and +14.4 after one in CARROT.
+
+### Days 22–29: as a rule
+
+A third probe paper-traded a simple rule inside the official backtest: keep a running count of the informed bots' fills against us (+1 for each buy, −1 for each sell, fading with a half-life), and hold the full position in that direction once the count passes a threshold, entering at the bots' best quote. Six settings and one placebo were run together. P&L is per day, mean of 8 days with one standard error, and the number of positive days. [All rows](results/bot-paper.csv) · [probe](scripts/probes/bot_paper.py)
+
+| Half-life, threshold | Basket | CARROT | POTATO | BROCCOLI |
+|---|---|---|---|---|
+| 150, 0.5 | +4,410 ± 3,387 (6/8) | −1,395 (2/8) | +2,788 (5/8) | −2,190 (2/8) |
+| 150, 1.5 | +6,998 ± 2,842 (7/8) | +2,655 (6/8) | +3,812 (6/8) | −495 (4/8) |
+| 500, 0.5 | +5,835 ± 2,831 (6/8) | +1,155 (4/8) | +6,750 (7/8) | −1,670 (3/8) |
+| **500, 1.5** | **+8,265 ± 3,769 (6/8)** | **+2,785 (6/8)** | **+4,138 (7/8)** | +5 (4/8) |
+| 1,500, 0.5 | +7,020 ± 2,720 (7/8) | +2,075 (6/8) | +5,400 (7/8) | +380 (3/8) |
+| 1,500, 1.5 | +7,710 ± 3,228 (6/8) | +3,765 (6/8) | +3,975 (6/8) | +625 (5/8) |
+| Placebo (B21, B38, B67), 500, 0.5 | −20,198 ± 1,812 (0/8) | −16,065 (0/8) | −16,875 (1/8) | −5,320 (0/8) |
+
+The basket is positive under all six settings and the placebo loses the spread on every day, so the names carry the information, not the rule. The futures versions (far contracts of each crop following that crop's informed fills) are in the table file: positive on average for CARROT and BROCCOLI under most settings but with standard errors as large as the means.
+
+For scale: resting basket quotes earn about 10,500 a day on bot days (flow v1), and flow v2's basket leg earns 847. The rule's 8 thousand a day is paper money on the days it was found on.
+
+### The check, written before days 30–36 were read
+
+- Informed set fixed: B04, B16, B29, B45 and B47. Placebo set fixed: B21, B38, B67.
+- Rule fixed: half-life 500 ticks, threshold 1.5.
+- **Pass:** basket paper P&L above zero on average and on at least 5 of the 7 days, with the placebo below zero.
+- Reported without counting toward the pass: CARROT and POTATO under the same rule, the other five settings, the futures versions, and the per-lot table for B45, B29 and B47.
+
+RESULT_PLACEHOLDER
+
+## What this does and does not show
+
+- The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
+- The paper trade assumes the whole position is filled at the bots' best quote on the tick the count crosses. The inner basket quote shows 3 to 8 lots, so a real trader needs several ticks to reach 30. The signal lasts hundreds of ticks, so that should cost little, but it is not measured.
+- The official backtest replays recorded prices. It cannot show whether other players react to the same bots, or whether the bots are there, with the same codes and jobs, on a live day. Day 37's fills answer that at about 12:25 PM ET on December 7.
+- 24 bots were scored on four product groups and several horizons on the same eight days the informed set was picked from. Days 30–36 are the only check so far.
+- B04 and B16 are in the set because their trades lead prices for 100 ticks, but following them does not pay for the spread. A set of B45 and B29 alone was not tested and would need fresh days.
+
+## Reproduce
+
+```
+export HARVEST_DATA=/path/to/round3/csvs
+python3 research/hypotheses/mechanism-anomalies/scripts/structure.py     # quotes, sizes, tick changes, jumps
+python3 research/hypotheses/mechanism-anomalies/scripts/figures.py       # figures into research/plots/mechanism-anomalies/
+```
+
+The three probes under `scripts/probes/` are complete trader files. Run each as an official backtest on the days named above and read the result from the log lines of the last tick (the exchange keeps about 4,500 characters of log per run, so each probe prints compact rows). Bot markouts, follow results and paper trades in `results/` were typed from those logs.
+
+**Review.** No second agent has reviewed this topic. The numbers in sections 3 and 4 come from one implementation run on the exchange; sections 1 and 2 from one script over the price files. **Question for a reviewer:** recompute B45's and B29's basket markouts from the raw fill lists of the official backtests rather than from the probe's own logger, and confirm the probe's fair value uses nothing later than the tick it is stamped with.

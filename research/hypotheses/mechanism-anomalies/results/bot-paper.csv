@@ -1,0 +1,393 @@
+sample,day,half_life_ticks,threshold,bot_set,product,paper_pnl,position_changes
+days 22-29,22,150,0.5,informed,VEGGIE_BASKET,13290,33
+days 22-29,23,150,0.5,informed,VEGGIE_BASKET,4365,41
+days 22-29,24,150,0.5,informed,VEGGIE_BASKET,9990,35
+days 22-29,25,150,0.5,informed,VEGGIE_BASKET,3870,36
+days 22-29,26,150,0.5,informed,VEGGIE_BASKET,15570,39
+days 22-29,27,150,0.5,informed,VEGGIE_BASKET,6000,41
+days 22-29,28,150,0.5,informed,VEGGIE_BASKET,-13935,29
+days 22-29,29,150,0.5,informed,VEGGIE_BASKET,-3870,46
+days 22-29,22,150,0.5,informed,BROCCOLI,3480,21
+days 22-29,23,150,0.5,informed,BROCCOLI,-280,24
+days 22-29,24,150,0.5,informed,BROCCOLI,840,18
+days 22-29,25,150,0.5,informed,BROCCOLI,-4100,23
+days 22-29,26,150,0.5,informed,BROCCOLI,-3640,29
+days 22-29,27,150,0.5,informed,BROCCOLI,-1300,27
+days 22-29,28,150,0.5,informed,BROCCOLI,-6280,28
+days 22-29,29,150,0.5,informed,BROCCOLI,-6240,30
+days 22-29,22,150,0.5,informed,CARROT,-1520,18
+days 22-29,23,150,0.5,informed,CARROT,-10960,26
+days 22-29,24,150,0.5,informed,CARROT,-5360,25
+days 22-29,25,150,0.5,informed,CARROT,3840,22
+days 22-29,26,150,0.5,informed,CARROT,-280,21
+days 22-29,27,150,0.5,informed,CARROT,6320,17
+days 22-29,28,150,0.5,informed,CARROT,-600,19
+days 22-29,29,150,0.5,informed,CARROT,-2600,24
+days 22-29,22,150,0.5,informed,POTATO,5150,15
+days 22-29,23,150,0.5,informed,POTATO,-750,18
+days 22-29,24,150,0.5,informed,POTATO,-8150,22
+days 22-29,25,150,0.5,informed,POTATO,16150,18
+days 22-29,26,150,0.5,informed,POTATO,6600,20
+days 22-29,27,150,0.5,informed,POTATO,5700,14
+days 22-29,28,150,0.5,informed,POTATO,-5250,28
+days 22-29,29,150,0.5,informed,POTATO,2850,22
+days 22-29,22,150,0.5,informed,BROCCOLI futures,9502,63
+days 22-29,23,150,0.5,informed,BROCCOLI futures,5108,48
+days 22-29,24,150,0.5,informed,BROCCOLI futures,5310,54
+days 22-29,25,150,0.5,informed,BROCCOLI futures,-2602,69
+days 22-29,26,150,0.5,informed,BROCCOLI futures,-3638,58
+days 22-29,27,150,0.5,informed,BROCCOLI futures,-5535,81
+days 22-29,28,150,0.5,informed,BROCCOLI futures,-2685,84
+days 22-29,29,150,0.5,informed,BROCCOLI futures,-5018,60
+days 22-29,22,150,0.5,informed,CARROT futures,720,54
+days 22-29,23,150,0.5,informed,CARROT futures,-20400,78
+days 22-29,24,150,0.5,informed,CARROT futures,-2790,50
+days 22-29,25,150,0.5,informed,CARROT futures,2805,66
+days 22-29,26,150,0.5,informed,CARROT futures,-2940,63
+days 22-29,27,150,0.5,informed,CARROT futures,-1695,34
+days 22-29,28,150,0.5,informed,CARROT futures,-11430,57
+days 22-29,29,150,0.5,informed,CARROT futures,-7275,72
+days 22-29,22,150,0.5,informed,POTATO futures,-1060,30
+days 22-29,23,150,0.5,informed,POTATO futures,12800,54
+days 22-29,24,150,0.5,informed,POTATO futures,-21820,66
+days 22-29,25,150,0.5,informed,POTATO futures,7760,36
+days 22-29,26,150,0.5,informed,POTATO futures,2960,60
+days 22-29,27,150,0.5,informed,POTATO futures,9860,42
+days 22-29,28,150,0.5,informed,POTATO futures,-10500,56
+days 22-29,29,150,0.5,informed,POTATO futures,-15160,66
+days 22-29,22,150,1.5,informed,VEGGIE_BASKET,13890,13
+days 22-29,23,150,1.5,informed,VEGGIE_BASKET,17265,21
+days 22-29,24,150,1.5,informed,VEGGIE_BASKET,120,17
+days 22-29,25,150,1.5,informed,VEGGIE_BASKET,6060,16
+days 22-29,26,150,1.5,informed,VEGGIE_BASKET,10830,25
+days 22-29,27,150,1.5,informed,VEGGIE_BASKET,11820,19
+days 22-29,28,150,1.5,informed,VEGGIE_BASKET,-7065,17
+days 22-29,29,150,1.5,informed,VEGGIE_BASKET,3060,18
+days 22-29,22,150,1.5,informed,BROCCOLI,2480,7
+days 22-29,23,150,1.5,informed,BROCCOLI,2840,12
+days 22-29,24,150,1.5,informed,BROCCOLI,680,10
+days 22-29,25,150,1.5,informed,BROCCOLI,-5620,10
+days 22-29,26,150,1.5,informed,BROCCOLI,-520,11
+days 22-29,27,150,1.5,informed,BROCCOLI,1060,9
+days 22-29,28,150,1.5,informed,BROCCOLI,-2120,8
+days 22-29,29,150,1.5,informed,BROCCOLI,-2760,9
+days 22-29,22,150,1.5,informed,CARROT,400,9
+days 22-29,23,150,1.5,informed,CARROT,880,12
+days 22-29,24,150,1.5,informed,CARROT,3920,7
+days 22-29,25,150,1.5,informed,CARROT,3840,7
+days 22-29,26,150,1.5,informed,CARROT,-4040,10
+days 22-29,27,150,1.5,informed,CARROT,12240,4
+days 22-29,28,150,1.5,informed,CARROT,-6200,10
+days 22-29,29,150,1.5,informed,CARROT,10200,5
+days 22-29,22,150,1.5,informed,POTATO,4150,7
+days 22-29,23,150,1.5,informed,POTATO,2950,3
+days 22-29,24,150,1.5,informed,POTATO,6750,5
+days 22-29,25,150,1.5,informed,POTATO,7550,6
+days 22-29,26,150,1.5,informed,POTATO,12100,8
+days 22-29,27,150,1.5,informed,POTATO,600,5
+days 22-29,28,150,1.5,informed,POTATO,-150,7
+days 22-29,29,150,1.5,informed,POTATO,-3450,6
+days 22-29,22,150,1.5,informed,BROCCOLI futures,10282,21
+days 22-29,23,150,1.5,informed,BROCCOLI futures,10868,24
+days 22-29,24,150,1.5,informed,BROCCOLI futures,8430,30
+days 22-29,25,150,1.5,informed,BROCCOLI futures,-5272,30
+days 22-29,26,150,1.5,informed,BROCCOLI futures,2648,22
+days 22-29,27,150,1.5,informed,BROCCOLI futures,-690,27
+days 22-29,28,150,1.5,informed,BROCCOLI futures,7695,24
+days 22-29,29,150,1.5,informed,BROCCOLI futures,-1268,18
+days 22-29,22,150,1.5,informed,CARROT futures,-4650,27
+days 22-29,23,150,1.5,informed,CARROT futures,34230,36
+days 22-29,24,150,1.5,informed,CARROT futures,4710,14
+days 22-29,25,150,1.5,informed,CARROT futures,19515,21
+days 22-29,26,150,1.5,informed,CARROT futures,-8610,30
+days 22-29,27,150,1.5,informed,CARROT futures,7455,8
+days 22-29,28,150,1.5,informed,CARROT futures,-23430,30
+days 22-29,29,150,1.5,informed,CARROT futures,4365,15
+days 22-29,22,150,1.5,informed,POTATO futures,7580,14
+days 22-29,23,150,1.5,informed,POTATO futures,-2720,9
+days 22-29,24,150,1.5,informed,POTATO futures,5100,15
+days 22-29,25,150,1.5,informed,POTATO futures,8440,12
+days 22-29,26,150,1.5,informed,POTATO futures,7640,24
+days 22-29,27,150,1.5,informed,POTATO futures,-1820,15
+days 22-29,28,150,1.5,informed,POTATO futures,4820,14
+days 22-29,29,150,1.5,informed,POTATO futures,-6960,18
+days 22-29,22,500,0.5,informed,VEGGIE_BASKET,9990,17
+days 22-29,23,500,0.5,informed,VEGGIE_BASKET,17625,25
+days 22-29,24,500,0.5,informed,VEGGIE_BASKET,210,19
+days 22-29,25,500,0.5,informed,VEGGIE_BASKET,14310,26
+days 22-29,26,500,0.5,informed,VEGGIE_BASKET,-2190,29
+days 22-29,27,500,0.5,informed,VEGGIE_BASKET,7020,25
+days 22-29,28,500,0.5,informed,VEGGIE_BASKET,-5235,15
+days 22-29,29,500,0.5,informed,VEGGIE_BASKET,4950,12
+days 22-29,22,500,0.5,informed,BROCCOLI,760,17
+days 22-29,23,500,0.5,informed,BROCCOLI,3880,17
+days 22-29,24,500,0.5,informed,BROCCOLI,40,10
+days 22-29,25,500,0.5,informed,BROCCOLI,-7540,17
+days 22-29,26,500,0.5,informed,BROCCOLI,-2840,23
+days 22-29,27,500,0.5,informed,BROCCOLI,-1300,13
+days 22-29,28,500,0.5,informed,BROCCOLI,-2040,12
+days 22-29,29,500,0.5,informed,BROCCOLI,-4320,18
+days 22-29,22,500,0.5,informed,CARROT,-1680,16
+days 22-29,23,500,0.5,informed,CARROT,5680,12
+days 22-29,24,500,0.5,informed,CARROT,-1840,17
+days 22-29,25,500,0.5,informed,CARROT,1280,16
+days 22-29,26,500,0.5,informed,CARROT,-2520,13
+days 22-29,27,500,0.5,informed,CARROT,7600,12
+days 22-29,28,500,0.5,informed,CARROT,-3320,17
+days 22-29,29,500,0.5,informed,CARROT,4040,9
+days 22-29,22,500,0.5,informed,POTATO,4550,9
+days 22-29,23,500,0.5,informed,POTATO,3450,6
+days 22-29,24,500,0.5,informed,POTATO,-1050,13
+days 22-29,25,500,0.5,informed,POTATO,11950,14
+days 22-29,26,500,0.5,informed,POTATO,13400,10
+days 22-29,27,500,0.5,informed,POTATO,13100,9
+days 22-29,28,500,0.5,informed,POTATO,3750,12
+days 22-29,29,500,0.5,informed,POTATO,4850,10
+days 22-29,22,500,0.5,informed,BROCCOLI futures,2062,51
+days 22-29,23,500,0.5,informed,BROCCOLI futures,8482,34
+days 22-29,24,500,0.5,informed,BROCCOLI futures,7350,30
+days 22-29,25,500,0.5,informed,BROCCOLI futures,-12112,51
+days 22-29,26,500,0.5,informed,BROCCOLI futures,-1778,46
+days 22-29,27,500,0.5,informed,BROCCOLI futures,-3825,39
+days 22-29,28,500,0.5,informed,BROCCOLI futures,5925,36
+days 22-29,29,500,0.5,informed,BROCCOLI futures,-3158,36
+days 22-29,22,500,0.5,informed,CARROT futures,-6660,48
+days 22-29,23,500,0.5,informed,CARROT futures,26040,36
+days 22-29,24,500,0.5,informed,CARROT futures,-2130,34
+days 22-29,25,500,0.5,informed,CARROT futures,3045,48
+days 22-29,26,500,0.5,informed,CARROT futures,-9360,39
+days 22-29,27,500,0.5,informed,CARROT futures,2955,24
+days 22-29,28,500,0.5,informed,CARROT futures,-9990,51
+days 22-29,29,500,0.5,informed,CARROT futures,195,27
+days 22-29,22,500,0.5,informed,POTATO futures,-100,18
+days 22-29,23,500,0.5,informed,POTATO futures,480,18
+days 22-29,24,500,0.5,informed,POTATO futures,-21860,39
+days 22-29,25,500,0.5,informed,POTATO futures,3280,28
+days 22-29,26,500,0.5,informed,POTATO futures,11280,30
+days 22-29,27,500,0.5,informed,POTATO futures,13420,27
+days 22-29,28,500,0.5,informed,POTATO futures,-2340,24
+days 22-29,29,500,0.5,informed,POTATO futures,-14120,30
+days 22-29,22,500,1.5,informed,VEGGIE_BASKET,10830,11
+days 22-29,23,500,1.5,informed,VEGGIE_BASKET,31545,11
+days 22-29,24,500,1.5,informed,VEGGIE_BASKET,-1560,11
+days 22-29,25,500,1.5,informed,VEGGIE_BASKET,12480,16
+days 22-29,26,500,1.5,informed,VEGGIE_BASKET,-210,11
+days 22-29,27,500,1.5,informed,VEGGIE_BASKET,7380,11
+days 22-29,28,500,1.5,informed,VEGGIE_BASKET,3435,7
+days 22-29,29,500,1.5,informed,VEGGIE_BASKET,2220,4
+days 22-29,22,500,1.5,informed,BROCCOLI,-2320,3
+days 22-29,23,500,1.5,informed,BROCCOLI,3560,8
+days 22-29,24,500,1.5,informed,BROCCOLI,1880,6
+days 22-29,25,500,1.5,informed,BROCCOLI,-380,5
+days 22-29,26,500,1.5,informed,BROCCOLI,-200,7
+days 22-29,27,500,1.5,informed,BROCCOLI,900,9
+days 22-29,28,500,1.5,informed,BROCCOLI,-3960,7
+days 22-29,29,500,1.5,informed,BROCCOLI,560,6
+days 22-29,22,500,1.5,informed,CARROT,2000,4
+days 22-29,23,500,1.5,informed,CARROT,6160,8
+days 22-29,24,500,1.5,informed,CARROT,3760,7
+days 22-29,25,500,1.5,informed,CARROT,1840,8
+days 22-29,26,500,1.5,informed,CARROT,-3800,9
+days 22-29,27,500,1.5,informed,CARROT,11360,4
+days 22-29,28,500,1.5,informed,CARROT,-1240,9
+days 22-29,29,500,1.5,informed,CARROT,2200,3
+days 22-29,22,500,1.5,informed,POTATO,3250,5
+days 22-29,23,500,1.5,informed,POTATO,2150,3
+days 22-29,24,500,1.5,informed,POTATO,-2150,4
+days 22-29,25,500,1.5,informed,POTATO,5550,6
+days 22-29,26,500,1.5,informed,POTATO,13300,6
+days 22-29,27,500,1.5,informed,POTATO,6700,5
+days 22-29,28,500,1.5,informed,POTATO,4050,7
+days 22-29,29,500,1.5,informed,POTATO,250,6
+days 22-29,22,500,1.5,informed,BROCCOLI futures,-1688,9
+days 22-29,23,500,1.5,informed,BROCCOLI futures,9908,16
+days 22-29,24,500,1.5,informed,BROCCOLI futures,12390,18
+days 22-29,25,500,1.5,informed,BROCCOLI futures,-4598,15
+days 22-29,26,500,1.5,informed,BROCCOLI futures,1898,14
+days 22-29,27,500,1.5,informed,BROCCOLI futures,-2400,27
+days 22-29,28,500,1.5,informed,BROCCOLI futures,4755,21
+days 22-29,29,500,1.5,informed,BROCCOLI futures,2692,12
+days 22-29,22,500,1.5,informed,CARROT futures,9750,12
+days 22-29,23,500,1.5,informed,CARROT futures,40410,24
+days 22-29,24,500,1.5,informed,CARROT futures,1050,14
+days 22-29,25,500,1.5,informed,CARROT futures,16365,24
+days 22-29,26,500,1.5,informed,CARROT futures,-9510,27
+days 22-29,27,500,1.5,informed,CARROT futures,3735,8
+days 22-29,28,500,1.5,informed,CARROT futures,-18210,27
+days 22-29,29,500,1.5,informed,CARROT futures,2325,9
+days 22-29,22,500,1.5,informed,POTATO futures,3740,10
+days 22-29,23,500,1.5,informed,POTATO futures,1440,9
+days 22-29,24,500,1.5,informed,POTATO futures,-14460,12
+days 22-29,25,500,1.5,informed,POTATO futures,5400,12
+days 22-29,26,500,1.5,informed,POTATO futures,3080,18
+days 22-29,27,500,1.5,informed,POTATO futures,4660,15
+days 22-29,28,500,1.5,informed,POTATO futures,3540,14
+days 22-29,29,500,1.5,informed,POTATO futures,-6760,18
+days 22-29,22,1500,0.5,informed,VEGGIE_BASKET,5490,11
+days 22-29,23,1500,0.5,informed,VEGGIE_BASKET,21765,13
+days 22-29,24,1500,0.5,informed,VEGGIE_BASKET,4350,13
+days 22-29,25,1500,0.5,informed,VEGGIE_BASKET,10050,18
+days 22-29,26,1500,0.5,informed,VEGGIE_BASKET,-4110,15
+days 22-29,27,1500,0.5,informed,VEGGIE_BASKET,12120,15
+days 22-29,28,1500,0.5,informed,VEGGIE_BASKET,3225,7
+days 22-29,29,1500,0.5,informed,VEGGIE_BASKET,3270,3
+days 22-29,22,1500,0.5,informed,BROCCOLI,-1320,7
+days 22-29,23,1500,0.5,informed,BROCCOLI,7480,9
+days 22-29,24,1500,0.5,informed,BROCCOLI,280,10
+days 22-29,25,1500,0.5,informed,BROCCOLI,-740,11
+days 22-29,26,1500,0.5,informed,BROCCOLI,1160,13
+days 22-29,27,1500,0.5,informed,BROCCOLI,-180,9
+days 22-29,28,1500,0.5,informed,BROCCOLI,-3320,9
+days 22-29,29,1500,0.5,informed,BROCCOLI,-320,5
+days 22-29,22,1500,0.5,informed,CARROT,1040,6
+days 22-29,23,1500,0.5,informed,CARROT,6960,12
+days 22-29,24,1500,0.5,informed,CARROT,2320,13
+days 22-29,25,1500,0.5,informed,CARROT,3040,12
+days 22-29,26,1500,0.5,informed,CARROT,-2040,9
+days 22-29,27,1500,0.5,informed,CARROT,6800,10
+days 22-29,28,1500,0.5,informed,CARROT,-1880,13
+days 22-29,29,1500,0.5,informed,CARROT,360,7
+days 22-29,22,1500,0.5,informed,POTATO,-1250,5
+days 22-29,23,1500,0.5,informed,POTATO,3050,4
+days 22-29,24,1500,0.5,informed,POTATO,1650,4
+days 22-29,25,1500,0.5,informed,POTATO,7850,9
+days 22-29,26,1500,0.5,informed,POTATO,8000,10
+days 22-29,27,1500,0.5,informed,POTATO,13100,7
+days 22-29,28,1500,0.5,informed,POTATO,2950,12
+days 22-29,29,1500,0.5,informed,POTATO,7850,2
+days 22-29,22,1500,0.5,informed,BROCCOLI futures,-6008,21
+days 22-29,23,1500,0.5,informed,BROCCOLI futures,7312,18
+days 22-29,24,1500,0.5,informed,BROCCOLI futures,7470,30
+days 22-29,25,1500,0.5,informed,BROCCOLI futures,-3142,33
+days 22-29,26,1500,0.5,informed,BROCCOLI futures,3202,26
+days 22-29,27,1500,0.5,informed,BROCCOLI futures,-165,27
+days 22-29,28,1500,0.5,informed,BROCCOLI futures,3795,27
+days 22-29,29,1500,0.5,informed,BROCCOLI futures,2408,10
+days 22-29,22,1500,0.5,informed,CARROT futures,8460,18
+days 22-29,23,1500,0.5,informed,CARROT futures,32940,36
+days 22-29,24,1500,0.5,informed,CARROT futures,1590,26
+days 22-29,25,1500,0.5,informed,CARROT futures,6525,36
+days 22-29,26,1500,0.5,informed,CARROT futures,-11220,27
+days 22-29,27,1500,0.5,informed,CARROT futures,4635,20
+days 22-29,28,1500,0.5,informed,CARROT futures,-6330,39
+days 22-29,29,1500,0.5,informed,CARROT futures,-1245,21
+days 22-29,22,1500,0.5,informed,POTATO futures,540,10
+days 22-29,23,1500,0.5,informed,POTATO futures,-80,12
+days 22-29,24,1500,0.5,informed,POTATO futures,-13420,12
+days 22-29,25,1500,0.5,informed,POTATO futures,-640,18
+days 22-29,26,1500,0.5,informed,POTATO futures,2640,30
+days 22-29,27,1500,0.5,informed,POTATO futures,12460,21
+days 22-29,28,1500,0.5,informed,POTATO futures,-260,24
+days 22-29,29,1500,0.5,informed,POTATO futures,-2600,6
+days 22-29,22,1500,1.5,informed,VEGGIE_BASKET,7050,9
+days 22-29,23,1500,1.5,informed,VEGGIE_BASKET,20265,7
+days 22-29,24,1500,1.5,informed,VEGGIE_BASKET,15780,7
+days 22-29,25,1500,1.5,informed,VEGGIE_BASKET,9480,10
+days 22-29,26,1500,1.5,informed,VEGGIE_BASKET,-7590,11
+days 22-29,27,1500,1.5,informed,VEGGIE_BASKET,13500,7
+days 22-29,28,1500,1.5,informed,VEGGIE_BASKET,-1125,5
+days 22-29,29,1500,1.5,informed,VEGGIE_BASKET,4320,1
+days 22-29,22,1500,1.5,informed,BROCCOLI,-3280,3
+days 22-29,23,1500,1.5,informed,BROCCOLI,5320,4
+days 22-29,24,1500,1.5,informed,BROCCOLI,1400,4
+days 22-29,25,1500,1.5,informed,BROCCOLI,-700,5
+days 22-29,26,1500,1.5,informed,BROCCOLI,2520,7
+days 22-29,27,1500,1.5,informed,BROCCOLI,1700,5
+days 22-29,28,1500,1.5,informed,BROCCOLI,-2680,7
+days 22-29,29,1500,1.5,informed,BROCCOLI,720,5
+days 22-29,22,1500,1.5,informed,CARROT,6000,2
+days 22-29,23,1500,1.5,informed,CARROT,12560,6
+days 22-29,24,1500,1.5,informed,CARROT,4240,6
+days 22-29,25,1500,1.5,informed,CARROT,-2000,6
+days 22-29,26,1500,1.5,informed,CARROT,-3320,5
+days 22-29,27,1500,1.5,informed,CARROT,9760,4
+days 22-29,28,1500,1.5,informed,CARROT,1160,7
+days 22-29,29,1500,1.5,informed,CARROT,1720,3
+days 22-29,22,1500,1.5,informed,POTATO,-3150,3
+days 22-29,23,1500,1.5,informed,POTATO,5750,1
+days 22-29,24,1500,1.5,informed,POTATO,-1150,4
+days 22-29,25,1500,1.5,informed,POTATO,6850,3
+days 22-29,26,1500,1.5,informed,POTATO,6100,6
+days 22-29,27,1500,1.5,informed,POTATO,5700,5
+days 22-29,28,1500,1.5,informed,POTATO,4450,5
+days 22-29,29,1500,1.5,informed,POTATO,7250,2
+days 22-29,22,1500,1.5,informed,BROCCOLI futures,-5288,9
+days 22-29,23,1500,1.5,informed,BROCCOLI futures,4148,8
+days 22-29,24,1500,1.5,informed,BROCCOLI futures,4080,12
+days 22-29,25,1500,1.5,informed,BROCCOLI futures,-1778,15
+days 22-29,26,1500,1.5,informed,BROCCOLI futures,2798,14
+days 22-29,27,1500,1.5,informed,BROCCOLI futures,840,15
+days 22-29,28,1500,1.5,informed,BROCCOLI futures,3825,21
+days 22-29,29,1500,1.5,informed,BROCCOLI futures,2768,10
+days 22-29,22,1500,1.5,informed,CARROT futures,18690,6
+days 22-29,23,1500,1.5,informed,CARROT futures,14550,18
+days 22-29,24,1500,1.5,informed,CARROT futures,7530,12
+days 22-29,25,1500,1.5,informed,CARROT futures,7545,18
+days 22-29,26,1500,1.5,informed,CARROT futures,-6930,15
+days 22-29,27,1500,1.5,informed,CARROT futures,3675,8
+days 22-29,28,1500,1.5,informed,CARROT futures,-5970,21
+days 22-29,29,1500,1.5,informed,CARROT futures,-4035,9
+days 22-29,22,1500,1.5,informed,POTATO futures,6140,6
+days 22-29,23,1500,1.5,informed,POTATO futures,-640,3
+days 22-29,24,1500,1.5,informed,POTATO futures,-7900,12
+days 22-29,25,1500,1.5,informed,POTATO futures,-2440,6
+days 22-29,26,1500,1.5,informed,POTATO futures,-2120,18
+days 22-29,27,1500,1.5,informed,POTATO futures,-1420,15
+days 22-29,28,1500,1.5,informed,POTATO futures,6660,10
+days 22-29,29,1500,1.5,informed,POTATO futures,-520,6
+days 22-29,22,500,0.5,placebo,VEGGIE_BASKET,-13650,36
+days 22-29,23,500,0.5,placebo,VEGGIE_BASKET,-19365,33
+days 22-29,24,500,0.5,placebo,VEGGIE_BASKET,-25380,32
+days 22-29,25,500,0.5,placebo,VEGGIE_BASKET,-23430,35
+days 22-29,26,500,0.5,placebo,VEGGIE_BASKET,-18030,44
+days 22-29,27,500,0.5,placebo,VEGGIE_BASKET,-23460,37
+days 22-29,28,500,0.5,placebo,VEGGIE_BASKET,-25665,26
+days 22-29,29,500,0.5,placebo,VEGGIE_BASKET,-12600,33
+days 22-29,22,500,0.5,placebo,BROCCOLI,-7600,21
+days 22-29,23,500,0.5,placebo,BROCCOLI,-10040,28
+days 22-29,24,500,0.5,placebo,BROCCOLI,-10920,19
+days 22-29,25,500,0.5,placebo,BROCCOLI,-5500,35
+days 22-29,26,500,0.5,placebo,BROCCOLI,-2280,18
+days 22-29,27,500,0.5,placebo,BROCCOLI,-380,21
+days 22-29,28,500,0.5,placebo,BROCCOLI,-3040,25
+days 22-29,29,500,0.5,placebo,BROCCOLI,-2800,37
+days 22-29,22,500,0.5,placebo,CARROT,-9920,32
+days 22-29,23,500,0.5,placebo,CARROT,-15920,39
+days 22-29,24,500,0.5,placebo,CARROT,-12080,21
+days 22-29,25,500,0.5,placebo,CARROT,-15520,35
+days 22-29,26,500,0.5,placebo,CARROT,-12760,26
+days 22-29,27,500,0.5,placebo,CARROT,-18240,21
+days 22-29,28,500,0.5,placebo,CARROT,-31160,45
+days 22-29,29,500,0.5,placebo,CARROT,-12920,36
+days 22-29,22,500,0.5,placebo,POTATO,11650,20
+days 22-29,23,500,0.5,placebo,POTATO,-23050,20
+days 22-29,24,500,0.5,placebo,POTATO,-22150,24
+days 22-29,25,500,0.5,placebo,POTATO,-22350,26
+days 22-29,26,500,0.5,placebo,POTATO,-31700,29
+days 22-29,27,500,0.5,placebo,POTATO,-20900,25
+days 22-29,28,500,0.5,placebo,POTATO,-24650,35
+days 22-29,29,500,0.5,placebo,POTATO,-1850,28
+days 22-29,22,500,0.5,placebo,BROCCOLI futures,-12728,63
+days 22-29,23,500,0.5,placebo,BROCCOLI futures,-9458,56
+days 22-29,24,500,0.5,placebo,BROCCOLI futures,-11610,57
+days 22-29,25,500,0.5,placebo,BROCCOLI futures,-12112,105
+days 22-29,26,500,0.5,placebo,BROCCOLI futures,-7058,36
+days 22-29,27,500,0.5,placebo,BROCCOLI futures,-4470,63
+days 22-29,28,500,0.5,placebo,BROCCOLI futures,-2040,75
+days 22-29,29,500,0.5,placebo,BROCCOLI futures,-3998,74
+days 22-29,22,500,0.5,placebo,CARROT futures,-24180,96
+days 22-29,23,500,0.5,placebo,CARROT futures,-9450,117
+days 22-29,24,500,0.5,placebo,CARROT futures,-4110,42
+days 22-29,25,500,0.5,placebo,CARROT futures,-8535,105
+days 22-29,26,500,0.5,placebo,CARROT futures,-15330,78
+days 22-29,27,500,0.5,placebo,CARROT futures,-14775,42
+days 22-29,28,500,0.5,placebo,CARROT futures,-28020,135
+days 22-29,29,500,0.5,placebo,CARROT futures,-23205,108
+days 22-29,22,500,0.5,placebo,POTATO futures,-8660,40
+days 22-29,23,500,0.5,placebo,POTATO futures,-26320,60
+days 22-29,24,500,0.5,placebo,POTATO futures,-16340,72
+days 22-29,25,500,0.5,placebo,POTATO futures,-17800,52
+days 22-29,26,500,0.5,placebo,POTATO futures,-18600,87
+days 22-29,27,500,0.5,placebo,POTATO futures,-17740,75
+days 22-29,28,500,0.5,placebo,POTATO futures,-26340,70
+days 22-29,29,500,0.5,placebo,POTATO futures,-24000,84
