@@ -310,6 +310,36 @@ Run after the commit that states the rule (`python3 scripts/players37.py short`,
 4. **Open choice: one-lot option quotes as ears.** They are the only way to hear the one player signal that paid. On Day 37 they would have cost about 1 to 2.6 thousand against Susie and earned about as much from B61, and they bring back the reading of 65 order books.
 5. **A seeded name can be used against us.** A player who works out that we follow one-lot trades can trade one lot to move us. The exposure per false signal is the basket limit for 100 ticks, about two half-spreads on 30 lots, and the in-day score drops a name whose trades stop leading; it is a cost to watch on Day 38, not a reason to leave the names out.
 
+## 13. Marco's weighted confidence: weights per name, agreement, and scaling in
+
+Marco, December 7 about 5:47 PM ET: the confidence that a crop is moving should be a weighted sum of how much each trusted name is committed, by volume and direction, with B45 weighted most and other trusted names less, and when they agree we commit everything.
+
+Rule v0 is this with one voice per product family, weight 1, and "everything" at the first half-fill's worth of tally. What can be tested on bot days is whether more voices, weights, agreement and scaling in do better. Players are absent on those days, so the other trusted voices are the other look-ahead bots. **Variants and pass rule are fixed here before the run** (`scripts/weights.py`; its engine was checked to reproduce rule v0 on days 22, 29 and 33, and nothing else was run). Already seen from section 5's controls: a threshold of 1.0 makes less (67.6 and 49.6 thousand a day), adding B16 at B45's half-life makes slightly more (84.4 and 69.9), going flat when quiet makes less (63.3 and 40.8).
+
+One fact shapes all of it: **we see one lot per fill**, the lot they trade with our one-lot quote. A name's "volume" to us is how often it hits our quotes.
+
+Every variant keeps rule v0's orders (one tick after the fill, the bots' best quote up to the size shown), its futures leg (B47, half-life 1,000) unless stated, and its marks.
+
+| | Variant | What changes |
+|---|---|---|
+| R0 | Rule v0 | reference |
+| W1 | Four spot voices, weighted | B45, B16, B04, B29, each fading at its own stopping tick (200, 100, 50, 20), weighted by its mean lead on days 22–29 relative to B45 (1, 0.54, 0.37, 0.31) |
+| W2 | Four spot voices, equal weights | as W1 with weight 1 each |
+| W3 | B45 and B16, weighted | the two names whose lead exceeds the half-spread |
+| W4 | B45 and B16, equal weights | |
+| G1 | Commit only while they agree | full limit in a crop or the basket only while B45's and B16's own tallies are both beyond 0.25 on the same side; otherwise keep what is held |
+| S1 | Scale in and hold | position = limit × tally ÷ F, growing as the tally grows and kept until the tally passes the threshold on the other side; F = 1, 2, 4 fills' worth |
+| S2 | Position follows the tally | position = limit × tally ÷ F, up and down; F = 1, 2, 4 |
+| C1 | One confidence per crop | B45's and B47's tallies added into one score that steers the crop's spot, every future and the basket |
+
+Also, as description (`results/weights-agreement.csv`): the 200-tick move after a B45 crop fill, split by whether B16, B04 and B29 net agreed, were silent or disagreed in the 100 ticks before, and by whether B45 itself had just traded the same side once, twice or more, or the other side.
+
+**Pass rule.** A variant improves on rule v0 only if it makes more on days 22–29 and on days 30–36, and on at least 10 of the 15 days. The weights use days 22–29 only, so days 30–36 check them.
+
+**Expectations.** More voices help a little. Weights change little, because any one fill from B45 or B16 already passes the threshold; weights matter only when voices conflict. Requiring agreement loses most of the profit. Scaling in makes less on average than all-in, because in this replay prices do not react to our size and the first fill already carries the information, but it should vary less from day to day. One confidence per crop: unsure; I expect the futures to trade more often and make less. Agreement and streaks should show a larger move after the fill.
+
+**Limit known in advance.** The replay cannot show the cost of size on a live day, where prices may react to our own taking. That is the case for scaling in, and nothing here can measure it.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
