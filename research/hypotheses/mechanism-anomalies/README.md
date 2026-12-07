@@ -1,6 +1,6 @@
 # Mechanism anomalies: where the market departs from a naive model, and why
 
-**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** research only. No trader was built and nothing was submitted. Flow v2 stays the Day 37 entry.
+**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** research only. A research trader, flow v4, is part-way through its test (section 5). Nothing was submitted. Flow v2 stays the Day 37 entry.
 
 **Days.** Discovery on bot days 22–29. Check on bot days 30–36, with the rule written down in section 4 before those days were read. The six player days were not used anywhere in this topic.
 
@@ -123,7 +123,7 @@ Nothing was changed between the two blocks: same probe files, same names, same r
 
 **Reading.** The names are a real signal on bot days: it was found on one block, written down, and held on the next with a placebo that failed both times. Its size is modest. About 9 thousand a day in the basket on paper is the same order as what resting basket quotes earn on bot days (10,500 for flow v1), and the two compete for the same 30-lot limit. It is not yet a trader, and it has not been seen on a day with players.
 
-**Next step.** A trader that keeps flow v1's resting quotes (they are the ears, and they earn the big takers' spread) and leans its basket position the way B45 and B29 last traded, scored in official backtests on all 15 days against flow v1 and flow v2. It can only be tested on the exchange, because the price files carry no names. Then Day 37's live fills show whether the same codes trade on a live day.
+**Next step.** A trader that keeps flow v1's resting quotes (they are the ears, and they earn the big takers' spread) and leans its basket position the way the informed bots last traded: section 5. It can only be tested on the exchange, because the price files carry no names. Then Day 37's live fills show whether the same codes trade on a live day.
 
 ## 5. A trader that sends the orders: flow v4
 
@@ -145,7 +145,26 @@ Written before any run of it.
 
 **What a pass would and would not mean.** It would show a bot-day gain over flow v1. It cannot be scored on the player days, since their files have no names, so it says nothing yet about a live day. It is not a submission candidate unless Marco asks, and the live entry stays flow v2.
 
-FLOWV4_RESULT
+### Runs so far (December 7, about 3 AM ET): days 22–29, one run missing; the test is not scored yet
+
+Official backtests, total P&L per day. Arm files: lean SHA-256 `bfe98f30…e589b1` ([`harvest_flow_v4.py`](../../../strategies/forward-test/harvest_flow_v4.py)), chase `1133afef…384af6` (the same file with `CHASE = True`). No errors or rejected orders in any run. On the day checked by product (day 23) crops, futures and options match flow v1 to the unit, so the difference is the basket. [Table](results/flow-v4-official.csv)
+
+| Day | Flow v1 | Flow v2 | Flow v4, lean | Flow v4, chase |
+|---|---:|---:|---:|---:|
+| 22 | 93,142 | 91,125 | 95,002 | 100,593 |
+| 23 | 162,221 | 156,615 | 179,872 | 184,033 |
+| 24 | 98,550 | 91,383 | 94,565 | 98,172 |
+| 25 | 108,405 | 88,230 | 112,297 | 116,217 |
+| 26 | 112,242 | 100,492 | 109,863 | 101,975 |
+| 27 | 112,152 | 95,443 | 121,113 | 118,599 |
+| 28 | 119,214 | 102,276 | 125,167 | not back |
+| 29 | 101,942 | 94,339 | 103,674 | 105,495 |
+| Against flow v1, per day | | | **+4,211 ± 2,422** (6 of 8 up) | **+5,204 ± 3,659** (5 of 7 up) |
+| Basket leg, per day | 9,659 | | 13,883 | 14,964 (7 days) |
+
+- Both arms are ahead of flow v1 on the block the names were chosen on, by 4 to 5 thousand a day, about two standard errors for the lean arm and less for the chase arm. That is about half of the paper rule's 8 thousand, as expected for a trader that has to share the position limit with its own quotes.
+- **The arm is not chosen yet** because the chase arm's day 28 dropped its connection and its rerun was queued behind the other runs. On the seven days both have, chase leads lean by 1,242 a day.
+- **Days 30–36, the test, are not scored.** Their backtests were queued and at least four had finished, but the browser that runs them went offline before the last runs came back, and none of them has been read. They will be read only after the arm is fixed from the complete days 22–29.
 
 ## What this does and does not show
 
