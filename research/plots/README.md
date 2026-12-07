@@ -1,6 +1,6 @@
 # Harvest plot gallery
 
-Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, the futures-marks figure shows how the exchange scores futures, the options-mm set shows how options are scored and traded, the player-days figure replays both traders on earlier rounds' days with real players, and the order-flow set shows where the spread money comes from, how the price moves after a trade, and the flow v1 trader built on it. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
+Pick a question to see the full-size plot, its expected pattern, what actually happened and a way to test the explanation. The first four figures use previously studied Round 3 data; the options set adds ten more, the futures-marks figure shows how the exchange scores futures, the options-mm set shows how options are scored and traded, the player-days figure replays both traders on earlier rounds' days with real players, the order-flow set shows where the spread money comes from, how the price moves after a trade, and the flow v1 trader built on it, and the player-day-winners set shows which side of a trade earns on player days, what following the takers would earn, and where the CPU time goes. [Research by hypothesis](../README.md) · [Archive and download instructions](../../README.md#market-history)
 
 | Spot returns | Spot and futures |
 |---|---|
@@ -46,6 +46,16 @@ Pick a question to see the full-size plot, its expected pattern, what actually h
 |---|
 | [![Official bot-only backtest P&L by day for four models on days 22-36, and their local replay on six player days.](order-flow/models-by-day.png)](order-flow/README.md#5-how-does-flow-v1-compare-with-every-earlier-model-day-by-day) |
 | [How does flow v1 compare with every earlier model, day by day?](order-flow/README.md#5-how-does-flow-v1-compare-with-every-earlier-model-day-by-day) **Retrospective.** Official bot-only totals for days 22–36: options v1 **1,815,912**, flow v1 **1,571,975**, hybrid v2 **940,588**, speed.py **853,558**. In the player-day replay flow v1 is above zero on five of six days under the conservative fill assumption; hybrid v2 and speed.py are below zero on five of six and options v1 fast on all six. |
+
+| Who wins on player days | Following the takers |
+|---|---|
+| [![Takers of the bots' basket quotes gained on all six player days while the resting side of prints inside the spread lost on every day.](player-day-winners/who-wins.png)](player-day-winners/README.md#1-which-side-of-a-trade-wins-on-player-days) | [![A simulated follower holding 30 baskets in the direction of one-way trading earns on player days and about nothing on bot-only days.](player-day-winners/follower-sim.png)](player-day-winners/README.md#2-does-following-the-takers-pay) |
+| [Which side of a trade wins on player days?](player-day-winners/README.md#1-which-side-of-a-trade-wins-on-player-days) **Consistent, larger than expected.** Takers of the bots' basket quotes gained **72,641** a day after spread (six-day mean, marked 200 ticks later) and the resting side of prints inside the spread lost **34–92 thousand** a day. On bot days the same takers lose. | [Does following the takers pay?](player-day-winners/README.md#2-does-following-the-takers-pay) **Consistent (simulation).** Holding 30 baskets in the direction of one-way flow earned **+16,177** and **+16,344** a day on the two player rounds, **+14,023** and **+10,110** if it loses every race for the bots' quote, and about nothing on bot days. |
+
+| The cheapest product to cross | Where the CPU time goes |
+|---|---|
+| [![Half-spread divided by the typical 50-tick move for ten product families, lowest for the basket.](player-day-winners/spread-to-move.png)](player-day-winners/README.md#3-which-product-is-cheapest-to-cross) | [![Flow v1's CPU per call split into spot, futures and options.](player-day-winners/cpu-by-family.png)](player-day-winners/README.md#4-where-does-flow-v1s-cpu-time-go) |
+| [Which product is cheapest to cross?](player-day-winners/README.md#3-which-product-is-cheapest-to-cross) **Retrospective.** The basket's half-spread is **0.29** of its typical 50-tick move, against **0.46–0.58** for the crops and **0.70–0.95** for options. | [Where does flow v1's CPU time go?](player-day-winners/README.md#4-where-does-flow-v1s-cpu-time-go) **Consistent.** Of **94.6 µs** per call locally, options take half, futures a third and the four spot products a sixth. |
 
 ## Adding a figure
 

@@ -1,0 +1,9 @@
+measure,carrot,potato,broccoli,r2,premium_sd,premium_autocorr_200,slope_50,corr_50,slope_200,corr_200,slope_500,corr_500
+"weights from 1-tick changes, bot days 22-29",1.41,2.35,0.775,0.576,,,,,,,,
+"weights from 5-tick changes, bot days 22-29",1.693,2.703,0.898,0.721,,,,,,,,
+"weights from 20-tick changes, bot days 22-29",1.871,2.909,0.948,0.834,,,,,,,,
+"weights from 100-tick changes, bot days 22-29",1.96,3.064,0.973,0.919,,,,,,,,
+"premium, bot days 22-29",,,,,11.823,0.488,-0.202,-0.071,-0.506,-0.081,-0.739,-0.067
+"premium, bot days 30-36",,,,,11.067,0.389,-0.122,-0.045,-0.436,-0.074,-1.376,-0.135
+"premium, Round 1 player days",,,,,10.185,0.406,-0.336,-0.114,-0.683,-0.111,-0.583,-0.058
+"premium, Round 2 player days",,,,,11.649,0.429,-0.084,-0.032,-0.224,-0.042,-0.787,-0.093

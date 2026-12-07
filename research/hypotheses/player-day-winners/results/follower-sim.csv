@@ -1,0 +1,400 @@
+variant,day,pnl,lots
+"basket, score 1.0",1,3926.5,3114
+"basket, score 1.0",2,11804.5,4690
+"basket, score 1.0",3,13664.5,5610
+"basket, score 1.0",19,15270.0,5214
+"basket, score 1.0",20,6012.5,4952
+"basket, score 1.0",21,22342.0,4774
+"basket, score 1.0",22,-3842.0,3490
+"basket, score 1.0",23,398.0,3220
+"basket, score 1.0",24,-3262.5,3024
+"basket, score 1.0",25,-8636.5,3544
+"basket, score 1.0",26,-10451.0,3481
+"basket, score 1.0",27,-17402.0,3204
+"basket, score 1.0",28,-25953.5,3692
+"basket, score 1.0",29,-1643.0,3162
+"basket, score 1.0",30,6132.5,3156
+"basket, score 1.0",31,35.0,2974
+"basket, score 1.0",32,-6176.0,3074
+"basket, score 1.0",33,3794.5,2844
+"basket, score 1.0",34,-13008.5,2722
+"basket, score 1.0",35,-14724.5,3042
+"basket, score 1.0",36,-6947.0,3228
+"basket, score 1.5",1,-2814.5,1882
+"basket, score 1.5",2,18259.5,3524
+"basket, score 1.5",3,17307.5,4532
+"basket, score 1.5",19,15320.0,4116
+"basket, score 1.5",20,10964.5,4422
+"basket, score 1.5",21,27763.0,4320
+"basket, score 1.5",22,15740.0,1940
+"basket, score 1.5",23,18936.0,1674
+"basket, score 1.5",24,558.5,1550
+"basket, score 1.5",25,-4559.2,2137
+"basket, score 1.5",26,971.0,1640
+"basket, score 1.5",27,1751.5,1731
+"basket, score 1.5",28,-6769.8,2099
+"basket, score 1.5",29,6633.0,2120
+"basket, score 1.5",30,4858.5,2086
+"basket, score 1.5",31,-3114.0,1742
+"basket, score 1.5",32,-6040.0,1730
+"basket, score 1.5",33,12008.5,1668
+"basket, score 1.5",34,-7305.5,1708
+"basket, score 1.5",35,-4990.8,1761
+"basket, score 1.5",36,1065.0,1874
+"basket, score 2.0",1,6005.5,1386
+"basket, score 2.0",2,22373.0,2886
+"basket, score 2.0",3,20153.5,3664
+"basket, score 2.0",19,5335.0,3110
+"basket, score 2.0",20,17267.5,3826
+"basket, score 2.0",21,26431.0,4110
+"basket, score 2.0",22,9295.0,1140
+"basket, score 2.0",23,19439.0,784
+"basket, score 2.0",24,-1423.5,900
+"basket, score 2.0",25,873.8,1231
+"basket, score 2.0",26,-2909.0,900
+"basket, score 2.0",27,6684.5,1041
+"basket, score 2.0",28,-8090.5,972
+"basket, score 2.0",29,1437.0,1086
+"basket, score 2.0",30,-1940.5,1064
+"basket, score 2.0",31,-7450.0,948
+"basket, score 2.0",32,-13409.0,1090
+"basket, score 2.0",33,5869.5,968
+"basket, score 2.0",34,-2601.5,1088
+"basket, score 2.0",35,575.5,1076
+"basket, score 2.0",36,2376.0,1112
+"basket, score 2.5",1,2087.2,863
+"basket, score 2.5",2,24333.2,2061
+"basket, score 2.5",3,19917.5,2630
+"basket, score 2.5",19,9907.0,2488
+"basket, score 2.5",20,24181.5,3476
+"basket, score 2.5",21,27100.0,3549
+"basket, score 2.5",22,3814.0,652
+"basket, score 2.5",23,11386.0,477
+"basket, score 2.5",24,10514.5,466
+"basket, score 2.5",25,-856.5,626
+"basket, score 2.5",26,-6009.0,408
+"basket, score 2.5",27,-1559.5,557
+"basket, score 2.5",28,-6312.5,296
+"basket, score 2.5",29,-2682.0,522
+"basket, score 2.5",30,5741.5,382
+"basket, score 2.5",31,-3130.0,656
+"basket, score 2.5",32,-10984.0,660
+"basket, score 2.5",33,19958.5,482
+"basket, score 2.5",34,4426.8,283
+"basket, score 2.5",35,349.0,562
+"basket, score 2.5",36,4977.0,624
+"basket, score 3.0",1,-2175.5,620
+"basket, score 3.0",2,26527.2,1481
+"basket, score 3.0",3,13169.5,1846
+"basket, score 3.0",19,8765.0,2108
+"basket, score 3.0",20,19393.5,2952
+"basket, score 3.0",21,22134.0,3100
+"basket, score 3.0",22,11737.5,205
+"basket, score 3.0",23,10403.0,192
+"basket, score 3.0",24,879.5,136
+"basket, score 3.0",25,10124.5,200
+"basket, score 3.0",26,5978.0,124
+"basket, score 3.0",27,-17715.0,404
+"basket, score 3.0",28,9897.5,112
+"basket, score 3.0",29,-510.5,211
+"basket, score 3.0",30,6348.5,232
+"basket, score 3.0",31,-2203.0,430
+"basket, score 3.0",32,719.0,408
+"basket, score 3.0",33,13781.5,210
+"basket, score 3.0",34,3856.2,85
+"basket, score 3.0",35,-4752.5,292
+"basket, score 3.0",36,8708.0,246
+"basket, score 2.0, one tick later",1,6534.5,1378
+"basket, score 2.0, one tick later",2,21182.2,2877
+"basket, score 2.0, one tick later",3,18446.5,3658
+"basket, score 2.0, one tick later",19,4555.0,3106
+"basket, score 2.0, one tick later",20,17306.5,3830
+"basket, score 2.0, one tick later",21,27067.0,4070
+"basket, score 2.0, one tick later",22,8270.0,1130
+"basket, score 2.0, one tick later",23,18608.0,786
+"basket, score 2.0, one tick later",24,-825.5,890
+"basket, score 2.0, one tick later",25,395.8,1209
+"basket, score 2.0, one tick later",26,-3074.0,916
+"basket, score 2.0, one tick later",27,7240.0,1044
+"basket, score 2.0, one tick later",28,-5478.0,980
+"basket, score 2.0, one tick later",29,257.0,1090
+"basket, score 2.0, one tick later",30,-2225.5,1068
+"basket, score 2.0, one tick later",31,-7359.0,942
+"basket, score 2.0, one tick later",32,-14169.0,1080
+"basket, score 2.0, one tick later",33,4799.5,994
+"basket, score 2.0, one tick later",34,-1390.5,1048
+"basket, score 2.0, one tick later",35,351.0,1062
+"basket, score 2.0, one tick later",36,1957.0,1110
+"basket, score 2.0, three ticks later",1,5998.5,1382
+"basket, score 2.0, three ticks later",2,21248.5,2876
+"basket, score 2.0, three ticks later",3,15042.5,3688
+"basket, score 2.0, three ticks later",19,3729.0,3136
+"basket, score 2.0, three ticks later",20,17717.5,3830
+"basket, score 2.0, three ticks later",21,26607.0,4054
+"basket, score 2.0, three ticks later",22,8229.0,1144
+"basket, score 2.0, three ticks later",23,18054.0,780
+"basket, score 2.0, three ticks later",24,-5214.5,964
+"basket, score 2.0, three ticks later",25,2099.5,1216
+"basket, score 2.0, three ticks later",26,-3604.0,892
+"basket, score 2.0, three ticks later",27,5333.5,1051
+"basket, score 2.0, three ticks later",28,-5698.0,962
+"basket, score 2.0, three ticks later",29,2249.0,1026
+"basket, score 2.0, three ticks later",30,-1343.5,1086
+"basket, score 2.0, three ticks later",31,-8027.0,960
+"basket, score 2.0, three ticks later",32,-13327.0,1068
+"basket, score 2.0, three ticks later",33,4625.5,1004
+"basket, score 2.0, three ticks later",34,-4187.5,1084
+"basket, score 2.0, three ticks later",35,-2027.0,1092
+"basket, score 2.0, three ticks later",36,2196.0,1104
+"basket, score 2.0, half the bots' size",1,3538.0,1112
+"basket, score 2.0, half the bots' size",2,22875.2,2309
+"basket, score 2.0, half the bots' size",3,19999.2,3037
+"basket, score 2.0, half the bots' size",19,1033.0,2682
+"basket, score 2.0, half the bots' size",20,17369.5,3678
+"basket, score 2.0, half the bots' size",21,22656.0,3845
+"basket, score 2.0, half the bots' size",22,5204.0,906
+"basket, score 2.0, half the bots' size",23,16630.0,704
+"basket, score 2.0, half the bots' size",24,497.5,682
+"basket, score 2.0, half the bots' size",25,2509.8,869
+"basket, score 2.0, half the bots' size",26,-7821.0,664
+"basket, score 2.0, half the bots' size",27,6113.5,863
+"basket, score 2.0, half the bots' size",28,-1832.0,606
+"basket, score 2.0, half the bots' size",29,4699.0,700
+"basket, score 2.0, half the bots' size",30,1636.5,660
+"basket, score 2.0, half the bots' size",31,-6870.0,790
+"basket, score 2.0, half the bots' size",32,-12057.0,808
+"basket, score 2.0, half the bots' size",33,15432.5,738
+"basket, score 2.0, half the bots' size",34,1278.8,709
+"basket, score 2.0, half the bots' size",35,592.8,869
+"basket, score 2.0, half the bots' size",36,2542.0,884
+"basket, score 2.0, a quarter of the bots' size",1,-442.5,772
+"basket, score 2.0, a quarter of the bots' size",2,18815.8,1605
+"basket, score 2.0, a quarter of the bots' size",3,14055.5,2076
+"basket, score 2.0, a quarter of the bots' size",19,-3483.0,1934
+"basket, score 2.0, a quarter of the bots' size",20,13641.5,2994
+"basket, score 2.0, a quarter of the bots' size",21,11527.0,2870
+"basket, score 2.0, a quarter of the bots' size",22,1462.0,598
+"basket, score 2.0, a quarter of the bots' size",23,13730.0,454
+"basket, score 2.0, a quarter of the bots' size",24,-4983.2,435
+"basket, score 2.0, a quarter of the bots' size",25,5865.5,490
+"basket, score 2.0, a quarter of the bots' size",26,-7428.0,452
+"basket, score 2.0, a quarter of the bots' size",27,10130.0,512
+"basket, score 2.0, a quarter of the bots' size",28,-2378.8,337
+"basket, score 2.0, a quarter of the bots' size",29,1972.5,431
+"basket, score 2.0, a quarter of the bots' size",30,8127.5,376
+"basket, score 2.0, a quarter of the bots' size",31,-957.0,466
+"basket, score 2.0, a quarter of the bots' size",32,-1471.0,496
+"basket, score 2.0, a quarter of the bots' size",33,16582.5,488
+"basket, score 2.0, a quarter of the bots' size",34,1775.0,344
+"basket, score 2.0, a quarter of the bots' size",35,-2457.5,538
+"basket, score 2.0, a quarter of the bots' size",36,5593.0,568
+"basket, score 2.0, losing every race",1,6225.5,1380
+"basket, score 2.0, losing every race",2,20538.0,2836
+"basket, score 2.0, losing every race",3,15304.5,3572
+"basket, score 2.0, losing every race",19,-981.0,3084
+"basket, score 2.0, losing every race",20,10318.5,3826
+"basket, score 2.0, losing every race",21,20993.0,4088
+"basket, score 2.0, losing every race",22,8768.0,1140
+"basket, score 2.0, losing every race",23,19249.0,784
+"basket, score 2.0, losing every race",24,-1448.5,882
+"basket, score 2.0, losing every race",25,654.8,1221
+"basket, score 2.0, losing every race",26,-3531.0,900
+"basket, score 2.0, losing every race",27,6614.5,1037
+"basket, score 2.0, losing every race",28,-8268.5,956
+"basket, score 2.0, losing every race",29,1194.0,1078
+"basket, score 2.0, losing every race",30,-1857.5,1062
+"basket, score 2.0, losing every race",31,-7896.0,948
+"basket, score 2.0, losing every race",32,-13783.0,1090
+"basket, score 2.0, losing every race",33,5782.5,968
+"basket, score 2.0, losing every race",34,-3138.5,1074
+"basket, score 2.0, losing every race",35,598.5,1074
+"basket, score 2.0, losing every race",36,2142.0,1112
+"basket, score 2.0, losing every race, half of what is left",1,2886.0,1098
+"basket, score 2.0, losing every race, half of what is left",2,22302.2,2227
+"basket, score 2.0, losing every race, half of what is left",3,15801.2,2869
+"basket, score 2.0, losing every race, half of what is left",19,-4084.0,2586
+"basket, score 2.0, losing every race, half of what is left",20,9624.2,3565
+"basket, score 2.0, losing every race, half of what is left",21,11729.0,3698
+"basket, score 2.0, losing every race, half of what is left",22,4865.0,900
+"basket, score 2.0, losing every race, half of what is left",23,16826.0,690
+"basket, score 2.0, losing every race, half of what is left",24,-59.5,668
+"basket, score 2.0, losing every race, half of what is left",25,2632.0,852
+"basket, score 2.0, losing every race, half of what is left",26,-8061.0,662
+"basket, score 2.0, losing every race, half of what is left",27,6290.5,861
+"basket, score 2.0, losing every race, half of what is left",28,-2108.0,600
+"basket, score 2.0, losing every race, half of what is left",29,4696.0,696
+"basket, score 2.0, losing every race, half of what is left",30,2128.5,654
+"basket, score 2.0, losing every race, half of what is left",31,-7224.0,788
+"basket, score 2.0, losing every race, half of what is left",32,-12206.0,800
+"basket, score 2.0, losing every race, half of what is left",33,15393.5,734
+"basket, score 2.0, losing every race, half of what is left",34,1030.0,696
+"basket, score 2.0, losing every race, half of what is left",35,608.0,864
+"basket, score 2.0, losing every race, half of what is left",36,2440.0,880
+"CARROT on its own flow, score 2.0",1,-3685.0,3578
+"CARROT on its own flow, score 2.0",2,-5031.5,4517
+"CARROT on its own flow, score 2.0",3,2910.0,6026
+"CARROT on its own flow, score 2.0",19,-2599.0,7044
+"CARROT on its own flow, score 2.0",20,4140.0,5960
+"CARROT on its own flow, score 2.0",21,-4954.0,9272
+"CARROT on its own flow, score 2.0",22,-496.0,2236
+"CARROT on its own flow, score 2.0",23,-309.0,2250
+"CARROT on its own flow, score 2.0",24,8308.0,1484
+"CARROT on its own flow, score 2.0",25,-6878.0,1972
+"CARROT on its own flow, score 2.0",26,-1544.5,2507
+"CARROT on its own flow, score 2.0",27,9018.0,2000
+"CARROT on its own flow, score 2.0",28,-11993.0,1634
+"CARROT on its own flow, score 2.0",29,-3078.0,1743
+"CARROT on its own flow, score 2.0",30,-2655.0,1578
+"CARROT on its own flow, score 2.0",31,7696.2,2383
+"CARROT on its own flow, score 2.0",32,-5397.2,1947
+"CARROT on its own flow, score 2.0",33,3297.0,2038
+"CARROT on its own flow, score 2.0",34,-5921.0,2480
+"CARROT on its own flow, score 2.0",35,-8801.0,2482
+"CARROT on its own flow, score 2.0",36,-5876.0,2010
+"POTATO on its own flow, score 2.0",1,12746.0,5860
+"POTATO on its own flow, score 2.0",2,9552.0,5930
+"POTATO on its own flow, score 2.0",3,11435.0,9874
+"POTATO on its own flow, score 2.0",19,-3184.0,11722
+"POTATO on its own flow, score 2.0",20,4932.0,10822
+"POTATO on its own flow, score 2.0",21,-7257.0,14770
+"POTATO on its own flow, score 2.0",22,4048.0,3402
+"POTATO on its own flow, score 2.0",23,-4593.0,3272
+"POTATO on its own flow, score 2.0",24,7624.0,3408
+"POTATO on its own flow, score 2.0",25,1743.0,3118
+"POTATO on its own flow, score 2.0",26,-4813.0,3718
+"POTATO on its own flow, score 2.0",27,-12315.0,3164
+"POTATO on its own flow, score 2.0",28,1048.5,2888
+"POTATO on its own flow, score 2.0",29,841.0,3920
+"POTATO on its own flow, score 2.0",30,529.0,3156
+"POTATO on its own flow, score 2.0",31,-2003.2,2487
+"POTATO on its own flow, score 2.0",32,118.5,3489
+"POTATO on its own flow, score 2.0",33,11711.0,2706
+"POTATO on its own flow, score 2.0",34,-3330.0,4018
+"POTATO on its own flow, score 2.0",35,-9435.0,2808
+"POTATO on its own flow, score 2.0",36,5030.0,2914
+"BROCCOLI on its own flow, score 2.0",1,-2047.0,1570
+"BROCCOLI on its own flow, score 2.0",2,-3719.0,2240
+"BROCCOLI on its own flow, score 2.0",3,-8275.0,3542
+"BROCCOLI on its own flow, score 2.0",19,2363.0,2950
+"BROCCOLI on its own flow, score 2.0",20,-2770.0,4334
+"BROCCOLI on its own flow, score 2.0",21,5030.5,3116
+"BROCCOLI on its own flow, score 2.0",22,-2311.5,1765
+"BROCCOLI on its own flow, score 2.0",23,-2848.0,1564
+"BROCCOLI on its own flow, score 2.0",24,-2491.0,1032
+"BROCCOLI on its own flow, score 2.0",25,1797.2,1097
+"BROCCOLI on its own flow, score 2.0",26,-2696.0,1566
+"BROCCOLI on its own flow, score 2.0",27,-4141.8,1363
+"BROCCOLI on its own flow, score 2.0",28,-2204.0,1620
+"BROCCOLI on its own flow, score 2.0",29,-6697.0,1778
+"BROCCOLI on its own flow, score 2.0",30,1227.0,1710
+"BROCCOLI on its own flow, score 2.0",31,5400.0,1480
+"BROCCOLI on its own flow, score 2.0",32,-9167.0,1252
+"BROCCOLI on its own flow, score 2.0",33,-2083.0,1056
+"BROCCOLI on its own flow, score 2.0",34,-1212.5,1549
+"BROCCOLI on its own flow, score 2.0",35,-4173.0,1086
+"BROCCOLI on its own flow, score 2.0",36,-1932.2,1181
+"basket on the combined score of all four, 2",1,5600.5,3168
+"basket on the combined score of all four, 2",2,22022.5,2742
+"basket on the combined score of all four, 2",3,14909.5,4366
+"basket on the combined score of all four, 2",19,11636.0,4482
+"basket on the combined score of all four, 2",20,12696.5,4416
+"basket on the combined score of all four, 2",21,14262.0,4434
+"basket on the combined score of all four, 2",22,1285.0,3422
+"basket on the combined score of all four, 2",23,2369.0,3690
+"basket on the combined score of all four, 2",24,-9289.5,3368
+"basket on the combined score of all four, 2",25,-9119.8,3073
+"basket on the combined score of all four, 2",26,-9839.0,3404
+"basket on the combined score of all four, 2",27,-4052.0,3142
+"basket on the combined score of all four, 2",28,-3386.5,3102
+"basket on the combined score of all four, 2",29,-433.5,3527
+"basket on the combined score of all four, 2",30,10953.5,2838
+"basket on the combined score of all four, 2",31,-7511.0,3482
+"basket on the combined score of all four, 2",32,681.0,3416
+"basket on the combined score of all four, 2",33,11368.8,3355
+"basket on the combined score of all four, 2",34,-8455.5,3754
+"basket on the combined score of all four, 2",35,-10191.8,3915
+"basket on the combined score of all four, 2",36,-2946.0,3608
+"basket on the combined score of all four, 3",1,17938.5,2144
+"basket on the combined score of all four, 3",2,20844.0,2050
+"basket on the combined score of all four, 3",3,11665.5,3812
+"basket on the combined score of all four, 3",19,13774.0,3690
+"basket on the combined score of all four, 3",20,10477.5,3762
+"basket on the combined score of all four, 3",21,17236.0,3896
+"basket on the combined score of all four, 3",22,-1465.0,1922
+"basket on the combined score of all four, 3",23,17947.0,2288
+"basket on the combined score of all four, 3",24,15879.5,1500
+"basket on the combined score of all four, 3",25,1078.5,1828
+"basket on the combined score of all four, 3",26,-5641.0,1507
+"basket on the combined score of all four, 3",27,6850.0,1674
+"basket on the combined score of all four, 3",28,1584.5,1860
+"basket on the combined score of all four, 3",29,3643.5,2207
+"basket on the combined score of all four, 3",30,18506.5,1702
+"basket on the combined score of all four, 3",31,-232.0,2110
+"basket on the combined score of all four, 3",32,-172.5,2177
+"basket on the combined score of all four, 3",33,21779.5,1762
+"basket on the combined score of all four, 3",34,1387.5,1780
+"basket on the combined score of all four, 3",35,15808.5,1646
+"basket on the combined score of all four, 3",36,6137.0,2184
+"basket on the combined score of all four, 4",1,21707.5,1594
+"basket on the combined score of all four, 4",2,15432.5,1416
+"basket on the combined score of all four, 4",3,13522.8,2915
+"basket on the combined score of all four, 4",19,8169.0,3040
+"basket on the combined score of all four, 4",20,14979.5,3066
+"basket on the combined score of all four, 4",21,22727.0,3304
+"basket on the combined score of all four, 4",22,6178.0,1418
+"basket on the combined score of all four, 4",23,21771.0,1034
+"basket on the combined score of all four, 4",24,9987.5,920
+"basket on the combined score of all four, 4",25,9255.5,790
+"basket on the combined score of all four, 4",26,-12539.0,764
+"basket on the combined score of all four, 4",27,6012.0,862
+"basket on the combined score of all four, 4",28,6399.5,740
+"basket on the combined score of all four, 4",29,-8523.0,1262
+"basket on the combined score of all four, 4",30,12859.5,1302
+"basket on the combined score of all four, 4",31,18406.0,802
+"basket on the combined score of all four, 4",32,-7438.0,1300
+"basket on the combined score of all four, 4",33,29523.5,474
+"basket on the combined score of all four, 4",34,10828.5,754
+"basket on the combined score of all four, 4",35,5107.5,824
+"basket on the combined score of all four, 4",36,21093.0,896
+"basket on the combined score of all four, 5",1,19407.5,1124
+"basket on the combined score of all four, 5",2,9389.5,1290
+"basket on the combined score of all four, 5",3,14503.5,2100
+"basket on the combined score of all four, 5",19,3180.0,2328
+"basket on the combined score of all four, 5",20,11705.5,2610
+"basket on the combined score of all four, 5",21,22396.0,2648
+"basket on the combined score of all four, 5",22,12732.5,493
+"basket on the combined score of all four, 5",23,27286.0,548
+"basket on the combined score of all four, 5",24,1742.5,370
+"basket on the combined score of all four, 5",25,14965.5,336
+"basket on the combined score of all four, 5",26,3199.0,209
+"basket on the combined score of all four, 5",27,20472.0,262
+"basket on the combined score of all four, 5",28,-11838.8,341
+"basket on the combined score of all four, 5",29,-11995.5,613
+"basket on the combined score of all four, 5",30,7962.5,442
+"basket on the combined score of all four, 5",31,14333.0,226
+"basket on the combined score of all four, 5",32,-10854.0,442
+"basket on the combined score of all four, 5",33,8765.0,340
+"basket on the combined score of all four, 5",34,8425.5,278
+"basket on the combined score of all four, 5",35,-534.5,428
+"basket on the combined score of all four, 5",36,2985.0,370
+"basket on the combined score of all four, 6",1,10450.5,584
+"basket on the combined score of all four, 6",2,-4175.5,1068
+"basket on the combined score of all four, 6",3,11183.5,1510
+"basket on the combined score of all four, 6",19,2867.0,1528
+"basket on the combined score of all four, 6",20,23626.5,1906
+"basket on the combined score of all four, 6",21,29046.0,1842
+"basket on the combined score of all four, 6",22,5686.0,240
+"basket on the combined score of all four, 6",23,30660.0,120
+"basket on the combined score of all four, 6",24,1691.5,220
+"basket on the combined score of all four, 6",25,8977.0,134
+"basket on the combined score of all four, 6",26,1732.0,30
+"basket on the combined score of all four, 6",27,1740.0,114
+"basket on the combined score of all four, 6",28,-11367.0,114
+"basket on the combined score of all four, 6",29,796.5,167
+"basket on the combined score of all four, 6",30,7643.5,126
+"basket on the combined score of all four, 6",31,-2410.0,122
+"basket on the combined score of all four, 6",32,605.0,252
+"basket on the combined score of all four, 6",33,19858.5,180
+"basket on the combined score of all four, 6",34,12355.5,168
+"basket on the combined score of all four, 6",35,-7304.5,172
+"basket on the combined score of all four, 6",36,-8151.0,214

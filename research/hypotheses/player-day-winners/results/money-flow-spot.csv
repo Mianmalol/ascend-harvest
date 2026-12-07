@@ -1,0 +1,157 @@
+day,product,where,prints,lots,paid,payer_pnl_50,payer_pnl_200,payer_pnl_1000,payer_pnl_close
+1,CARROT,at the bots' quotes,212,1507,3476.2,-3037.0,-1912.8,-6411.5,-9833.5
+1,CARROT,"inside, under 8 lots",1646,5521,5814.8,-3128.0,-1612.0,-3847.2,-8789.5
+1,CARROT,"inside, 8 lots or more",785,22268,15063.5,-8592.0,7524.0,-3595.8,-18910.0
+1,POTATO,at the bots' quotes,359,3102,5450.8,-2158.0,6473.2,36087.0,34526.0
+1,POTATO,"inside, under 8 lots",1665,5657,5018.8,-2330.2,1187.2,5283.8,2104.0
+1,POTATO,"inside, 8 lots or more",1086,14751,10341.8,-2178.0,9242.8,21323.8,30470.0
+1,BROCCOLI,at the bots' quotes,250,1871,7599.5,-1047.8,3863.5,4233.2,8040.2
+1,BROCCOLI,"inside, under 8 lots",1831,6204,7513.0,-1254.5,2245.8,8194.8,16789.0
+1,BROCCOLI,"inside, 8 lots or more",524,5530,5640.5,2303.0,9039.2,8077.8,14638.2
+1,VEGGIE_BASKET,at the bots' quotes,333,1792,9775.5,3104.8,14273.2,-13569.2,6896.5
+1,VEGGIE_BASKET,"inside, under 8 lots",1645,5428,13295.8,1282.5,5632.5,-30007.2,-29817.5
+1,VEGGIE_BASKET,"inside, 8 lots or more",314,3284,8528.5,3681.0,575.0,4714.8,7494.5
+2,CARROT,at the bots' quotes,301,2428,4300.2,-622.5,-229.2,-1010.0,-30742.0
+2,CARROT,"inside, under 8 lots",2442,8932,8417.0,-2945.8,675.8,-2725.8,-17315.0
+2,CARROT,"inside, 8 lots or more",1121,20228,16522.2,-7131.8,2258.2,-49224.5,-97557.5
+2,POTATO,at the bots' quotes,605,5437,8347.2,4644.0,25307.5,13964.5,9656.8
+2,POTATO,"inside, under 8 lots",2653,10219,8656.2,3753.5,20433.0,18834.8,20632.2
+2,POTATO,"inside, 8 lots or more",1073,13312,10385.0,-178.8,14881.0,9562.5,8410.5
+2,BROCCOLI,at the bots' quotes,306,2175,8288.0,4186.0,5050.5,6921.2,1335.5
+2,BROCCOLI,"inside, under 8 lots",2693,9875,9455.2,-1061.8,2647.2,93.0,-11625.0
+2,BROCCOLI,"inside, 8 lots or more",816,7417,5759.5,450.0,1269.0,-3120.8,-11020.5
+2,VEGGIE_BASKET,at the bots' quotes,1283,6571,37556.0,18383.2,77454.8,-8018.2,-35364.2
+2,VEGGIE_BASKET,"inside, under 8 lots",2128,7127,21206.2,738.8,28209.5,-40146.5,-105811.5
+2,VEGGIE_BASKET,"inside, 8 lots or more",466,5067,11583.8,6745.0,19941.8,5862.0,-78651.0
+3,CARROT,at the bots' quotes,581,4829,9559.8,124.5,11559.0,9383.2,-961.8
+3,CARROT,"inside, under 8 lots",3897,12845,11209.0,3938.8,9592.8,12565.0,18090.2
+3,CARROT,"inside, 8 lots or more",1106,18740,16418.0,16264.2,15695.2,1026.5,21136.2
+3,POTATO,at the bots' quotes,1065,10208,18842.0,6509.0,22907.2,54231.5,62172.0
+3,POTATO,"inside, under 8 lots",2884,10128,8485.5,2996.2,8930.5,16109.0,7333.0
+3,POTATO,"inside, 8 lots or more",1200,15514,12433.0,4652.8,6348.5,11110.8,-5330.0
+3,BROCCOLI,at the bots' quotes,543,3518,11975.0,1021.5,-7054.2,114.5,1650.0
+3,BROCCOLI,"inside, under 8 lots",3340,12305,12034.0,1388.8,-7214.0,4359.0,34475.0
+3,BROCCOLI,"inside, 8 lots or more",576,5611,5718.2,1151.8,2706.0,18809.0,59774.0
+3,VEGGIE_BASKET,at the bots' quotes,1619,8396,47903.8,55686.8,56570.8,89867.5,98586.0
+3,VEGGIE_BASKET,"inside, under 8 lots",2340,7897,22037.0,14421.5,27744.2,36525.2,-35212.5
+3,VEGGIE_BASKET,"inside, 8 lots or more",540,6008,12920.5,11552.0,15824.0,24806.8,-18112.2
+19,CARROT,at the bots' quotes,928,8487,19639.5,1002.0,16279.5,-4094.0,-8614.8
+19,CARROT,"inside, under 8 lots",3097,12500,10689.2,590.0,-1375.0,-9064.8,-12216.2
+19,CARROT,"inside, 8 lots or more",938,19671,17424.0,2393.5,521.5,-19987.2,-43474.5
+19,POTATO,at the bots' quotes,1886,18957,42462.5,5282.0,-13362.5,12808.0,37095.8
+19,POTATO,"inside, under 8 lots",2332,8955,6928.8,1080.2,3446.0,8288.0,20375.5
+19,POTATO,"inside, 8 lots or more",956,13562,11229.2,1364.8,12387.8,31974.2,33270.2
+19,BROCCOLI,at the bots' quotes,1184,7547,24373.0,20450.2,22494.8,11925.2,4711.5
+19,BROCCOLI,"inside, under 8 lots",3378,12907,12575.0,2826.2,7504.8,1138.8,3596.0
+19,BROCCOLI,"inside, 8 lots or more",746,8116,8241.8,7974.0,9423.2,12210.5,14078.0
+19,VEGGIE_BASKET,at the bots' quotes,1599,7951,44857.0,47923.8,46612.5,78146.5,85515.0
+19,VEGGIE_BASKET,"inside, under 8 lots",2529,9098,18433.0,16802.2,2083.0,-31408.0,-10247.0
+19,VEGGIE_BASKET,"inside, 8 lots or more",571,6530,12151.2,10493.5,18862.2,42476.0,24265.0
+20,CARROT,at the bots' quotes,2261,20386,51011.2,-23526.5,-24981.0,-13689.5,-12468.0
+20,CARROT,"inside, under 8 lots",3134,12752,11603.2,-1565.2,6539.8,10792.2,9917.0
+20,CARROT,"inside, 8 lots or more",778,11116,11500.5,152.2,8429.8,7935.5,10120.0
+20,POTATO,at the bots' quotes,5073,50696,118543.0,-41206.0,-13706.2,-58403.0,-28123.0
+20,POTATO,"inside, under 8 lots",2328,9310,7309.0,853.0,834.8,-1778.5,-2683.0
+20,POTATO,"inside, 8 lots or more",632,8063,6798.0,4906.2,4440.8,-2454.5,-5373.0
+20,BROCCOLI,at the bots' quotes,1785,11406,37782.5,2549.0,-3898.2,-3373.5,4086.0
+20,BROCCOLI,"inside, under 8 lots",3082,11694,11877.5,2149.2,3624.2,92.2,4386.8
+20,BROCCOLI,"inside, 8 lots or more",627,5838,6837.0,2180.0,3498.5,-6186.5,-12549.0
+20,VEGGIE_BASKET,at the bots' quotes,2331,11784,70417.8,51447.0,127802.2,104039.5,133658.0
+20,VEGGIE_BASKET,"inside, under 8 lots",2362,8438,19063.0,2448.0,4430.2,-6603.8,-15998.5
+20,VEGGIE_BASKET,"inside, 8 lots or more",405,4065,7857.5,4554.8,16011.8,13642.8,4217.8
+21,CARROT,at the bots' quotes,1744,16029,37674.2,6360.2,5926.5,-3096.2,8099.0
+21,CARROT,"inside, under 8 lots",3562,14526,13067.0,3316.2,5496.2,-4064.0,14894.0
+21,CARROT,"inside, 8 lots or more",1042,16296,17182.8,10150.5,21069.8,8404.0,21116.0
+21,POTATO,at the bots' quotes,5298,54545,125743.2,-47214.2,-6987.2,-9200.5,-9238.2
+21,POTATO,"inside, under 8 lots",2549,9993,8145.2,-877.2,1998.0,2840.5,7768.5
+21,POTATO,"inside, 8 lots or more",1137,14792,12310.2,6186.8,13909.8,25645.8,42659.0
+21,BROCCOLI,at the bots' quotes,1557,9889,31615.5,2925.0,19097.0,26454.2,23032.2
+21,BROCCOLI,"inside, under 8 lots",3194,12170,12157.8,3738.2,15527.2,34255.8,14882.0
+21,BROCCOLI,"inside, 8 lots or more",795,7695,8462.2,1259.8,14572.5,13865.8,20836.8
+21,VEGGIE_BASKET,at the bots' quotes,2937,14336,89071.5,97262.5,113133.0,108184.5,116012.0
+21,VEGGIE_BASKET,"inside, under 8 lots",2342,8468,21354.0,11468.8,11970.0,-12836.0,-15413.0
+21,VEGGIE_BASKET,"inside, 8 lots or more",336,3453,8251.8,5667.0,7463.5,-1881.2,28131.0
+30,CARROT,at the bots' quotes,1362,7085,20611.2,-14821.0,-10414.8,-11218.8,-13376.0
+30,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+30,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+30,POTATO,at the bots' quotes,1395,6820,14485.0,-11731.5,-9545.2,-11700.5,-13530.0
+30,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+30,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+30,BROCCOLI,at the bots' quotes,1310,5917,19577.5,-16762.8,-14853.5,-10691.8,6806.8
+30,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+30,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+30,VEGGIE_BASKET,at the bots' quotes,1352,5286,35001.2,-25094.5,-12005.5,2116.5,-932.5
+30,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+30,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+31,CARROT,at the bots' quotes,1323,6786,19354.2,-16884.2,-10750.5,-4136.5,31579.5
+31,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+31,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+31,POTATO,at the bots' quotes,1434,7060,15252.2,-13748.0,-11340.5,-3913.8,-6118.0
+31,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+31,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+31,BROCCOLI,at the bots' quotes,1337,5983,20096.0,-13089.5,-7137.5,15377.0,39269.5
+31,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+31,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+31,VEGGIE_BASKET,at the bots' quotes,1365,5245,34390.5,-15937.0,-12365.5,-6573.8,-31326.0
+31,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+31,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+32,CARROT,at the bots' quotes,1332,6848,19916.5,-18104.0,-13699.5,-14234.8,-17426.5
+32,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+32,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+32,POTATO,at the bots' quotes,1274,6304,13453.5,-9427.5,-5906.8,-6957.5,-1755.0
+32,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+32,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+32,BROCCOLI,at the bots' quotes,1342,6015,20374.8,-12325.2,-16972.2,-18959.0,-21868.2
+32,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+32,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+32,VEGGIE_BASKET,at the bots' quotes,1352,5275,36083.8,-19474.0,-19202.8,-36109.0,-15836.5
+32,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+32,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+33,CARROT,at the bots' quotes,1371,7382,21371.0,-18038.2,-13197.8,-4665.2,-18849.0
+33,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+33,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+33,POTATO,at the bots' quotes,1388,6919,14834.8,-11473.8,-5059.5,-5373.8,9245.5
+33,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+33,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+33,BROCCOLI,at the bots' quotes,1317,5971,19814.0,-14198.0,-11898.0,-11489.5,5587.0
+33,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+33,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+33,VEGGIE_BASKET,at the bots' quotes,1481,5734,38316.5,-26277.0,-10287.8,25275.8,54034.5
+33,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+33,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+34,CARROT,at the bots' quotes,1396,6775,18618.2,-15300.2,-15335.5,-12136.2,-11629.2
+34,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+34,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+34,POTATO,at the bots' quotes,1349,6763,14546.0,-12002.5,-9084.5,-4427.2,-9999.5
+34,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+34,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+34,BROCCOLI,at the bots' quotes,1247,5598,18860.2,-10244.0,-6234.8,-9123.8,-8033.0
+34,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+34,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+34,VEGGIE_BASKET,at the bots' quotes,1413,5696,38604.5,-26425.5,-25145.0,4867.8,-33044.5
+34,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+34,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+35,CARROT,at the bots' quotes,1359,6929,19348.2,-19415.5,-16321.5,-24724.0,-19978.2
+35,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+35,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+35,POTATO,at the bots' quotes,1329,6468,13891.0,-10384.8,-6245.8,-11182.2,-13758.0
+35,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+35,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+35,BROCCOLI,at the bots' quotes,1276,5853,20136.5,-12874.2,-12841.8,-14218.8,-16234.0
+35,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+35,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+35,VEGGIE_BASKET,at the bots' quotes,1327,5222,34798.2,-25308.8,-14260.2,-1571.5,-6827.0
+35,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+35,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+36,CARROT,at the bots' quotes,1319,6692,19386.0,-17265.2,-13368.0,-16720.5,-25467.0
+36,CARROT,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+36,CARROT,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+36,POTATO,at the bots' quotes,1351,6585,13865.5,-10916.2,-8636.5,-10041.8,-20296.0
+36,POTATO,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+36,POTATO,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+36,BROCCOLI,at the bots' quotes,1319,6006,20341.0,-15486.0,-12851.8,-18284.8,-18462.0
+36,BROCCOLI,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+36,BROCCOLI,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
+36,VEGGIE_BASKET,at the bots' quotes,1300,5079,34169.0,-22190.8,-23342.2,-11303.8,15287.5
+36,VEGGIE_BASKET,"inside, under 8 lots",0,0,0.0,0.0,0.0,0.0,0.0
+36,VEGGIE_BASKET,"inside, 8 lots or more",0,0,0.0,0.0,0.0,0.0,0.0
