@@ -4,7 +4,8 @@ Basket. No resting quotes. The scaled slow flow of other traders' basket prints 
 our own fills) is the score. At TAKE_Z or more the trader holds +30 baskets, at -TAKE_Z or less -30, otherwise
 it keeps what it has. It gets there by taking the bots' best quote, never more than the size displayed. On a tick
 where it takes, it sends that one order and returns at once, so that its CPU time on the ticks where it competes
-for a bot quote is a few microseconds; everything else is quoted again on the next tick.
+for a bot quote is a few microseconds; everything else is quoted again on the next tick. If such a take did not
+change the position (somebody else got the quote first), the next take is sent together with all the other quotes.
 
 Everything below is flow v1, unchanged.
 
@@ -117,6 +118,7 @@ class Trader:
         self.flow = {}
         self.prev_b = None
         self.prev_a = None
+        self.raced = None       # basket position at the last take that was sent alone
 
     # ---------------------------------------------------------------- plan
     def _plan(self, listings, day):
@@ -216,9 +218,11 @@ class Trader:
 
         result = {}
         if self.has_basket:
-            take = self._basket(od.get(BASKET), position.get(BASKET, 0), market.get(BASKET))
+            held = position.get(BASKET, 0)
+            take = self._basket(od.get(BASKET), held, market.get(BASKET))
             if take is not None:
-                if RACE_FAST:
+                if RACE_FAST and held != self.raced:      # alone only if the last take sent alone was filled
+                    self.raced = held
                     return {BASKET: take}, 0, self.memo
                 result[BASKET] = take
         for sym in self.spot_syms:
@@ -290,11 +294,13 @@ class Trader:
         z = slow / (sd * NORM_SLOW)
         limit = SPOT_LIMITS[BASKET]
         if z >= TAKE_Z:
-            if position < limit:
-                return [Order(BASKET, ba, min(limit - position, -sells[ba]))]
+            q = min(limit - position, -sells[ba])
+            if q > 0:
+                return [Order(BASKET, ba, q)]
         elif z <= -TAKE_Z:
-            if position > -limit:
-                return [Order(BASKET, bb, -min(limit + position, buys[bb]))]
+            q = min(limit + position, buys[bb])
+            if q > 0:
+                return [Order(BASKET, bb, -q)]
         return None
 
     # ------------------------------------------------- spot
