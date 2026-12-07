@@ -374,6 +374,18 @@ The rule asked for a negative gap on 6 of 8 days and two standard errors; days 2
 
 **Reproduce.** Replay flow v6 on each day with `replay.py … --fills` into one folder as `fills_v6_<day>_<us|inside>.csv`, then `python3 scripts/live/fade_fills.py FOLDER OUT.csv`.
 
+## 11. Does a tighter quote win more of the bots' flow?
+
+**Author:** Claude (lead agent), December 7. **Asked by Marco:** "a tighter quote would give us more bot trading, right? Because how the people generate a profit is by picking up the bot faster than us." **Status:** arms and readout written before the runs.
+
+**Mechanism.** Orders live for one tick. A bot that takes sends its order to the best price in the book; at one price the bots' own quotes are filled first, then players in order of the CPU time their code used that tick. So against other players the quote one tick closer to the middle takes the whole of a bot's order before the next price sees any of it, and at the same price the faster program does. What a tighter quote gives up is one tick of edge on every lot, and it sits closer to our own error in fair value and to anyone who knows more than we do.
+
+**Arms.** Flow v6 with one change each. Options: quotes allowed 1 (flow v6), 2 or 3 ticks inside the bots' quote. Crops: quotes at 2.0 (flow v6), 1.5 or 1.0 from our center. Local replay on bot days 22–36 and on the player days (options existed on days 19–21; crops on days 1–3 and 19–21), under the three fill assumptions of the replay.
+
+**Predictions.** Bot days: no rival is inside the bots, so the same lots arrive at a worse price: about one tick on some 20 thousand option lots a day for the 2-tick arm. Player days: a quarter to a half of the volume printed two or more ticks inside the bots, ahead of our quotes, so the tighter arms fill more lots; whether that pays depends on who wins ties.
+
+**Readout.** Lots filled, edge per lot at the fill, and the leg's P&L, per day. "Tighter helps" means the tighter arm's leg beats the 1-tick arm on every player day it can be scored on (3 of 3 for options, at least 5 of 6 for crops) when we lose every tie at our price, the assumption that does not flatter a tighter quote. Bot days cannot show competition and decide nothing here, and no setting is chosen by this section: the player days have been looked at many times, so a setting taken from them would have its first clean test on a live day.
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
