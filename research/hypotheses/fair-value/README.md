@@ -172,6 +172,51 @@ Expectations written now: a cold start will be slow. B45 is right about two time
 
 **Pass mark for "it can be done on the fly without knowing anything beforehand":** B45 flagged by tick 5,000 on at least 12 of 15 days, and false alarms on at most 5% of the other name-days. If that fails, the conclusion is that the scorecard needs the bot-day priors and the live part can only adjust them.
 
+### 11a result: both leads are real on bot days; B45's is tradeable, B29's mostly is not
+
+![Per-day mean move with 95% intervals for B45 and B29, in crops and in the basket, on days 22-36, with Day 37's live fills beside them. Every bot-only day is above zero; B45 is above the half-spread, B29 in crops is below it.](../../plots/fair-value/reliability.png)
+
+| Bot and product, at its stopping tick | Mean move its way | Right / fills | Days positive | Day-level *t*, days 22–29 / 30–36 | Shuffled names: mean, highest of 2,000 | Half-spread | By the rule above |
+|---|---|---|---|---|---|---|---|
+| B45 in crops, 200 ticks | **+6.16** | 71% of 2,009 | 15 of 15 | 18.0 / 17.0 | 0.61, 1.47 | 2.76 | reliable, usable by taking |
+| B45 in the basket, 200 ticks | **+30.6** | 72% of 262 | 15 of 15 | 6.4 / 4.6 | 3.2, 12.0 | 6.04 | reliable, usable by taking |
+| B29 in crops, 20 ticks | **+1.83** | 68% of 2,126 | 15 of 15 | 17.9 / 18.2 | 0.29, 0.56 | 2.71 | reliable, **not** usable by taking |
+| B29 in the basket, 20 ticks | **+7.83** | 72% of 265 | 15 of 15 | 9.2 / 7.1 | 1.1, 4.0 | 6.05 | reliable, barely above the half-spread |
+
+No split has the opposite sign: by crop B45 is +5.7 to +6.8 and B29 +1.6 to +2.1; by third of the day +5.8 to +6.4 and +1.7 to +2.0; by saved run (different quoting styles) +5.7 to +9.0 and +1.6 to +3.4 (`results/reliability-stability.csv`). So neither is noise on bot days. B29's lead is short and small: in the crops it is two thirds of the half-spread, so following it by taking loses; it is useful at most as a 20-tick confirmation in the basket. One fill says little (B45's per-fill spread is 10.4 around a mean of 6.2): it takes about 26 of B45's crop fills, or 42 of B29's, before the mean is three standard errors from zero.
+
+**Day 37, test only** (`results/reliability-day37.csv`):
+
+| Live fills | Fills | Mean, 95% interval | Minus the big takers that day | *t* of the difference |
+|---|---|---|---|---|
+| B45 in crops, 200 ticks | 12 | +2.9 (−1.8 to +7.6) | +3.4 | 1.3 |
+| B45 in the basket, 200 ticks | 14 | +31.1 (+6.1 to +56.1) | +23.2 | 1.8 |
+| B29 in crops, 20 ticks | 6 | +2.2 (+0.1 to +4.2) | +2.6 | 2.4 |
+| B29 in the basket, 20 ticks | 7 | +17.4 (+2.8 to +32.0) | +15.9 | 2.1 |
+
+All four point the right way and beat the big takers on the same day, and none is clear by itself with 6 to 14 fills. Added as if independent they are about 3.8 standard errors, but they share one day, so this is encouraging and not proof.
+
+### 11b result: starting from nothing misses its pass mark; a score carried across days works
+
+| Start | B45 flagged by tick 2,500 / 5,000 / end (days of 15) | B16 | B04 | B29 | B47 | Other names ever flagged | Rule v0 following whoever is flagged, per day (22–29 / 30–36) |
+|---|---|---|---|---|---|---|---|
+| Cold start (score v0) | 5 / **11** / 14 | 7 / 13 / 15 | 2 / 11 / 14 | 0 / 1 / 4 | 1 / 1 / 6 | **12 of 177 name-days (6.8%)**: B07 2, B21 3, B66 3, B71 1, B73 3 | +3,754 / +20,528, 10 of 15 days positive |
+| With priors (30 pseudo-fills) | 10 / 14 / 15 | 13 / 15 / 15 | 5 / 12 / 14 | 0 / 1 / 7 | 1 / 3 / 9 | 9 of 177 (5.1%) | +22,354 / +15,297, 12 of 15 |
+| Fixed names, for reference (rule v0) | | | | | | | +81,843 / +61,231, 15 of 15 |
+
+**The pass mark is missed on both counts** (B45 by tick 5,000 on 11 days where 12 were required; false alarms 6.8% where 5% was the limit), so finding the informed names from nothing each day is not good enough. The reason is the amount of evidence in one day. After a full day the score averages 4.2 for B45, 5.2 for B16 and only 2.5 for B47 and for B29, against a line of 3. My expectation that 30 pseudo-fills of prior would bring the value within 10% of rule v0 was wrong: that weight leaves every name just under the line at the open, so it behaves almost like a cold start, and the big takers' thousands of fills cross the line by chance now and then and flood the tally. Tables: `results/scorecard-summary.csv`, `scorecard-detection.csv`, `scorecard-value-by-day.csv`.
+
+**Score v1, written after seeing that result, so a proposal and not a test.** Two changes: the prior counts at its real weight (a name's fills on the other bot days, capped at 300, which is about two days of B45), and a name is followed only while its mean lead is also at least one half-spread, the level at which crossing pays. On days 22–36 with the other 14 days as the prior: B45, B16 and B47 are trusted from the first tick on 15 of 15 days and stay trusted all day; B04 for 68% of the day; B29 never (its lead at 100 ticks is 0.72 half-spreads); the big takers never. Other names are flagged on 5 of 177 name-days, four of them B76, a small bot that only buys and whose 15-day mean is 0.97 half-spreads, so borderline and not clearly false. Following whoever is flagged makes **+60,209 and +59,622 a day, positive on 15 of 15** (`results/scorecard-priors.csv` has each name's 15-day score: B16 20.1, B45 16.1, B04 14.7, B47 10.2, B29 9.9, the big takers 0–3).
+
+**Day 37, test only** (`results/scorecard-day37.csv`). From a cold start the scorecard flags Susie through her option trades at tick 3,511 (153 fills, score 5.6, mean lead 4.3 half-spreads on the crop's futures), Thomas in spot at tick 5,408 (62 fills, 3.4), and Susie and Attis in spot only late (ticks 8,021 and 9,495). It flags no bot from a cold start: B45 has 27 fills and a score of 1.9. No big taker is flagged. Under v1 the known bots stay trusted all day and the same three players are added at the same ticks. One caution: Day 37's fills include basket trades where we were the taker, which is why the basket's market maker scores −9.6; a trader should score only the fills on its own resting quotes.
+
+**What this means for the design in section 8.**
+
+1. Who is informed has to be remembered from day to day. Within a day the scorecard can add a strongly informed newcomer by about the middle of the day and can drop a name that turns, but it cannot rebuild the list.
+2. In practice the remembered scores are a small table in the trader file, refreshed from our own named fills after each run. That means a new file each day, and so a submission each day, which is Marco's request each time.
+3. A name is followed only if its lead exceeds one half-spread. That keeps B45, B16 and B47, and leaves B29 out.
+4. Only fills on our own resting quotes are scored.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.

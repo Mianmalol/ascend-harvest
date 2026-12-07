@@ -107,6 +107,51 @@ def follow():
     fig.savefig(f"{OUT}/follow.png", dpi=160)
 
 
+def reliability():
+    B = pd.read_csv(f"{RESULTS}/reliability-by-day.csv")
+    S = pd.read_csv(f"{RESULTS}/reliability-summary.csv")
+    L = pd.read_csv(f"{RESULTS}/reliability-day37.csv")
+    panels = [("B45", "spot", 200, "B45 in crops, 200 ticks after its trade"), ("B45", "basket", 200, "B45 in the basket, 200 ticks after"),
+              ("B29", "spot", 20, "B29 in crops, 20 ticks after its trade"), ("B29", "basket", 20, "B29 in the basket, 20 ticks after")]
+    fig, axes = plt.subplots(2, 2, figsize=(13.5, 8.2))
+    for ax, (bot, fam, h, title) in zip(axes.ravel(), panels):
+        g = B[(B.bot == bot) & (B.family == fam) & (B.horizon == h)].reset_index(drop=True)
+        s = S[(S.bot == bot) & (S.family == fam) & (S.horizon == h)].iloc[0]
+        x = list(range(len(g)))
+        ax.errorbar(x, g["mean"], yerr=[g["mean"] - g.lo95, g.hi95 - g["mean"]], fmt="o", ms=6, color=BLUE, ecolor=BLUE,
+                    elinewidth=1.6, capsize=0, mec="white", mew=1.2, label="Bot-only day: mean and 95% interval")
+        l = L[(L.name == bot) & (L.family == fam) & (L.horizon == h)].iloc[0]
+        x37 = len(g) + 0.6
+        ax.errorbar([x37], [l["mean"]], yerr=[[l["mean"] - l.lo95], [l.hi95 - l["mean"]]], fmt="o", ms=6, color=ORANGE,
+                    ecolor=ORANGE, elinewidth=1.6, capsize=0, mec="white", mew=1.2, label="Day 37, live")
+        ax.annotate(f"{int(l.n)} fills", (x37, l.hi95), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8.5, color=INK)
+        ax.axhline(0, color=MUTED, lw=0.9)
+        up, down = (0, 3), (0, -11)
+        ax.axhline(s.half_spread, color=GREY, lw=1.2)
+        ax.annotate(f"half-spread {s.half_spread:.1f}", (len(g) + 1.25, s.half_spread), textcoords="offset points",
+                    xytext=up if s.half_spread > s.null_max else down, ha="right", fontsize=8.5, color=MUTED)
+        ax.axhline(s.null_max, color=GREY, lw=1.2, ls=(0, (1, 2)))
+        ax.annotate(f"highest of 2,000 shuffled-name means {s.null_max:.1f}", (-0.4, s.null_max), textcoords="offset points",
+                    xytext=down if s.half_spread > s.null_max else up, ha="left", fontsize=8.5, color=MUTED)
+        ax.set_xticks(x + [x37]); ax.set_xticklabels(list(g.day) + ["37"])
+        ax.set_xlim(-0.6, len(g) + 1.3)
+        ax.set_title(f"{title}: {s['mean']:+.1f} a fill, right {100 * s.share_its_way:.0f}% of the time", loc="left", fontsize=10.5, color=INK)
+        ax.grid(axis="x", visible=False)
+    for ax in axes[1]:
+        ax.set_xlabel("Day")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Price move the bot's way (points)")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, loc="upper left", fontsize=9.5, ncol=2, bbox_to_anchor=(0.005, 0.945))
+    fig.suptitle("B45 and B29 lead the price on every one of 15 bot-only days; on the live day they point the same way with few fills",
+                 x=0.01, ha="left", fontsize=13, color=INK)
+    fig.text(0.01, 0.005, "Fills from saved official backtests (days 22-36) and our live Day 37 fills. Mid at the fill tick is the "
+             "starting point. The dotted line is the best a randomly chosen name achieved on the same fills.", fontsize=8.5, color=MUTED)
+    fig.tight_layout(rect=(0, 0.025, 1, 0.915))
+    fig.savefig(f"{OUT}/reliability.png", dpi=160)
+
+
 if __name__ == "__main__":
     look_ahead()
     follow()
+    reliability()

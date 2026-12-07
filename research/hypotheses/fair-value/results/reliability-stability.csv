@@ -1,0 +1,34 @@
+bot,family,horizon,split,value,n,mean,lo95,hi95,sd,share_its_way,share_against
+B45,spot,200,product,BROCCOLI,690,6.132,5.216,7.048,12.27,0.693,0.288
+B45,spot,200,product,CARROT,679,5.652,4.968,6.335,9.09,0.722,0.267
+B45,spot,200,product,POTATO,604,6.762,6.002,7.521,9.53,0.755,0.227
+B45,spot,200,time of day,first third,673,6.323,5.513,7.133,10.72,0.709,0.267
+B45,spot,200,time of day,middle third,673,5.797,5.033,6.561,10.11,0.721,0.267
+B45,spot,200,time of day,last third,627,6.372,5.553,7.192,10.47,0.737,0.25
+B45,spot,200,saved run,edge-study/center,79,5.677,3.056,8.299,11.89,0.722,0.266
+B45,spot,200,saved run,edge-study/starter,786,6.221,5.492,6.951,10.44,0.725,0.262
+B45,spot,200,saved run,issue6/center,46,8.967,5.82,12.115,10.89,0.826,0.152
+B45,spot,200,saved run,issue6/midpoint,1045,5.995,5.371,6.619,10.29,0.713,0.269
+B45,basket,200,product,VEGGIE_BASKET,258,30.566,24.84,36.292,46.93,0.736,0.264
+B45,basket,200,time of day,first third,80,33.756,23.9,43.612,44.98,0.738,0.263
+B45,basket,200,time of day,middle third,96,30.042,19.193,40.891,54.23,0.719,0.281
+B45,basket,200,time of day,last third,82,28.067,19.552,36.582,39.34,0.756,0.244
+B45,basket,200,saved run,edge-study/starter,108,25.875,17.373,34.377,45.08,0.759,0.241
+B45,basket,200,saved run,issue6/midpoint,145,32.962,25.098,40.826,48.32,0.71,0.29
+B29,spot,20,product,BROCCOLI,680,1.553,1.145,1.961,5.42,0.615,0.312
+B29,spot,20,product,CARROT,711,1.839,1.626,2.051,2.89,0.716,0.229
+B29,spot,20,product,POTATO,731,2.072,1.848,2.296,3.09,0.714,0.227
+B29,spot,20,time of day,first third,676,1.661,1.393,1.929,3.55,0.698,0.246
+B29,spot,20,time of day,middle third,720,1.791,1.515,2.067,3.78,0.669,0.264
+B29,spot,20,time of day,last third,726,2.019,1.698,2.34,4.41,0.682,0.255
+B29,spot,20,saved run,edge-study/center,118,2.064,1.501,2.626,3.12,0.771,0.212
+B29,spot,20,saved run,edge-study/starter,781,1.601,1.304,1.898,4.24,0.656,0.273
+B29,spot,20,saved run,edge-study/width,23,3.391,0.854,5.929,6.21,0.739,0.174
+B29,spot,20,saved run,issue6/center,74,2.264,1.632,2.895,2.77,0.797,0.162
+B29,spot,20,saved run,issue6/midpoint,1126,1.899,1.677,2.121,3.81,0.684,0.255
+B29,basket,20,product,VEGGIE_BASKET,265,7.826,6.365,9.288,12.14,0.717,0.264
+B29,basket,20,time of day,first third,79,7.405,4.764,10.046,11.98,0.684,0.304
+B29,basket,20,time of day,middle third,95,6.963,4.49,9.437,12.3,0.716,0.263
+B29,basket,20,time of day,last third,91,9.093,6.601,11.586,12.13,0.747,0.231
+B29,basket,20,saved run,edge-study/starter,116,7.582,5.108,10.056,13.6,0.681,0.31
+B29,basket,20,saved run,issue6/midpoint,138,7.924,6.095,9.752,10.96,0.746,0.232

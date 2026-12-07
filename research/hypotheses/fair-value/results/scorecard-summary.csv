@@ -1,0 +1,25 @@
+start,item,by_2500,by_5000,by_10000,days,median_first_tick,mean_share_of_day_flagged,fills_per_day,mean_z_end
+cold start,B45 (spot family),5.0,11.0,14.0,15.0,3208.0,0.581,140.1,4.17
+cold start,B16 (spot family),7.0,13.0,15.0,15.0,2667.0,0.68,157.4,5.16
+cold start,B04 (spot family),2.0,11.0,14.0,15.0,3782.5,0.522,174.6,3.82
+cold start,B29 (spot family),0.0,1.0,4.0,15.0,6192.0,0.104,144.6,2.55
+cold start,B47 (futures family),1.0,1.0,6.0,15.0,6493.5,0.145,75.2,2.53
+cold start,false alarms: other names ever flagged (name-days),,,12.0,177.0,,0.0176,,
+cold start,"false alarms by name: B07 2, B21 3, B66 3, B71 1, B73 3",,,,,,,,
+cold start,"E4 value: rule v0 following the names flagged at that moment (per day, days 22-29 / 30-36)",3754.0,20528.0,10.0,15.0,,,550.0,
+with priors,B45 (spot family),10.0,14.0,15.0,15.0,1776.0,0.77,140.1,4.59
+with priors,B16 (spot family),13.0,15.0,15.0,15.0,1030.0,0.854,157.4,5.64
+with priors,B04 (spot family),5.0,12.0,14.0,15.0,3044.0,0.634,174.6,4.13
+with priors,B29 (spot family),0.0,1.0,7.0,15.0,6697.0,0.148,144.6,2.8
+with priors,B47 (futures family),1.0,3.0,9.0,15.0,6059.0,0.238,75.2,3.07
+with priors,false alarms: other names ever flagged (name-days),,,9.0,177.0,,0.0133,,
+with priors,"false alarms by name: B07 2, B21 3, B66 1, B73 2, B78 1",,,,,,,,
+with priors,"E4 value: rule v0 following the names flagged at that moment (per day, days 22-29 / 30-36)",22354.0,15297.0,12.0,15.0,,,610.7,
+"v1 (after v0): priors at full weight, lead at least one half-spread",B45 (spot family),15.0,15.0,15.0,15.0,0.0,1.0,140.1,7.38
+"v1 (after v0): priors at full weight, lead at least one half-spread",B16 (spot family),15.0,15.0,15.0,15.0,0.0,1.0,157.4,8.84
+"v1 (after v0): priors at full weight, lead at least one half-spread",B04 (spot family),9.0,11.0,13.0,15.0,1669.0,0.68,174.6,6.25
+"v1 (after v0): priors at full weight, lead at least one half-spread",B29 (spot family),0.0,0.0,0.0,15.0,,0.0,144.6,4.48
+"v1 (after v0): priors at full weight, lead at least one half-spread",B47 (futures family),15.0,15.0,15.0,15.0,0.0,1.0,75.2,5.9
+"v1 (after v0): priors at full weight, lead at least one half-spread",false alarms: other names ever flagged (name-days),,,5.0,177.0,,0.0208,,
+"v1 (after v0): priors at full weight, lead at least one half-spread","false alarms by name: B73 1, B76 4",,,,,,,,
+"v1 (after v0): priors at full weight, lead at least one half-spread","E4 value: rule v0 following the names flagged at that moment (per day, days 22-29 / 30-36)",60209.0,59622.0,15.0,15.0,,,527.5,

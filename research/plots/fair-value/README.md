@@ -1,6 +1,6 @@
 # Fair value and the look-ahead bots
 
-Two figures from the December 7 ground-up study of what fair value is and who knows where it is going. Bot-only days 22–36 were used to look, with days 22–29 and 30–36 shown side by side; days with players were tests only. [Study, tables, proposed design and test rule](../../hypotheses/fair-value/README.md)
+Three figures from the December 7 ground-up study of what fair value is and who knows where it is going. Bot-only days 22–36 were used to look, with days 22–29 and 30–36 shown side by side; days with players were tests only. [Study, tables, proposed design and test rule](../../hypotheses/fair-value/README.md)
 
 ## 1. How far ahead do the informed bots see?
 
@@ -29,3 +29,17 @@ Two figures from the December 7 ground-up study of what fair value is and who kn
 **Test.** An official backtest of a trader that listens with one-lot quotes, under the rule written in [section 9 of the note](../../hypotheses/fair-value/README.md#9-test-rule-for-the-build-written-before-any-trader-exists). On Day 37 the rule unchanged, with the 41 fills we really heard, made +12,252 on paper and −28,813 flipped; Day 38's fills are the registered forward check.
 
 **Reproduce.** `python3 research/hypotheses/fair-value/scripts/follow.py`, then `figures.py`; [per day](../../hypotheses/fair-value/results/follow-per-day.csv), [variants](../../hypotheses/fair-value/results/follow-controls.csv).
+
+## 3. Is the lead of B45 and B29 reliable or noise?
+
+![Per-day mean move with 95% intervals for B45 and B29, in crops and in the basket, on days 22-36, with Day 37's live fills beside them. Every bot-only day is above zero; B45 is above the half-spread, B29 in crops is below it.](reliability.png)
+
+**Expected.** The tests and pass marks were committed before the script ran ([section 11 of the note](../../hypotheses/fair-value/README.md#11-is-the-b29-and-b45-lead-reliable-and-can-a-trader-find-the-informed-names-during-the-day)); the pooled paths of figure 1 had been seen, so the expectation was informed: positive on most days for both bots, with B29 much smaller. Not seen beforehand: the per-day intervals, the shuffled-name null and B29 on Day 37.
+
+**Observed · consistent.** Positive on 15 of 15 days in all four panels. B45: +6.16 a fill in crops after 200 ticks (right 71% of 2,009 fills; day-level *t* 18.0 and 17.0 by block) and +30.6 in the basket. B29: +1.83 in crops after 20 ticks (right 68% of 2,126 fills; *t* 17.9 and 18.2) and +7.83 in the basket. With the bot names shuffled 2,000 times among the same fills, the highest mean reached was 1.47, 12.0, 0.56 and 4.0. B45 clears the half-spread (2.8 crops, 6.0 basket); B29 in crops does not (1.8 against 2.7). On Day 37 all four point the same way on 6 to 14 fills each, 1.3 to 2.4 standard errors above the big takers that day.
+
+**Possible explanations.** The bots are shown the future price (figure 1). The alternative, that anything hitting our quote looks informed because our quote was stale, is what the shuffled names test, and they give 0.3 to 3.2. A third, that it depends on how we quoted, is not supported: the four saved runs give +5.7 to +9.0 for B45 and +1.6 to +3.4 for B29.
+
+**Test.** Day 38's live fills for the same four cells, pooled with Day 37's. A live scorecard that has to find these names from nothing misses its pass mark (B45 by mid-day on 11 of 15 days, 6.8% false alarms), so the names have to be carried from day to day.
+
+**Reproduce.** `python3 research/hypotheses/fair-value/scripts/reliability.py`, then `figures.py`; [summary](../../hypotheses/fair-value/results/reliability-summary.csv), [by day](../../hypotheses/fair-value/results/reliability-by-day.csv), [Day 37](../../hypotheses/fair-value/results/reliability-day37.csv), [scorecard](../../hypotheses/fair-value/results/scorecard-summary.csv).
