@@ -350,6 +350,18 @@ Two things stand out. Every one of our option fills was one tick inside the bots
 
 **Reproduce.** Bot-day and earlier player-day tables: [`scripts/live/`](scripts/live) with `HARVEST_DATA` set (`forward.py` first; `temperature.py`, `forward_jumps.py`, `reversal.py`, `fade_rule.py`, `marks_reopen.py`, `tape_volume.py`).
 
+## 10. Do our own option fills lose when they stand against a fade?
+
+**Author:** Claude (lead agent), December 7. **Status:** question and decision rule written before the measurement; no trader yet.
+
+**Why.** Section 9 leaves one usable pattern: a winner bought our calls after falls and sold them after rises, and BROCCOLI moves do partly reverse. A taker cannot use that (the spread is too wide), but we are the one resting the quotes. If the option fills we take against the fade are the ones that lose, the fix costs nothing to enter: after a fall, stop offering calls and bidding puts; after a rise, the reverse. The guard's switch already does exactly this for the exposure cap.
+
+**Measurement.** Flow v6 (cap 2, SHA-256 `06f33b2a…`), local replay, every option fill. The signal is the crop's own price minus its 200-tick average, with the one-standard-deviation threshold the fade rule used (measured on days 22–29 by `scripts/live/fade_rule.py`). A fill that makes us short the crop (sold a call, bought a put) while the price is a threshold below its average, or long while above, stands **against** the fade; the mirror image is **with** it; the rest are neutral. Outcome: the option's own mid price 500 ticks later against its mid at the fill, signed by our side, per lot (300 and 1,000 ticks are reported, 500 decides).
+
+**Prediction.** BROCCOLI: against-fade fills end 1 to 3 a lot below with-fade fills at 500 ticks. CARROT and POTATO: no difference on bot days, where their prices show little reversal.
+
+**Decision rule.** Build the fading-side quotes only if, in BROCCOLI on days 22–29, the against-minus-with gap is negative on at least 6 of 8 days and its mean is at least two standard errors below zero across days, and the sign holds on days 30–36. Otherwise this is recorded as a null and nothing is built. Player days 19–21 and Day 37's fills are reported and decide nothing.
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
