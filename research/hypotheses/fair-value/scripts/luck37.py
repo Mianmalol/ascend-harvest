@@ -79,8 +79,8 @@ for (name, fam), g in S.groupby(["counterparty", "fam"]):
     zc = cs.sum() / np.sqrt((cs ** 2).sum())
     rows.append(dict(name=name, family=fam, fills=len(x), clusters=k, mean_x=round(obs, 2),
                      lo95=round(np.percentile(boot, 2.5), 2), hi95=round(np.percentile(boot, 97.5), 2),
-                     z_clusters=round(zc, 2), p_wandered=(nullA >= obs).mean(), p_any_taker=(nullB >= obs).mean(),
-                     p_timing=(nullC >= obs).mean(), null_any_taker_mean=round(nullB.mean(), 2), null_timing_mean=round(nullC.mean(), 2),
+                     z_clusters=round(zc, 2), p_wandered=(nullA >= obs - 1e-12).mean(), p_any_taker=(nullB >= obs - 1e-12).mean(),
+                     p_timing=(nullC >= obs - 1e-12).mean(), null_any_taker_mean=round(nullB.mean(), 2), null_timing_mean=round(nullC.mean(), 2),
                      first_half=round(first.mean(), 2) if len(first) else np.nan, fills_first=len(first),
                      second_half=round(second.mean(), 2) if len(second) else np.nan, fills_second=len(second),
                      fills_for_3_se=round(len(x) * (3 / zc) ** 2) if zc > 0 else np.nan))

@@ -1,0 +1,148 @@
+step,item,scope,mine,note,diff,kind,comment
+1,R0 rule v0,days 22-29 mean,81843,81843,0.0,independent calculation,fading sum in closed form
+1,R0 rule v0,days 30-36 mean,61231,61231,0.0,independent calculation,fading sum in closed form
+1,R0 rule v0,largest per-day |difference|,0.5,0,0.5,independent calculation,closed form; with the recurrence 0.5
+1,R0 rule v0,day 22,74354.2,74354.0,0.2,independent calculation,
+1,R0 rule v0,day 23,238630.1,238630.0,0.1,independent calculation,
+1,R0 rule v0,day 24,75496.0,75496.0,0.0,independent calculation,
+1,R0 rule v0,day 25,88380.7,88381.0,-0.3,independent calculation,
+1,R0 rule v0,day 26,65295.9,65296.0,-0.1,independent calculation,
+1,R0 rule v0,day 27,60719.1,60719.0,0.1,independent calculation,
+1,R0 rule v0,day 28,42803.7,42804.0,-0.3,independent calculation,
+1,R0 rule v0,day 29,9065.2,9065.0,0.2,independent calculation,
+1,R0 rule v0,day 30,14206.3,14206.0,0.3,independent calculation,
+1,R0 rule v0,day 31,87115.7,87116.0,-0.3,independent calculation,
+1,R0 rule v0,day 32,25960.5,25961.0,-0.5,independent calculation,
+1,R0 rule v0,day 33,174720.3,174720.0,0.3,independent calculation,
+1,R0 rule v0,day 34,83826.4,83826.0,0.4,independent calculation,
+1,R0 rule v0,day 35,27614.8,27615.0,-0.2,independent calculation,
+1,R0 rule v0,day 36,15171.9,15172.0,-0.1,independent calculation,
+1,W1 four voices weighted by lead,days 22-29 mean,89761,89761,0.0,independent calculation,fading sum in closed form
+1,W1 four voices weighted by lead,days 30-36 mean,66866,66866,0.0,independent calculation,fading sum in closed form
+1,W1 four voices weighted by lead,largest per-day |difference|,0.5,0,0.5,independent calculation,closed form; with the recurrence 0.5
+1,W1 four voices weighted by lead,day 22,77192.2,77192.0,0.2,independent calculation,
+1,W1 four voices weighted by lead,day 23,242513.1,242513.0,0.1,independent calculation,
+1,W1 four voices weighted by lead,day 24,85291.0,85291.0,0.0,independent calculation,
+1,W1 four voices weighted by lead,day 25,97436.7,97437.0,-0.3,independent calculation,
+1,W1 four voices weighted by lead,day 26,69192.9,69193.0,-0.1,independent calculation,
+1,W1 four voices weighted by lead,day 27,86708.1,86708.0,0.1,independent calculation,
+1,W1 four voices weighted by lead,day 28,39003.7,39004.0,-0.3,independent calculation,
+1,W1 four voices weighted by lead,day 29,20749.2,20749.0,0.2,independent calculation,
+1,W1 four voices weighted by lead,day 30,35374.3,35374.0,0.3,independent calculation,
+1,W1 four voices weighted by lead,day 31,89344.7,89345.0,-0.3,independent calculation,
+1,W1 four voices weighted by lead,day 32,32934.5,32935.0,-0.5,independent calculation,
+1,W1 four voices weighted by lead,day 33,178695.3,178695.0,0.3,independent calculation,
+1,W1 four voices weighted by lead,day 34,76242.4,76242.0,0.4,independent calculation,
+1,W1 four voices weighted by lead,day 35,35897.3,35897.0,0.3,independent calculation,
+1,W1 four voices weighted by lead,day 36,19576.9,19577.0,-0.1,independent calculation,
+1,X1 exit when quiet,days 22-29 mean,63285,63285,0.0,independent calculation,fading sum in closed form
+1,X1 exit when quiet,days 22-29 mean,63285,63285,0.0,independent calculation,fading sum as a recurrence: the closed-form gap is rounding at exactly one half-life (0.5 vs 0.4999999999999948)
+1,X1 exit when quiet,days 30-36 mean,40776,40794,-18.0,independent calculation,fading sum in closed form
+1,X1 exit when quiet,days 30-36 mean,40794,40794,0.0,independent calculation,fading sum as a recurrence: the closed-form gap is rounding at exactly one half-life (0.5 vs 0.4999999999999948)
+1,X1 exit when quiet,largest per-day |difference|,122.6,0,122.6,independent calculation,closed form; with the recurrence 0.5
+1,X1 exit when quiet,day 22,76807.2,76812.0,-4.8,independent calculation,
+1,X1 exit when quiet,day 23,205292.1,205305.0,-12.9,independent calculation,
+1,X1 exit when quiet,day 24,72009.3,72054.0,-44.7,independent calculation,
+1,X1 exit when quiet,day 25,78771.2,78737.0,34.2,independent calculation,
+1,X1 exit when quiet,day 26,25583.1,25528.0,55.1,independent calculation,
+1,X1 exit when quiet,day 27,47181.1,47224.0,-42.9,independent calculation,
+1,X1 exit when quiet,day 28,9341.5,9340.0,1.5,independent calculation,
+1,X1 exit when quiet,day 29,-8708.4,-8722.0,13.6,independent calculation,
+1,X1 exit when quiet,day 30,13849.3,13867.0,-17.7,independent calculation,
+1,X1 exit when quiet,day 31,74432.5,74418.0,14.5,independent calculation,
+1,X1 exit when quiet,day 32,-3542.5,-3560.0,17.5,independent calculation,
+1,X1 exit when quiet,day 33,130004.3,130023.0,-18.7,independent calculation,
+1,X1 exit when quiet,day 34,70648.2,70653.0,-4.8,independent calculation,
+1,X1 exit when quiet,day 35,18655.4,18778.0,-122.6,independent calculation,
+1,X1 exit when quiet,day 36,-18612.1,-18620.0,7.9,independent calculation,
+1,X2 exit 1 look-ahead after quiet,days 22-29 mean,76580,76580,0.0,independent calculation,fading sum in closed form
+1,X2 exit 1 look-ahead after quiet,days 22-29 mean,76580,76580,0.0,independent calculation,fading sum as a recurrence: the closed-form gap is rounding at exactly one half-life (0.5 vs 0.4999999999999948)
+1,X2 exit 1 look-ahead after quiet,days 30-36 mean,58925,58916,9.0,independent calculation,fading sum in closed form
+1,X2 exit 1 look-ahead after quiet,days 30-36 mean,58916,58916,0.0,independent calculation,fading sum as a recurrence: the closed-form gap is rounding at exactly one half-life (0.5 vs 0.4999999999999948)
+1,X2 exit 1 look-ahead after quiet,largest per-day |difference|,31.9,0,31.9,independent calculation,closed form; with the recurrence 0.5
+1,X2 exit 1 look-ahead after quiet,day 22,71139.2,71119.0,20.2,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 23,225799.1,225799.0,0.1,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 24,74060.0,74078.0,-18.0,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 25,78580.7,78581.0,-0.3,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 26,49399.1,49384.0,15.1,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 27,62815.1,62823.0,-7.9,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 28,38498.7,38499.0,-0.3,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 29,12344.2,12354.0,-9.8,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 30,16698.3,16688.0,10.3,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 31,93055.7,93056.0,-0.3,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 32,16182.5,16180.0,2.5,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 33,169912.3,169881.0,31.3,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 34,77297.4,77309.0,-11.6,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 35,29471.8,29472.0,-0.2,independent calculation,
+1,X2 exit 1 look-ahead after quiet,day 36,9858.9,9827.0,31.9,independent calculation,
+2,W1 weight of B45 (half-life 200),horizons.csv rows for days 22-29 only,1.0,1,0.0,independent calculation,the bot's mean move also recomputed from fills_named.pkl: equal to horizons.csv to 3 decimals
+2,W1 weight of B16 (half-life 100),horizons.csv rows for days 22-29 only,0.544,0.54,0.004,independent calculation,the bot's mean move also recomputed from fills_named.pkl: equal to horizons.csv to 3 decimals
+2,W1 weight of B04 (half-life 50),horizons.csv rows for days 22-29 only,0.3712,0.37,0.0012,independent calculation,the bot's mean move also recomputed from fills_named.pkl: equal to horizons.csv to 3 decimals
+2,W1 weight of B29 (half-life 20),horizons.csv rows for days 22-29 only,0.3141,0.31,0.0041,independent calculation,the bot's mean move also recomputed from fills_named.pkl: equal to horizons.csv to 3 decimals
+3,Susie options,"mean lead, half-spreads",4.257,4.26,-0.003,independent calculation,153 scored of 162 fills
+3,Susie options,"episodes, chain-linked (first run)",5,5,0.0,independent calculation,
+3,Susie options,"episodes, fixed blocks (post hoc run)",26,26,0.0,independent calculation,
+3,Susie options,"sign-flip p by episode, chain-linked",0.0625,0.061,0.0015,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Susie options,"sign-flip p by episode, fixed blocks",0.000312,0.0006,-0.0003,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Attis basket,"mean lead, half-spreads",2.575,2.58,-0.005,independent calculation,79 scored of 80 fills
+3,Attis basket,"episodes, chain-linked (first run)",26,26,0.0,independent calculation,
+3,Attis basket,"episodes, fixed blocks (post hoc run)",26,26,0.0,independent calculation,
+3,Attis basket,"sign-flip p by episode, chain-linked",0.013044,0.013,0.0,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Attis basket,"sign-flip p by episode, fixed blocks",0.013044,0.0136,-0.0006,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Susie basket,"mean lead, half-spreads",2.615,2.62,-0.005,independent calculation,57 scored of 57 fills
+3,Susie basket,"episodes, chain-linked (first run)",25,25,0.0,independent calculation,
+3,Susie basket,"episodes, fixed blocks (post hoc run)",25,25,0.0,independent calculation,
+3,Susie basket,"sign-flip p by episode, chain-linked",0.000726,0.0002,0.0005,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Susie basket,"sign-flip p by episode, fixed blocks",0.000726,0.0006,0.0001,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Thomas basket,"mean lead, half-spreads",1.863,1.86,0.003,independent calculation,60 scored of 61 fills
+3,Thomas basket,"episodes, chain-linked (first run)",28,28,0.0,independent calculation,
+3,Thomas basket,"episodes, fixed blocks (post hoc run)",28,28,0.0,independent calculation,
+3,Thomas basket,"sign-flip p by episode, chain-linked",0.001502,0.0014,0.0001,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Thomas basket,"sign-flip p by episode, fixed blocks",0.001502,0.002,-0.0005,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,B13 basket,"mean lead, half-spreads",0.95,0.95,0.0,independent calculation,118 scored of 119 fills
+3,B13 basket,"episodes, chain-linked (first run)",32,32,0.0,independent calculation,
+3,B13 basket,"episodes, fixed blocks (post hoc run)",32,32,0.0,independent calculation,
+3,B13 basket,"sign-flip p by episode, chain-linked",0.001563,0.0012,0.0004,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,B13 basket,"sign-flip p by episode, fixed blocks",0.001563,0.002,-0.0004,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,B21 basket,"mean lead, half-spreads",1.473,1.47,0.003,independent calculation,57 scored of 57 fills
+3,B21 basket,"episodes, chain-linked (first run)",33,33,0.0,independent calculation,
+3,B21 basket,"episodes, fixed blocks (post hoc run)",33,33,0.0,independent calculation,
+3,B21 basket,"sign-flip p by episode, chain-linked",0.01711,0.0168,0.0003,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,B21 basket,"sign-flip p by episode, fixed blocks",0.01711,0.016,0.0011,independent calculation,"mine exact over all sign patterns; note 5,000 draws"
+3,Susie options,"exact sign-flip p x 20 looks, the note's block grid",0.0062,0.012,-0.0058,independent calculation,"under the 0.01 bar with the exact p; the note's 0.012 rests on 3 hits in 5,000 draws"
+3,Susie options,exact p over 20 placements of the 500-tick grid: min / median / max,0.00029 / 0.00087 / 0.00965,,,independent calculation,4 of 20 placements stay under 0.01 after x 20
+3,basket takers except B02,"mean lead, all names",1.53,1.5,0.03,independent calculation,574 fills
+3,basket takers except B02,"mean lead without Susie, Thomas, Attis",1.09,1.5,-0.41,independent calculation,378 fills
+3,basket takers except B02,"mean lead, taker bots B13 B21 B07 B38",0.8,1.5,-0.7,independent calculation,"320 fills; B13 0.95, B21 1.47, B07 0.47, B38 0.31"
+3,Susie options,"null C time shift, p over every offset",0.0,under 0.0002,,independent calculation,0 of 8500 offsets as good; offset 0 returns the observed mean
+3,Susie basket,"null C time shift, p over every offset",0.0021,0.002,0.0001,independent calculation,20 of 9700 offsets as good; offset 0 returns the observed mean
+3,Attis basket,"null C time shift, p over every offset",0.0028,0.003,-0.0002,independent calculation,27 of 9700 offsets as good; offset 0 returns the observed mean
+3,Thomas basket,"null C time shift, p over every offset",0.0451,0.05,-0.0049,independent calculation,437 of 9700 offsets as good; offset 0 returns the observed mean
+5,R0 rule v0,days 22-29 mean,81843,,,independent calculation,against its base +0
+5,R0 rule v0,days 30-36 mean,61231,,,independent calculation,against its base +0; days above base 0 of 15; worst day 9065
+5,W1 (weights from days 22-29),days 22-29 mean,89761,,,independent calculation,against its base +7918
+5,W1 (weights from days 22-29),days 30-36 mean,66866,,,independent calculation,against its base +5636; days above base 13 of 15; worst day 19577
+5,P1 placebo: B16/B04/B29 fills moved in time (mean of 40 draws),days 22-29 mean,74682,,,independent calculation,against its base -7162; draws above v0 on both blocks: 0 of 40
+5,P1 placebo: B16/B04/B29 fills moved in time (mean of 40 draws),days 30-36 mean,56246,,,independent calculation,against its base -4985; days above base 3 of 15; worst day 9085
+5,P2 placebo: same number of fills from B07/B13/B21/B38 (mean of 40 draws),days 22-29 mean,73600,,,independent calculation,against its base -8243; draws above v0 on both blocks: 0 of 40
+5,P2 placebo: same number of fills from B07/B13/B21/B38 (mean of 40 draws),days 30-36 mean,55313,,,independent calculation,against its base -5917; days above base 3 of 15; worst day 6383
+5,W1 with weights from days 30-36,days 22-29 mean,91384,,,independent calculation,against its base +9541
+5,W1 with weights from days 30-36,days 30-36 mean,68724,,,independent calculation,against its base +7493; days above base 12 of 15; worst day 21939
+5,W1 with B16's weight 0.49 (one B16 fill no longer acts alone),days 22-29 mean,88056,,,independent calculation,against its base +6213
+5,W1 with B16's weight 0.49 (one B16 fill no longer acts alone),days 30-36 mean,65311,,,independent calculation,against its base +4080; days above base 13 of 15; worst day 16679
+5,"W1 with B16's weight 1.0 (B04, B29 still by lead)",days 22-29 mean,91296,,,independent calculation,against its base +9453
+5,"W1 with B16's weight 1.0 (B04, B29 still by lead)",days 30-36 mean,70793,,,independent calculation,against its base +9562; days above base 13 of 15; worst day 22286
+5,W3 recalculated (author 86363 / 67334),days 22-29 mean,86363,,,independent calculation,against its base +4520
+5,W3 recalculated (author 86363 / 67334),days 30-36 mean,67334,,,independent calculation,against its base +6103; days above base 11 of 15; worst day 16133
+5,W4 recalculated (author 87263 / 70419),days 22-29 mean,87264,,,independent calculation,against its base +5421
+5,W4 recalculated (author 87263 / 70419),days 30-36 mean,70420,,,independent calculation,against its base +9189; days above base 10 of 15; worst day 20039
+5,W1 against W4 as the base,days 22-29 mean,89761,,,independent calculation,against its base +2497
+5,W1 against W4 as the base,days 30-36 mean,66866,,,independent calculation,against its base -3553; days above base 7 of 15; worst day 19577
+5,"W1 entry, exit when quiet (base = W1 held)",days 22-29 mean,48986,,,independent calculation,against its base -40775
+5,"W1 entry, exit when quiet (base = W1 held)",days 30-36 mean,26548,,,independent calculation,against its base -40319; days above base 0 of 15; worst day -36247
+5,"W1 entry, exit 1 look-ahead after quiet (base = W1 held)",days 22-29 mean,86817,,,independent calculation,against its base -2943
+5,"W1 entry, exit 1 look-ahead after quiet (base = W1 held)",days 30-36 mean,67721,,,independent calculation,against its base +855; days above base 6 of 15; worst day 20226
+5,"W1 entry, exit 2 look-aheads after (base = W1 held)",days 22-29 mean,89794,,,independent calculation,against its base +33
+5,"W1 entry, exit 2 look-aheads after (base = W1 held)",days 30-36 mean,67292,,,independent calculation,against its base +425; days above base 9 of 15; worst day 20662
+5,"W1 entry, thirds at 1, 2, 3 (base = W1 held)",days 22-29 mean,88904,,,independent calculation,against its base -857
+5,"W1 entry, thirds at 1, 2, 3 (base = W1 held)",days 30-36 mean,67307,,,independent calculation,against its base +441; days above base 6 of 15; worst day 20509
