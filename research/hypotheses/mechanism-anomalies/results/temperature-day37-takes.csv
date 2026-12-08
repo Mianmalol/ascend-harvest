@@ -1,0 +1,9 @@
+crop,forecast_points,lots,gain_10,gain_100,gain_500,total_500
+all,against by 1.5+,1140,-2.313,2.247,9.707,11066.0
+all,against by 0.5 to 1.5,3915,-1.427,1.115,8.705,34082.0
+all,within 0.5,20372,-1.472,1.629,3.398,69228.5
+all,with by 0.5 to 1.5,15351,-0.7,1.414,0.656,10075.5
+all,with by 1.5+,17089,0.355,-1.551,0.724,12368.0
+BROCCOLI,"correlation of side with forecast, by lots",20894,0.555,,,
+CARROT,"correlation of side with forecast, by lots",27781,0.595,,,
+POTATO,"correlation of side with forecast, by lots",9192,0.577,,,

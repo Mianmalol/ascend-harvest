@@ -1,0 +1,337 @@
+day,series,target,adj_r2
+22,temperature,CARROT futures,0.02756
+22,temperature,CARROT spot,-0.00035
+22,temperature,POTATO futures,0.02626
+22,temperature,POTATO spot,0.00129
+22,temperature,BROCCOLI futures,0.02588
+22,temperature,BROCCOLI spot,5e-05
+22,temperature,VEGGIE_BASKET,0.00147
+22,sunshine,CARROT futures,0.00039
+22,sunshine,CARROT spot,-0.00081
+22,sunshine,POTATO futures,0.00033
+22,sunshine,POTATO spot,-0.00065
+22,sunshine,BROCCOLI futures,-0.00022
+22,sunshine,BROCCOLI spot,-0.00046
+22,sunshine,VEGGIE_BASKET,-0.0013
+22,rainfall,CARROT futures,0.00048
+22,rainfall,CARROT spot,0.00071
+22,rainfall,POTATO futures,-0.00014
+22,rainfall,POTATO spot,-0.00098
+22,rainfall,BROCCOLI futures,0.00107
+22,rainfall,BROCCOLI spot,0.00174
+22,rainfall,VEGGIE_BASKET,0.00094
+22,humidity,CARROT futures,-0.00091
+22,humidity,CARROT spot,0.00104
+22,humidity,POTATO futures,-0.00153
+22,humidity,POTATO spot,-0.00057
+22,humidity,BROCCOLI futures,0.0001
+22,humidity,BROCCOLI spot,-0.00027
+22,humidity,VEGGIE_BASKET,0.001
+22,wind_speed,CARROT futures,-0.00064
+22,wind_speed,CARROT spot,0.00104
+22,wind_speed,POTATO futures,-0.00094
+22,wind_speed,POTATO spot,-4e-05
+22,wind_speed,BROCCOLI futures,-0.00024
+22,wind_speed,BROCCOLI spot,-0.00021
+22,wind_speed,VEGGIE_BASKET,0.00098
+22,soil_moisture,CARROT futures,3e-05
+22,soil_moisture,CARROT spot,-0.00078
+22,soil_moisture,POTATO futures,-0.00027
+22,soil_moisture,POTATO spot,0.00055
+22,soil_moisture,BROCCOLI futures,0.0016
+22,soil_moisture,BROCCOLI spot,0.00014
+22,soil_moisture,VEGGIE_BASKET,6e-05
+23,temperature,CARROT futures,0.08135
+23,temperature,CARROT spot,-0.00025
+23,temperature,POTATO futures,0.08176
+23,temperature,POTATO spot,-0.00092
+23,temperature,BROCCOLI futures,0.05293
+23,temperature,BROCCOLI spot,0.00175
+23,temperature,VEGGIE_BASKET,-0.00051
+23,sunshine,CARROT futures,-0.00062
+23,sunshine,CARROT spot,0.00104
+23,sunshine,POTATO futures,-0.00101
+23,sunshine,POTATO spot,0.00031
+23,sunshine,BROCCOLI futures,-0.00076
+23,sunshine,BROCCOLI spot,-0.00048
+23,sunshine,VEGGIE_BASKET,-0.00107
+23,rainfall,CARROT futures,0.00087
+23,rainfall,CARROT spot,0.00017
+23,rainfall,POTATO futures,0.00067
+23,rainfall,POTATO spot,-0.00042
+23,rainfall,BROCCOLI futures,0.00018
+23,rainfall,BROCCOLI spot,0.00088
+23,rainfall,VEGGIE_BASKET,0.00037
+23,humidity,CARROT futures,0.00028
+23,humidity,CARROT spot,-0.00026
+23,humidity,POTATO futures,0.00062
+23,humidity,POTATO spot,-0.00097
+23,humidity,BROCCOLI futures,0.00028
+23,humidity,BROCCOLI spot,0.00096
+23,humidity,VEGGIE_BASKET,-7e-05
+23,wind_speed,CARROT futures,4e-05
+23,wind_speed,CARROT spot,0.00024
+23,wind_speed,POTATO futures,0.00018
+23,wind_speed,POTATO spot,-0.00059
+23,wind_speed,BROCCOLI futures,0.00261
+23,wind_speed,BROCCOLI spot,0.00207
+23,wind_speed,VEGGIE_BASKET,-0.00088
+23,soil_moisture,CARROT futures,-0.00183
+23,soil_moisture,CARROT spot,0.00241
+23,soil_moisture,POTATO futures,-0.00179
+23,soil_moisture,POTATO spot,-0.00027
+23,soil_moisture,BROCCOLI futures,-0.00218
+23,soil_moisture,BROCCOLI spot,-0.00153
+23,soil_moisture,VEGGIE_BASKET,-0.00047
+24,temperature,CARROT futures,0.04093
+24,temperature,CARROT spot,0.00094
+24,temperature,POTATO futures,0.03904
+24,temperature,POTATO spot,-0.00128
+24,temperature,BROCCOLI futures,0.03536
+24,temperature,BROCCOLI spot,-0.00118
+24,temperature,VEGGIE_BASKET,-0.00097
+24,sunshine,CARROT futures,0.00119
+24,sunshine,CARROT spot,0.00088
+24,sunshine,POTATO futures,0.00136
+24,sunshine,POTATO spot,-0.00016
+24,sunshine,BROCCOLI futures,-0.00067
+24,sunshine,BROCCOLI spot,-0.00177
+24,sunshine,VEGGIE_BASKET,0.00115
+24,rainfall,CARROT futures,-0.00021
+24,rainfall,CARROT spot,-0.00112
+24,rainfall,POTATO futures,0.00012
+24,rainfall,POTATO spot,-0.00056
+24,rainfall,BROCCOLI futures,-0.0003
+24,rainfall,BROCCOLI spot,-0.00221
+24,rainfall,VEGGIE_BASKET,-0.00044
+24,humidity,CARROT futures,0.00023
+24,humidity,CARROT spot,-0.00081
+24,humidity,POTATO futures,-0.00044
+24,humidity,POTATO spot,-0.00128
+24,humidity,BROCCOLI futures,-0.0013
+24,humidity,BROCCOLI spot,-0.00136
+24,humidity,VEGGIE_BASKET,-0.00043
+24,wind_speed,CARROT futures,-0.00039
+24,wind_speed,CARROT spot,-0.00061
+24,wind_speed,POTATO futures,1e-05
+24,wind_speed,POTATO spot,-0.00086
+24,wind_speed,BROCCOLI futures,-1e-05
+24,wind_speed,BROCCOLI spot,0.00027
+24,wind_speed,VEGGIE_BASKET,-0.00107
+24,soil_moisture,CARROT futures,0.00119
+24,soil_moisture,CARROT spot,5e-05
+24,soil_moisture,POTATO futures,0.00231
+24,soil_moisture,POTATO spot,0.0005
+24,soil_moisture,BROCCOLI futures,0.00036
+24,soil_moisture,BROCCOLI spot,-0.00095
+24,soil_moisture,VEGGIE_BASKET,0.00097
+25,temperature,CARROT futures,0.03229
+25,temperature,CARROT spot,-0.00073
+25,temperature,POTATO futures,0.03095
+25,temperature,POTATO spot,-0.00061
+25,temperature,BROCCOLI futures,0.02984
+25,temperature,BROCCOLI spot,-0.00151
+25,temperature,VEGGIE_BASKET,-0.00064
+25,sunshine,CARROT futures,-5e-05
+25,sunshine,CARROT spot,-0.00017
+25,sunshine,POTATO futures,-0.0003
+25,sunshine,POTATO spot,-0.00067
+25,sunshine,BROCCOLI futures,-0.00141
+25,sunshine,BROCCOLI spot,-0.00107
+25,sunshine,VEGGIE_BASKET,0.00081
+25,rainfall,CARROT futures,0.00058
+25,rainfall,CARROT spot,-0.00031
+25,rainfall,POTATO futures,0.00014
+25,rainfall,POTATO spot,-0.00047
+25,rainfall,BROCCOLI futures,0.00037
+25,rainfall,BROCCOLI spot,-0.0001
+25,rainfall,VEGGIE_BASKET,-0.00057
+25,humidity,CARROT futures,0.00042
+25,humidity,CARROT spot,-0.00074
+25,humidity,POTATO futures,0.0005
+25,humidity,POTATO spot,0.00043
+25,humidity,BROCCOLI futures,-0.00029
+25,humidity,BROCCOLI spot,-0.00107
+25,humidity,VEGGIE_BASKET,-7e-05
+25,wind_speed,CARROT futures,-0.00044
+25,wind_speed,CARROT spot,-0.00023
+25,wind_speed,POTATO futures,-7e-05
+25,wind_speed,POTATO spot,-0.00011
+25,wind_speed,BROCCOLI futures,0.00035
+25,wind_speed,BROCCOLI spot,0.00048
+25,wind_speed,VEGGIE_BASKET,-0.00096
+25,soil_moisture,CARROT futures,0.00045
+25,soil_moisture,CARROT spot,-9e-05
+25,soil_moisture,POTATO futures,2e-05
+25,soil_moisture,POTATO spot,-3e-05
+25,soil_moisture,BROCCOLI futures,-0.00032
+25,soil_moisture,BROCCOLI spot,5e-05
+25,soil_moisture,VEGGIE_BASKET,-0.00072
+26,temperature,CARROT futures,0.00547
+26,temperature,CARROT spot,-0.00026
+26,temperature,POTATO futures,0.00579
+26,temperature,POTATO spot,0.00051
+26,temperature,BROCCOLI futures,0.01418
+26,temperature,BROCCOLI spot,-0.00013
+26,temperature,VEGGIE_BASKET,-0.00069
+26,sunshine,CARROT futures,-0.00205
+26,sunshine,CARROT spot,-0.00139
+26,sunshine,POTATO futures,-0.00196
+26,sunshine,POTATO spot,-0.0011
+26,sunshine,BROCCOLI futures,0.00033
+26,sunshine,BROCCOLI spot,-7e-05
+26,sunshine,VEGGIE_BASKET,-0.00106
+26,rainfall,CARROT futures,-7e-05
+26,rainfall,CARROT spot,-0.00074
+26,rainfall,POTATO futures,-0.0007
+26,rainfall,POTATO spot,-5e-05
+26,rainfall,BROCCOLI futures,-0.00065
+26,rainfall,BROCCOLI spot,-0.00133
+26,rainfall,VEGGIE_BASKET,-0.00161
+26,humidity,CARROT futures,0.0007
+26,humidity,CARROT spot,-0.00024
+26,humidity,POTATO futures,0.00154
+26,humidity,POTATO spot,-0.00066
+26,humidity,BROCCOLI futures,0.00111
+26,humidity,BROCCOLI spot,-0.00026
+26,humidity,VEGGIE_BASKET,-0.0007
+26,wind_speed,CARROT futures,-0.00036
+26,wind_speed,CARROT spot,-0.00018
+26,wind_speed,POTATO futures,-0.00075
+26,wind_speed,POTATO spot,0.00027
+26,wind_speed,BROCCOLI futures,-0.00045
+26,wind_speed,BROCCOLI spot,-0.0003
+26,wind_speed,VEGGIE_BASKET,-0.00101
+26,soil_moisture,CARROT futures,0.0001
+26,soil_moisture,CARROT spot,0.00026
+26,soil_moisture,POTATO futures,3e-05
+26,soil_moisture,POTATO spot,0.00035
+26,soil_moisture,BROCCOLI futures,0.00088
+26,soil_moisture,BROCCOLI spot,0.00071
+26,soil_moisture,VEGGIE_BASKET,-0.00083
+27,temperature,CARROT futures,0.01755
+27,temperature,CARROT spot,0.0001
+27,temperature,POTATO futures,0.01645
+27,temperature,POTATO spot,-0.00084
+27,temperature,BROCCOLI futures,0.02652
+27,temperature,BROCCOLI spot,-0.00053
+27,temperature,VEGGIE_BASKET,0.00131
+27,sunshine,CARROT futures,0.00032
+27,sunshine,CARROT spot,-0.00053
+27,sunshine,POTATO futures,-0.00033
+27,sunshine,POTATO spot,-2e-05
+27,sunshine,BROCCOLI futures,-0.00109
+27,sunshine,BROCCOLI spot,-0.0014
+27,sunshine,VEGGIE_BASKET,-0.00124
+27,rainfall,CARROT futures,-0.00142
+27,rainfall,CARROT spot,0.00053
+27,rainfall,POTATO futures,-0.00134
+27,rainfall,POTATO spot,0.00063
+27,rainfall,BROCCOLI futures,-0.00047
+27,rainfall,BROCCOLI spot,0.00159
+27,rainfall,VEGGIE_BASKET,-6e-05
+27,humidity,CARROT futures,0.00052
+27,humidity,CARROT spot,-2e-05
+27,humidity,POTATO futures,0.00083
+27,humidity,POTATO spot,0.00096
+27,humidity,BROCCOLI futures,0.00035
+27,humidity,BROCCOLI spot,5e-05
+27,humidity,VEGGIE_BASKET,0.00094
+27,wind_speed,CARROT futures,0.0
+27,wind_speed,CARROT spot,0.00083
+27,wind_speed,POTATO futures,-2e-05
+27,wind_speed,POTATO spot,-0.00068
+27,wind_speed,BROCCOLI futures,0.00142
+27,wind_speed,BROCCOLI spot,0.00013
+27,wind_speed,VEGGIE_BASKET,0.00033
+27,soil_moisture,CARROT futures,-0.00137
+27,soil_moisture,CARROT spot,-0.0006
+27,soil_moisture,POTATO futures,-0.0009
+27,soil_moisture,POTATO spot,0.00041
+27,soil_moisture,BROCCOLI futures,-0.0004
+27,soil_moisture,BROCCOLI spot,0.00088
+27,soil_moisture,VEGGIE_BASKET,0.00069
+28,temperature,CARROT futures,0.03504
+28,temperature,CARROT spot,0.00049
+28,temperature,POTATO futures,0.03238
+28,temperature,POTATO spot,0.00075
+28,temperature,BROCCOLI futures,0.03044
+28,temperature,BROCCOLI spot,-0.00126
+28,temperature,VEGGIE_BASKET,-0.00124
+28,sunshine,CARROT futures,-0.00143
+28,sunshine,CARROT spot,0.00091
+28,sunshine,POTATO futures,-0.00118
+28,sunshine,POTATO spot,0.00083
+28,sunshine,BROCCOLI futures,0.00047
+28,sunshine,BROCCOLI spot,1e-05
+28,sunshine,VEGGIE_BASKET,0.00014
+28,rainfall,CARROT futures,-0.00132
+28,rainfall,CARROT spot,0.00076
+28,rainfall,POTATO futures,-0.0016
+28,rainfall,POTATO spot,0.00018
+28,rainfall,BROCCOLI futures,-0.00102
+28,rainfall,BROCCOLI spot,4e-05
+28,rainfall,VEGGIE_BASKET,0.00114
+28,humidity,CARROT futures,-0.00161
+28,humidity,CARROT spot,-0.00041
+28,humidity,POTATO futures,-0.00174
+28,humidity,POTATO spot,-0.00048
+28,humidity,BROCCOLI futures,0.00086
+28,humidity,BROCCOLI spot,0.00083
+28,humidity,VEGGIE_BASKET,-0.00075
+28,wind_speed,CARROT futures,-0.00099
+28,wind_speed,CARROT spot,0.00051
+28,wind_speed,POTATO futures,-0.00029
+28,wind_speed,POTATO spot,-0.0009
+28,wind_speed,BROCCOLI futures,-1e-05
+28,wind_speed,BROCCOLI spot,0.00079
+28,wind_speed,VEGGIE_BASKET,0.00027
+28,soil_moisture,CARROT futures,-0.00061
+28,soil_moisture,CARROT spot,0.00033
+28,soil_moisture,POTATO futures,-0.0005
+28,soil_moisture,POTATO spot,-0.00123
+28,soil_moisture,BROCCOLI futures,0.00042
+28,soil_moisture,BROCCOLI spot,6e-05
+28,soil_moisture,VEGGIE_BASKET,0.00137
+29,temperature,CARROT futures,0.00433
+29,temperature,CARROT spot,-2e-05
+29,temperature,POTATO futures,0.00424
+29,temperature,POTATO spot,0.0002
+29,temperature,BROCCOLI futures,0.00551
+29,temperature,BROCCOLI spot,0.00048
+29,temperature,VEGGIE_BASKET,0.00086
+29,sunshine,CARROT futures,0.00045
+29,sunshine,CARROT spot,0.001
+29,sunshine,POTATO futures,-0.00085
+29,sunshine,POTATO spot,0.00033
+29,sunshine,BROCCOLI futures,0.00083
+29,sunshine,BROCCOLI spot,0.0011
+29,sunshine,VEGGIE_BASKET,-0.00067
+29,rainfall,CARROT futures,-0.00047
+29,rainfall,CARROT spot,-0.00065
+29,rainfall,POTATO futures,-0.00026
+29,rainfall,POTATO spot,-0.00099
+29,rainfall,BROCCOLI futures,0.00297
+29,rainfall,BROCCOLI spot,0.00354
+29,rainfall,VEGGIE_BASKET,0.00067
+29,humidity,CARROT futures,2e-05
+29,humidity,CARROT spot,-0.00033
+29,humidity,POTATO futures,0.00108
+29,humidity,POTATO spot,3e-05
+29,humidity,BROCCOLI futures,0.00065
+29,humidity,BROCCOLI spot,0.00149
+29,humidity,VEGGIE_BASKET,0.00036
+29,wind_speed,CARROT futures,-0.00077
+29,wind_speed,CARROT spot,-0.0014
+29,wind_speed,POTATO futures,-0.0005
+29,wind_speed,POTATO spot,-0.00089
+29,wind_speed,BROCCOLI futures,-0.00082
+29,wind_speed,BROCCOLI spot,-0.00069
+29,wind_speed,VEGGIE_BASKET,-0.00156
+29,soil_moisture,CARROT futures,-0.0008
+29,soil_moisture,CARROT spot,0.00014
+29,soil_moisture,POTATO futures,0.00031
+29,soil_moisture,POTATO spot,0.00052
+29,soil_moisture,BROCCOLI futures,-0.00064
+29,soil_moisture,BROCCOLI spot,-0.00098
+29,soil_moisture,VEGGIE_BASKET,-0.00058

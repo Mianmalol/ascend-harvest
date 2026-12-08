@@ -475,11 +475,119 @@ def flow():
 
 
 TITLE_FLOW = "Day 37: futures prices move with recent taking, and the takers buy after a fall. Price alone does not come back"
+TITLE_TEMPERATURE = "Every future follows the temperature reading about 10 ticks late, and Day 37's takers traded on it"
+TITLE_DRIFT = "Spot crops and the basket drift with the temperature level: the forecast holds on fresh days, the paper rule falls one day short"
 TITLE_TAKERS = "Day 37's money was made by taking the bots' quotes after a short dip, not by resting closer to the middle"
 TITLE_LIVE = "Day 37: the others took about 400 thousand, we saw 2 to 27% of the volume, and one winner bought our options at the turn"
 TITLE_FOLLOW = "Following the informed bots' names earns in the basket; the same rule on other names loses the spread"
 
+def temperature():
+    """Futures follow the temperature reading late; the size and sign of the response depend on how warm it is;
+    and on Day 37 the takers bought and sold with the forecast that follows from it."""
+    w = pd.read_csv(os.path.join(RES, "temperature-lag-weights.csv"))
+    d = pd.read_csv(os.path.join(RES, "temperature-by-day.csv"))
+    t = pd.read_csv(os.path.join(RES, "temperature-takes-by-forecast.csv"))
+    crops = ["CARROT", "POTATO", "BROCCOLI"]
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.6), gridspec_kw=dict(wspace=0.27, left=0.05, right=0.985, top=0.80, bottom=0.25))
+    ax = axes[0]
+    for c, col in zip(crops, C):
+        g = w[w.crop == c]
+        ax.plot(g.lag, g.weight / g.weight.sum() * 100, color=col, lw=2, label=c)
+    ax.axvline(9, color=MUTED, lw=0.8, ls=(0, (3, 3)))
+    ax.annotate("largest 9 ticks\nafter the reading", (9, 8.2), xytext=(15, 7.6), fontsize=9, color=MUTED, va="center")
+    ax.set_xlabel("ticks after a temperature reading")
+    ax.set_ylabel("share of the price response arriving on that tick (%)")
+    ax.set_title("A reading takes 10 to 30 ticks to reach futures prices", loc="left", fontsize=10.5, color=INK)
+    ax.legend(loc="upper right", fontsize=9, handlelength=1.4)
+    ax = axes[1]
+    for c, col in zip(crops, C):
+        g = d[d.crop == c]
+        for blk, mk, face in (("fit 22-29", "o", col), ("check 30-36", "o", "white"), ("Day 37", "D", INK)):
+            h = g[g.block == blk]
+            x = np.r_[h.temperature_first_half, h.temperature_second_half]
+            y = np.r_[h.points_per_degree_first_half, h.points_per_degree_second_half]
+            ax.scatter(x, y, s=34 if mk == "o" else 44, marker=mk, facecolor=face, edgecolor=INK if blk == "Day 37" else col, linewidth=1.3, zorder=3)
+    ax.axhline(0, color=MUTED, lw=0.8)
+    for lab, mk, face, edge in (("days 22-29 (fitted)", "o", MUTED, MUTED), ("days 30-36 (check)", "o", "white", MUTED), ("Day 37", "D", INK, INK)):
+        ax.scatter([], [], marker=mk, facecolor=face, edgecolor=edge, linewidth=1.3, s=34, label=lab)
+    ax.legend(loc="upper left", fontsize=9, handletextpad=0.3)
+    ax.set_xlabel("average temperature of the half-day (degrees)")
+    ax.set_ylabel("futures move per degree, once it has arrived (points)")
+    ax.set_title("Warm half-days: a rise lifts prices. Cold ones: it lowers them", loc="left", fontsize=10.5, color=INK)
+    ax = axes[2]
+    lab = {-99: "down\n2+", -2: "down\n1 to 2", -1: "down\n0.5 to 1", -0.5: "within\n0.5", 0.5: "up\n0.5 to 1", 1: "up\n1 to 2", 2: "up\n2+"}
+    for blk, col, name in (("check 30-36", MUTED, "bot days 30-36"), ("Day 37", C[1], "Day 37")):
+        g = t[t.block == blk].groupby("forecast_from")[["buy_lots", "sell_lots"]].sum()
+        share = g.buy_lots / (g.buy_lots + g.sell_lots) * 100
+        ax.plot(range(len(share)), share.values, color=col, lw=2, marker="o", ms=7, mec="white", mew=1.5, label=name)
+        if blk == "Day 37":
+            for k in (0, len(share) - 1):
+                ax.annotate(f"{share.values[k]:.0f}%", (k, share.values[k]), xytext=(10 if not k else 0, 9 if k else 2), textcoords="offset points", ha="left" if not k else "center", fontsize=9, color=INK)
+    ax.set_xticks(range(7))
+    ax.set_xticklabels([lab[k] for k in sorted(lab)], fontsize=8.5)
+    ax.set_ylim(0, 100)
+    ax.set_xlabel("temperature forecast for the next 10 ticks (points)")
+    ax.set_ylabel("lots that were buys, of all lots taking a bot quote (%)")
+    ax.set_title("Day 37's takers traded with that forecast; bots do not", loc="left", fontsize=10.5, color=INK)
+    ax.legend(loc="upper left", fontsize=9, handlelength=1.4)
+    fig.suptitle(TITLE_TEMPERATURE, x=0.05, ha="left", fontsize=13)
+    fig.text(0.05, 0.02, "Left: fitted on bot days 22 to 29; each line is one crop's futures average. Middle: one dot per crop and half-day, colours as on the left; the response crosses zero near 16 degrees.\n"
+             "Right: futures takes on the tape (Day 37 with our own takes removed), grouped by what the fitted response says the price will do over the next 10 ticks. The forecast uses only readings already published.\n"
+             "It is worth about 1 point against a cost of about 3 to cross, so trading on it alone loses on paper on bot days.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.savefig(os.path.join(OUT, "temperature-futures.png"))
+    plt.close(fig)
+
+
+def drift():
+    """Spot crops and the basket drift with the temperature level: by band on fitted and check days, and the paper rule by day."""
+    b = pd.read_csv(os.path.join(RES, "temperature-drift-bands.csv"))
+    r = pd.read_csv(os.path.join(RES, "temperature-drift.csv"))
+    bands = ["(0, 13]", "(13, 16]", "(16, 19]", "(19, 22]", "(22, 25]", "(25, 60]"]
+    names = ["below 13", "13-16", "16-19", "19-22", "22-25", "above 25"]
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.6), gridspec_kw=dict(wspace=0.25, left=0.05, right=0.985, top=0.80, bottom=0.25, width_ratios=[1, 1, 1.25]))
+    b["w"] = b.samples * b.mean_move
+    for ax, prods, title in ((axes[0], ["VEGGIE_BASKET"], "Basket: up in cold and hot weather, down in mild"),
+                             (axes[1], ["CARROT", "POTATO", "BROCCOLI"], "The three crops on check days 30-36")):
+        if len(prods) == 1:
+            for blk, col, name in (("fit 22-29", MUTED, "days 22-29 (fitted)"), ("check 30-36", C[0], "days 30-36 (check)")):
+                g = b[(b.block == blk) & (b["product"] == prods[0])].groupby("band")[["w", "samples"]].sum().reindex(bands)
+                ax.plot(range(6), (g.w / g.samples).values, color=col, lw=2, marker="o", ms=7, mec="white", mew=1.5, label=name)
+        else:
+            for p, col in zip(prods, C):
+                g = b[(b.block == "check 30-36") & (b["product"] == p)].groupby("band")[["w", "samples"]].sum().reindex(bands)
+                ax.plot(range(6), (g.w / g.samples).values, color=col, lw=2, marker="o", ms=7, mec="white", mew=1.5, label=p)
+        ax.axhline(0, color=MUTED, lw=0.8)
+        ax.set_xticks(range(6)); ax.set_xticklabels(names, fontsize=9)
+        ax.set_xlabel("smoothed temperature (degrees)")
+        ax.set_title(title, loc="left", fontsize=10.5, color=INK)
+        ax.legend(loc="upper center", fontsize=9, handlelength=1.4)
+    axes[0].set_ylabel("average price change over the next 250 ticks (points)")
+    ax = axes[2]
+    day = r.groupby(["day", "block"])[["paper_main", "flipped_main"]].sum().reset_index()
+    col = day.block.map({"fit 22-29": MUTED, "check 30-36": C[0], "Day 37": C[1]})
+    ax.bar(range(len(day)), day.paper_main / 1000, width=0.72, color=col)
+    ax.scatter(range(len(day)), day.flipped_main / 1000, marker="_", s=90, color=INK, linewidth=1.6, zorder=3, label="same rule with the sign flipped")
+    for blk, c, name in (("fit 22-29", MUTED, "days 22-29 (fitted)"), ("check 30-36", C[0], "days 30-36 (check)"), ("Day 37", C[1], "Day 37")):
+        ax.bar([0], [0], color=c, label=name)
+    ax.axhline(0, color=MUTED, lw=0.8)
+    ax.set_xticks(range(len(day))); ax.set_xticklabels(day.day, fontsize=9)
+    ax.grid(axis="x", visible=False)
+    ax.set_xlabel("day")
+    ax.set_ylabel("paper result, spot crops and basket (thousands)")
+    ax.set_title("Paper rule by day: 4 of 7 check days positive, 5 needed", loc="left", fontsize=10.5, color=INK)
+    ax.set_ylim(-125, 72)
+    ax.legend(loc="lower center", fontsize=8.5, handlelength=1.4, ncol=2)
+    fig.suptitle(TITLE_DRIFT, x=0.05, ha="left", fontsize=13)
+    fig.text(0.05, 0.02, "Left and middle: mid-price change over the next 250 ticks, grouped by temperature smoothed over about 50 readings at the start of the window. The curve was fitted on days 22 to 29 only;\n"
+             "days 30 to 36 include two cold days the fitted days barely contain. Right: hold the position limit long while the fitted curve predicts a rise and short while it predicts a fall,\n"
+             "taking the best displayed quote and marking at the last mid. It cannot see its own price impact. Day 37 uses the published book.",
+             fontsize=8.5, color=MUTED, va="bottom", linespacing=1.5)
+    fig.savefig(os.path.join(OUT, "temperature-drift.png"))
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (quotes, jumps, bots, follow, live, takers, flow):
+    for fn in (quotes, jumps, bots, follow, live, takers, flow, temperature, drift):
         fn()

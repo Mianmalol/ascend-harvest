@@ -6,6 +6,8 @@ One figure from the December 6 replay of hybrid v2 and options v1 on the six ear
 
 ![Left: daily replay P&L of hybrid v2 and options v1, positive on all 15 bot-only days and mostly negative on the six player days, where a vertical line spans four fill assumptions. Right: share of spot and basket volume printed at the bots' best price, one tick inside, two or more ticks inside, or past it; 92% at the bots' price on bot-only days, 43–89% inside on player days.](stress-test.png)
 
+This figure stays as the record of the two-trader stress test. The same replay of all nine traders built since, with Day 37 added, is in the [nine-trader figures](../order-flow/README.md#4-what-does-each-trader-make-a-day-on-each-kind-of-day).
+
 **Expected · retrospective.** No expectation was written before the replay ran. The working assumption in the strategy notes was that counted days make the bot-only gains an upper bound, with fewer fills because players compete for them.
 
 **Observed · a departure.** Both traders lost on the player days under all four fill assumptions: hybrid v2 −64,902 to −126,795 and options v1 −113,802 to −216,708 over six days, against +58,491 and +121,675 a day on bot-only days in the same replay. Fill volume did not collapse. Fill quality did: 50-tick markouts per unit fell from +1.0 to +1.5 (crops) and +3.2 (basket) on bot-only days to about 0 and −2.7 to −4.0 on player days. On player days 43–89% of spot and basket volume printed inside the bots' spread and 24–51% two or more ticks inside, ahead of our one-tick-inside quotes; on bot-only days none did.
