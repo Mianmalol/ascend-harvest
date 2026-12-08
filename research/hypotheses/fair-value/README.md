@@ -1332,7 +1332,7 @@ The first tick is worth 9.9 thousand a day, almost all of it the jump rule (BROC
 | Lean minus entry | +1,336 | −343 | −784 | −1,176 |
 | Days ahead | 5 of 8 | 4 of 8 | 3 of 8 | 2 of 8 |
 
-CARROT's gain comes mostly from day 23, the hottest day (+9,672). Pointing the lean at every tick with no side set, not only the stale ones, loses in all four products (−3.7 to −6.1 thousand a day in the crops). **Not built:** about a thousand a day in one product, carried by one day, is less than a candidate needs, and every turn of a 78-lot position pays about 220 in spread against a forecast that explains a few percent of the move. Days 30–36 were not read for this.
+CARROT's gain comes mostly from day 23, the hottest day (+9,672). Pointing the lean at every tick with no side set, not only the stale ones (`--every`), loses in all four products (−3.7 to −6.8 thousand a day). **Not built:** about a thousand a day in one product, carried by one day, is less than a candidate needs, and every turn of a 78-lot position pays about 220 in spread against a forecast that explains a few percent of the move. Days 30–36 were not read for this.
 
 ## Handoff
 

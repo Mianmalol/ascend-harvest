@@ -1,6 +1,6 @@
 """Section 25: size a temperature lean on the entry's stale positions before building it. Paper, design days only.
 
-usage: lean_size.py [--days 22-29] [--out FILE.csv]
+usage: lean_size.py [--days 22-29] [--out FILE.csv] [--every]
 For each spot crop and the basket, two paper position paths are run on the entry's own sides and confidence (from
 the local replay, as in spread_bill.py) and the day's mids:
   entry  aim = side x (limit - 2) while a side is set; otherwise keep the position.
@@ -30,7 +30,8 @@ GROUP = {"CARROT": 0, "POTATO": 1, "BROCCOLI": 2, "VEGGIE_BASKET": 3}
 OUT_FRACTION, THR = 1 / 8, 0.5
 
 
-def one(d):
+def one(job):
+    d, every = job                                   # every: lean on every tick with no side set, not only stale ones
     r = replay_named.run(ENTRY, d, (), probe=Probe())
     p = pd.read_csv(f"{replay_named.R3}/prices_round_3_day_{d}.csv", sep=";", usecols=["timestamp", "product", "bid_price_1", "ask_price_1"])
     o = pd.read_csv(f"{replay_named.R3}/observations_round_3_day_{d}.csv", sep=";")
@@ -54,7 +55,7 @@ def one(d):
                     tgt, was = side[t] * AIM[prod], side[t]
                 else:
                     tgt = pos
-                    if arm == "lean" and was and was * conf[t] < OUT_FRACTION * THR and abs(f[t]) > THETA[prod]:
+                    if arm == "lean" and (every or (was and was * conf[t] < OUT_FRACTION * THR)) and abs(f[t]) > THETA[prod]:
                         tgt = np.sign(f[t]) * AIM[prod]
                 cost += abs(tgt - pos) * hs[t]
                 pos = tgt
@@ -68,10 +69,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", default="22-29")
     ap.add_argument("--out", default=os.path.join(HERE, "..", "results", "lean-size.csv"))
+    ap.add_argument("--every", action="store_true")
     a = ap.parse_args()
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as ex:
-        t = pd.DataFrame([x for rows in ex.map(one, days_arg(a.days)) for x in rows])
+        t = pd.DataFrame([x for rows in ex.map(one, [(d, a.every) for d in days_arg(a.days)]) for x in rows])
     t.to_csv(a.out, index=False)
     print(t.pivot(index="day", columns="product", values="lean_minus_entry").to_string())
     print(t.groupby("product")[["entry", "lean", "lean_minus_entry"]].mean().round(0).to_string())
