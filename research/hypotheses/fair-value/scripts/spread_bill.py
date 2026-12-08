@@ -9,9 +9,12 @@ bots' fills reached the resting quotes. Then:
                        take it, which bounds what building a position more slowly could save.
   spread-episodes.csv  one row per position episode: from a change of side (the aim turns from long to short or back)
                        to the next. Columns: group, start tick, length, confidence at the start, ticks since the
-                       previous change, the trusted bots heard in the 4 ticks before, position P&L, spread paid, lots
+                       previous change, the trusted bots whose fills on our resting quotes arrived in the 4 ticks before the start (ticks
+                       start-4 to start-1; a fill at tick t is first seen at t+1), position P&L, spread paid, lots
                        taken. Facts known at the start (confidence, ticks since the last change, who was heard) are the
                        ones a rule could use.
+  spread-resting.csv   lots filled on our resting quotes and lots taken, per day and group, and the resting fill rate
+                       per tick, side and product.
 Days 22-29 are the design block; Days 37 and 38 are described, not used to choose anything.
 """
 import argparse
@@ -43,9 +46,9 @@ class Probe:
             self.syms = [s for k, s in enumerate(tr.syms) if tr.grp[k] < 7]
             self.grp = [tr.grp[tr.ix[s]] for s in self.syms]
             self.col = {s: i for i, s in enumerate(self.syms)}
-            self.rec = {k: [] for k in ("pos", "mid", "side", "take", "spr", "conf", "who")}
+            self.rec = {k: [] for k in ("pos", "mid", "side", "take", "spr", "conf", "who", "rest")}
         m, who = len(self.syms), [""] * 7
-        tk, sp = np.zeros(m), np.zeros(m)
+        tk, sp, rs = np.zeros(m), np.zeros(m), np.zeros(m)
         for _, s, q, px, name in log[self.n:]:
             i = self.col.get(s)
             if i is None:
@@ -53,7 +56,9 @@ class Probe:
             if name == "BOOK":
                 tk[i] += q
                 sp[i] += q * (last_mid[s] - px)
-            elif name in TRUSTED:
+            else:
+                rs[i] += abs(q)
+            if name in TRUSTED:
                 who[self.grp[i]] += name + ("+" if q < 0 else "-") + " "      # + = it bought from us
         self.n = len(log)
         c0, c1, c2, c3, u0, u1, u2 = [sum(tr.X[c]) for c in tr.cut]
@@ -65,6 +70,7 @@ class Probe:
         r["spr"].append(sp)
         r["conf"].append((c0, c1, c2, c3 + 0.5 * (c0 + c1 + c2), u0, u1, u2))
         r["who"].append(who)
+        r["rest"].append(rs)
 
     def done(self, d, pos, last_mid):
         out = {k: np.array(v) for k, v in self.rec.items()}
@@ -88,6 +94,8 @@ def one(d):
         v = (p * dm).sum(0)
         lag += [dict(day=d, lag=L, group=NAMES[g], pnl=v[grp == g].sum()) for g in range(7)]
     lag += [dict(day=d, lag=-1, group=NAMES[g], pnl=r["spr"][:, grp == g].sum()) for g in range(7)]   # lag -1 = spread paid
+    rest = [dict(day=d, group=NAMES[g], products=int((grp == g).sum()), resting_lots=int(r["rest"][:, grp == g].sum()),
+                 taken_lots=int(np.abs(r["take"][:, grp == g]).sum()), ticks=T) for g in range(7)]
     eps = []
     for g in range(7):
         mem = np.where(grp == g)[0]
@@ -103,9 +111,9 @@ def one(d):
         lots = np.abs(r["take"][:, mem]).sum(1)
         for e, (a, b) in enumerate(zip(starts, starts[1:] + [T])):
             eps.append(dict(day=d, group=NAMES[g], start=a, length=b - a, aim=aim[a], confidence=round(r["conf"][a, g], 3),
-                            since_last=a - starts[e - 1] if e else -1, heard=" ".join("".join(r["who"][max(0, a - 3):a + 1, g]).split()),
+                            since_last=a - starts[e - 1] if e else -1, heard=" ".join("".join(r["who"][max(0, a - 4):a, g]).split()),
                             pnl=round(pnl[a:b].sum(), 1), spread=round(sp[a:b].sum(), 1), lots=int(lots[a:b].sum())))
-    return lag, eps, r["total"]
+    return lag, eps, rest
 
 
 def days_arg(s):
@@ -125,6 +133,9 @@ if __name__ == "__main__":
         res = list(ex.map(one, days_arg(a.days)))
     lag = pd.DataFrame([x for r in res for x in r[0]])
     eps = pd.DataFrame([x for r in res for x in r[1]])
+    rest = pd.DataFrame([x for r in res for x in r[2]])
+    rest["per_tick_per_side_per_product"] = (rest.resting_lots / rest.ticks / 2 / rest.products).round(4)
+    rest.to_csv(f"{a.out}/spread-resting.csv", index=False)
     lag.round(1).to_csv(f"{a.out}/spread-lag.csv", index=False)
     eps.to_csv(f"{a.out}/spread-episodes.csv", index=False)
     blk = lambda d: "design 22-29" if d < 30 else f"Day {d}"
