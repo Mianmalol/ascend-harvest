@@ -571,6 +571,39 @@ For futures there is no earlier player day, so a futures signal found here has D
 
 **Second step, only for signals that pass.** Does the signal forecast the contract's own price change over the next 20, 100 and 500 ticks, on bot days 30–36 and on Day 37; and what does a taker earn after the spread when it acts on the signal's extreme 5% (cut set on days 22–29)? A signal that the winners react to and that forecasts on bot days as well is a mispricing anyone can take. One that forecasts on Day 37 only is either the bots answering the takers or something the takers add.
 
+## 17. Do spot crops and the basket drift with the level of temperature?
+
+**Author:** Claude (lead agent), December 7, late evening. **Status:** hypothesis, frozen fit, days and pass rule written before any run on days 30–36 or Day 37. Section 16 (temperature and the futures) is written up after this plan but was measured before it.
+
+**Hypothesis.** Section 16 finds that every future reprices within about 10 ticks of a temperature reading, upward when the temperature moves away from a mild level and downward when it moves toward it. A future is a price for the crop at a later date. If the futures rise on bad weather at once, the crop itself may be rising more slowly while that weather lasts. The claim: the mid price of each spot crop and of the basket drifts up while smoothed temperature is far from mild and down while it is mild, for hundreds of ticks, and a trader can see the temperature.
+
+**What was looked at on days 22–29 before writing this (and only those days).** The forward 250-tick change of each spot mid was regressed on smoothed temperature *S* (an average of the readings that weights the latest reading 1/25.5 and fades the rest, written EMA span 50) and its square. The fitted curves bottom out near 17 to 18 degrees for CARROT, POTATO and the basket, and cross zero near 13 and 22.5: prices sank about 1.5 per 250 ticks (basket 9.7) in mild weather and rose 7 to 10 per 250 ticks (basket 42) above 25 degrees. Within single days the relation had the same sign on 21 of 24 crop-days. The futures showed no such drift (R² 0.003), and none of the other five weather series added anything. The same days gave an unstable paper result: +21.9k a day at the threshold below, between −0.8k and +8.2k at five other thresholds, and day 23, the hottest, carried most of it. That is why the check below counts days, and why a failure would not be a surprise.
+
+**Frozen fit (days 22–29).** Predicted 250-tick change = a + b·S + c·S²:
+
+| Product | a | b | c | Lowest at |
+|---|---:|---:|---:|---:|
+| CARROT | 22.5686 | −2.7309 | 0.0769 | 17.8 |
+| POTATO | 18.3604 | −2.2203 | 0.0619 | 17.9 |
+| BROCCOLI | −1.7961 | −0.4383 | 0.0261 | 8.4 |
+| VEGGIE_BASKET | 98.0329 | −12.5943 | 0.3681 | 17.1 |
+
+BROCCOLI's curve is poorly pinned down and is kept as fitted.
+
+**Tests on days 30–36, nothing refitted.** Days 31 and 33 are cold days, which the fit days barely contain (20 of 320 blocks below 13 degrees), so they test the shape of the curve and not only its level.
+
+1. *Forecast.* Correlation between the prediction and the realised 250-tick change, sampled every 50 ticks, per product and day. **Pass:** the seven-day mean is above zero in all four products, and at least three of the four products are positive on five or more of the seven days.
+2. *Shape.* Mean realised change by temperature band (below 13, 13–16, 16–19, 19–22, 22–25, above 25). Reported for every band; expected sign: up below 13 and above 25 for CARROT, POTATO and the basket, down between 16 and 22.
+3. *Paper rule.* For each product hold the position limit long while the prediction is above +θ and short while it is below −θ, otherwise keep the position; trade toward it by taking the best displayed quote, at most its displayed size per tick; start flat at tick 200; mark at the day's last mid. θ = 1 for the crops and 5 for the basket (the best of six tried on days 22–29). **Pass:** the four products together are positive on at least five of seven days with a positive mean, and the same rule with the prediction's sign flipped has a negative mean. A second arm with θ = 4 (basket 20) and the main arm three ticks late are reported, not part of the pass rule.
+
+**Comparators.** Doing nothing (zero) and the flipped rule. For scale, listen v1 earns 25.7k a day in spot and 24.3k in the basket on bot days by official backtest.
+
+**Day 37.** Scored once with the same frozen fit, tests 1 to 3, on the book as published. Its mean temperature was 18.3, a mild day, so the prediction is a steady small fall and Day 37 can say little either way. Earlier player days carry no test here until their observation files are checked for a temperature column.
+
+**Limits known beforehand.** The paper rule cannot see its own price impact or competing takers. Windows overlap, so a day is the unit that counts. Spot and basket limits are small (80, 100, 40, 30 lots), so even a true drift of this size is worth tens of thousands a day on hot or cold days and little on mild ones.
+
+**Run.** `python3 scripts/live/temperature_drift.py LIVE_DIR TAPE_37.csv CACHE_DIR OUT_DIR`
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
