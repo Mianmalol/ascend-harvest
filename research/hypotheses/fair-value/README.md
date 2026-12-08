@@ -1271,7 +1271,7 @@ Candidate at 3816618 (SHA-256 `b6ffd53e9c104274326e1aa1f1c2f129d6ff30af71dc718a4
 
 So Day 38's gain is not in the player-set exits: the basket lost there. A copy whose exits ignore the players' tallies (a description, not a candidate) makes +1,412 on Day 37 and +11,754 on Day 38 over the entry, the difference being all basket. Changing the candidate that way now would be choosing on Day 38, so it is not done; on bot days, which have no players, the two are the same.
 
-**Decision, by the rule written before the test.** C1 failed, so Claude's recommendation is to keep the entry for December 9. The candidate goes to Marco as a bet: it costs about 6.6 thousand a day when no players are present and has gained on both live-day books so far (by 1.9 to 7.4 thousand). Nothing has been submitted.
+**Decision, by the rule written before the test.** C1 failed, so Claude's recommendation is to keep the entry for December 9. The candidate goes to Marco as a bet: it costs about 6.6 thousand a day when no players are present and has gained on both live-day books so far (by 1.9 to 7.4 thousand). Nothing has been submitted. **Marco chose to keep the entry** for December 9 on the decision card (December 8, 5:55 PM Eastern); the slow exit stays a research file and is scored against the entry on Day 39's files.
 
 ### 23 review
 
