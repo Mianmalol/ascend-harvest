@@ -330,7 +330,7 @@ Two things stand out. Every one of our option fills was one tick inside the bots
 
 | Explanation | Evidence | Verdict |
 |---|---|---|
-| Weather | On bot days the forward moves with temperature in the same window: 2.1–2.7 per degree in CARROT, 1.1–1.2 in POTATO, 2.0–2.5 in BROCCOLI (windows of 100 to 2,000 ticks). Temperature's distance from its own average does not forecast the forward: correlations within ±0.05 on days 22–29 and of the other sign on days 30–36. No other weather series or the maker inventory series shows anything. | Explains moves as they happen; no forecast |
+| Weather | On bot days the forward moves with temperature in the same window: 2.1–2.7 per degree in CARROT, 1.1–1.2 in POTATO, 2.0–2.5 in BROCCOLI (windows of 100 to 2,000 ticks). Temperature's distance from its own average does not forecast the forward: correlations within ±0.05 on days 22–29 and of the other sign on days 30–36. No other weather series or the maker inventory series shows anything. | Explains moves as they happen; no forecast. *Superseded by [section 16](#16-the-futures-follow-the-temperature-reading-about-10-ticks-late): a lead of 5 to 10 ticks.* |
 | Jumps in the forward | One-tick changes have fat tails (excess kurtosis 45–137; the crops' own prices have none in CARROT and POTATO). 44–73 jumps a day beyond 6 on days 22–29, shared across the three crops. The move over the next 300 ticks is −1.5 to −2.4 with a standard error of 0.8–2.0. | No fade, no follow-through |
 | Options against the matching future | The gap was inside ±1.8 at every one of her trades. | No arbitrage |
 | Prices snap back after a move | BROCCOLI's 1,000-tick moves are 56% of what a walk with no memory gives on bot days (range 22–96%), 38% on the six earlier player days (26–49%), 35% on Day 37. CARROT: 88% on bot days (36–174%), 53% on player days (32–71%), 66% on Day 37; rank test of player against bot days p = 0.055. POTATO and the basket: no clear difference ([by day](results/reversal-by-day.csv)). | Real in BROCCOLI on every kind of day; suggestive for CARROT on player days only |
@@ -534,6 +534,163 @@ Two readings fit all three. **They know which dips are passing.** Something we h
 **Limits.** One live day. Standardised coefficients share the same 10,000 ticks across windows and the three crops are not independent days. Bot days offer one or two bursts a day to compare with. The basket figure is a paper rule that fills the bots' displayed size; the live trader got under half.
 
 **Reproduce.** `scripts/live/follow_futures.py LIVE_DIR TAPE_37.csv CACHE_DIR results/follow-futures.csv` and `scripts/live/flow_response.py LIVE_DIR TAPE_37.csv CACHE_DIR results/`, with `TAPE_37.csv` the Day 37 tape without our own takes (written by `day37_replay.py`); figure by `scripts/figures.py`.
+
+## 15. What does a trader see at the tick the winners take?
+
+**Author:** Claude (lead agent), December 7, evening. **Status:** signals, comparison and pass rule written before any run. Marco's ask: "Can we not find more edges? Because I'm very sure there are. Look at Attis and Susie."
+
+**Why this design.** Sections 12 to 14 left two readings: the takers know which dips are passing, or the bots re-centre when a player takes. The first is a claim about something visible at the tick of the take. All entrants act on the same snapshot each tick, so whatever the takers react to is in the book and the observations at that tick or earlier. This section lists what could be there, from how the market is built, and asks of each: does it tell which way the takers take on Day 37, and does it do so only when players are present?
+
+**What can and cannot be tested before Day 38's files.** Marco's rule is that player days are for testing, not fitting. Three cases:
+
+- *Signals about the bots' own quotes* (a quote out of line with its outer layer, with its sibling contracts, with the crop, with the options). If the bots misprice, they do so on bot days too. Scales are set on days 22–29, the forecast is checked on days 30–36, and Day 37 and days 1–3 and 19–21 are tests.
+- *Signals about what the takers do* (which of the above they react to). Bot days have no takers of this kind, so this can only be read off a player day. Day 37 is used to describe, with every signal and scale fixed beforehand and nothing fitted, and bot days 30–36 are the control: a signal counts only if its link to taking on Day 37 lies outside what the bot takers show on every one of those seven days.
+- *Anything that needs the bots to answer a player's take* (the second reading) cannot be fitted or tested on bot days at all, and Day 37 alone cannot separate it from the first reading. That waits for Day 38's files and the size test written in section 14.
+
+For futures there is no earlier player day, so a futures signal found here has Day 38 as its first clean test. For crops and the basket, days 1–3 and 19–21 are a test today.
+
+**Signals, per futures contract at tick t, from the bots' book at t and earlier.** Signs are not presumed; each is reported as measured.
+
+| Family | Signal | Mechanism it stands for |
+|---|---|---|
+| Last move | mid now minus mid 1, 5 and 20 ticks ago; ask's own 1-tick move; bid's own 1-tick move | A quote redrawn lower offers a cheap ask for one tick |
+| Distance from recent price | mid minus its average over about 20 and about 200 ticks | A dip relative to a smoother fair value |
+| Outer layer | midpoint of the second level minus midpoint of the first | The outer bot's quotes sit on the true centre and the inner bot's wander |
+| Siblings | contract's mid minus the mean of the crop's other futures, less its own slow average | One contract out of line with the crop's shared level |
+| Crop | crop's futures average minus the crop's spot mid, less its slow average | Futures as a whole out of line with spot |
+| Spot leads | spot's 5-tick move minus the futures average's 5-tick move | Futures quotes that have not yet caught up with spot |
+| Options | forward implied by calls minus puts across strikes of the matching expiry, minus the future, less its slow average (CARROT day 45, POTATO day 49) | Options and futures of one expiry disagree |
+| Other crops | the other two crops' futures 5-tick moves, in their own units | A common move not yet in this crop |
+| Makers' inventory | the published inventory of the contract minus its slow average; its change over 20 ticks | The makers lean their quotes to shed inventory |
+| Book | size at the best bid minus size at the best ask over their sum, levels 1 and 2 | Displayed interest |
+| Weather | 1-tick change in temperature, sunshine, rainfall, humidity, wind, soil moisture | News the bots' quotes take in late |
+
+**Measure.** For each signal and crop: its correlation with the signed lots taken from the makers on that tick (buys minus sells, from the tape with our own takes removed), on Day 37 and on each of bot days 30–36. Signals are in units of their own standard deviation on days 22–29.
+
+**Pass rule for "the winners react to it".** In at least two of the three crops, Day 37's correlation lies outside the range of all seven bot days, with the same sign in every crop where it does. About 25 signals are read at once, so one or two passing by chance is expected to be rare but not impossible given seven control days; a pass is a lead for Day 38, not a result.
+
+**Second step, only for signals that pass.** Does the signal forecast the contract's own price change over the next 20, 100 and 500 ticks, on bot days 30–36 and on Day 37; and what does a taker earn after the spread when it acts on the signal's extreme 5% (cut set on days 22–29)? A signal that the winners react to and that forecasts on bot days as well is a mispricing anyone can take. One that forecasts on Day 37 only is either the bots answering the takers or something the takers add.
+
+**Result (December 7, late evening).** [Table](results/signals.csv) · [script](scripts/live/signals.py). The pass rule turned out far too easy: 16 of the 23 signals pass it on the direction of taking. The bots' takers are random, so their seven days span about ±0.05, and on Day 37 anything tied to recent price clears that. What the screen does show is the order of the signals. The direction of Day 37's futures taking goes with the outer layer (+0.35 to +0.51), against the distance from the 20- and 200-tick average (−0.33 to −0.49: buying below the average), against the contract's gap to its sibling contracts (−0.22 to −0.42) and against the futures' gap to spot (−0.19 to −0.33). Of the six weather series only temperature shows anything (+0.08 to +0.20 on its one-tick change). On bot days the same signals forecast little: the outer layer +0.11 at 20 ticks on both blocks of days, the sibling gap −0.04 to −0.05 at every horizon, temperature's one-tick change +0.02 at 20 ticks on days 22–29 and nothing on days 30–36. The temperature line was the one that did not fit either reading from section 14, and following it gave section 16. The second step was not run for the other signals: with a rule this loose a "pass" picks nothing out.
+
+## 16. The futures follow the temperature reading about 10 ticks late
+
+**Author:** Claude (lead agent), December 7, late evening. **Status:** found after the section 15 screen; nothing here was written down beforehand. The weights and T0 are fitted on days 22–29 only and frozen. **The curved form was not chosen blind:** a straight-line model was fitted first and scored on days 22–37, it had the wrong sign on the cold days 31 to 33, and the curve was adopted after seeing that. So days 30–36 and Day 37 check the frozen numbers but not the choice of form; Day 38 is the first clean test of both. Reviewed by a second agent (see Review). Marco's asks: what could a short program earn 250k a day from, and "all the futures and the carrot and the underlyings have some sort of correlation … there are fundamental signals that can reliably predict where the direction goes."
+
+**How big the prize is, and how much moves together** ([ceilings](results/ceilings.csv), [shared factor](results/shared-factor.csv), days 22–29). A trader told each product's price 200 ticks ahead, holding its limits and paying the spread, would make 272k a day (futures 159k, spot 70k, basket 43k); told 20 ticks ahead, 670k; told 1,000 ticks ahead, 136k. So 250k a day is about what knowing direction 200 ticks out is worth. For scale, the bots' takers pay about 199k a day in spread at the bots' own quotes (options 74k, futures 75k, spot 37k, basket 13k), and our best measured legs put side by side (listen v1 plus flow v1's options leg, never run as one file) come to about 138k a day. On the shared move Marco describes: within CARROT and within BROCCOLI, spot and the five far futures share one factor that carries 73 to 83% of their variance. POTATO's futures move together (0.59 to 0.81 with each other) but barely with POTATO spot (0.02 to 0.30). The basket follows its parts at 0.73 over one tick and 0.95 over 100.
+
+**The finding.** That shared futures factor has a visible input. Each tick the observations publish a temperature reading. The futures of all three crops move with it, late, and by an amount that depends on how warm it is.
+
+![Left: share of the futures response arriving on each tick after a reading, peaking at tick 9. Middle: futures move per degree against the half-day's temperature, rising through zero near 16 degrees. Right: on Day 37 the share of taken lots that were buys rises from 3% to 92% with the temperature forecast, against a flat 50% on bot days.](../../plots/mechanism-anomalies/temperature-futures.png)
+
+- *The delay* ([weights](results/temperature-lag-weights.csv)). The response to one reading builds evenly over ticks 0 to 9, peaks at tick 9, and then fades by about 15% a tick. That is the shape of a 10-reading average followed by a slow catch-up, the same for the three crops and for each of a crop's far contracts (five, or four on the days one has just expired). Spot crops and the basket show no response at any lag.
+- *The size and sign* ([by day](results/temperature-by-day.csv)). On the hottest day (23, average 26 degrees) one degree moved CARROT futures 10.5 points once it had arrived. On ordinary days near 19 degrees it was 2.5 to 4.2, near 16 degrees about 1, at 15.6 degrees zero, and on the cold days 31 and 33 (10 degrees) it was −6.4 and −4.9. Half-days follow the same line. POTATO moves about 0.6 as much as CARROT, BROCCOLI about 0.75. A response that is linear in temperature and changes sign near 16 degrees is what a price curved like a bowl gives: lowest at a mild temperature, higher when it is hotter or colder. The fitted model uses x = (T − T0)²/2 in place of T; the pooled fit puts T0 at 13.0 for CARROT and 13.1 for POTATO but is nearly flat up to 15.5 (R² 0.0460 against 0.0435 for CARROT), and their day-by-day line crosses zero at 15.7. BROCCOLI is less well pinned: its 11.5 is the edge of the search grid (8.4 on a wider grid) and its day-by-day line crosses zero at about 14.
+- *Of the six numeric weather series, only temperature* ([all series](results/weather-series.csv)). The same 45-lag regression run day by day for sunshine, rainfall, humidity, wind and soil moisture explains nothing for any target (eight-day means within ±0.05% of variance, single days −0.22% to +0.35%, against 2.8 to 3.1% of one-tick futures variance for temperature). The weather state and pest alert columns are not in this table.
+- *How much it explains.* Of the futures average's move over 50 ticks, the temperature part accounts for 29 to 32% on days 22–29, 13 to 23% on days 30–36 and 14 to 27% on Day 37; over 200 ticks 26 to 27%, 12 to 21% and 15 to 21%. CARROT and POTATO have almost the same share on every day, which is the one factor the fair-value note found between them.
+
+**As a forecast.** Because the response is late, readings already published say where the futures go next. The forecast replaces readings not yet seen by the slow level of x.
+
+| Forecast against the realised move of the futures average | Days 22–29 (fitted) | Days 30–36 (check) | Day 37 |
+|---|---:|---:|---:|
+| Correlation, next 5 ticks | 0.29 to 0.31 | 0.18 to 0.24 | 0.23 to 0.26 |
+| Correlation, next 10 ticks | 0.19 to 0.20 | 0.12 to 0.15 | 0.17 |
+| Correlation, next 20 ticks | 0.00 | 0.00 to 0.01 | −0.01 to 0.02 |
+| Worst and best single day, 5 ticks | 0.19 to 0.48 | 0.06 to 0.35 | |
+| Typical size of the 10-tick forecast (points) | 0.7 to 1.1 | 0.5 to 0.8 | 0.6 to 1.0 |
+| Half the bid-to-ask width (points) | 2.6 to 3.4 | 2.6 to 3.4 | 2.6 to 3.3 |
+
+Ranges are across the three crops. Every one of the 21 check crop-days is positive. The cold days 31 to 33 are where a straight-line model has the wrong sign (−0.29 to −0.41 for CARROT), and they are also where the curved form came from, so they are not an independent check of it. With T0 set to 15.5 for all crops the check-day figure is slightly higher (0.20 to 0.28). The lead ends inside 20 ticks. Temperature's slow level does pull back toward about 19.5 degrees over the next thousand ticks, but the futures do not move with that expected return (correlation −0.08 to +0.09 on days 22–29, a scratch calculation not kept as a table): the futures already hold what is known about where the weather is heading, and only the last 10 ticks of news are late.
+
+**What it is worth to a taker: nothing by itself.** A paper trader takes the best displayed quote in every far contract when the 10-tick forecast is beyond a threshold and holds until the opposite signal, marked at the last mid.
+
+| Threshold (points) | Days 22–29 | Days 30–36 | Day 37 |
+|---:|---:|---:|---:|
+| 2 | −24,520 (1 of 8 days up) | −25,770 (0 of 7) | −57,500 |
+| 3 | −7,970 (2 of 8) | −3,866 (3 of 7) | −23,924 |
+| 4 | +4,027 (4 of 8) | +412 (2 of 7) | −10,010 |
+| 5 | +4,587 (5 of 8) | −378 (1 of 7) | −2,199 |
+
+A forecast of about 1 point cannot pay for a 3-point crossing. The thresholds that look positive on the fitted days are flat on the check days.
+
+**Who trades on it on Day 37** ([by forecast](results/temperature-takes-by-forecast.csv), [takes](results/temperature-day37-takes.csv), [named fills](results/temperature-day37-names.csv)). This is a description of one live day. Nothing was fitted to it, but it is not a test either: temperature was picked out because it went with Day 37's taking in the section 15 screen, so Day 38 is the first test of "players trade on it". The counts below cover takes that printed at or through the published best quote, 61% of Day 37's far-futures lots; the other 39% printed inside the published spread and are not classified.
+
+- Of the lots that took a bot quote in the far futures while the forecast pointed down by more than 2 points, 3% were buys. With the forecast up by more than 2 points, 92% were buys. In between it rises in step (13%, 23%, 46%, 75%, 90%). On bot days the share is 48 to 53% in every group. Weighted by lots, the direction of taking and the forecast correlate at +0.56 to +0.60.
+- Our own fills name the other side. Thomas: 330 lots in the far futures, 98.5% of them the way the forecast pointed, the forecast worth 1.57 points his way on average, and he was ahead of our price by 1.7 points after 10 ticks, 4.7 after 100 and 8.0 after 500. Attis: 523 lots, 59% with the forecast, 0.14 points his way, ahead by 0.1, 1.3 and 2.2. The bots that hit our quotes: 51.5% with the forecast.
+- The money is not in the takes that follow the forecast. Takes with the forecast by more than 1.5 points (17,089 lots) were ahead by 0.4 a lot after 10 ticks and 0.7 after 500. Takes made with the forecast inside half a point (20,372 lots) were behind by 1.5 after 10 ticks and ahead by 3.4 after 500, and the 5,055 lots taken against it were ahead by 8.7 to 9.7 after 500. So Day 37 had at least two kinds of futures taker: one trading temperature for a few ticks at about break-even, and one buying falls that pay over hundreds of ticks. The second is where most of the futures takers' profit sits and is still not explained.
+
+**What this changes in section 14** ([control](results/temperature-day37-control.csv)). Section 14 found that Day 37's futures prices move with recent taking. With the temperature forecast in the same regression, the 5-tick coefficient on taking falls from 0.19–0.24 to 0.11–0.16: about 40% of that link was takers and price both following temperature. At 20 and 100 ticks the forecast explains none of it (0.13 to 0.25 with or without). The second-agent review's point stands and is sharpened: the first few ticks after a take are partly the takers knowing something visible, and the longer link is still open between "they know" and "the bots answer them".
+
+**It also corrects section 9**, which read weather as "explains moves as they happen; no forecast". There is a forecast of 5 to 10 ticks. It was missed because the earlier test smoothed temperature and pooled days whose responses have opposite signs.
+
+**Where it could help, none of it built.** (1) Timing: a trader that is going to take a futures quote anyway, as listen v1 does when it follows a trusted bot, can wait a few ticks when the forecast is against it. That is worth up to the forecast, about 1 point a lot. (2) Protection: on a live day a temperature trader hits resting futures quotes that are 1 to 2 points stale; moving the quote centre by the forecast removes that. Our futures quotes lost little to it on Day 37 (Thomas's 330 lots), so this matters only for a trader that quotes size. (3) The same lag applies to options through the future's price.
+
+**Limits.** The weights were fitted on days 22–29, and the curved form was chosen with days 30–36 in view (see Status), so those days and Day 37 confirm the numbers, not the form. The observations file is assumed to show at tick t what a trader sees at tick t; that needs one probe backtest. Thomas's use of temperature is inferred from 56 fills on our quotes and from the tape, not from his code.
+
+**Registered for Day 38's files, nothing refitted:** the 5-tick forecast correlation per crop (expected 0.18 to 0.26); the lots-weighted correlation between take side and forecast (expected well above the ±0.08 that another day's temperature gives), with the seven buy shares alongside; that correlation with the forecast shifted by −5 to +5 ticks (expected to peak at no shift); and the section 14 coefficients with and without the forecast.
+
+**Review.** Second agent (Claude, same model, separate agent with no access to this thread's reasoning) on commit 7c03473; an independent recalculation from the raw files with its own code, not a rerun. Every number it recomputed matches: the lag weights (largest difference 5e-6), the forecast correlations on all blocks, the per-degree responses, the paper taker, the seven buy shares and Thomas's 330 lots. No look-ahead: changing readings after a tick leaves the forecast at that tick unchanged, and readings one to six ticks ahead carry no weight, so the file does not look shifted against prices. What it added: (1) the provenance point now in Status; (2) with another day's temperature or the forecast shifted by 200 ticks, the Day 37 link between take side and forecast falls to within ±0.08, so it is not chance, and it is not momentum (0.57 alone, 0.56 with the last 5, 10 and 20-tick moves in the regression); (3) the link is uneven through the day, 0.32 to 0.41 in the first 6,000 ticks and 0.72 in the last 2,000, which hold 43% of the classified lots; (4) takers trade about 23 lots a tick when the forecast is beyond 2 points against 3.4 when it is inside half a point; (5) if the reading in fact reaches a trader one tick late, the check-day correlation falls only from 0.24 to 0.22. Not recomputed by the reviewer: the gains by forecast group, the named players' gains, the ceilings and shared-factor tables. Scripts were left in the review's scratch folder and are not in the repository.
+
+**Run.** `python3 scripts/live/temperature_lag.py LIVE_DIR TAPE_37.csv CACHE_DIR OUT_DIR MY_TRADES_37.csv` and `python3 scripts/live/ceilings.py LIVE_DIR TAPE_37.csv CACHE_DIR OUT_DIR`.
+
+## 17. Do spot crops and the basket drift with the level of temperature?
+
+**Author:** Claude (lead agent), December 7, late evening. **Status:** hypothesis, frozen fit, days and pass rule written before any run on days 30–36 or Day 37. Section 16 (temperature and the futures) is written up after this plan but was measured before it.
+
+**Hypothesis.** Section 16 finds that every future reprices within about 10 ticks of a temperature reading, upward when the temperature moves away from a mild level and downward when it moves toward it. A future is a price for the crop at a later date. If the futures rise on bad weather at once, the crop itself may be rising more slowly while that weather lasts. The claim: the mid price of each spot crop and of the basket drifts up while smoothed temperature is far from mild and down while it is mild, for hundreds of ticks, and a trader can see the temperature.
+
+**What was looked at on days 22–29 before writing this (and only those days).** The forward 250-tick change of each spot mid was regressed on smoothed temperature *S* (an average of the readings that weights the latest reading 1/25.5 and fades the rest, written EMA span 50) and its square. The fitted curves bottom out near 17 to 18 degrees for CARROT, POTATO and the basket, and cross zero near 13 and 22.5: prices sank about 1.5 per 250 ticks (basket 9.7) in mild weather and rose 7 to 10 per 250 ticks (basket 42) above 25 degrees. Within single days the relation had the same sign on 21 of 24 crop-days. The futures showed no such drift (R² 0.003), and none of the other five weather series added anything. The same days gave an unstable paper result: +21.9k a day at the threshold below, between −0.8k and +8.2k at five other thresholds, and day 23, the hottest, carried most of it. That is why the check below counts days, and why a failure would not be a surprise.
+
+**Frozen fit (days 22–29).** Predicted 250-tick change = a + b·S + c·S²:
+
+| Product | a | b | c | Lowest at |
+|---|---:|---:|---:|---:|
+| CARROT | 22.5686 | −2.7309 | 0.0769 | 17.8 |
+| POTATO | 18.3604 | −2.2203 | 0.0619 | 17.9 |
+| BROCCOLI | −1.7961 | −0.4383 | 0.0261 | 8.4 |
+| VEGGIE_BASKET | 98.0329 | −12.5943 | 0.3681 | 17.1 |
+
+BROCCOLI's curve is poorly pinned down and is kept as fitted.
+
+**Tests on days 30–36, nothing refitted.** Days 31 and 33 are cold days, which the fit days barely contain (20 of 320 blocks below 13 degrees), so they test the shape of the curve and not only its level.
+
+1. *Forecast.* Correlation between the prediction and the realised 250-tick change, sampled every 50 ticks, per product and day. **Pass:** the seven-day mean is above zero in all four products, and at least three of the four products are positive on five or more of the seven days.
+2. *Shape.* Mean realised change by temperature band (below 13, 13–16, 16–19, 19–22, 22–25, above 25). Reported for every band; expected sign: up below 13 and above 25 for CARROT, POTATO and the basket, down between 16 and 22.
+3. *Paper rule.* For each product hold the position limit long while the prediction is above +θ and short while it is below −θ, otherwise keep the position; trade toward it by taking the best displayed quote, at most its displayed size per tick; start flat at tick 200; mark at the day's last mid. θ = 1 for the crops and 5 for the basket (the best of six tried on days 22–29). **Pass:** the four products together are positive on at least five of seven days with a positive mean, and the same rule with the prediction's sign flipped has a negative mean. A second arm with θ = 4 (basket 20) and the main arm three ticks late are reported, not part of the pass rule.
+
+**Comparators.** Doing nothing (zero) and the flipped rule. For scale, listen v1 earns 25.7k a day in spot and 24.3k in the basket on bot days by official backtest.
+
+**Day 37.** Scored once with the same frozen fit, tests 1 to 3, on the book as published. Its mean temperature was 18.3, a mild day, so the prediction is a steady small fall and Day 37 can say little either way. Earlier player days carry no test here until their observation files are checked for a temperature column.
+
+**Limits known beforehand.** The paper rule cannot see its own price impact or competing takers. Windows overlap, so a day is the unit that counts. Spot and basket limits are small (80, 100, 40, 30 lots), so even a true drift of this size is worth tens of thousands a day on hot or cold days and little on mild ones.
+
+**Run.** `python3 scripts/live/temperature_drift.py LIVE_DIR TAPE_37.csv CACHE_DIR OUT_DIR`
+
+**Result (December 7, late evening), from the committed plan at 72f4904 with nothing changed.** [Per day](results/temperature-drift.csv) · [by band](results/temperature-drift-bands.csv) · [fit](results/temperature-drift-fit.csv)
+
+![Left: the basket's average 250-tick change by temperature band, a bowl on both the fitted and the check days. Middle: the three crops on the check days. Right: the paper rule by day with the flipped rule as a dash, positive on four of seven check days.](../../plots/mechanism-anomalies/temperature-drift.png)
+
+| Test on days 30–36 | CARROT | POTATO | BROCCOLI | Basket | Verdict |
+|---|---:|---:|---:|---:|---|
+| 1. Forecast correlation, mean (days positive of 7) | 0.22 (6) | 0.08 (5) | 0.04 (5) | 0.19 (5) | **Pass by the rule as written**; see the review below |
+| 2. Mean 250-tick change below 13 degrees (488 samples, days 31 to 33 mostly) | +3.8 | +2.2 | +0.1 | +14.6 | As expected |
+| 2. Between 13 and 16 degrees (274) | −0.1 | −1.7 | −2.7 | −8.2 | No sign stated |
+| 2. Between 16 and 19 degrees (270) | −2.4 | −0.3 | −4.6 | −9.4 | As expected |
+| 2. Between 19 and 22 degrees (202) | −1.3 | −0.1 | −1.8 | −5.6 | As expected |
+| 2. Between 22 and 25 degrees (61) | +1.0 | −1.4 | +4.4 | +1.3 | No sign stated |
+| 2. Above 25 degrees (41 samples, 35 of them one stretch of day 34) | +5.8 | −1.2 | +1.6 | +9.1 | Too few to count: the hot side is untested here |
+| 3. Paper rule, per day | +3,079 | −702 | +1,392 | +8,165 | |
+
+**Test 3 as a whole: missed.** The four products together made +11,934 a day on days 30–36, but on four days of seven (+38.9k and +24.2k on the cold days 31 and 33, +21.4k and +11.6k on days 34 and 36; −4.3k, −2.9k and −5.4k on days 30, 32 and 35) where the rule needed five. The flipped rule lost on all seven days (−35,404 a day), so the direction carries information: about 24k a day before costs, of which crossing the spread on some nine changes of side a day takes half. Three ticks late made no difference (+11,786). The wider-threshold arm made +7,887 a day, also on four days of seven. On the fitted days the same rule made +21,935 (seven of eight).
+
+**Day 37, scored once.** Forecast correlation +0.17 basket, +0.16 POTATO, +0.21 BROCCOLI, −0.01 CARROT. Paper rule +17,102 (basket +14.7k, POTATO +5.1k, BROCCOLI +2.1k, CARROT −4.8k); flipped −43,992; the wide arm −4,066. One mild day, as said beforehand, shows little.
+
+**Reading, after review.** The drift is there on days it was not fitted on for CARROT and for the basket, which is two parts CARROT; POTATO is borderline and BROCCOLI shows nothing. The cold side of the curve, which the fitted days barely contained, came out with the predicted sign for CARROT, POTATO and the basket, on the strength of three cold days (31 to 33). The hot side has no test on the check days. The picture is at least coherent: bad weather raises crop prices slowly while it lasts, and the futures take the whole expected rise at once (section 16), which is why the futures show no such drift. As a trade it is small and uneven: around 12k a day on paper, of which the two cold days 31 and 33 supply 76% (the other five days average +4.1k, three of them negative), in products where listen v1 already uses the same position limits. It did not meet the rule set for it and is not a candidate by itself. Its use would be as a lean on the direction listen v1 holds in spot and the basket when no trusted bot is speaking, and that needs its own test.
+
+**Not supported.** The gap between a far future's close and its reopening next morning (the hidden mark of section 9) goes with how far temperature is from mild at the close at 0.63 to 0.76 over 15 days, but one day (22) carries it: without that day 0.21 to 0.34. Left as a note for the fair-value topic, not a finding.
+
+**Registered for Day 38's files, nothing refitted:** tests 1 to 3 with the fit above, and for CARROT and the basket the share of other-day temperature paths that give a forecast correlation as high as the real one. For the next day whose average temperature is below 13 or above 25: the sign of the day's move in CARROT and the basket (up).
+
+**Review.** Same second agent, same commit, independent recalculation. All of section 17's numbers match, the plan and script are unchanged between the plan commit and the result, and the first results table was written after the plan was committed. Its corrections, applied above: (1) the forecast test passes as written, but the evidence is CARROT (mean 0.22, beaten by fewer than 1 in 1,000 placebo draws that pair a check day's prices with another day's temperature) and the basket (0.19, the same), with POTATO at 0.08 (1 in 17) and BROCCOLI at 0.04 (1 in 4); the pass rule as a whole is met by 7.2% of placebo draws, so it was a loose rule, and single-day correlations of 0.2 mean little (a placebo day has a standard deviation of 0.15 to 0.18). (2) The paper rule's direction is real against the same placebo (placebo mean −12.5k a day; the real +11.9k is beaten by 0.17% of draws), and part of it is timing within the day (the day's own temperature shifted in time gives −4.3k). (3) Days 31 and 33 carry 76% of it. (4) The bands drop one sample where smoothed temperature dipped below zero; it changes the cold basket figure from +14.6 to +14.8.
 
 ## What this does and does not show
 
