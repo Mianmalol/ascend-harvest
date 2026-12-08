@@ -1,9 +1,13 @@
-"""Open-loop fuzz of harvest_listen_v1.Trader: random positions, books, fills and names; check the exchange's rules on every tick."""
+"""Open-loop fuzz of harvest_listen_v1.Trader: random positions, books, fills and names; check the exchange's rules on every tick.
+
+HARVEST_TRADER names another trader file (section 20: the jump variant). FUZZ_NAMES adds counterparty names, comma
+separated. FUZZ_SWEEP=1 allows an order to go past the best price, and still requires it to fit the size shown up to its price.
+"""
 import importlib.util, random, sys, traceback
 import os
 R3 = os.environ.get("HARVEST_ROUND3", "/home/user/data/raw/round_3/round_3")
 s = importlib.util.spec_from_file_location("datamodel", f"{R3}/datamodel.py"); dm = importlib.util.module_from_spec(s); s.loader.exec_module(dm); sys.modules["datamodel"] = dm
-s = importlib.util.spec_from_file_location("tut", os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".."), "strategies", "forward-test", "harvest_listen_v1.py")); T = importlib.util.module_from_spec(s); s.loader.exec_module(T)
+s = importlib.util.spec_from_file_location("tut", os.environ.get("HARVEST_TRADER") or os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".."), "strategies", "forward-test", "harvest_listen_v1.py")); T = importlib.util.module_from_spec(s); s.loader.exec_module(T)
 
 CROPS = {"CARROT": (80, 30, 900), "POTATO": (100, 40, 550), "BROCCOLI": (40, 15, 2500)}
 def listings_for(day, drop=()):
@@ -20,6 +24,8 @@ def listings_for(day, drop=()):
     return L, lim
 
 NAMES = ["B45", "B16", "B04", "B29", "B47", "B07", "B66", None, "", "Susie", "Thomas", "Attis", "Zed", "SUBMISSION", "B", "Bx1", "b45"]
+NAMES += [x for x in os.environ.get("FUZZ_NAMES", "").split(",") if x]
+SWEEP = os.environ.get("FUZZ_SWEEP") == "1"
 
 def fuzz(seed, ticks=6000, overrides=None, p_weird=0.08):
     rnd = random.Random(seed)
@@ -93,12 +99,14 @@ def fuzz(seed, ticks=6000, overrides=None, p_weird=0.08):
                 for o in orders:
                     if o.quantity > 0 and o.price >= ba:
                         stats["takes"] += 1
-                        if o.price > ba: stats["through"] += 1; bad.append("through")
-                        elif o.quantity > -d.sell_orders[ba]: stats["oversize"] += 1; bad.append("oversize")
+                        if o.price > ba and not SWEEP: stats["through"] += 1; bad.append("through")
+                        elif o.quantity > -sum(v for q_, v in d.sell_orders.items() if q_ <= o.price): stats["oversize"] += 1; bad.append("oversize")
+                        elif o.price > ba: stats["sweeps"] = stats.get("sweeps", 0) + 1
                     if o.quantity < 0 and o.price <= bb:
                         stats["takes"] += 1
-                        if o.price < bb: stats["through"] += 1; bad.append("through")
-                        elif -o.quantity > d.buy_orders[bb]: stats["oversize"] += 1; bad.append("oversize")
+                        if o.price < bb and not SWEEP: stats["through"] += 1; bad.append("through")
+                        elif -o.quantity > sum(v for q_, v in d.buy_orders.items() if q_ >= o.price): stats["oversize"] += 1; bad.append("oversize")
+                        elif o.price < bb: stats["sweeps"] = stats.get("sweeps", 0) + 1
             else:
                 stats["wrongside"] += 1; bad.append("orders with no two-sided book")
             if bad and stats.get("shown", 0) < 5:
