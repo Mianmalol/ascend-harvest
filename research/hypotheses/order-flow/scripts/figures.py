@@ -6,6 +6,10 @@ import os, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.lines
+import matplotlib.patches
+import matplotlib.path
+import matplotlib.ticker
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,35 +78,103 @@ def flow_signal():
     fig.savefig(os.path.join(OUT, "flow-signal.png"))
 
 
-def replays():
-    d = pd.read_csv(os.path.join(RES, "replays.csv"))
-    traders = [("hybrid_v2", "hybrid v2"), ("options_v1_fast", "options v1 fast (live entry)"), ("flow_v1", "flow v1")]
-    groups = [("Bot days 22-36\n(15 days, no other players)", 3), ("Round 1 player days\n(days 1-3)", 1), ("Round 2 player days\n(days 19-21)", 2)]
-    fig, ax = plt.subplots(figsize=(9.6, 4.6))
-    w = 0.24
-    for j, ((key, label), c) in enumerate(zip(traders, C)):
-        for i, (_, rnd) in enumerate(groups):
-            g = d[(d.trader == key) & (d["round"] == rnd)]
-            per = g.groupby("fills").pnl.sum() / g.day.nunique() / 1000
-            x = i + (j - 1) * (w + 0.02)
-            ax.bar(x, per["us"], width=w, color=c, linewidth=0, label=label if i == 0 else None)
-            lo, hi = per.min(), per.max()
-            if len(per) > 1:
-                ax.plot([x, x], [lo, hi], color=INK, lw=1.2)
-                ax.plot([x - 0.04, x + 0.04], [lo, lo], color=INK, lw=1.2)
-                ax.plot([x - 0.04, x + 0.04], [hi, hi], color=INK, lw=1.2)
-            top = max(hi, 0)
-            ax.text(x, top + 2.5, f"{per['us']:+.0f}k", ha="center", va="bottom", fontsize=9, color=INK)
-    ax.axhline(0, color=MUTED, lw=1)
-    ax.set_xticks(range(len(groups)))
-    ax.set_xticklabels([g for g, _ in groups], color=INK)
-    ax.set_ylabel("replay P&L per day (thousands)")
-    ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper right", fontsize=9.5)
-    ax.set_title("Local replay: flow v1 gives up a little on bot days and stops losing on player days", loc="left", fontsize=12)
-    ax.text(0.0, -0.2, "Bars: our quote fills first at a shared price. Whiskers: range over the three fill assumptions (player days only).",
-            transform=ax.transAxes, fontsize=8.5, color=MUTED)
-    fig.tight_layout()
+# The nine traders in the order they were written. A trader keeps its colour in every figure. The order below is
+# validated for colour-blind separation between neighbours (dataviz validator, light surface). The jump version is
+# listen v1 plus one rule, so it shares listen v1's colour and is told apart by a solid line and a filled marker.
+TRADERS = [("speed", "speed.py", "#f2a600", "makers"), ("hybrid_v2", "hybrid v2", "#257de0", "makers"),
+           ("options_v1", "options v1 / v1 fast", "#f47230", "makers"), ("flow_v1", "flow v1", "#00b894", "flow"),
+           ("flow_v2", "flow v2", "#ec4647", "flow"), ("flow_v5", "flow v5", "#6a4ce2", "flow"),
+           ("flow_v6", "flow v6", "#ee7fac", "flow"), ("listen_v1", "listen v1", "#008a17", "listen"),
+           ("listen_v1_jump", "listen v1 + jump rule", "#008a17", "listen")]
+CONTEXT = "#dadada"
+AXIS = "#c2c2c2"
+
+
+def _k(v, digits=1):
+    """A value already in thousands, signed, with a true minus sign."""
+    return f"{v:+.{digits}f}".replace("-", "\u2212")
+
+
+def _hbar(ax, y, v, h, color):
+    """A horizontal bar from zero to v: square at the baseline, a 4 px rounded data end. Set the axes limits first."""
+    box = ax.get_window_extent()
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    r = 4 / 96 * ax.figure.dpi
+    rx = min(r / (box.width / (x1 - x0)), abs(v))
+    ry = min(r / (box.height / (y1 - y0)), h / 2)
+    sx = 1 if v >= 0 else -1
+    P = matplotlib.path.Path
+    verts = [(0, y - h / 2), (v - sx * rx, y - h / 2), (v, y - h / 2), (v, y - h / 2 + ry), (v, y + h / 2 - ry),
+             (v, y + h / 2), (v - sx * rx, y + h / 2), (0, y + h / 2), (0, y - h / 2)]
+    codes = [P.MOVETO, P.LINETO, P.CURVE3, P.CURVE3, P.LINETO, P.CURVE3, P.CURVE3, P.LINETO, P.CLOSEPOLY]
+    ax.add_patch(matplotlib.patches.PathPatch(P(verts, codes), facecolor=color, edgecolor="none", zorder=2))
+
+
+def regimes():
+    """What each trader makes a day in each kind of day, on one scale (replaces the three-trader replay figure)."""
+    d = pd.read_csv(os.path.join(RES, "models-by-day.csv"), keep_default_na=False)
+    d["pnl"] = d.pnl.astype(float) / 1000
+    off = d[(d.source == "official") & (d.day <= 36)]
+    rep = d[d.source == "replay"]
+    panels = [("Bots only, days 22\u201336", "the exchange's own backtest \u00b7 official", (-12, 276)),
+              ("Round 1, days 1\u20133", "with players \u00b7 local replay", (-52, 40)),
+              ("Round 2, days 19\u201321", "with players \u00b7 local replay", (-52, 72)),
+              ("Day 37", "with its players \u00b7 local replay", (-126, 26))]
+    n = len(TRADERS)
+    fig, axes = plt.subplots(1, 4, figsize=(14.5, 6.9), sharey=True,
+                             gridspec_kw={"width_ratios": [hi - lo for _, _, (lo, hi) in panels], "wspace": 0.07})
+    fig.subplots_adjust(left=0.125, right=0.985, top=0.84, bottom=0.275)
+    for ax, (title, sub, (lo, hi)) in zip(axes, panels):
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(-0.85, n - 0.45)
+        ax.axvline(0, color=AXIS, lw=1, zorder=1)
+        ax.set_title(title, loc="left", fontsize=10.5, color=INK, pad=20)
+        ax.text(0, 1.018, sub, transform=ax.transAxes, fontsize=8.5, color=MUTED, va="bottom")
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(50))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "\u2212")))
+    for i, (key, label, c, _) in enumerate(TRADERS):
+        y = n - 1 - i
+        g = off[off.trader == key].pnl
+        cells = [(g.mean(), g.min(), g.max())]
+        for days in ((1, 2, 3), (19, 20, 21), (37,)):
+            m = rep[(rep.trader == key) & rep.day.isin(days)].groupby("fills").pnl.mean()
+            cells.append((m["inside"], m.min(), m.max()))
+        for ax, (v, lo, hi) in zip(axes, cells):
+            _hbar(ax, y, v, 0.5, c)
+            ax.plot([lo, hi], [y - 0.4, y - 0.4], color=MUTED, lw=1.0, zorder=3, solid_capstyle="butt")     # the range, under the bar
+            for e in (lo, hi):
+                ax.plot([e, e], [y - 0.47, y - 0.33], color=MUTED, lw=1.0, zorder=3)
+            ax.annotate(_k(v, 0) + "k", (v, y), xytext=(5 if v >= 0 else -5, 0), textcoords="offset points",
+                        ha="left" if v >= 0 else "right", va="center", fontsize=9, color=INK)
+        b37 = d[(d.source == "official") & (d.day == 37) & (d.trader == key)].pnl.iloc[0]
+        axes[0].plot([b37], [y - 0.4], marker="o", ms=6, mfc="white", mec=INK, mew=1.2, ls="none", zorder=4)
+        if key == "flow_v5":
+            lv = d[(d.source == "live") & (d.trader == key)].pnl.iloc[0]
+            axes[3].plot([lv], [y - 0.4], marker="D", ms=6, mfc=INK, mec="white", mew=0.9, ls="none", zorder=5)
+            axes[3].annotate(f"counted live result {_k(lv)}k", (-15, y - 0.4), xytext=(-7, 0), textcoords="offset points",
+                             ha="right", va="center", fontsize=8.5, color=INK)
+    axes[0].set_yticks(range(n))
+    axes[0].set_yticklabels([label for _, label, _, _ in TRADERS][::-1], color=INK, fontsize=10)
+    fig.supxlabel("P&L per day, thousands (the same scale in all four panels)", x=0.555, y=0.2, fontsize=9.5, color=MUTED)
+    fig.suptitle("What each trader makes a day: 57 to 121 thousand from the bots alone, a fraction of it or a loss once players are present",
+                 x=0.012, ha="left", fontsize=13.5)
+    fig.text(0.012, 0.172,
+             "Bar: the mean per day. Thin line under a bar in the first panel: the trader's worst day to its best; the open circle is Day 37's book replayed "
+             "with the bots alone (official, one day).\n"
+             "In the three replay panels the bar assumes that trades printed at the bots' quotes never reach us (\"inside only\", the fewest fills); "
+             "the thin line is the range over all three fill assumptions.\n"
+             "For the quote makers and the listen traders that bar is the smallest loss of the three, so read the line with it. "
+             "A replay cannot show other players reacting to us.\n"
+             "The replay's tape carries no names, so the two listen traders hear no bot there and never follow, and the jump rule cannot fire: "
+             "their bars are the cost of the one-lot quotes alone.\n"
+             "speed.py and hybrid v2 differ only in futures, which the earlier rounds did not have. "
+             "Round 1's extra product is hidden from the three quote makers, which raise an error on it.\n"
+             "Flow v5 was the Day 37 entry; no other trader has a counted result. "
+             "Not blind: flow v1's settings and flow v2's basket rule came from the six earlier days with players.",
+             fontsize=8.5, color=MUTED, va="top", linespacing=1.5)
     fig.savefig(os.path.join(OUT, "replay-pnl.png"))
 
 
@@ -131,66 +203,147 @@ def demand():
 
 
 def models():
-    """Every model on every test day: official bot-only backtests (days 22-36) and the local player-day replay."""
-    d = pd.read_csv(os.path.join(RES, "models-by-day.csv"))
-    order = [("speed", "speed.py", C[3]), ("hybrid_v2", "hybrid v2", C[0]), ("options_v1", "options v1 / v1 fast", C[1]),
-             ("flow_v1", "flow v1", C[2]), ("flow_v2", "flow v2 (live)", C5)]         # a model keeps its colour when another is added
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.5, 5.6), gridspec_kw={"width_ratios": [1.6, 1]})
-    off = d[d.source == "official"]
-    ends = []
-    for key, label, c in order:
-        g = off[off.trader == key].sort_values("day")
-        top = key == "flow_v2"
-        ax.plot(g.day, g.pnl / 1000, color=c, lw=2.6 if top else 1.8, marker="o", ms=5 if top else 4, mec="white", mew=0.8,
-                label=label, zorder=3 if top else 2)
-        ends.append([g.pnl.sum(), g.pnl.iloc[-1] / 1000, f"{label.split(' (')[0].split(' /')[0]}  {g.pnl.sum() / 1e6:.2f}M"])
-    ends.sort()                                         # lowest 15-day total at the bottom
-    for i in range(1, len(ends)):                       # keep the end labels apart
-        ends[i][1] = max(ends[i][1], ends[i - 1][1] + 8)
-    for _, y, text in ends:
-        ax.text(36.35, y, text, fontsize=9, va="center", color=INK)
-    ax.text(36.35, ends[-1][1] + 10, "15-day total", fontsize=8.5, va="center", color=MUTED)
-    ax.set_xlim(21.5, 39.7)
-    ax.set_xticks(range(22, 37))
-    ax.set_ylim(0, 175)
-    ax.set_xlabel("day")
-    ax.set_ylabel("P&L per day (thousands)")
-    ax.set_title("Official exchange backtests, bots only", loc="left", fontsize=11, color=INK)
-    ax.grid(axis="x", visible=False)
+    """Every trader on every test day: official bot-only backtests, the local player-day replay, and Day 37 three ways."""
+    d = pd.read_csv(os.path.join(RES, "models-by-day.csv"), keep_default_na=False)
+    d["pnl"] = d.pnl.astype(float) / 1000
+    fig = plt.figure(figsize=(14.5, 10.6))
+    top = fig.add_gridspec(1, 3, left=0.05, right=0.985, top=0.857, bottom=0.565, wspace=0.07)
+    bottom = fig.add_gridspec(1, 2, left=0.05, right=0.858, top=0.428, bottom=0.152, wspace=0.4, width_ratios=[1.5, 1])
 
+    # ---- top row: official bot-only backtests by day, one panel per family, the other traders in grey
+    off = d[(d.source == "official") & (d.day <= 36)]
+    fams = [("makers", "Quote makers"), ("flow", "Flow traders (flow v1 and what was built on it)"), ("listen", "Listen and follow")]
+    axes = []
+    for j, (fam, title) in enumerate(fams):
+        ax = fig.add_subplot(top[0, j], sharey=axes[0] if axes else None)
+        axes.append(ax)
+        for key, label, c, f in TRADERS:
+            if f != fam:
+                g = off[off.trader == key].sort_values("day")
+                ax.plot(g.day, g.pnl, color=CONTEXT, lw=0.9, zorder=1)
+        rows = []
+        for key, label, c, f in TRADERS:
+            if f != fam:
+                continue
+            g = off[off.trader == key].sort_values("day")
+            base = key == "listen_v1"                      # same colour as the jump version: thinner, dashed, open markers
+            ax.plot(g.day, g.pnl, color=c, lw=1.5 if base else 2.0, ls=(0, (4, 2)) if base else "-", marker="o", ms=5,
+                    mfc="white" if base else c, mec=c if base else "white", mew=1.2 if base else 0.9, zorder=3, solid_capstyle="round")
+            rows.append((g.pnl.sum(), label, c, base, g.pnl.mean()))
+        rows.sort(reverse=True)
+        ax.text(26.6, 262, "15-day total  ·  a day", fontsize=8.5, color=MUTED, va="center")
+        for i, (tot, label, c, base, mean) in enumerate(rows):
+            y = 247 - 14.5 * i
+            ax.plot([26.6, 27.5], [y, y], color=c, lw=1.5 if base else 2.0, ls=(0, (2, 1.2)) if base else "-")
+            ax.plot([27.05], [y], marker="o", ms=5, mfc="white" if base else c, mec=c if base else "white", mew=1.2 if base else 0.9)
+            ax.text(27.9, y, f"{label}   {tot / 1000:.2f}M  ·  {mean:.0f}k", fontsize=9, va="center", color=INK)
+        ax.set_xlim(21.5, 36.5)
+        ax.set_xticks(range(22, 37))
+        ax.tick_params(axis="x", labelsize=8.5)
+        ax.set_title(title, loc="left", fontsize=10.5, color=INK)
+        ax.grid(axis="x", visible=False)
+        ax.set_xlabel("day (bots only)", fontsize=9)
+        if j:
+            ax.tick_params(axis="y", labelleft=False, length=0)
+    axes[0].set_ylim(0, 275)
+    axes[0].set_ylabel("P&L per day (thousands)")
+    fig.text(0.05, 0.895, "Official exchange backtests of days 22–36, bots only", fontsize=12, color=INK)
+    fig.text(0.985, 0.895, "grey lines: the traders of the other two panels, for scale", fontsize=8.5, color=MUTED, ha="right")
+
+    # ---- bottom left: local replay of the six earlier days with real players
+    bx = fig.add_subplot(bottom[0, 0])
     rep = d[d.source == "replay"]
     days = [1, 2, 3, 19, 20, 21]
-    pos = {day: i + (0.6 if day >= 19 else 0) for i, day in enumerate(days)}
-    w = 0.15
-    for j, (key, label, c) in enumerate(order):
+    pos = {day: i + (0.5 if day >= 19 else 0) for i, day in enumerate(days)}
+    shown = [t for t in TRADERS if t[0] != "listen_v1"]     # the two listen files replay identically: one mark for both
+    w = 0.108
+    for j, (key, label, c, _) in enumerate(shown):
         for day in days:
-            g = rep[(rep.trader == key) & (rep.day == day)].set_index("fills").pnl / 1000
-            x = pos[day] + (j - (len(order) - 1) / 2) * w
-            bx.plot([x, x], [g.min(), g.max()], color=c, lw=2.2, solid_capstyle="round", zorder=2)
-            bx.plot([x], [g["inside"]], marker="o", ms=7, color=c, mec="white", mew=1.0, zorder=3)
+            g = rep[(rep.trader == key) & (rep.day == day)].set_index("fills").pnl
+            x = pos[day] + (j - (len(shown) - 1) / 2) * w
+            bx.plot([x, x], [g.min(), g.max()], color=c, lw=2.0, solid_capstyle="round", zorder=2)
+            bx.plot([x], [g["inside"]], marker="o", ms=6.5, color=c, mec="white", mew=1.0, zorder=3)
     bx.axhline(0, color=MUTED, lw=1)
     bx.set_xticks([pos[day] for day in days])
     bx.set_xticklabels([f"day {day}" for day in days])
-    bx.text(pos[2], -0.13, "Round 1: spot only", transform=bx.get_xaxis_transform(), ha="center", fontsize=9.5, color=MUTED)
-    bx.text(pos[20], -0.13, "Round 2: spot and options", transform=bx.get_xaxis_transform(), ha="center", fontsize=9.5, color=MUTED)
-    bx.set_title("Local replay of days with real players (not official)", loc="left", fontsize=11, color=INK)
+    bx.set_xlim(-0.55, pos[21] + 0.55)
+    bx.text(pos[2], -0.14, "Round 1: spot only", transform=bx.get_xaxis_transform(), ha="center", fontsize=9, color=MUTED)
+    bx.text(pos[20], -0.14, "Round 2: spot and options", transform=bx.get_xaxis_transform(), ha="center", fontsize=9, color=MUTED)
     bx.set_ylabel("replay P&L per day (thousands)")
     bx.grid(axis="x", visible=False)
-    fig.text(0.05, 0.05, "Right panel. Dot: conservative fill assumption (prints at the bots' quotes never reach us). Line: range over three fill assumptions.\n"
-             "speed.py and hybrid v2 differ only in futures, which those days did not have, so they coincide. "
-             "Round 1's extra product is removed for the three older models, which raise an error on it.\n"
-             "Flow v1's settings were chosen with these six days visible. Flow v2 is flow v1 with one new basket rule: the idea came from these six days, "
-             "its one threshold from bot days 22 to 29.",
-             fontsize=8.5, color=MUTED, va="center", linespacing=1.5)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.045, 0.925), ncol=5, fontsize=10, handlelength=1.8)
-    fig.suptitle("Flow v2 against flow v1 and the earlier models on every test day", x=0.05, ha="left", fontsize=13.5)
-    fig.subplots_adjust(left=0.05, right=0.985, top=0.8, bottom=0.23, wspace=0.16)
+    fig.text(0.05, 0.488, "Local replay of the six earlier days with real players (not official)", fontsize=12, color=INK)
+    fig.text(0.05, 0.467, "left to right within a day, in the order of the key at the top; one mark stands for both listen files", fontsize=8.5, color=MUTED)
+
+    # ---- bottom right: Day 37 three ways, one row per trader
+    cx = fig.add_subplot(bottom[0, 1])
+    n = len(TRADERS)
+    cols = (1.135, 1.3, 1.465)
+    for i, (key, label, c, _) in enumerate(TRADERS):
+        y = n - 1 - i
+        g = rep[(rep.trader == key) & (rep.day == 37)].set_index("fills").pnl
+        b = d[(d.source == "official") & (d.day == 37) & (d.trader == key)].pnl.iloc[0]
+        cx.plot([g.min(), g.max()], [y, y], color=c, lw=2.0, solid_capstyle="round", zorder=2)
+        cx.plot([g["inside"]], [y], marker="o", ms=7, color=c, mec="white", mew=1.0, zorder=4)
+        cx.plot([b], [y], marker="o", ms=7, mfc="white", mec=c, mew=1.8, zorder=3)
+        nm = d[(d.source == "replay_named") & (d.trader == key)].pnl
+        if len(nm):
+            cx.plot([nm.iloc[0]], [y + 0.34], marker="^", ms=6, color=INK, mec="white", mew=0.8, zorder=5)
+        lv = d[(d.source == "live") & (d.trader == key)].pnl
+        if len(lv):
+            cx.plot([lv.iloc[0]], [y + 0.34], marker="D", ms=6, color=INK, mec="white", mew=0.8, zorder=5)
+        extra = _k(lv.iloc[0]) + " \u25c6" if len(lv) else _k(nm.iloc[0]) + " \u25b2" if len(nm) else ""
+        for xpos, text in zip(cols, (_k(b), _k(g["inside"]), extra)):
+            cx.text(xpos, y, text, transform=cx.get_yaxis_transform(), ha="right", va="center", fontsize=9, color=INK, clip_on=False)
+    for xpos, text in zip(cols, ("bots\nonly", "with\nplayers", "live \u25c6\nnamed \u25b2")):
+        cx.text(xpos, 1.012, text, transform=cx.transAxes, ha="right", va="bottom", fontsize=8.5, color=MUTED, linespacing=1.25, clip_on=False)
+    cx.axvline(0, color=MUTED, lw=1, zorder=1)
+    cx.set_yticks(range(n))
+    cx.set_yticklabels([label for _, label, _, _ in TRADERS][::-1], color=INK, fontsize=9.5)
+    cx.set_ylim(-0.6, n - 0.35)
+    cx.set_xlim(-124, 130)
+    cx.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(50))
+    cx.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "\u2212")))
+    cx.set_xlabel("Day 37 P&L (thousands)", fontsize=9)
+    cx.grid(axis="y", visible=False)
+    cx.tick_params(axis="y", length=0)
+    key_marks = [(dict(marker="o", ms=7, mfc="white", mec=MUTED, mew=1.8, ls="none"), "bots alone (official)", 0, 0),
+                 (dict(marker="D", ms=6, color=INK, mec="white", mew=0.8, ls="none"), "counted live result", 0, 1),
+                 (dict(marker="o", ms=7, color=MUTED, mec="white", mew=1.0, ls="none"), "replay with players (line: three fill assumptions)", 1, 0),
+                 (dict(marker="^", ms=6, color=INK, mec="white", mew=0.8, ls="none"), "replay fed flow v5's real fills, with names", 1, 1)]
+    x0 = cx.get_position().x0 - 0.083
+    for style, text, col, row in key_marks:
+        yy = 0.465 - 0.0175 * row
+        xx = x0 + 0.005 + 0.118 * col
+        fig.add_artist(matplotlib.lines.Line2D([xx], [yy], transform=fig.transFigure, **style))
+        fig.text(xx + 0.008, yy, text, fontsize=8.5, color=MUTED, va="center")
+    fig.text(x0, 0.488, "Day 37, the first live day, three ways", fontsize=12, color=INK)
+
+    # ---- one key for the whole figure, and the notes
+    handles = []
+    for key, label, c, _ in TRADERS:
+        base = key == "listen_v1"
+        handles.append(matplotlib.lines.Line2D([], [], color=c, lw=1.5 if base else 2.0, ls=(0, (2, 1.2)) if base else "-", marker="o", ms=5.5,
+                                               mfc="white" if base else c, mec=c if base else "white", mew=1.2 if base else 0.9, label=label))
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.044, 0.953), ncol=9, fontsize=9.5, handlelength=1.9, columnspacing=1.5)
+    fig.text(0.05, 0.098,
+             "Official: the exchange's own engine replays the day's book and bots with our trader alone. Replay: our local tape replay, not the exchange's engine; "
+             "it cannot show other players reacting to us.\n"
+             "Dot: trades printed at the bots' quotes never reach us (\"inside only\", the fewest fills). Line: the range over all three fill assumptions. "
+             "The dot is not the lowest number: it is the best of the three\n"
+             "on every day for the listen traders and on most days for the quote makers, so read the line with it. "
+             "The replay tape carries no names, so the two listen traders hear no bot there,\n"
+             "never follow, and replay identically: their marks show the cost of the one-lot quotes alone. "
+             "speed.py and hybrid v2 differ only in futures, which the earlier rounds did not have.\n"
+             "Round 1's extra product is hidden from the three quote makers, which raise an error on it. Not blind: flow v1's settings were chosen with the six player days visible\n"
+             "and flow v2's basket rule came from them; flow v6 and the listen traders were written after Day 37.",
+             fontsize=8.5, color=MUTED, va="top", linespacing=1.5)
+    fig.suptitle("Nine traders on every test day: bots only, earlier days with players, and Day 37", x=0.05, y=0.985, ha="left", fontsize=14)
     fig.savefig(os.path.join(OUT, "models-by-day.png"))
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (event_study, flow_signal, replays, demand, models):
+    for fn in (event_study, flow_signal, regimes, demand, models):
         try:
             fn()
         except FileNotFoundError as exc:

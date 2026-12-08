@@ -4,6 +4,8 @@
 
 **Marco’s Day 37 entry was flow v5, the tripwire.** On Day 37 it finished at −11,232: basket +8,715, option quotes −21,552 ([result](../research/hypotheses/mechanism-anomalies/README.md#7-day-37-the-first-live-day-11232-lost-in-the-options)). The exchange accepted it on December 7, 2026 at 11:44 AM Eastern for that day's noon simulation, replacing flow v2 (accepted December 6 at 10:16 PM). It is flow v2 with one lot resting on each side of the basket to detect which bot is trading, and with the informed bots' fills setting the direction of the basket takes. The submission ledger records the exact source revision and hash. [Submitted Python file](forward-test/harvest_flow_v5.py) · [Submission ledger](../submissions/README.md)
 
+**Side by side.** speed.py, hybrid v2, options v1, flow v1, flow v2, flow v5, flow v6, listen v1 and listen v1 with the jump rule are compared on the bot-only days 22–36 (the exchange's own backtest), on the six earlier days with players (local replay) and on Day 37 in the [nine-trader figures](../research/plots/order-flow/README.md#4-what-does-each-trader-make-a-day-on-each-kind-of-day).
+
 | Outcome | Trader and evidence |
 |---|---|
 | **Baseline** | The official starter quotes around a 20-tick EMA. It is the reference for the original pricing and CARROT trials. It earned 193,523.92 across standalone official replays on days 34–36. [Starter source](baseline/round3_starter.py) · [Benchmark](baseline/day-29.md) · [Three-day results](../research/hypotheses/carrot-imbalance/passive-quotes/decision.md) |
