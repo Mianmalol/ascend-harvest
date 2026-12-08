@@ -121,9 +121,9 @@ def regimes():
               ("Round 2, days 19\u201321", "with players \u00b7 local replay", (-52, 72)),
               ("Day 37", "with its players \u00b7 local replay", (-126, 26))]
     n = len(TRADERS)
-    fig, axes = plt.subplots(1, 4, figsize=(14.5, 6.6), sharey=True,
+    fig, axes = plt.subplots(1, 4, figsize=(14.5, 6.9), sharey=True,
                              gridspec_kw={"width_ratios": [hi - lo for _, _, (lo, hi) in panels], "wspace": 0.07})
-    fig.subplots_adjust(left=0.125, right=0.985, top=0.835, bottom=0.25)
+    fig.subplots_adjust(left=0.125, right=0.985, top=0.84, bottom=0.275)
     for ax, (title, sub, (lo, hi)) in zip(axes, panels):
         ax.set_xlim(lo, hi)
         ax.set_ylim(-0.85, n - 0.45)
@@ -158,19 +158,21 @@ def regimes():
                              ha="right", va="center", fontsize=8.5, color=INK)
     axes[0].set_yticks(range(n))
     axes[0].set_yticklabels([label for _, label, _, _ in TRADERS][::-1], color=INK, fontsize=10)
-    fig.supxlabel("P&L per day, thousands (the same scale in all four panels)", x=0.555, y=0.172, fontsize=9.5, color=MUTED)
-    fig.suptitle("What each trader makes a day: steady money from the bots alone, a fraction of it or a loss once players are present",
+    fig.supxlabel("P&L per day, thousands (the same scale in all four panels)", x=0.555, y=0.2, fontsize=9.5, color=MUTED)
+    fig.suptitle("What each trader makes a day: 57 to 121 thousand from the bots alone, a fraction of it or a loss once players are present",
                  x=0.012, ha="left", fontsize=13.5)
-    fig.text(0.012, 0.148,
+    fig.text(0.012, 0.172,
              "Bar: the mean per day. Thin line under a bar in the first panel: the trader's worst day to its best; the open circle is Day 37's book replayed "
              "with the bots alone (official, one day).\n"
-             "In the three replay panels the bar is the conservative fill assumption (trades printed at the bots' quotes never reach us) and the thin line is "
-             "the range over three fill assumptions.\n"
-             "A replay cannot show other players reacting to us. Its tape carries no names, so the two listen traders hear no bot there and never follow: "
-             "their bars are the cost of the one-lot quotes alone,\n"
-             "and the jump rule cannot fire. speed.py and hybrid v2 differ only in futures, which the earlier rounds did not have. "
-             "Flow v5 was the Day 37 entry; no other trader has a counted result.\n"
-             "Round 1's extra product is hidden from the three quote makers, which raise an error on it. "
+             "In the three replay panels the bar assumes that trades printed at the bots' quotes never reach us (\"inside only\", the fewest fills); "
+             "the thin line is the range over all three fill assumptions.\n"
+             "For the quote makers and the listen traders that bar is the smallest loss of the three, so read the line with it. "
+             "A replay cannot show other players reacting to us.\n"
+             "The replay's tape carries no names, so the two listen traders hear no bot there and never follow, and the jump rule cannot fire: "
+             "their bars are the cost of the one-lot quotes alone.\n"
+             "speed.py and hybrid v2 differ only in futures, which the earlier rounds did not have. "
+             "Round 1's extra product is hidden from the three quote makers, which raise an error on it.\n"
+             "Flow v5 was the Day 37 entry; no other trader has a counted result. "
              "Not blind: flow v1's settings and flow v2's basket rule came from the six earlier days with players.",
              fontsize=8.5, color=MUTED, va="top", linespacing=1.5)
     fig.savefig(os.path.join(OUT, "replay-pnl.png"))
@@ -205,8 +207,8 @@ def models():
     d = pd.read_csv(os.path.join(RES, "models-by-day.csv"), keep_default_na=False)
     d["pnl"] = d.pnl.astype(float) / 1000
     fig = plt.figure(figsize=(14.5, 10.6))
-    top = fig.add_gridspec(1, 3, left=0.05, right=0.985, top=0.855, bottom=0.555, wspace=0.07)
-    bottom = fig.add_gridspec(1, 2, left=0.05, right=0.858, top=0.418, bottom=0.135, wspace=0.4, width_ratios=[1.5, 1])
+    top = fig.add_gridspec(1, 3, left=0.05, right=0.985, top=0.857, bottom=0.565, wspace=0.07)
+    bottom = fig.add_gridspec(1, 2, left=0.05, right=0.858, top=0.428, bottom=0.152, wspace=0.4, width_ratios=[1.5, 1])
 
     # ---- top row: official bot-only backtests by day, one panel per family, the other traders in grey
     off = d[(d.source == "official") & (d.day <= 36)]
@@ -246,7 +248,7 @@ def models():
     axes[0].set_ylim(0, 275)
     axes[0].set_ylabel("P&L per day (thousands)")
     fig.text(0.05, 0.895, "Official exchange backtests of days 22–36, bots only", fontsize=12, color=INK)
-    fig.text(0.985, 0.895, "grey lines: the six or seven traders of the other panels, for scale", fontsize=8.5, color=MUTED, ha="right")
+    fig.text(0.985, 0.895, "grey lines: the traders of the other two panels, for scale", fontsize=8.5, color=MUTED, ha="right")
 
     # ---- bottom left: local replay of the six earlier days with real players
     bx = fig.add_subplot(bottom[0, 0])
@@ -269,8 +271,8 @@ def models():
     bx.text(pos[20], -0.14, "Round 2: spot and options", transform=bx.get_xaxis_transform(), ha="center", fontsize=9, color=MUTED)
     bx.set_ylabel("replay P&L per day (thousands)")
     bx.grid(axis="x", visible=False)
-    fig.text(0.05, 0.478, "Local replay of the six earlier days with real players (not official)", fontsize=12, color=INK)
-    fig.text(0.05, 0.457, "left to right within a day, in the order of the key at the top; one mark stands for both listen files", fontsize=8.5, color=MUTED)
+    fig.text(0.05, 0.488, "Local replay of the six earlier days with real players (not official)", fontsize=12, color=INK)
+    fig.text(0.05, 0.467, "left to right within a day, in the order of the key at the top; one mark stands for both listen files", fontsize=8.5, color=MUTED)
 
     # ---- bottom right: Day 37 three ways, one row per trader
     cx = fig.add_subplot(bottom[0, 1])
@@ -307,14 +309,14 @@ def models():
     key_marks = [(dict(marker="o", ms=7, mfc="white", mec=MUTED, mew=1.8, ls="none"), "bots alone (official)", 0, 0),
                  (dict(marker="D", ms=6, color=INK, mec="white", mew=0.8, ls="none"), "counted live result", 0, 1),
                  (dict(marker="o", ms=7, color=MUTED, mec="white", mew=1.0, ls="none"), "replay with players (line: three fill assumptions)", 1, 0),
-                 (dict(marker="^", ms=6, color=INK, mec="white", mew=0.8, ls="none"), "replay fed the day's real fills, with names", 1, 1)]
+                 (dict(marker="^", ms=6, color=INK, mec="white", mew=0.8, ls="none"), "replay fed flow v5's real fills, with names", 1, 1)]
     x0 = cx.get_position().x0 - 0.083
     for style, text, col, row in key_marks:
-        yy = 0.455 - 0.0175 * row
+        yy = 0.465 - 0.0175 * row
         xx = x0 + 0.005 + 0.118 * col
         fig.add_artist(matplotlib.lines.Line2D([xx], [yy], transform=fig.transFigure, **style))
         fig.text(xx + 0.008, yy, text, fontsize=8.5, color=MUTED, va="center")
-    fig.text(x0, 0.478, "Day 37, the first live day, three ways", fontsize=12, color=INK)
+    fig.text(x0, 0.488, "Day 37, the first live day, three ways", fontsize=12, color=INK)
 
     # ---- one key for the whole figure, and the notes
     handles = []
@@ -323,16 +325,17 @@ def models():
         handles.append(matplotlib.lines.Line2D([], [], color=c, lw=1.5 if base else 2.0, ls=(0, (2, 1.2)) if base else "-", marker="o", ms=5.5,
                                                mfc="white" if base else c, mec=c if base else "white", mew=1.2 if base else 0.9, label=label))
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.044, 0.953), ncol=9, fontsize=9.5, handlelength=1.9, columnspacing=1.5)
-    fig.text(0.05, 0.083,
+    fig.text(0.05, 0.098,
              "Official: the exchange's own engine replays the day's book and bots with our trader alone. Replay: our local tape replay, not the exchange's engine; "
              "it cannot show other players reacting to us.\n"
-             "Dot: the conservative fill assumption (trades printed at the bots' quotes never reach us). Line: the range over three fill assumptions. "
-             "The replay tape carries no names, so the two listen traders\n"
-             "hear no bot there, never follow, and replay identically: their marks show the cost of the one-lot quotes alone. "
+             "Dot: trades printed at the bots' quotes never reach us (\"inside only\", the fewest fills). Line: the range over all three fill assumptions. "
+             "The dot is not the lowest number: it is the best of the three\n"
+             "on every day for the listen traders and on most days for the quote makers, so read the line with it. "
+             "The replay tape carries no names, so the two listen traders hear no bot there,\n"
+             "never follow, and replay identically: their marks show the cost of the one-lot quotes alone. "
              "speed.py and hybrid v2 differ only in futures, which the earlier rounds did not have.\n"
-             "Not blind: flow v1's settings were chosen with the six player days visible and flow v2's basket rule came from them; flow v6 and the listen traders "
-             "were written after Day 37.\n"
-             "Round 1's extra product is hidden from the three quote makers, which raise an error on it. Every trader runs at its frozen revision.",
+             "Round 1's extra product is hidden from the three quote makers, which raise an error on it. Not blind: flow v1's settings were chosen with the six player days visible\n"
+             "and flow v2's basket rule came from them; flow v6 and the listen traders were written after Day 37.",
              fontsize=8.5, color=MUTED, va="top", linespacing=1.5)
     fig.suptitle("Nine traders on every test day: bots only, earlier days with players, and Day 37", x=0.05, y=0.985, ha="left", fontsize=14)
     fig.savefig(os.path.join(OUT, "models-by-day.png"))

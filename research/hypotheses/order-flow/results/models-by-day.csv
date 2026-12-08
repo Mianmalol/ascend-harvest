@@ -333,5 +333,5 @@ options_v1,replay,us,37,-111207.0,order-flow/results/day37-replays.csv
 speed,replay,inside,37,-4103.0,order-flow/results/day37-replays.csv
 speed,replay,others,37,-101310.5,order-flow/results/day37-replays.csv
 speed,replay,us,37,-98929.5,order-flow/results/day37-replays.csv
-listen_v1,replay_named,,37,5572.0,fair-value/results/listen-v1-local-by-day.csv
-listen_v1_jump,replay_named,,37,5572.0,fair-value/results/listen-v1-local-by-day.csv
+listen_v1,replay_named,,37,5572.0,order-flow/results/day37-named-replay.csv
+listen_v1_jump,replay_named,,37,5572.0,order-flow/results/day37-named-replay.csv

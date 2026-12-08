@@ -6,8 +6,9 @@ source, one of
   replay        the local tape replay under the three fill assumptions ("fills"): the earlier rounds' player days
                 1-3 and 19-21 (results/replays.csv and each study's replay table) and Day 37 with that day's
                 players (results/day37-replays.csv)
-  replay_named  the fair-value study's replay of Day 37 that feeds the trader flow v5's real fills with their
-                names (the tape replay carries no names, so the listen traders hear nobody there)
+  replay_named  the fair-value study's replay of Day 37 (its replay_named.py) that feeds the trader flow v5's real
+                fills with their names (the tape replay carries no names, so the listen traders hear nobody
+                there); both listen files rerun into results/day37-named-replay.csv
   live          the counted result of the day's entry (Day 37: flow v5)
 
 Options v1 fast sends options v1's orders, so its replay rows and options v1's official rows share one trader name.
@@ -75,10 +76,8 @@ for r in pd.read_csv(os.path.join(RES, "listen-player-replays.csv"), keep_defaul
 d37 = pd.read_csv(os.path.join(RES, "day37-replays.csv"))
 for r in d37[d37.trader != "options_v1_fast"].itertuples():          # identical to options v1, row for row
     rows.append([r.trader, "replay", r.fills, 37, r.pnl, "order-flow/results/day37-replays.csv"])
-ll = pd.read_csv(os.path.join(FV, "listen-v1-local-by-day.csv"))
-named = float(ll[(ll.version == "build") & (ll.day == 37)].total.iloc[0])
-for name in ("listen_v1", "listen_v1_jump"):                          # the jump rule never fires in this replay
-    rows.append([name, "replay_named", "", 37, named, "fair-value/results/listen-v1-local-by-day.csv"])
+for r in pd.read_csv(os.path.join(RES, "day37-named-replay.csv")).itertuples():      # the jump rule never fires in this replay
+    rows.append([r.trader, "replay_named", "", 37, float(r.pnl), "order-flow/results/day37-named-replay.csv"])
 live = pd.read_csv(os.path.join(MA, "day37-entrants.csv"))
 rows.append(["flow_v5", "live", "", 37, float(live[live.player == "Marco"].day37_pnl.iloc[0]), "mechanism-anomalies/results/day37-entrants.csv"])
 
