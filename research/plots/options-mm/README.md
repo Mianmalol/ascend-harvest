@@ -20,6 +20,8 @@ Four figures from the December 6 options study: how the exchange values options 
 
 ![Top: daily official replay P&L of hybrid v2 and of options v1; options v1 is higher on all 15 days. Bottom: option P&L by crop and day.](daily-pnl.png)
 
+This figure stays as the record of the two-trader comparison. All nine traders built since are compared on the same 15 days, on the earlier days with players and on Day 37 in the [nine-trader figures](../order-flow/README.md#5-how-do-all-nine-traders-compare-day-by-day).
+
 **Expected.** Written before the replays: if bots take option quotes as often as spot and futures quotes, a quote one tick inside on every option adds roughly as much as a spot crop, tens of thousands a day.
 
 **Observed · consistent, and larger than expected.** Options v1 (option quotes of 20 lots plus three times hybrid v2's other quote sizes) made 1,815,912 against hybrid v2's 940,588 in official bot-only replays: +875,324, ahead on all 15 days. The smallest gains came on day 31 (+23,401), when the CARROT forward rose 35% and CARROT options lost 8,137, and on day 33 (+28,932), when the expiring series were not quoted. Options made 738,180 of the gain; the larger spot, basket and futures quotes made the rest.

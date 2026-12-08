@@ -1,6 +1,6 @@
 """Replay traders over the 15 bot days and the 6 player days; one CSV row per trader, day and fill assumption.
 
-usage: run_replays.py OUT.csv name=path[@HIDDEN,SYMBOLS] [name=path ...]
+usage: run_replays.py OUT.csv [--player-only] name=path[@HIDDEN,SYMBOLS] [name=path ...]
 Symbols after @ are hidden from that trader: left out of its listings and dropped from the day's price and trade
 rows (hybrid v2, options v1 and speed.py raise on Round 1's SUNLIGHT_INDEX every tick, so they are replayed
 without it, as in the player-day stress test). Data root: $HARVEST_DATA (see
@@ -9,6 +9,7 @@ load.py). Fill assumptions on player days:
   others  a print at our price fills us only after the players who traded
   inside  as us, but prints at the bots' quotes never fill us
 Bot days have no other players, so only "us" is run. Our fills are removed from the next tick's tape.
+--player-only skips the 15 bot days (for a trader whose bot-day figures come from the exchange's own backtests).
 """
 import csv, os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
@@ -54,11 +55,13 @@ def one(job):
 def main():
     out = sys.argv[1]
     traders = []
-    for a in sys.argv[2:]:
+    args = [a for a in sys.argv[2:] if a != "--player-only"]
+    bot_days = [] if "--player-only" in sys.argv[2:] else BOT
+    for a in args:
         name, rest = a.split("=", 1)
         path, _, hidden = rest.partition("@")
         traders.append((name, path, tuple(h for h in hidden.split(",") if h)))
-    jobs = [(n, p, h, d, "us") for n, p, h in traders for d in BOT] + [(n, p, h, d, s) for n, p, h in traders for d in PLAYER for s in SCEN]
+    jobs = [(n, p, h, d, "us") for n, p, h in traders for d in bot_days] + [(n, p, h, d, s) for n, p, h in traders for d in PLAYER for s in SCEN]
     with ProcessPoolExecutor(4) as ex:
         rows = list(ex.map(one, jobs))
     with open(out, "w", newline="") as fh:
