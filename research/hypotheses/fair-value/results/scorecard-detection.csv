@@ -1,0 +1,856 @@
+name,family,fills,z_end,mean_x,first_flagged,informed_at_end,share_of_day_flagged,day,start
+B07,spot,1721,1.94,0.176,,False,0.0,22,cold start
+B13,spot,1233,-0.34,-0.036,,False,0.0,22,cold start
+B38,spot,498,-0.15,-0.026,,False,0.0,22,cold start
+B21,spot,1138,2.29,0.263,,False,0.0,22,cold start
+B45,spot,141,5.38,1.837,2943.0,True,0.706,22,cold start
+B33,spot,27,3.16,4.501,5479.0,True,0.452,22,cold start
+B29,spot,141,4.47,1.229,6282.0,True,0.372,22,cold start
+B16,spot,135,4.85,1.418,2667.0,True,0.733,22,cold start
+B04,spot,168,4.54,1.331,1669.0,True,0.833,22,cold start
+B67,futures,872,0.56,0.166,,False,0.0,22,cold start
+B66,futures,2823,-1.42,-0.241,,False,0.0,22,cold start
+B71,futures,107,-4.59,-3.843,,False,0.0,22,cold start
+B73,futures,46,1.26,2.02,,False,0.0,22,cold start
+B47,futures,75,3.87,3.905,6296.0,True,0.37,22,cold start
+B26,spot,13,-1.04,-0.987,,False,0.0,22,cold start
+B19,futures,76,-0.75,-0.554,,False,0.0,22,cold start
+B76,spot,8,0.59,0.719,,False,0.0,22,cold start
+B78,spot,9,0.39,0.292,,False,0.0,22,cold start
+B75,futures,55,1.53,2.535,,False,0.0,22,cold start
+B13,spot,1200,-0.98,-0.106,,False,0.0,23,cold start
+B07,spot,1668,0.71,0.065,,False,0.0,23,cold start
+B21,spot,1194,0.24,0.027,,False,0.0,23,cold start
+B38,spot,522,-0.32,-0.06,,False,0.0,23,cold start
+B29,spot,142,1.06,0.307,,False,0.0,23,cold start
+B45,spot,142,4.22,1.284,2085.0,True,0.792,23,cold start
+B04,spot,187,3.47,0.955,3802.0,True,0.437,23,cold start
+B16,spot,155,4.27,1.227,4045.0,True,0.596,23,cold start
+B66,futures,2560,1.41,0.397,1294.0,False,0.04,23,cold start
+B67,futures,842,0.33,0.156,,False,0.0,23,cold start
+B47,futures,61,3.79,6.871,2426.0,True,0.757,23,cold start
+B73,futures,187,-1.64,-1.769,1728.0,False,0.455,23,cold start
+B71,futures,48,0.23,0.46,,False,0.0,23,cold start
+B26,spot,13,1.22,0.879,,False,0.0,23,cold start
+B78,spot,5,0.46,0.49,,False,0.0,23,cold start
+B19,futures,48,-2.18,-4.407,,False,0.0,23,cold start
+B75,futures,51,-0.88,-3.359,,False,0.0,23,cold start
+B33,spot,30,4.37,5.622,5969.0,True,0.403,23,cold start
+B76,spot,10,1.32,1.176,,False,0.0,23,cold start
+B21,spot,1084,-0.28,-0.033,,False,0.0,24,cold start
+B07,spot,1629,-0.26,-0.025,,False,0.0,24,cold start
+B13,spot,1207,-0.44,-0.047,,False,0.0,24,cold start
+B29,spot,121,2.66,0.869,,False,0.0,24,cold start
+B45,spot,140,4.53,1.533,4078.0,True,0.592,24,cold start
+B16,spot,146,5.34,1.632,2409.0,True,0.759,24,cold start
+B04,spot,164,3.74,1.022,3639.0,True,0.636,24,cold start
+B38,spot,461,0.19,0.033,,False,0.0,24,cold start
+B33,spot,16,3.18,4.843,7135.0,True,0.286,24,cold start
+B67,futures,897,0.7,0.2,,False,0.0,24,cold start
+B66,futures,2825,0.79,0.128,,False,0.0,24,cold start
+B47,futures,78,3.79,3.612,6691.0,True,0.331,24,cold start
+B73,futures,104,0.5,0.444,,False,0.0,24,cold start
+B71,futures,57,-0.38,-0.438,,False,0.0,24,cold start
+B76,spot,9,1.21,1.639,,False,0.0,24,cold start
+B19,futures,62,0.02,0.021,,False,0.0,24,cold start
+B78,spot,3,1.72,3.5,,False,0.0,24,cold start
+B26,spot,9,-0.66,-0.781,,False,0.0,24,cold start
+B75,futures,66,-0.97,-0.635,,False,0.0,24,cold start
+B07,spot,1726,-0.63,-0.054,,False,0.0,25,cold start
+B21,spot,1189,1.58,0.178,,False,0.0,25,cold start
+B13,spot,1240,0.25,0.026,,False,0.0,25,cold start
+B16,spot,163,4.65,1.295,3697.0,True,0.63,25,cold start
+B45,spot,147,2.89,0.989,8752.0,True,0.125,25,cold start
+B29,spot,135,0.79,0.203,,False,0.0,25,cold start
+B38,spot,508,0.21,0.036,,False,0.0,25,cold start
+B04,spot,178,4.32,0.909,2539.0,True,0.746,25,cold start
+B33,spot,30,4.2,4.882,2533.0,True,0.747,25,cold start
+B67,futures,953,0.91,0.279,,False,0.0,25,cold start
+B71,futures,40,-3.14,-3.601,,False,0.0,25,cold start
+B66,futures,2801,0.09,0.016,,False,0.0,25,cold start
+B47,futures,93,2.74,2.944,,False,0.0,25,cold start
+B73,futures,78,-0.42,-0.425,2809.0,False,0.065,25,cold start
+B26,spot,13,-1.38,-1.251,,False,0.0,25,cold start
+B19,futures,51,0.71,0.907,,False,0.0,25,cold start
+B76,spot,10,2.56,1.932,,False,0.0,25,cold start
+B75,futures,72,0.52,0.651,,False,0.0,25,cold start
+B78,spot,7,-1.09,-1.009,,False,0.0,25,cold start
+B13,spot,1246,1.18,0.116,,False,0.0,26,cold start
+B21,spot,1187,1.82,0.178,2127.0,False,0.385,26,cold start
+B04,spot,176,3.08,0.771,3116.0,True,0.688,26,cold start
+B38,spot,534,-0.73,-0.115,,False,0.0,26,cold start
+B07,spot,1747,0.6,0.048,,False,0.0,26,cold start
+B16,spot,162,3.53,0.768,3771.0,True,0.623,26,cold start
+B45,spot,153,4.97,1.276,2391.0,True,0.761,26,cold start
+B29,spot,167,1.86,0.474,,False,0.0,26,cold start
+B66,futures,3009,0.25,0.029,,False,0.0,26,cold start
+B67,futures,980,0.96,0.197,,False,0.0,26,cold start
+B47,futures,74,1.07,0.847,,False,0.0,26,cold start
+B73,futures,39,-0.86,-0.861,,False,0.0,26,cold start
+B19,futures,52,1.42,1.322,,False,0.0,26,cold start
+B71,futures,67,0.97,0.803,,False,0.0,26,cold start
+B76,spot,16,1.62,0.932,,False,0.0,26,cold start
+B78,spot,4,1.4,1.666,,False,0.0,26,cold start
+B26,spot,15,-0.07,-0.043,,False,0.0,26,cold start
+B75,futures,66,-2.08,-1.418,,False,0.0,26,cold start
+B33,spot,6,1.89,5.116,,False,0.0,26,cold start
+B38,spot,536,-1.08,-0.184,,False,0.0,27,cold start
+B07,spot,1690,0.11,0.01,621.0,False,0.026,27,cold start
+B21,spot,1133,3.17,0.348,8084.0,True,0.192,27,cold start
+B13,spot,1243,0.42,0.046,,False,0.0,27,cold start
+B45,spot,125,4.12,1.525,3171.0,True,0.683,27,cold start
+B16,spot,156,4.08,1.153,7162.0,True,0.284,27,cold start
+B29,spot,157,3.69,0.944,4811.0,True,0.519,27,cold start
+B04,spot,170,4.24,1.167,4744.0,True,0.526,27,cold start
+B78,spot,12,2.66,2.565,,False,0.0,27,cold start
+B76,spot,16,2.11,2.225,,False,0.0,27,cold start
+B66,futures,2888,-0.34,-0.044,,False,0.0,27,cold start
+B71,futures,73,0.9,0.69,,False,0.0,27,cold start
+B67,futures,1009,0.86,0.189,,False,0.0,27,cold start
+B47,futures,71,1.47,1.158,,False,0.0,27,cold start
+B33,spot,12,2.98,7.866,,False,0.0,27,cold start
+B26,spot,11,0.57,0.586,,False,0.0,27,cold start
+B19,futures,80,-0.29,-0.267,,False,0.0,27,cold start
+B73,futures,49,-0.08,-0.084,,False,0.0,27,cold start
+B75,futures,69,0.58,0.266,,False,0.0,27,cold start
+B07,spot,1706,-0.04,-0.003,,False,0.0,28,cold start
+B21,spot,1183,-1.51,-0.148,,False,0.0,28,cold start
+B04,spot,175,3.78,0.755,4516.0,True,0.548,28,cold start
+B16,spot,159,4.76,1.11,5612.0,True,0.439,28,cold start
+B38,spot,531,-0.61,-0.094,,False,0.0,28,cold start
+B13,spot,1214,-0.05,-0.005,,False,0.0,28,cold start
+B45,spot,133,4.34,1.23,3995.0,True,0.6,28,cold start
+B29,spot,160,2.6,0.638,,False,0.0,28,cold start
+B66,futures,2947,1.56,0.217,,False,0.0,28,cold start
+B67,futures,961,-1.52,-0.373,,False,0.0,28,cold start
+B47,futures,83,1.77,1.393,,False,0.0,28,cold start
+B78,spot,10,0.32,0.132,,False,0.0,28,cold start
+B33,spot,22,2.11,3.609,,False,0.0,28,cold start
+B73,futures,46,-1.33,-1.534,,False,0.0,28,cold start
+B71,futures,76,0.71,0.62,,False,0.0,28,cold start
+B19,futures,59,-0.51,-0.531,,False,0.0,28,cold start
+B26,spot,9,1.03,0.803,,False,0.0,28,cold start
+B76,spot,9,0.36,0.315,,False,0.0,28,cold start
+B75,futures,78,-1.31,-0.889,,False,0.0,28,cold start
+B29,spot,138,2.77,0.821,,False,0.0,29,cold start
+B07,spot,1632,1.51,0.125,,False,0.0,29,cold start
+B13,spot,1222,0.92,0.094,,False,0.0,29,cold start
+B16,spot,160,4.88,1.353,4016.0,True,0.598,29,cold start
+B21,spot,1137,2.95,0.304,867.0,True,0.913,29,cold start
+B04,spot,181,4.16,0.996,4975.0,True,0.502,29,cold start
+B38,spot,471,0.98,0.154,,False,0.0,29,cold start
+B33,spot,39,3.98,3.95,6692.0,True,0.331,29,cold start
+B45,spot,143,4.08,1.186,2217.0,True,0.778,29,cold start
+B26,spot,17,1.29,0.593,,False,0.0,29,cold start
+B66,futures,2991,-1.99,-0.221,,False,0.0,29,cold start
+B67,futures,985,-0.46,-0.089,,False,0.0,29,cold start
+B47,futures,77,0.99,0.668,,False,0.0,29,cold start
+B19,futures,67,1.74,1.266,,False,0.0,29,cold start
+B73,futures,23,-2.56,-3.21,,False,0.0,29,cold start
+B78,spot,22,2.1,1.404,,False,0.0,29,cold start
+B71,futures,108,-0.84,-0.449,,False,0.0,29,cold start
+B75,futures,54,0.37,0.391,,False,0.0,29,cold start
+B76,spot,1,1.0,0.25,,False,0.0,29,cold start
+B07,spot,1695,3.4,0.287,6070.0,True,0.393,30,cold start
+B21,spot,1194,0.52,0.055,,False,0.0,30,cold start
+B13,spot,1222,-0.67,-0.068,,False,0.0,30,cold start
+B29,spot,144,1.51,0.442,,False,0.0,30,cold start
+B38,spot,504,1.8,0.28,,False,0.0,30,cold start
+B16,spot,177,6.85,1.937,1406.0,True,0.859,30,cold start
+B04,spot,167,3.93,0.952,1791.0,True,0.821,30,cold start
+B45,spot,137,2.82,0.792,,False,0.0,30,cold start
+B26,spot,16,-0.41,-0.35,,False,0.0,30,cold start
+B76,spot,11,-1.79,-0.981,,False,0.0,30,cold start
+B66,futures,3037,-2.06,-0.216,,False,0.0,30,cold start
+B67,futures,1055,-1.43,-0.258,,False,0.0,30,cold start
+B73,futures,40,-0.17,-0.158,,False,0.0,30,cold start
+B47,futures,70,1.88,1.265,,False,0.0,30,cold start
+B71,futures,128,1.44,0.723,,False,0.0,30,cold start
+B19,futures,75,2.53,1.901,,False,0.0,30,cold start
+B75,futures,70,1.06,0.556,,False,0.0,30,cold start
+B78,spot,12,1.84,1.596,,False,0.0,30,cold start
+B33,spot,4,1.52,6.108,,False,0.0,30,cold start
+B13,spot,1160,-0.6,-0.071,,False,0.0,31,cold start
+B29,spot,142,2.65,0.71,,False,0.0,31,cold start
+B21,spot,1197,-0.06,-0.006,,False,0.0,31,cold start
+B07,spot,1720,-0.3,-0.028,,False,0.0,31,cold start
+B04,spot,177,3.73,1.128,5726.0,True,0.427,31,cold start
+B38,spot,479,-0.25,-0.042,,False,0.0,31,cold start
+B78,spot,7,2.53,1.637,,False,0.0,31,cold start
+B16,spot,155,6.48,2.002,1259.0,True,0.874,31,cold start
+B45,spot,139,4.22,1.449,3245.0,True,0.676,31,cold start
+B66,futures,2808,0.14,0.028,,False,0.0,31,cold start
+B67,futures,820,0.53,0.198,,False,0.0,31,cold start
+B73,futures,42,0.85,1.541,,False,0.0,31,cold start
+B33,spot,31,3.81,6.354,1246.0,True,0.875,31,cold start
+B47,futures,82,2.76,3.024,,False,0.0,31,cold start
+B71,futures,83,-3.71,-4.768,,False,0.0,31,cold start
+B26,spot,11,-1.05,-0.661,,False,0.0,31,cold start
+B19,futures,73,-0.89,-1.125,,False,0.0,31,cold start
+B76,spot,14,0.22,0.097,,False,0.0,31,cold start
+B75,futures,65,-0.84,-0.807,,False,0.0,31,cold start
+B07,spot,1659,0.69,0.059,,False,0.0,32,cold start
+B38,spot,449,-0.14,-0.027,,False,0.0,32,cold start
+B13,spot,1211,0.3,0.032,,False,0.0,32,cold start
+B04,spot,166,4.36,1.212,3763.0,True,0.624,32,cold start
+B21,spot,1163,0.77,0.079,,False,0.0,32,cold start
+B45,spot,149,3.21,0.788,1935.0,True,0.806,32,cold start
+B16,spot,166,6.3,1.865,1597.0,True,0.84,32,cold start
+B29,spot,158,1.92,0.509,,False,0.0,32,cold start
+B26,spot,16,-0.83,-0.539,,False,0.0,32,cold start
+B66,futures,2883,-1.83,-0.205,,False,0.0,32,cold start
+B67,futures,966,-0.71,-0.141,,False,0.0,32,cold start
+B73,futures,111,0.36,0.215,,False,0.0,32,cold start
+B47,futures,79,2.26,1.66,,False,0.0,32,cold start
+B33,spot,32,4.02,4.615,7622.0,True,0.238,32,cold start
+B71,futures,82,-1.47,-0.875,,False,0.0,32,cold start
+B19,futures,68,2.35,1.337,,False,0.0,32,cold start
+B76,spot,9,0.47,0.578,,False,0.0,32,cold start
+B75,futures,64,0.8,0.609,,False,0.0,32,cold start
+B78,spot,8,2.34,2.406,,False,0.0,32,cold start
+B07,spot,1646,0.23,0.02,,False,0.0,33,cold start
+B13,spot,1229,1.45,0.139,,False,0.0,33,cold start
+B21,spot,1193,-0.65,-0.063,,False,0.0,33,cold start
+B38,spot,534,-1.54,-0.237,,False,0.0,33,cold start
+B04,spot,176,3.67,0.895,8731.0,True,0.127,33,cold start
+B29,spot,121,2.54,0.878,,False,0.0,33,cold start
+B16,spot,177,5.06,1.365,4328.0,True,0.567,33,cold start
+B45,spot,148,5.62,1.725,4491.0,True,0.551,33,cold start
+B67,futures,951,-0.16,-0.048,,False,0.0,33,cold start
+B66,futures,2999,1.9,0.313,6577.0,False,0.265,33,cold start
+B71,futures,55,-3.01,-3.029,,False,0.0,33,cold start
+B47,futures,64,3.52,4.031,7987.0,True,0.201,33,cold start
+B73,futures,148,0.1,0.071,5087.0,False,0.268,33,cold start
+B19,futures,84,2.33,2.027,,False,0.0,33,cold start
+B33,spot,21,3.06,4.37,9219.0,True,0.078,33,cold start
+B26,spot,15,-1.21,-0.67,,False,0.0,33,cold start
+B78,spot,14,0.11,0.084,,False,0.0,33,cold start
+B76,spot,12,1.62,1.028,,False,0.0,33,cold start
+B75,futures,69,-0.61,-0.746,,False,0.0,33,cold start
+B07,spot,1720,1.18,0.098,,False,0.0,34,cold start
+B16,spot,152,5.6,1.603,1699.0,True,0.83,34,cold start
+B21,spot,1155,1.28,0.136,,False,0.0,34,cold start
+B13,spot,1217,1.04,0.109,,False,0.0,34,cold start
+B45,spot,132,3.94,1.238,1275.0,True,0.872,34,cold start
+B38,spot,527,0.94,0.164,,False,0.0,34,cold start
+B29,spot,142,3.58,1.218,7239.0,True,0.276,34,cold start
+B04,spot,174,1.94,0.495,,False,0.0,34,cold start
+B76,spot,12,2.49,2.148,,False,0.0,34,cold start
+B26,spot,8,0.65,0.821,,False,0.0,34,cold start
+B33,spot,21,3.82,6.984,7875.0,True,0.212,34,cold start
+B73,futures,59,1.41,1.723,,False,0.0,34,cold start
+B66,futures,2771,-1.28,-0.202,,False,0.0,34,cold start
+B47,futures,85,4.12,4.137,5011.0,True,0.499,34,cold start
+B67,futures,975,-0.1,-0.025,,False,0.0,34,cold start
+B19,futures,58,-0.57,-0.664,,False,0.0,34,cold start
+B71,futures,56,-0.23,-0.244,,False,0.0,34,cold start
+B75,futures,66,0.11,0.077,,False,0.0,34,cold start
+B78,spot,7,-1.23,-1.321,,False,0.0,34,cold start
+B07,spot,1726,0.95,0.076,,False,0.0,35,cold start
+B13,spot,1187,-0.29,-0.029,,False,0.0,35,cold start
+B21,spot,1106,0.1,0.01,,False,0.0,35,cold start
+B29,spot,152,3.87,1.024,6102.0,True,0.39,35,cold start
+B38,spot,506,0.87,0.132,,False,0.0,35,cold start
+B45,spot,149,4.33,1.266,5878.0,True,0.412,35,cold start
+B04,spot,177,4.53,0.985,3660.0,True,0.634,35,cold start
+B16,spot,156,5.34,1.243,2496.0,True,0.75,35,cold start
+B76,spot,11,-2.23,-1.777,,False,0.0,35,cold start
+B33,spot,23,3.5,4.255,3884.0,True,0.612,35,cold start
+B67,futures,903,0.31,0.092,,False,0.0,35,cold start
+B66,futures,2757,0.5,0.083,,False,0.0,35,cold start
+B47,futures,64,3.06,3.385,9781.0,True,0.022,35,cold start
+B73,futures,69,-1.12,-0.978,,False,0.0,35,cold start
+B19,futures,59,-1.39,-1.662,,False,0.0,35,cold start
+B71,futures,105,0.14,0.095,,False,0.0,35,cold start
+B75,futures,55,-0.1,-0.109,,False,0.0,35,cold start
+B26,spot,10,-1.35,-0.931,,False,0.0,35,cold start
+B78,spot,8,-1.81,-1.179,,False,0.0,35,cold start
+B13,spot,1248,0.15,0.014,,False,0.0,36,cold start
+B07,spot,1668,1.37,0.121,,False,0.0,36,cold start
+B38,spot,479,0.21,0.036,,False,0.0,36,cold start
+B21,spot,1122,-0.25,-0.026,,False,0.0,36,cold start
+B04,spot,183,3.84,0.904,7214.0,True,0.279,36,cold start
+B16,spot,142,5.41,1.545,1834.0,True,0.817,36,cold start
+B45,spot,124,3.81,1.111,6364.0,True,0.364,36,cold start
+B29,spot,149,2.22,0.577,,False,0.0,36,cold start
+B26,spot,13,-0.82,-0.533,,False,0.0,36,cold start
+B67,futures,961,-0.64,-0.121,,False,0.0,36,cold start
+B66,futures,2962,-2.4,-0.247,728.0,False,0.009,36,cold start
+B33,spot,21,3.36,5.639,2538.0,True,0.746,36,cold start
+B71,futures,204,0.5,0.19,1637.0,False,0.105,36,cold start
+B47,futures,72,0.84,0.613,,False,0.0,36,cold start
+B76,spot,15,2.83,2.556,,False,0.0,36,cold start
+B73,futures,34,-0.86,-0.976,,False,0.0,36,cold start
+B19,futures,43,0.61,0.591,,False,0.0,36,cold start
+B78,spot,6,1.58,1.056,,False,0.0,36,cold start
+B75,futures,64,0.95,0.685,,False,0.0,36,cold start
+B04,spot,168,4.79,1.271,1667.0,True,0.833,22,with priors
+B07,spot,1721,1.93,0.174,,False,0.0,22,with priors
+B13,spot,1233,-0.33,-0.035,,False,0.0,22,with priors
+B16,spot,135,5.35,1.421,987.0,True,0.901,22,with priors
+B19,futures,76,-0.51,-0.35,,False,0.0,22,with priors
+B21,spot,1138,2.28,0.258,,False,0.0,22,with priors
+B26,spot,13,-0.93,-0.417,,False,0.0,22,with priors
+B29,spot,141,4.51,1.133,5989.0,True,0.401,22,with priors
+B33,spot,27,4.97,4.823,0.0,True,1.0,22,with priors
+B38,spot,498,-0.15,-0.024,,False,0.0,22,with priors
+B45,spot,141,5.7,1.733,1776.0,True,0.822,22,with priors
+B47,futures,75,4.15,3.501,6059.0,True,0.394,22,with priors
+B66,futures,2823,-1.42,-0.239,,False,0.0,22,with priors
+B67,futures,872,0.55,0.161,,False,0.0,22,with priors
+B71,futures,107,-4.32,-3.104,,False,0.0,22,with priors
+B73,futures,46,0.89,1.067,,False,0.0,22,with priors
+B75,futures,55,1.25,1.534,,False,0.0,22,with priors
+B76,spot,8,1.87,0.926,,False,0.0,22,with priors
+B78,spot,9,1.85,0.77,,False,0.0,22,with priors
+B04,spot,187,3.8,0.956,3666.0,True,0.633,23,with priors
+B07,spot,1668,0.72,0.065,,False,0.0,23,with priors
+B13,spot,1200,-0.96,-0.103,,False,0.0,23,with priors
+B16,spot,155,4.83,1.263,2790.0,True,0.721,23,with priors
+B19,futures,48,-1.9,-2.578,,False,0.0,23,with priors
+B21,spot,1194,0.26,0.028,,False,0.0,23,with priors
+B26,spot,13,0.12,0.051,,False,0.0,23,with priors
+B29,spot,142,1.47,0.384,,False,0.0,23,with priors
+B33,spot,30,5.75,5.316,0.0,True,1.0,23,with priors
+B38,spot,522,-0.31,-0.056,,False,0.0,23,with priors
+B45,spot,142,4.64,1.284,1252.0,True,0.875,23,with priors
+B47,futures,61,4.11,5.378,2153.0,True,0.785,23,with priors
+B66,futures,2560,1.4,0.391,,False,0.0,23,with priors
+B67,futures,842,0.33,0.151,,False,0.0,23,with priors
+B71,futures,48,-0.02,-0.022,,False,0.0,23,with priors
+B73,futures,187,-1.59,-1.521,2224.0,False,0.403,23,with priors
+B75,futures,51,-0.85,-2.1,,False,0.0,23,with priors
+B76,spot,10,2.18,1.01,,False,0.0,23,with priors
+B78,spot,5,1.86,0.83,,False,0.0,23,with priors
+B04,spot,164,4.05,1.012,2180.0,True,0.782,24,with priors
+B07,spot,1629,-0.25,-0.023,,False,0.0,24,with priors
+B13,spot,1207,-0.43,-0.045,,False,0.0,24,with priors
+B16,spot,146,5.79,1.596,1293.0,True,0.871,24,with priors
+B19,futures,62,0.07,0.052,,False,0.0,24,with priors
+B21,spot,1084,-0.25,-0.029,,False,0.0,24,with priors
+B26,spot,9,-0.71,-0.333,,False,0.0,24,with priors
+B29,spot,121,2.9,0.838,7605.0,True,0.24,24,with priors
+B33,spot,16,4.9,4.995,0.0,True,1.0,24,with priors
+B38,spot,461,0.19,0.031,,False,0.0,24,with priors
+B45,spot,140,4.92,1.486,3243.0,True,0.676,24,with priors
+B47,futures,78,4.07,3.306,4247.0,True,0.575,24,with priors
+B66,futures,2825,0.78,0.126,,False,0.0,24,with priors
+B67,futures,897,0.69,0.194,,False,0.0,24,with priors
+B71,futures,57,-0.62,-0.549,,False,0.0,24,with priors
+B73,futures,104,0.33,0.262,,False,0.0,24,with priors
+B75,futures,66,-0.65,-0.468,,False,0.0,24,with priors
+B76,spot,9,2.13,1.093,,False,0.0,24,with priors
+B78,spot,3,2.21,1.056,,False,0.0,24,with priors
+B04,spot,178,4.56,0.917,2438.0,True,0.756,25,with priors
+B07,spot,1726,-0.61,-0.052,,False,0.0,25,with priors
+B13,spot,1240,0.25,0.026,,False,0.0,25,with priors
+B16,spot,163,5.18,1.318,877.0,True,0.912,25,with priors
+B19,futures,51,0.61,0.595,,False,0.0,25,with priors
+B21,spot,1189,1.58,0.176,,False,0.0,25,with priors
+B26,spot,13,-1.09,-0.483,,False,0.0,25,with priors
+B29,spot,135,1.27,0.303,,False,0.0,25,with priors
+B33,spot,30,5.62,4.982,0.0,True,1.0,25,with priors
+B38,spot,508,0.2,0.034,,False,0.0,25,with priors
+B45,spot,147,3.42,1.043,5916.0,True,0.408,25,with priors
+B47,futures,93,3.19,2.849,7683.0,True,0.232,25,with priors
+B66,futures,2801,0.09,0.016,,False,0.0,25,with priors
+B67,futures,953,0.9,0.271,,False,0.0,25,with priors
+B71,futures,40,-2.65,-2.338,,False,0.0,25,with priors
+B73,futures,78,-0.43,-0.385,,False,0.0,25,with priors
+B75,futures,72,0.39,0.4,,False,0.0,25,with priors
+B76,spot,10,2.57,1.162,,False,0.0,25,with priors
+B78,spot,7,1.38,0.6,,False,0.0,25,with priors
+B04,spot,176,3.46,0.801,2931.0,True,0.707,26,with priors
+B07,spot,1747,0.61,0.049,,False,0.0,26,with priors
+B13,spot,1246,1.16,0.113,,False,0.0,26,with priors
+B16,spot,162,4.21,0.88,2260.0,True,0.774,26,with priors
+B19,futures,52,1.06,0.853,,False,0.0,26,with priors
+B21,spot,1187,1.81,0.176,2162.0,False,0.381,26,with priors
+B26,spot,15,-0.44,-0.176,,False,0.0,26,with priors
+B29,spot,167,2.18,0.514,,False,0.0,26,with priors
+B33,spot,6,4.25,5.072,0.0,True,1.0,26,with priors
+B38,spot,534,-0.71,-0.109,,False,0.0,26,with priors
+B45,spot,153,5.29,1.277,1542.0,True,0.846,26,with priors
+B47,futures,74,1.92,1.384,,False,0.0,26,with priors
+B66,futures,3009,0.25,0.029,,False,0.0,26,with priors
+B67,futures,980,0.93,0.192,,False,0.0,26,with priors
+B71,futures,67,0.42,0.298,,False,0.0,26,with priors
+B73,futures,39,-0.63,-0.604,,False,0.0,26,with priors
+B75,futures,66,-1.36,-0.989,,False,0.0,26,with priors
+B76,spot,16,2.32,0.958,,False,0.0,26,with priors
+B78,spot,4,2.08,0.944,,False,0.0,26,with priors
+B04,spot,170,4.51,1.135,3051.0,True,0.695,27,with priors
+B07,spot,1690,0.12,0.011,635.0,False,0.024,27,with priors
+B13,spot,1243,0.42,0.045,,False,0.0,27,with priors
+B16,spot,156,4.65,1.202,2302.0,True,0.77,27,with priors
+B19,futures,80,-0.2,-0.155,,False,0.0,27,with priors
+B21,spot,1133,3.14,0.34,8084.0,True,0.192,27,with priors
+B26,spot,11,-0.1,-0.045,,False,0.0,27,with priors
+B29,spot,157,3.83,0.905,4806.0,True,0.519,27,with priors
+B33,spot,12,4.82,5.79,0.0,True,1.0,27,with priors
+B38,spot,536,-1.05,-0.173,,False,0.0,27,with priors
+B45,spot,125,4.55,1.475,761.0,True,0.924,27,with priors
+B47,futures,71,2.22,1.611,,False,0.0,27,with priors
+B66,futures,2888,-0.34,-0.043,,False,0.0,27,with priors
+B67,futures,1009,0.84,0.184,,False,0.0,27,with priors
+B71,futures,73,0.37,0.247,,False,0.0,27,with priors
+B73,futures,49,-0.18,-0.167,,False,0.0,27,with priors
+B75,futures,69,0.21,0.134,,False,0.0,27,with priors
+B76,spot,16,2.66,1.316,,False,0.0,27,with priors
+B78,spot,12,2.83,1.237,,False,0.0,27,with priors
+B04,spot,175,4.08,0.788,2073.0,True,0.793,28,with priors
+B07,spot,1706,-0.02,-0.002,,False,0.0,28,with priors
+B13,spot,1214,-0.05,-0.005,,False,0.0,28,with priors
+B16,spot,159,5.27,1.165,1014.0,True,0.899,28,with priors
+B19,futures,59,-0.35,-0.3,,False,0.0,28,with priors
+B21,spot,1183,-1.47,-0.142,,False,0.0,28,with priors
+B26,spot,9,-0.07,-0.028,,False,0.0,28,with priors
+B29,spot,160,2.85,0.652,,False,0.0,28,with priors
+B33,spot,22,4.3,4.507,0.0,True,1.0,28,with priors
+B38,spot,531,-0.59,-0.088,,False,0.0,28,with priors
+B45,spot,133,4.73,1.24,2275.0,True,0.772,28,with priors
+B47,futures,83,2.44,1.735,,False,0.0,28,with priors
+B66,futures,2947,1.55,0.215,,False,0.0,28,with priors
+B67,futures,961,-1.49,-0.36,,False,0.0,28,with priors
+B71,futures,76,0.28,0.209,,False,0.0,28,with priors
+B73,futures,46,-1.03,-1.021,,False,0.0,28,with priors
+B75,futures,78,-0.95,-0.662,,False,0.0,28,with priors
+B76,spot,9,1.82,0.847,,False,0.0,28,with priors
+B78,spot,10,1.87,0.732,,False,0.0,28,with priors
+B04,spot,181,4.44,0.991,3732.0,True,0.627,29,with priors
+B07,spot,1632,1.51,0.124,,False,0.0,29,with priors
+B13,spot,1222,0.91,0.092,,False,0.0,29,with priors
+B16,spot,160,5.38,1.367,929.0,True,0.907,29,with priors
+B19,futures,67,1.28,0.882,,False,0.0,29,with priors
+B21,spot,1137,2.93,0.298,997.0,True,0.494,29,with priors
+B26,spot,17,0.05,0.018,,False,0.0,29,with priors
+B29,spot,138,3.0,0.801,9426.0,True,0.057,29,with priors
+B33,spot,39,5.54,4.498,0.0,True,1.0,29,with priors
+B38,spot,471,0.94,0.145,,False,0.0,29,with priors
+B45,spot,143,4.51,1.204,1409.0,True,0.859,29,with priors
+B47,futures,77,1.9,1.245,,False,0.0,29,with priors
+B66,futures,2991,-1.97,-0.219,,False,0.0,29,with priors
+B67,futures,985,-0.45,-0.086,,False,0.0,29,with priors
+B71,futures,108,-1.0,-0.52,,False,0.0,29,with priors
+B73,futures,23,-1.32,-1.522,,False,0.0,29,with priors
+B75,futures,54,0.21,0.191,,False,0.0,29,with priors
+B76,spot,1,1.81,0.95,,False,0.0,29,with priors
+B78,spot,22,2.65,1.037,9531.0,True,0.047,29,with priors
+B04,spot,167,4.23,0.953,1605.0,True,0.84,30,with priors
+B07,spot,1695,3.38,0.283,6070.0,True,0.393,30,with priors
+B13,spot,1222,-0.66,-0.066,,False,0.0,30,with priors
+B16,spot,177,7.19,1.858,639.0,True,0.936,30,with priors
+B19,futures,75,1.96,1.346,,False,0.0,30,with priors
+B21,spot,1194,0.54,0.056,,False,0.0,30,with priors
+B26,spot,16,-0.59,-0.262,,False,0.0,30,with priors
+B29,spot,144,1.86,0.493,,False,0.0,30,with priors
+B33,spot,4,4.11,5.176,0.0,True,1.0,30,with priors
+B38,spot,504,1.73,0.263,,False,0.0,30,with priors
+B45,spot,137,3.41,0.886,1543.0,True,0.846,30,with priors
+B47,futures,70,2.53,1.687,,False,0.0,30,with priors
+B66,futures,3037,-2.04,-0.214,,False,0.0,30,with priors
+B67,futures,1055,-1.39,-0.249,,False,0.0,30,with priors
+B71,futures,128,0.85,0.413,,False,0.0,30,with priors
+B73,futures,40,-0.23,-0.217,,False,0.0,30,with priors
+B75,futures,70,0.51,0.331,,False,0.0,30,with priors
+B76,spot,11,1.27,0.549,,False,0.0,30,with priors
+B78,spot,12,2.42,1.028,,False,0.0,30,with priors
+B04,spot,177,4.04,1.102,3698.0,True,0.63,31,with priors
+B07,spot,1720,-0.28,-0.026,,False,0.0,31,with priors
+B13,spot,1160,-0.59,-0.069,,False,0.0,31,with priors
+B16,spot,155,6.84,1.904,845.0,True,0.916,31,with priors
+B19,futures,73,-0.74,-0.736,,False,0.0,31,with priors
+B21,spot,1197,-0.04,-0.004,,False,0.0,31,with priors
+B26,spot,11,-0.78,-0.323,,False,0.0,31,with priors
+B29,spot,142,2.89,0.711,7244.0,True,0.276,31,with priors
+B33,spot,31,5.36,5.655,0.0,True,1.0,31,with priors
+B38,spot,479,-0.24,-0.039,,False,0.0,31,with priors
+B45,spot,139,4.64,1.417,2309.0,True,0.769,31,with priors
+B47,futures,82,3.22,2.898,9322.0,True,0.068,31,with priors
+B66,futures,2808,0.14,0.028,,False,0.0,31,with priors
+B67,futures,820,0.52,0.191,,False,0.0,31,with priors
+B71,futures,83,-3.6,-3.627,,False,0.0,31,with priors
+B73,futures,42,0.58,0.746,,False,0.0,31,with priors
+B75,futures,65,-0.67,-0.581,,False,0.0,31,with priors
+B76,spot,14,1.84,0.747,,False,0.0,31,with priors
+B78,spot,7,2.34,0.983,,False,0.0,31,with priors
+B04,spot,166,4.62,1.171,3300.0,True,0.67,32,with priors
+B07,spot,1659,0.69,0.059,,False,0.0,32,with priors
+B13,spot,1211,0.3,0.031,,False,0.0,32,with priors
+B16,spot,166,6.68,1.795,1030.0,True,0.897,32,with priors
+B19,futures,68,1.53,0.933,,False,0.0,32,with priors
+B21,spot,1163,0.78,0.08,,False,0.0,32,with priors
+B26,spot,16,-0.79,-0.316,,False,0.0,32,with priors
+B29,spot,158,2.23,0.545,,False,0.0,32,with priors
+B33,spot,32,5.53,4.855,0.0,True,1.0,32,with priors
+B38,spot,449,-0.14,-0.025,,False,0.0,32,with priors
+B45,spot,149,3.76,0.877,973.0,True,0.903,32,with priors
+B47,futures,79,2.82,1.934,7657.0,True,0.234,32,with priors
+B66,futures,2883,-1.81,-0.203,,False,0.0,32,with priors
+B67,futures,966,-0.69,-0.135,,False,0.0,32,with priors
+B71,futures,82,-1.46,-0.838,,False,0.0,32,with priors
+B73,futures,111,0.15,0.095,,False,0.0,32,with priors
+B75,futures,64,0.46,0.353,,False,0.0,32,with priors
+B76,spot,9,1.8,0.896,,False,0.0,32,with priors
+B78,spot,8,2.54,1.118,,False,0.0,32,with priors
+B04,spot,176,3.99,0.906,6390.0,True,0.361,33,with priors
+B07,spot,1646,0.24,0.021,,False,0.0,33,with priors
+B13,spot,1229,1.44,0.136,,False,0.0,33,with priors
+B16,spot,177,5.55,1.376,3798.0,True,0.62,33,with priors
+B19,futures,84,1.96,1.474,,False,0.0,33,with priors
+B21,spot,1193,-0.62,-0.059,,False,0.0,33,with priors
+B26,spot,15,-0.89,-0.349,,False,0.0,33,with priors
+B29,spot,121,2.79,0.844,,False,0.0,33,with priors
+B33,spot,21,4.9,4.806,0.0,True,1.0,33,with priors
+B38,spot,534,-1.49,-0.223,,False,0.0,33,with priors
+B45,spot,148,5.9,1.645,3623.0,True,0.638,33,with priors
+B47,futures,64,3.84,3.542,6059.0,True,0.394,33,with priors
+B66,futures,2999,1.89,0.31,6596.0,False,0.263,33,with priors
+B67,futures,951,-0.16,-0.046,,False,0.0,33,with priors
+B71,futures,55,-2.69,-2.187,,False,0.0,33,with priors
+B73,futures,148,-0.0,-0.0,6031.0,False,0.162,33,with priors
+B75,futures,69,-0.54,-0.548,,False,0.0,33,with priors
+B76,spot,12,2.27,0.982,,False,0.0,33,with priors
+B78,spot,14,1.66,0.684,,False,0.0,33,with priors
+B04,spot,174,2.42,0.568,,False,0.0,34,with priors
+B07,spot,1720,1.18,0.097,,False,0.0,34,with priors
+B13,spot,1217,1.03,0.106,,False,0.0,34,with priors
+B16,spot,152,6.03,1.573,693.0,True,0.931,34,with priors
+B19,futures,58,-0.42,-0.383,,False,0.0,34,with priors
+B21,spot,1155,1.28,0.135,,False,0.0,34,with priors
+B26,spot,8,-0.09,-0.042,,False,0.0,34,with priors
+B29,spot,142,3.75,1.124,6697.0,True,0.33,34,with priors
+B33,spot,21,5.36,5.779,0.0,True,1.0,34,with priors
+B38,spot,527,0.92,0.154,,False,0.0,34,with priors
+B45,spot,132,4.39,1.246,913.0,True,0.909,34,with priors
+B47,futures,85,4.39,3.699,4860.0,True,0.514,34,with priors
+B66,futures,2771,-1.27,-0.2,,False,0.0,34,with priors
+B67,futures,975,-0.09,-0.023,,False,0.0,34,with priors
+B71,futures,56,-0.51,-0.427,,False,0.0,34,with priors
+B73,futures,59,1.0,1.005,,False,0.0,34,with priors
+B75,futures,66,0.01,0.004,,False,0.0,34,with priors
+B76,spot,12,2.7,1.239,,False,0.0,34,with priors
+B78,spot,7,1.25,0.555,,False,0.0,34,with priors
+B04,spot,177,4.75,0.982,3037.0,True,0.696,35,with priors
+B07,spot,1726,0.96,0.076,,False,0.0,35,with priors
+B13,spot,1187,-0.29,-0.028,,False,0.0,35,with priors
+B16,spot,156,5.78,1.276,1421.0,True,0.858,35,with priors
+B19,futures,59,-1.1,-1.026,,False,0.0,35,with priors
+B21,spot,1106,0.12,0.012,,False,0.0,35,with priors
+B26,spot,10,-0.89,-0.373,,False,0.0,35,with priors
+B29,spot,152,3.99,0.97,6051.0,True,0.395,35,with priors
+B33,spot,23,5.13,4.747,0.0,True,1.0,35,with priors
+B38,spot,506,0.84,0.124,,False,0.0,35,with priors
+B45,spot,149,4.74,1.269,4168.0,True,0.583,35,with priors
+B47,futures,64,3.46,3.115,6290.0,True,0.371,35,with priors
+B66,futures,2757,0.5,0.082,,False,0.0,35,with priors
+B67,futures,903,0.3,0.089,,False,0.0,35,with priors
+B71,futures,105,-0.18,-0.109,,False,0.0,35,with priors
+B73,futures,69,-0.92,-0.756,,False,0.0,35,with priors
+B75,futures,55,-0.12,-0.12,,False,0.0,35,with priors
+B76,spot,11,0.83,0.377,,False,0.0,35,with priors
+B78,spot,8,1.31,0.543,,False,0.0,35,with priors
+B04,spot,183,4.15,0.913,5060.0,True,0.494,36,with priors
+B07,spot,1668,1.37,0.12,,False,0.0,36,with priors
+B13,spot,1248,0.15,0.014,,False,0.0,36,with priors
+B16,spot,142,5.85,1.525,1088.0,True,0.891,36,with priors
+B19,futures,43,0.46,0.384,,False,0.0,36,with priors
+B21,spot,1122,-0.22,-0.023,,False,0.0,36,with priors
+B26,spot,13,-0.74,-0.303,,False,0.0,36,with priors
+B29,spot,149,2.51,0.602,,False,0.0,36,with priors
+B33,spot,21,5.08,5.278,0.0,True,1.0,36,with priors
+B38,spot,479,0.21,0.034,,False,0.0,36,with priors
+B45,spot,124,4.27,1.147,2781.0,True,0.722,36,with priors
+B47,futures,72,1.78,1.233,,False,0.0,36,with priors
+B66,futures,2962,-2.37,-0.245,,False,0.0,36,with priors
+B67,futures,961,-0.62,-0.117,,False,0.0,36,with priors
+B71,futures,204,0.12,0.047,,False,0.0,36,with priors
+B73,futures,34,-0.62,-0.644,,False,0.0,36,with priors
+B75,futures,64,0.54,0.403,,False,0.0,36,with priors
+B76,spot,15,2.99,1.39,,False,0.0,36,with priors
+B78,spot,6,2.1,0.896,,False,0.0,36,with priors
+B04,spot,168,6.66,1.079,1669.0,True,0.833,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1721,1.9,0.158,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1233,-0.27,-0.025,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,135,8.64,1.431,0.0,True,1.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,76,0.05,0.022,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1138,2.22,0.223,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,13,-1.12,-0.226,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,141,5.38,0.857,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,27,12.61,5.063,0.0,True,1.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,498,-0.11,-0.015,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,141,8.0,1.432,0.0,True,1.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,75,6.31,2.775,0.0,True,1.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2823,-1.36,-0.218,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,872,0.5,0.126,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,107,-3.51,-1.354,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,46,-0.14,-0.074,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,55,0.26,0.139,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,8,4.17,0.968,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,9,3.78,0.872,,False,0.0,22,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,187,6.05,0.96,775.0,True,0.922,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1668,0.78,0.065,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1200,-0.83,-0.08,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,155,8.37,1.374,0.0,True,1.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,48,-0.65,-0.307,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1194,0.4,0.04,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,13,-1.12,-0.226,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,142,3.75,0.606,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,30,12.68,5.065,0.0,True,1.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,522,-0.25,-0.036,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,142,7.41,1.282,0.0,True,1.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,61,6.31,3.107,0.0,True,1.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2560,1.37,0.351,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,842,0.33,0.118,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,48,-1.37,-0.62,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,187,-1.31,-0.667,4300.0,False,0.159,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,51,-0.68,-0.453,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,10,4.17,0.968,4766.0,True,0.523,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,5,3.78,0.872,,False,0.0,23,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,164,6.21,0.981,1262.0,True,0.874,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1629,-0.11,-0.01,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1207,-0.36,-0.034,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,146,8.9,1.491,0.0,True,1.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,62,0.24,0.1,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1084,-0.05,-0.005,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,9,-1.12,-0.226,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,121,4.51,0.755,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,16,12.41,5.063,0.0,True,1.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,461,0.15,0.02,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,140,7.56,1.349,0.0,True,1.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,78,6.28,2.738,0.0,True,1.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2825,0.73,0.113,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,897,0.62,0.152,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,57,-1.74,-0.709,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,104,-0.34,-0.161,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,66,-0.41,-0.198,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,9,4.17,0.968,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,3,3.78,0.872,,False,0.0,24,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,178,6.48,0.945,2499.0,True,0.75,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1726,-0.44,-0.035,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1240,0.26,0.024,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,163,8.57,1.393,0.0,True,1.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,51,0.43,0.188,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1189,1.59,0.158,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,13,-1.12,-0.226,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,135,3.71,0.582,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,30,12.68,5.064,0.0,True,1.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,508,0.16,0.022,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,147,6.7,1.2,0.0,True,1.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,93,5.94,2.647,0.0,True,1.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2801,0.08,0.013,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,953,0.82,0.213,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,40,-2.45,-1.001,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,78,-0.63,-0.311,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,72,-0.07,-0.037,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,10,4.17,0.968,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,7,3.78,0.872,,False,0.0,25,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,176,5.88,0.901,2931.0,True,0.707,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1747,0.68,0.051,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1246,1.06,0.095,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,162,8.09,1.233,0.0,True,1.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,52,0.54,0.23,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1187,1.78,0.158,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,15,-1.12,-0.226,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,167,4.15,0.644,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,6,12.21,5.064,0.0,True,1.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,534,-0.55,-0.07,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,153,7.75,1.28,0.0,True,1.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,74,5.48,2.34,0.0,True,1.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,3009,0.22,0.025,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,980,0.79,0.153,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,67,-1.37,-0.533,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,39,-0.66,-0.338,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,66,-0.61,-0.292,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,16,4.17,0.968,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,4,3.78,0.872,,False,0.0,26,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,170,6.49,1.028,2267.0,True,0.773,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1690,0.22,0.019,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1243,0.41,0.039,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,156,8.27,1.352,0.0,True,1.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,80,0.14,0.058,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1133,2.97,0.289,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,11,-1.12,-0.226,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,157,5.04,0.784,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,12,12.33,5.072,0.0,True,1.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,536,-0.84,-0.112,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,125,7.34,1.342,0.0,True,1.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,71,5.58,2.391,0.0,True,1.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2888,-0.33,-0.041,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,1009,0.73,0.148,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,73,-1.39,-0.534,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,49,-0.53,-0.271,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,69,-0.19,-0.088,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,16,4.17,0.968,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,12,3.78,0.872,,False,0.0,27,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,175,6.21,0.896,1553.0,True,0.845,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1706,0.1,0.008,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1214,-0.01,-0.001,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,159,8.63,1.338,0.0,True,1.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,59,0.09,0.04,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1183,-1.1,-0.097,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,9,-1.12,-0.226,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,160,4.52,0.694,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,22,12.51,5.06,0.0,True,1.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,531,-0.45,-0.057,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,133,7.44,1.268,0.0,True,1.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,83,5.67,2.402,0.0,True,1.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2947,1.45,0.194,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,961,-1.24,-0.272,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,76,-1.38,-0.538,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,46,-0.79,-0.408,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,78,-0.51,-0.241,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,9,4.17,0.968,0.0,True,1.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,10,3.78,0.872,,False,0.0,28,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,181,6.45,0.974,5410.0,True,0.459,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1632,1.5,0.115,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1222,0.84,0.077,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,160,8.69,1.411,0.0,True,1.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,67,0.61,0.25,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1137,2.76,0.255,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,17,-1.12,-0.226,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,138,4.58,0.746,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,39,12.77,5.064,0.0,True,1.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,471,0.71,0.091,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,143,7.34,1.255,0.0,True,1.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,77,5.49,2.306,0.0,True,1.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2991,-1.81,-0.201,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,985,-0.33,-0.062,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,108,-1.93,-0.688,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,23,-0.83,-0.44,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,54,-0.17,-0.084,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,1,4.17,0.968,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,22,3.78,0.872,,False,0.0,29,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,167,6.31,0.959,844.0,True,0.916,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1695,3.21,0.251,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1222,-0.55,-0.05,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,177,9.77,1.596,0.0,True,1.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,75,0.84,0.346,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1194,0.66,0.062,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,16,-1.12,-0.226,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,144,3.96,0.642,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,4,12.17,5.065,0.0,True,1.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,504,1.33,0.168,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,137,6.78,1.151,0.0,True,1.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,70,5.68,2.407,0.0,True,1.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,3037,-1.87,-0.196,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,1055,-1.08,-0.191,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,128,-1.21,-0.42,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,40,-0.55,-0.28,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,70,-0.11,-0.051,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,11,4.17,0.968,0.0,True,1.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,12,3.78,0.872,,False,0.0,30,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,177,6.19,1.016,2980.0,True,0.702,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1720,-0.15,-0.013,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1160,-0.5,-0.052,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,155,9.53,1.602,0.0,True,1.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,73,-0.11,-0.049,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1197,0.14,0.014,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,11,-1.12,-0.226,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,142,4.52,0.716,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,31,12.69,5.066,0.0,True,1.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,479,-0.18,-0.025,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,139,7.4,1.326,0.0,True,1.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,82,5.95,2.653,0.0,True,1.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2808,0.13,0.024,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,820,0.49,0.148,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,83,-3.27,-1.401,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,42,-0.25,-0.132,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,65,-0.44,-0.218,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,14,4.17,0.968,0.0,True,1.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,7,3.78,0.872,,False,0.0,31,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,166,6.55,1.041,277.0,True,0.972,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1659,0.76,0.06,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1211,0.3,0.028,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,166,9.45,1.568,0.0,True,1.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,68,0.64,0.26,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1163,0.87,0.081,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,16,-1.12,-0.226,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,158,4.18,0.657,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,32,12.71,5.064,0.0,True,1.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,449,-0.11,-0.015,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,149,6.97,1.143,0.0,True,1.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,79,5.8,2.449,0.0,True,1.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2883,-1.66,-0.186,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,966,-0.52,-0.099,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,82,-2.07,-0.767,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,111,-0.44,-0.197,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,64,-0.11,-0.051,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,9,4.17,0.968,2059.0,True,0.794,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,8,3.78,0.872,,False,0.0,32,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,176,6.19,0.941,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1646,0.34,0.028,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1229,1.3,0.113,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,177,8.79,1.413,0.0,True,1.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,84,0.93,0.385,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1193,-0.35,-0.031,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,15,-1.12,-0.226,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,121,4.46,0.757,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,21,12.5,5.062,0.0,True,1.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,534,-1.15,-0.145,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,148,8.11,1.405,0.0,True,1.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,64,6.16,2.769,0.0,True,1.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2999,1.8,0.281,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,951,-0.12,-0.03,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,55,-2.53,-1.014,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,148,-0.47,-0.21,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,69,-0.43,-0.214,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,12,4.17,0.968,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,14,3.78,0.872,,False,0.0,33,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,174,5.26,0.812,239.0,True,0.976,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1720,1.2,0.093,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1217,0.95,0.089,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,152,9.04,1.484,0.0,True,1.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,58,0.06,0.027,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1155,1.32,0.125,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,8,-1.12,-0.226,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,142,5.03,0.855,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,21,12.51,5.07,0.0,True,1.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,527,0.74,0.1,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,132,7.27,1.27,0.0,True,1.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,85,6.45,2.83,0.0,True,1.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2771,-1.21,-0.182,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,975,-0.06,-0.013,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,56,-1.7,-0.686,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,59,-0.11,-0.058,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,66,-0.23,-0.113,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,12,4.17,0.968,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,7,3.78,0.872,,False,0.0,34,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,177,6.59,0.97,5358.0,True,0.464,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1726,1.0,0.075,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1187,-0.22,-0.019,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,156,8.88,1.379,0.0,True,1.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,59,-0.19,-0.084,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1106,0.3,0.027,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,10,-1.12,-0.226,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,152,5.12,0.806,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,23,12.54,5.062,0.0,True,1.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,506,0.64,0.079,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,149,7.47,1.277,0.0,True,1.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,64,6.01,2.687,0.0,True,1.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2757,0.47,0.073,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,903,0.29,0.073,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,105,-1.58,-0.583,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,69,-0.78,-0.381,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,55,-0.27,-0.135,,False,0.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,11,4.17,0.968,0.0,True,1.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,8,3.78,0.872,0.0,True,1.0,35,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,183,6.28,0.943,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,1668,1.38,0.112,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,1248,0.16,0.014,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,142,8.93,1.466,0.0,True,1.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,43,0.35,0.151,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,1122,-0.01,-0.001,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,13,-1.12,-0.226,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,149,4.33,0.678,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,21,12.5,5.066,0.0,True,1.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,479,0.16,0.022,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,124,7.19,1.239,0.0,True,1.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B47,futures,72,5.44,2.313,0.0,True,1.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,2962,-2.16,-0.224,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,961,-0.46,-0.085,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,204,-1.51,-0.472,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,34,-0.65,-0.341,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,64,-0.09,-0.042,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B76,spot,15,4.17,0.968,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B78,spot,6,3.78,0.872,,False,0.0,36,"v1 (after v0): priors at full weight, lead at least one half-spread"

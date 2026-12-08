@@ -1,0 +1,15 @@
+split,block,group,fills,mean_move,se,share_right
+others,22-29,agree,318,6.46,0.55,0.739
+others,22-29,disagree,299,4.33,0.62,0.642
+others,22-29,silent,348,6.8,0.56,0.75
+others,30-36,agree,290,6.85,0.6,0.755
+others,30-36,disagree,250,5.93,0.76,0.704
+others,30-36,silent,325,5.76,0.53,0.714
+streak,22-29,"1 before, same side",251,6.89,0.66,0.729
+streak,22-29,"2 or more before, same side",98,10.5,1.06,0.878
+streak,22-29,B45 just traded the other side,183,3.93,0.76,0.65
+streak,22-29,first in 200 ticks,433,5.17,0.49,0.693
+streak,30-36,"1 before, same side",259,8.05,0.69,0.78
+streak,30-36,"2 or more before, same side",81,10.64,1.07,0.864
+streak,30-36,B45 just traded the other side,154,2.67,0.81,0.604
+streak,30-36,first in 200 ticks,371,5.35,0.51,0.706
