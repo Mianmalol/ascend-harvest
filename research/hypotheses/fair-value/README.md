@@ -1042,6 +1042,15 @@ X4 on Day 38 is necessary and not sufficient, since that day suggested the idea;
 
 **Decision.** If the pick passes X1 to X4 it is a forward-test candidate and the choice of entry is Marco's; otherwise the entry stays as it is. Nothing is submitted without his request. A second agent reviews the variant file and the numbers at the tested commit.
 
+### 22 result, part 1: the design days (written before the test days were run)
+
+Variant file and driver at d2a2f23; with the switches off the variant's fill logs equal the entry's on days 22–37. All 27 variants on days 22–29 are in [`exits-live-design.csv`](results/exits-live-design.csv). The unit makes 97,663 a day, so the 97% line is 94,733.
+
+- Step 1. Of the eight exits at `THR` 0.5 only `CLOCK` 3,000 keeps 97%, and it does so because it never sent a group flat on these eight days: it is the unit there. The exits that act make 59% (`OUT` 1), 84%, 93.5%, 95.4% (`OUT` 1/8), 85% (`CLOCK` 100), 94.2% and 96.4% (`CLOCK` 1,000). **The pick by the rule is `CLOCK` 3,000**; on bot days the answer is "hold".
+- Step 2. `THR` 1.2 makes at most 89.9% of the unit (with `OUT` 1/8) and `THR` 1.9 at most 71.4%. Both are dropped.
+
+Order of events: this part was written before any other day was run, but its commit was held up by the link check (the strategy index had no row for the variant yet), and the 27 Day 37 replays ran in between. Days 30–36 had not been run for any variant when it was committed.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
