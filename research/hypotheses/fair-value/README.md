@@ -766,6 +766,79 @@ Against flow v5 over the 15 days: 1,469,459 against 1,534,376, or 97,964 a day a
 
 **Next action** (Claude): after that run, read the day's fills by counterparty: how many trusted fills its quotes heard, what the scorecard did, and the forward check of section 9.
 
+## 19. Why BROCCOLI lost in the Day 37 bot-only backtest
+
+Marco, December 7 at 8:16 PM Eastern, with the exchange's bot-only backtest of listen v1 on Day 37 in front of him: +31,504 in all, CARROT +15.3 thousand, POTATO +17.6 thousand, the basket +10.2 thousand, BROCCOLI −11.6 thousand. "What happened in broccoli?" **This section is a description after the fact, written with its results. Nothing in it is a test, nothing was tuned, and a second agent has not reviewed it.** That backtest replays Day 37's recorded book with the bots' orders and no players, so it is a sixteenth bot day and not the live day; the local replay of section 18 (+5,572) used the fills flow v5 really received and is a different thing. The run was repeated from the signed-in exchange page (same total, 16,185 fills, no errors) and split in the page from its own fills and the exchange's Day 37 prices. The bot-day comparisons are `scripts/jumps_b33.py` (tables `results/b47-lead-by-crop.csv`, `broccoli-jumps-by-day.csv`, `b33-before-jumps.csv`) and `scripts/by_crop.py` on the local replay's fill logs (`results/listen-v1-local-by-crop.csv`).
+
+**The loss is in the five futures.** BROCCOLI spot ended at −305. The futures lost 11,269 between them (−1,586 to −2,720 each). A crop's futures follow one voice, B47.
+
+| BROCCOLI on Day 37, bot-only | Direction held | One-lot quotes | Cost of takes | Total |
+|---|---|---|---|---|
+| Five futures | −13,393 | +5,217 on 2,216 lots | −3,235 on 948 lots | −11,411 (the exchange: −11,269) |
+| Spot | +3,994 | +3,470 | −7,755 on 2,393 lots | −291 (the exchange: −305) |
+
+**B47 was wrong in BROCCOLI that day, and we were not late.** It traded on our BROCCOLI futures quotes 37 times, 19 buys and 18 sells. The split values positions at midpoints, which is why its totals differ slightly from the exchange's. The futures' move B47's way after each trade:
+
+| B47's trades on a crop's futures: move its way | after 200 ticks | 500 | 1,000 | 2,000 | Right at 1,000 |
+|---|---|---|---|---|---|
+| BROCCOLI, Day 37 bot-only (34 trades with 1,000 ticks left) | +1.9 | −0.3 | **−1.1** | −9.7 | 41% |
+| BROCCOLI, bot days 22–36 (355) | +4.5 | +6.7 | **+10.4** | +13.2 | 61% |
+| CARROT, same Day 37 run (26) | | | +6.4 | | |
+| POTATO, same Day 37 run (34) | | | +6.4 | | |
+| CARROT, bot days (330) | +6.0 | +9.9 | +15.9 | +17.9 | 65% |
+| POTATO, bot days (380) | +2.7 | +5.8 | +9.0 | +12.5 | 64% |
+
+One trade's outcome has a standard deviation of 37 points, so 34 trades averaging −1 against an expected +10 is about 1.8 standard errors low. Two of the 15 bot days (27 and 30) also came in at −1, and BROCCOLI's range by day is −1 to +23. So this is a poor day of a kind seen twice in fifteen, not evidence that B47 has stopped leading. The futures side changed three times, each time on the tick after B47's trade:
+
+| Ticks, by thousand | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Direction P&L, five futures | −31 | −1,589 | +952 | +57 | +975 | −4,574 | −1,090 | −2,854 | −1,924 | −3,315 |
+
+It went short at tick 141, long at 2,628 and short again at 6,432. The long sat through an 80-point fall between ticks 5,000 and 6,000. The last short was held while the futures rose about 130 points and lost 8.1 thousand from tick 7,000 on; after tick 6,961 B47 traded only five more times, alternating, so nothing turned it.
+
+**Jumps did most of the damage, and B47 does not see them.** BROCCOLI is the one crop whose price moves in single-tick jumps of 13 to 40 points (1 to 12 a day on bot days, 111 in 15 days; the other crops have none). Day 37 had ten: seven up and three down, adding up to +137 against a day's move of +67 in spot and +114 to +160 in the futures. The futures position was on the wrong side of seven of the ten and lost 6,105 on those ten ticks alone; spot gained about 3,090 on them. On bot days, of B47's +10.4 only +0.8 comes on jump ticks (standard deviation 23 per trade) and +9.6 from the rest, so B47 knows the drift between jumps and nothing about the jumps. On Day 37 the split was +0.7 and −1.8.
+
+**One bot does see them: B33.** In that run B33 traded on our one-lot BROCCOLI quote 16 times and on the basket quote 17 times, always one or two ticks before a jump and in its direction, and it did so before every one of the ten jumps; before nine of them its first trade left one tick to act. On bot days 22–36 (one saved run a day) all 159 of its BROCCOLI trades were followed by a jump its way, 77 on the next tick and 82 on the one after; 104 of the 111 jumps had such a trade in the three ticks before, and 82 had one two ticks before. It trades nothing but BROCCOLI spot and the basket. Listen v1 ignores B33, as it ignores every unlisted bot, and resting one lot in front of it costs about one jump per trade. On the live Day 37, B33 reached flow v5's quotes four times.
+
+**Spot was flat for a different reason.** Its voices led as usual (B45 +6.9 after 200 ticks and right 67% of the time, B16 +3.1, B04 +2.2, B29 +1.8), and the direction earned +3,994. But the side changed 31 times and each change crosses the spread on up to 76 lots: takes cost 7,755. CARROT and POTATO spot paid the same kind of bill (11,377 and 10,186) against directions worth 12,508 and 13,463.
+
+**Against bot days.** In the local replay of days 22–36 BROCCOLI's futures made 6,595 a day and lost on one day of fifteen (−2,761 on day 27, one of the two days B47's lead was −1). BROCCOLI is the smallest of the three crops for this trader (limits of 40 and 15 against 80 and 30, 100 and 40): CARROT's futures made 22,236 a day and POTATO's 13,587.
+
+**What this shows and what it does not.** The loss is B47 leading the wrong way through an unusually one-sided set of jumps, on the crop where its lead is smallest and noisiest. Nothing in it says the rule is broken, and nothing in it is a reason to change B47's weight on one day's evidence. It does show a second source of information that the trader hears and throws away: B33. Section 20 tests a rule for it.
+
+## 20. A jump rule for B33: the test, written before the rule exists
+
+Marco, December 7 at 8:26 PM Eastern: "Yes, test that as well." This section was committed before the rule was coded and before any profit of it was computed on any day. Research only: listen v1 (0b0028f) stays the Day 38 entry unless Marco asks otherwise, and the submitted file is not touched.
+
+**Hypothesis.** B33 knows a BROCCOLI jump two ticks ahead and trades on any quote that will be stale after it. When it trades on our one-lot BROCCOLI quote and the price has not yet jumped, the jump comes on the next tick, and for that one tick the bots still quote the old price in BROCCOLI spot, in its futures and in the basket, all of which move by the whole jump.
+
+**What the design days say** (days 22–29, one saved run a day, 59 jumps; these numbers set the rule's constants and nothing else was looked at). A jump moved spot by 25.4 on average and never less than 14.5; the basket by 25.0 (least 10.0); the futures by 25.3, in the same tick as spot. On the tick before, the bots' best quote showed 8 lots in spot (least 4) and the second level 18; the basket 6 and 12.5; each future 8 and 17.5. The spread was 6.5 in spot, 12 in the basket and 6.7 in the futures, so the second level is about 7 points from the mid, under half the smallest jump. After a jump the price gave back 0.5 in 5 ticks, 0.9 in 20 and 4.6 in 100 (standard deviation 11.7), so most of a jump stays. All 87 of B33's BROCCOLI trades were followed by a jump its way, 43 on the next tick and 44 on the one after; 44 of the 59 jumps had a trade two ticks before. B33's basket trades are not as clean: 28 of 97 came with no BROCCOLI jump (the basket alone then moved about 15 its way over two ticks), so the basket is not used as a trigger.
+
+**The rule**, added to a copy of listen v1 in a separate file; everything else is 0b0028f unchanged.
+
+1. *Trigger.* Last tick's fills include B33 on our resting BROCCOLI spot quote (the same resting-quote check as for every other name). Up if it bought from us, down if it sold to us.
+2. *Not yet shown.* If BROCCOLI's midpoint has already moved 8 points or more that way since the previous tick, the jump has shown and nothing is done.
+3. *Take.* Otherwise, on that one tick, in BROCCOLI spot, in each BROCCOLI future not expiring today and in the basket: one order that way, priced at the bots' second-best quote, for the size those two levels show and no more than brings the position to one lot short of its limit. In those products the one-lot quote on the side the jump will run over is not sent on that tick.
+4. *After.* Nothing new. Where the follow rule has a side, its band already takes the position back toward its aim through the bots' best quote. Where it is only keeping what it holds, the position returns to where it stood before the jump trade, by the mechanism listen v1 already uses when a followed player's tally fades.
+
+Fixed before any run: B33 on BROCCOLI spot as the only trigger, 8 points, two levels, those products, one lot short of the limit. One sensitivity is reported and not chosen from: best level only.
+
+**Comparison.** Listen v1 (0b0028f) in the exchange's bot-only backtests of the same days; its numbers are those already in `results/listen-v1-official.csv`. The local replay is used to check the file and is reported, and does not decide anything.
+
+**Days.** 22–29 are the design days. 30–36 are the test days: no profit of this rule has been computed on them, but section 19's count of B33's trades before jumps used all 15 days, so the pattern itself is not new there. Day 37's bot-only backtest is the run in which the loss was noticed, so it is a consistency check and not independent evidence.
+
+**Pass rule.**
+
+- **J1, profit.** On days 30–36 the rule's total less listen v1's is at least +3,000 a day on average and positive on at least 6 of the 7 days.
+- **J2, where.** At least 80% of that gain is in BROCCOLI spot, BROCCOLI futures and the basket, and CARROT's and POTATO's products together change by less than 1,000 a day.
+- **J3, the trigger.** Of the ticks on which the rule fires on days 30–36, at least 90% are followed by a jump of 8 points or more its way on the next tick.
+- **J4, cost.** No errors and no refused orders; CPU within 2 µs a call of listen v1's on the same days.
+- **J5, Day 37 bot-only, reported.** The total against listen v1's 31,504 and BROCCOLI's products against −11,574.
+
+Also reported: the same figures on days 22–29, firings and lots taken a day, and the gain per firing. If J1 to J4 pass the rule becomes a forward-test variant, a second agent reviews the file at its commit, and the choice of entry goes to Marco; if J1 fails it is recorded as a null result.
+
+**What bot days cannot show.** Whether we hear B33 when players are present. B33 trades on the best quote there is, and on Day 37 players' quotes sat inside ours: B33 reached flow v5 four times live, against 16 times for listen v1 in the bot-only backtest of the same day. Other players are named B33 on their own fills too and may take the same quotes on the same tick. Day 38 measures this with no change to the entry, because listen v1's fills name B33 even though it ignores it. Written now: count the BROCCOLI jumps on Day 38 and how many were announced on our quote two ticks before; under a third and the rule is bot-day money only.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
