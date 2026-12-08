@@ -1191,6 +1191,8 @@ A threshold of 1.2 makes 40,978 holding and at most 47,428 with an exit (`OUT` 1
 - **Leaving at the fade, or on a short clock, loses on every kind of day:** −18,764 here, −39,770 a day on bot days.
 - **`OUT` 1/8 across the three kinds of evidence:** −4,535 a day on bot days (standard error 2,721), +1,914 on Day 37, +7,356 on Day 38, which suggested it. That is not a result; it is the size of what an exit could be worth, a few thousand a day either way.
 
+**Would handing the players' lots back be worth building? About nothing.** Measured on the entry's own replay before any such rule was written ([`exits-live-players-lots.csv`](results/exits-live-players-lots.csv), `scripts/exit_players_lots.py`): of the lots that arrived on the resting quotes while no side was set on Day 38, 3,330 came from players and 1,926 from bots. Keeping the players' lots made −8,483 and the bots' −2,186 (together the −10,668 above). Taking each of the players' lots straight back at the bots' quote would have cost its half-spread, 7,870 in all. So such a rule saves 8.5 thousand and pays 7.9 thousand. On Day 37 it is 972 saved against 788 paid, on 236 lots. It is the exits' lesson again: a remedy that works by crossing the spread gives back what it saves. Players put another 4,588 lots on the quotes while a side was set, where the follow rule already takes the position back.
+
 **Forward check on Day 39, written on December 8 before that day runs.** It needs no submission: the replay reproduces a live day from the entry's own fills, so a variant can be scored on Day 39's files on paper. If the entry runs unchanged on December 9:
 
 1. The entry's replay must be within 10,000 of its real total.
