@@ -7,7 +7,9 @@ The 27 variants are THR in {0.5, 1.2, 1.9} x exit in {none, OUT 1, 1/2, 1/4, 1/8
 "0.5,none" is the unit (the Day 38 entry's rule). One row per variant and day:
   total, spot, basket, futures   as replay_named.py (cash + position at the close mark, or the closing mid)
   pos_set    position x price move, summed over the ticks on which the product's group had a side set (1 or -1)
-  pos_held   the same on every other tick (side lapsed, going flat, going home)
+  pos_held   the same on every other tick (side lapsed, going flat, going home); it splits into
+  held_left  what the position standing when the side lapsed made afterwards (the stale signal position), and
+  held_came  what the lots that arrived since made: fills on our resting quotes, and any takes, while no side was set
   spread     lots taken from the bots' book x (mid - price paid): what the takes cost at the fill
   rest       the same for fills on our resting quotes
   mark       position at the close x (close mark - closing mid), futures only
@@ -39,9 +41,9 @@ class Probe:
 
     def __init__(self):
         self.k = self.grp = None
-        self.mid, self.pos, self.set = {}, {}, {}
+        self.mid, self.pos, self.set, self.left = {}, {}, {}, {}
         self.n = 0
-        self.b = dict(pos_set=0.0, pos_held=0.0, spread=0.0, rest=0.0, mark=0.0, stale=0, exits=0)
+        self.b = dict(pos_set=0.0, pos_held=0.0, held_left=0.0, held_came=0.0, spread=0.0, rest=0.0, mark=0.0, stale=0, exits=0)
         self.was3 = [False] * 7
 
     def tick(self, trader, ts, pos, last_mid, log):
@@ -49,8 +51,13 @@ class Probe:
         if self.grp is None or len(trader.syms) != len(self.grp):
             self.grp = {s: trader.grp[k] for k, s in enumerate(trader.syms) if trader.grp[k] < 7}
         for s, p in self.pos.items():                    # the move since the last tick, on what was held over it
-            if p:
-                b["pos_set" if self.set[s] else "pos_held"] += p * (last_mid[s] - self.mid[s])
+            if self.set[s]:
+                b["pos_set"] += p * (last_mid[s] - self.mid[s])
+            else:
+                move = last_mid[s] - self.mid[s]
+                b["pos_held"] += p * move
+                b["held_left"] += self.left[s] * move
+                b["held_came"] += (p - self.left[s]) * move
         for ts_, s, q, px, name in log[self.n:]:         # this tick's fills, against this tick's mid
             if s in self.grp:
                 b["spread" if name == "BOOK" else "rest"] += q * (last_mid[s] - px)
@@ -63,6 +70,8 @@ class Probe:
         for s, g in self.grp.items():
             p = pos.get(s, 0)
             on = side[g] in (1, -1)
+            if on or s not in self.left:
+                self.left[s] = p                         # while a side is set this follows the position; it freezes at the lapse
             self.pos[s], self.set[s], self.mid[s] = p, on, last_mid.get(s, self.mid.get(s, 0.0))
             if p and not on:
                 b["stale"] += abs(p)
@@ -105,8 +114,8 @@ if __name__ == "__main__":
     jobs = [(thr, name, over, d, a.trader) for thr, name, over in variants for d in days]
     with ProcessPoolExecutor(min(a.procs, len(jobs))) as ex:
         R = pd.DataFrame(list(ex.map(one, jobs)))
-    cols = ["THR", "exit", "day", "total", "spot", "basket", "futures", "pos_set", "pos_held", "spread", "rest", "mark",
-            "stale", "exits", "take_lots", "ear_fills", "heard", "refused", "errors"]
+    cols = ["THR", "exit", "day", "total", "spot", "basket", "futures", "pos_set", "pos_held", "held_left", "held_came",
+            "spread", "rest", "mark", "stale", "exits", "take_lots", "ear_fills", "heard", "refused", "errors"]
     R = R[cols].round(1)
     if a.out:
         R.to_csv(a.out, index=False)
