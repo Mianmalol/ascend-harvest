@@ -1,0 +1,7 @@
+run,family,days,quote_distance_10_to_90,B45,B16,B04,B29,B47,plain takers
+edge-study/center,spot,7,1.00 to 2.50,125.0,140.6,156.1,128.9,0.0,3730.3
+edge-study/center,futures,7,1.50 to 3.00,0.0,0.0,0.0,0.0,77.4,4027.6
+edge-study/center,basket,7,4.00 to 6.50,15.6,21.6,20.4,16.6,0.0,876.3
+edge-study/width,spot,7,1.50 to 3.00,80.6,73.3,74.4,55.3,0.0,1782.1
+edge-study/width,futures,7,1.50 to 3.00,0.0,0.0,0.0,0.0,77.4,4027.6
+edge-study/width,basket,7,4.00 to 6.50,15.6,21.6,20.4,16.6,0.0,876.3

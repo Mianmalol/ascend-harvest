@@ -1,0 +1,7 @@
+variant,total_22_29,total_30_36,spot,futures,basket,days_positive,days_above_v0,worst_day,sd_across_days,lots_per_day
+X0 hold until the confidence turns (rule v0),81843,61231,13742,41891,16591,15,0,9065,62459,8854
+X1 exit as soon as the confidence is back inside the threshold,63285,40794,5825,34834,12130,12,1,-18620,59177,17046
+"X2 exit all at once, 1 look-ahead after it went quiet",76580,58916,10439,41861,16037,15,5,9827,60166,11232
+"X2 exit all at once, 2 look-aheads after",79743,60328,12118,41891,16674,15,2,7998,62753,9802
+"X2 exit all at once, 5 look-aheads after",81724,61201,13664,41891,16591,15,2,9065,62377,8929
+"X3 exit in thirds at 1, 2 and 3 look-aheads after",79297,60658,12242,41864,16492,15,4,10057,61919,10122

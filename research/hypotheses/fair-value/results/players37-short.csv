@@ -1,0 +1,11 @@
+run,total,spot,futures,basket,lots,heard
+"bots only (must equal rule v0: 12,252)",12252,-9286,13801,7737,2765,41
+bots and the seeded player families,45423,-9286,39460,15249,8967,401
+"same, players' direction flipped",-59079,-9286,-20707,-29086,8281,401
+"same, 10 ticks late",34733,-8705,35589,7849,8967,401
+seeded player families only,41041,0,26370,14671,6627,360
+"seeded player families only, flipped",-94497,0,-56184,-38313,6643,360
+bots and only Attis basket,3864,-9286,13801,-651,4549,121
+bots and only Susie basket,9589,-9286,13801,5074,3841,98
+bots and only Susie options,37911,-9286,39460,7737,7115,203
+bots and only Thomas basket,16051,-9286,13801,11536,4205,102

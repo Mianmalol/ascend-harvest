@@ -1,0 +1,14 @@
+variant,total_22_29,total_30_36,spot,futures,basket,days_positive,days_above_v0,worst_day,sd_across_days,lots_per_day
+"R0 rule v0 (B45 and B47, all in at the threshold, hold)",81843,61231,13742,41891,16591,15,0,9065,62459,8854
+"W1 four spot voices, own half-lives, weighted by lead (B45 = 1)",89761,66866,16938,41891,20248,15,13,19577,60790,11982
+"W2 four spot voices, own half-lives, equal weights",82194,65672,13141,41891,19452,15,9,20405,58113,18764
+"W3 B45 and B16 only, weighted by lead",86363,67334,15618,41891,19974,15,11,16133,59600,10840
+"W4 B45 and B16 only, equal weights",87264,70420,17923,41891,19589,15,10,20039,56906,12986
+G1 commit only while B45 and B16 agree (spot and basket),73592,59224,9175,41891,15820,15,3,2740,60650,7071
+"S1 scale in and hold, full at 1 fill's worth",80673,60033,13654,41371,16016,15,3,8076,62689,8322
+"S1 scale in and hold, full at 2",71937,51395,11077,37394,13879,15,2,4156,60135,6339
+"S1 scale in and hold, full at 4",46956,33013,6486,25363,8600,15,0,1975,40317,3693
+"S2 position follows the tally, full at 1",58181,40413,6128,32425,11336,12,0,-12656,57370,16367
+"S2 position follows the tally, full at 2",39907,27127,2147,24636,7160,12,0,-13454,44886,12817
+"S2 position follows the tally, full at 4",21294,15091,760,13999,3641,12,0,-8783,23767,7435
+"C1 one confidence per crop for spot, futures and basket (B45 + B47)",76899,53743,9190,41742,15161,13,5,-21573,63315,12527

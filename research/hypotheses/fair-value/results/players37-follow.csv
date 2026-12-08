@@ -1,0 +1,29 @@
+follow,variant,total,spot,futures,basket,lots,heard
+Susie,as written,-15027,-25050,21975,-11952,6301,618
+Susie,flipped,-25912,4516,-30112,-316,6305,618
+Susie,flat when quiet,3941,-12422,23868,-7505,10225,618
+Susie,10 ticks late,-17429,-24005,22237,-15661,6311,618
+Thomas,as written,-16982,-2016,-17587,2621,1565,242
+Thomas,flipped,4293,1278,12556,-9541,1565,242
+Thomas,flat when quiet,380,627,-6943,6696,4135,242
+Thomas,10 ticks late,-18091,-2369,-17481,1759,1565,242
+Attis,as written,-23816,-1787,-12062,-9967,8341,526
+Attis,flipped,-27816,-11710,-13497,-2609,8333,526
+Attis,flat when quiet,-20326,-6333,-11138,-2855,15041,526
+Attis,10 ticks late,-25503,-1228,-11360,-12915,8339,526
+Frank,as written,6812,-1524,141,8195,3000,106
+Frank,flipped,-25273,-11578,-995,-12700,3004,106
+Frank,flat when quiet,-28178,-13165,-2138,-12875,5590,106
+Frank,10 ticks late,8794,-270,125,8939,3012,106
+"Susie, Thomas and Attis",as written,-2609,-24184,19145,2430,14153,1386
+"Susie, Thomas and Attis",flipped,-85263,-6573,-57289,-21401,14219,1386
+"Susie, Thomas and Attis",flat when quiet,362,-18500,13544,5318,22595,1386
+"Susie, Thomas and Attis",10 ticks late,-5152,-22601,18944,-1495,14181,1386
+B45 and B47 (rule v0),as written,12252,-9286,13801,7737,2765,82
+B45 and B47 (rule v0),flipped,-28813,2885,-20701,-10997,2765,82
+B45 and B47 (rule v0),flat when quiet,523,-3099,-618,4240,5100,82
+B45 and B47 (rule v0),10 ticks late,12940,-8705,14714,6931,2765,82
+"B45, B47, Susie, Thomas and Attis",as written,16793,-18433,29823,5403,13155,1468
+"B45, B47, Susie, Thomas and Attis",flipped,-98573,-13932,-61604,-23037,13155,1468
+"B45, B47, Susie, Thomas and Attis",flat when quiet,16920,-15544,24096,8368,21605,1468
+"B45, B47, Susie, Thomas and Attis",10 ticks late,13315,-16972,27577,2710,13155,1468

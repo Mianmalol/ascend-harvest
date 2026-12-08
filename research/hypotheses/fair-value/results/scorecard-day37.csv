@@ -1,0 +1,90 @@
+name,family,fills,z_end,mean_x,first_flagged,informed_at_end,share_of_day_flagged,start
+B19,futures,17,2.31,4.025,,False,0.0,cold start
+Thomas,futures,43,2.25,4.559,,False,0.0,cold start
+B73,futures,5,2.03,11.152,,False,0.0,cold start
+B67,futures,175,1.5,0.977,,False,0.0,cold start
+Attis,futures,110,1.31,1.393,,False,0.0,cold start
+Frank,futures,7,1.09,1.476,,False,0.0,cold start
+B66,futures,392,0.98,0.441,,False,0.0,cold start
+B47,futures,14,0.79,1.378,,False,0.0,cold start
+B75,futures,8,0.56,0.758,,False,0.0,cold start
+B71,futures,28,-1.11,-1.979,,False,0.0,cold start
+Susie,options,153,5.58,4.257,3511.0,True,0.649,cold start
+Attis,options,6,2.45,12.765,,False,0.0,cold start
+B61,options,1718,1.73,0.304,,False,0.0,cold start
+B52,options,12,-0.92,-1.329,,False,0.0,cold start
+B26,options,7,-1.13,-2.983,,False,0.0,cold start
+Susie,spot,139,4.47,1.404,8021.0,True,0.198,cold start
+Attis,spot,139,3.72,1.463,9495.0,True,0.05,cold start
+Thomas,spot,62,3.35,1.841,5408.0,True,0.459,cold start
+B29,spot,13,2.42,3.836,,False,0.0,cold start
+B04,spot,23,1.97,1.693,,False,0.0,cold start
+B21,spot,102,1.96,0.875,,False,0.0,cold start
+B45,spot,27,1.85,1.755,,False,0.0,cold start
+B16,spot,17,1.74,1.885,,False,0.0,cold start
+B13,spot,188,1.48,0.449,,False,0.0,cold start
+B26,spot,8,1.48,1.85,,False,0.0,cold start
+B07,spot,145,1.4,0.457,,False,0.0,cold start
+B38,spot,101,-0.39,-0.154,,False,0.0,cold start
+Frank,spot,45,-0.41,-0.175,,False,0.0,cold start
+B02,spot,601,-9.61,-1.745,,False,0.0,cold start
+B47,futures,14,5.34,2.533,0.0,True,1.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Thomas,futures,43,2.25,4.559,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Attis,futures,110,1.31,1.393,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Frank,futures,7,1.09,1.476,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B67,futures,175,0.97,0.374,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B66,futures,392,0.74,0.244,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B19,futures,17,0.7,0.32,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B73,futures,5,-0.19,-0.104,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B75,futures,8,-0.21,-0.115,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B71,futures,28,-1.99,-0.851,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Susie,options,153,5.58,4.257,3511.0,True,0.649,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Attis,options,6,2.45,12.765,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B61,options,1718,1.73,0.304,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B52,options,12,-0.92,-1.329,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,options,7,-1.13,-2.983,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B33,spot,4,12.17,5.065,0.0,True,1.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B16,spot,17,7.35,1.46,0.0,True,1.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B45,spot,27,6.34,1.32,0.0,True,1.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B04,spot,23,5.34,1.015,8265.0,True,0.174,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Susie,spot,139,4.47,1.404,8257.0,True,0.174,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B29,spot,13,4.28,0.848,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Attis,spot,139,3.72,1.463,9495.0,True,0.05,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Thomas,spot,62,3.35,1.841,5408.0,True,0.459,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B21,spot,102,1.49,0.286,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B07,spot,145,1.1,0.193,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B13,spot,188,1.05,0.182,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B38,spot,101,-0.2,-0.038,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Frank,spot,45,-0.41,-0.175,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B26,spot,8,-0.71,-0.142,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+B02,spot,601,-9.61,-1.745,,False,0.0,"v1 (after v0): priors at full weight, lead at least one half-spread"
+Thomas,futures,43,2.25,4.559,,False,0.0,with priors
+B47,futures,14,1.84,2.202,,False,0.0,with priors
+B67,futures,175,1.4,0.837,,False,0.0,with priors
+B19,futures,17,1.34,1.526,,False,0.0,with priors
+Attis,futures,110,1.31,1.393,,False,0.0,with priors
+Frank,futures,7,1.09,1.476,,False,0.0,with priors
+B66,futures,392,0.94,0.409,,False,0.0,with priors
+B73,futures,5,0.78,1.343,,False,0.0,with priors
+B75,futures,8,0.04,0.05,,False,0.0,with priors
+B71,futures,28,-1.2,-1.341,,False,0.0,with priors
+Susie,options,153,5.58,4.257,3511.0,True,0.649,with priors
+Attis,options,6,2.45,12.765,,False,0.0,with priors
+B61,options,1718,1.73,0.304,,False,0.0,with priors
+B52,options,12,-0.92,-1.329,,False,0.0,with priors
+B26,options,7,-1.13,-2.983,,False,0.0,with priors
+Susie,spot,139,4.47,1.404,8021.0,True,0.198,with priors
+B33,spot,4,4.09,5.068,0.0,True,1.0,with priors
+Attis,spot,139,3.72,1.463,9495.0,True,0.05,with priors
+Thomas,spot,62,3.35,1.841,5408.0,True,0.459,with priors
+B16,spot,17,2.83,1.598,,False,0.0,with priors
+B45,spot,27,2.65,1.506,,False,0.0,with priors
+B29,spot,13,2.58,1.661,,False,0.0,with priors
+B04,spot,23,2.51,1.28,,False,0.0,with priors
+B21,spot,102,1.85,0.696,,False,0.0,with priors
+B13,spot,188,1.41,0.389,,False,0.0,with priors
+B07,spot,145,1.33,0.39,,False,0.0,with priors
+B26,spot,8,0.44,0.211,,False,0.0,with priors
+B38,spot,101,-0.35,-0.119,,False,0.0,with priors
+Frank,spot,45,-0.41,-0.175,,False,0.0,with priors
+B02,spot,601,-9.61,-1.745,,False,0.0,with priors
