@@ -1,6 +1,6 @@
 # Fair value from first principles, and a compact way to trade it
 
-**Status: research, and since the evening of December 7 a built and tested trader ([section 18](#18-the-build-harvest_listen_v1py)), submitted as the Day 38 entry at 8:12 PM Eastern at Marco's request.** It replaced flow v5. A jump rule for BROCCOLI added later that evening passed its test on bot days ([section 20](#20-a-jump-rule-for-b33-the-test-written-before-the-rule-exists)), and at Marco's request listen v1 with that rule replaced listen v1 as the Day 38 entry at 10:59 PM Eastern. **Day 38 ran on December 8: +45,324, fifth of eight entrants ([section 21](#21-day-38-the-first-live-day-of-listen-v1-with-the-jump-rule-45324-fifth-of-eight)).** An exit study Marco asked for after that day found no exit that beats holding until the signal turns on bot days; its Day 38 check is still to run ([section 22](#22-exits-how-long-to-hold-after-a-signal-the-test-written-before-any-variant-is-run)). Written by Claude (Fable 5.2) on December 7, 2026, at Marco's request to stop adding layers, work out what fair value really is in this market, and design a simple strategy from what the research folder already knows. [Figures](../../plots/fair-value/README.md)
+**Status: research, and since the evening of December 7 a built and tested trader ([section 18](#18-the-build-harvest_listen_v1py)), submitted as the Day 38 entry at 8:12 PM Eastern at Marco's request.** It replaced flow v5. A jump rule for BROCCOLI added later that evening passed its test on bot days ([section 20](#20-a-jump-rule-for-b33-the-test-written-before-the-rule-exists)), and at Marco's request listen v1 with that rule replaced listen v1 as the Day 38 entry at 10:59 PM Eastern. **Day 38 ran on December 8: +45,324, fifth of eight entrants ([section 21](#21-day-38-the-first-live-day-of-listen-v1-with-the-jump-rule-45324-fifth-of-eight)).** An exit study Marco asked for after that day found no exit that beats holding until the signal turns on bot days, and on Day 38's replay the best one adds about 7 thousand; none passed its test ([section 22](#22-exits-how-long-to-hold-after-a-signal-the-test-written-before-any-variant-is-run)). Written by Claude (Fable 5.2) on December 7, 2026, at Marco's request to stop adding layers, work out what fair value really is in this market, and design a simple strategy from what the research folder already knows. [Figures](../../plots/fair-value/README.md)
 
 **In one paragraph.** The price the exchange pays us at is, to within a couple of points, the bots' own midpoint, so a cleverer estimate of fair value *now* is worth almost nothing. The money is in where the midpoint will be a few hundred ticks *later*. No price, weather or order-book series we tested forecasts that. The exchange gives it away another way: five named bots trade on the price a fixed number of ticks ahead (20, 50, 100, 200 and about 1,000), every fill we receive names the bot, and one such fill predicts the whole crop (spot, all five futures and the basket). A rule fixed before it was run, "go to the limit across the crop in the direction B45 and B47 last traded, by taking the bots' quotes", made **+81.8 thousand a day on days 22–29 and +61.2 thousand on days 30–36 on paper, positive on 15 of 15 days**, and loses 117–134 thousand a day when its direction is flipped. On Day 37, with the 41 such fills we really heard, the same rule made +12.3 thousand on paper. The proposal is a trader of about 100 lines that listens with one-lot quotes and follows, with no option quotes and no resting size. It was built that evening as `harvest_listen_v1.py` (259 lines of code): 88 thousand a day in official backtests of days 30–36 and 106 thousand on days 22–29, about 96% of flow v5's bot-day profit with no options and a third of the CPU, and about +6 thousand in a local replay of Day 37. It has not run live.
 
@@ -1051,9 +1051,9 @@ Variant file and driver at d2a2f23; with the switches off the variant's fill log
 
 Order of events: this part was written before any other day was run, but its commit was held up by the link check (the strategy index had no row for the variant yet), and the 27 Day 37 replays ran in between. Days 30–36 had not been run for any variant when it was committed.
 
-### 22 result, part 2: no exit that acts beats holding on bot days; the Day 38 check is still to run
+### 22 result, part 2: over the 15 bot days no exit that acts beats holding, and a 1,000-tick clock is level with it
 
-Tested with the variant file at d2a2f23 (unchanged since) and the driver as committed with this part. All 27 variants were run twice on days 22–37; the two runs agree to 0.1 (the rounding of a sum taken in no fixed order). One row per variant and day: [`exits-live-design.csv`](results/exits-live-design.csv), [`exits-live-test.csv`](results/exits-live-test.csv), [`exits-live-day37.csv`](results/exits-live-day37.csv); one row per variant: [`exits-live-summary.csv`](results/exits-live-summary.csv). Local replay, profit a day.
+Tested with the variant file at d2a2f23 (unchanged since) and the driver as committed with this part. All 27 variants were run three times on days 22–37; the runs agree exactly except for 0.1 in a few rows (9 of 432 between the first two runs, 5 between the last two: the rounding of a sum that was first taken in no fixed order; the order is fixed now, and the published files are the third run). The headings and several sentences of this part were corrected after the review recorded at its end. One row per variant and day: [`exits-live-design.csv`](results/exits-live-design.csv), [`exits-live-test.csv`](results/exits-live-test.csv), [`exits-live-day37.csv`](results/exits-live-day37.csv); one row per variant: [`exits-live-summary.csv`](results/exits-live-summary.csv). Local replay, profit a day.
 
 | Exit, at the entry's threshold of 0.5 | Days 22–29 | Days 30–36 | Share of holding | Ahead of holding on, of 15 days | Spread paid | Times sent flat | Day 37 replay |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -1063,11 +1063,13 @@ Tested with the variant file at d2a2f23 (unchanged since) and the driver as comm
 | `OUT` 1/4: two half-lives later | 91,331 | 77,009 | 93.5% and 91.6% | 3 | 68,046 | 119 | +9,346 |
 | `OUT` 1/8: three half-lives later | 93,131 | 79,552 | 95.4% and 94.6% | 3 | 66,041 | 108 | +7,486 |
 | `CLOCK` 100 | 83,408 | 72,401 | 85% and 86% | 2 | 63,710 | 69 | −6,321 |
-| `CLOCK` 300 | 91,983 | 79,192 | 94.2% and 94.2% | 3 | 53,944 | 16 | −7,258 |
-| `CLOCK` 1,000 | 94,144 | 85,613 | 96.4% and 101.8% | 6 | 50,016 | 1.5 | −13,104 |
+| `CLOCK` 300 | 91,983 | 79,192 | 94.2% and 94.2% | 3 | 53,944 | 16.5 | −7,258 |
+| `CLOCK` 1,000 | 94,144 | 85,613 | 96.4% and 101.8% | 6 (behind on 5, equal on 4) | 50,016 | 1.5 | −13,104 |
 | `CLOCK` 3,000 (the pick by the rule) | 97,663 | 84,091 | 100% and 100% | equal on all 15 | 49,634 | 0 | +5,756 |
 
 Spread paid and times sent flat are means over the 15 bot days.
+
+Against holding, over the 15 bot days, with the standard error of the mean daily difference: `OUT` 1 −39,770 (3,580), `OUT` 1/2 −16,250 (3,003), `OUT` 1/4 −6,682 (2,894), `OUT` 1/8 −4,535 (2,721), `CLOCK` 100 −13,058 (2,422), `CLOCK` 300 −5,316 (1,533), `CLOCK` 1,000 −1,167 (1,375). Every acting exit has the lower mean. `CLOCK` 1,000, which acted 23 times in the 15 days, cannot be told apart from holding and was ahead of it on the test days; `OUT` 1/8 is 1.7 standard errors behind.
 
 | Threshold to set a side, no exit | Days 22–29 | Days 30–36 | Share of the entry | Lots taken a day | Spread paid | Day 37 replay |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1075,14 +1077,14 @@ Spread paid and times sent flat are means over the 15 bot days.
 | 1.2: one full-weight fill is not enough | 84,004 | 84,626 | 86.0% and 100.6% | 8,538 | 27,947 | −17,112 |
 | 1.9: about two full-weight fills together | 63,976 | 59,833 | 65.5% and 71.2% | 4,829 | 16,781 | −6,243 |
 
-With an exit added, the higher thresholds make at most 87,760 and 80,450 (1.2 with `OUT` 1/8) and 69,715 and 65,257 (1.9 with `OUT` 1/8).
+With an exit added, a threshold of 1.2 makes at most 87,760 on the design days (`OUT` 1/8) and 83,871 on the test days (`CLOCK` 3,000, which acts less than once a day there), and 1.9 at most 69,715 and 65,257 (`OUT` 1/8).
 
 **The pass marks.**
 
 - The pick, `CLOCK` 3,000, did nothing on a bot day: on all 15 the confidence came back within 3,000 ticks, so it sent no group flat and its fills are the entry's. X1 is met (84,091 against 84,091) and says nothing.
 - X2 (official backtests) was not run: the signed-in exchange tab on Marco's Mac could not be reached. For a rule that does not act on bot days it would repeat the entry's figures unless the exchange's arrivals leave a 3,000-tick gap.
-- X3 and the Day 38 half of X4 were not run: Day 38's files are not in the workspace yet. The Day 37 half of X4 is met: +5,756 against +5,572, with four groups sent flat.
-- So nothing has passed, and the entry stays as it is.
+- X3 and the Day 38 half of X4 were not run when this part was written; they are in part 3 (X3 met, X4 missed). The Day 37 half of X4 is met: +5,756 against +5,572, with four groups sent flat.
+- So nothing has passed, and the entry stays as it is. The rule let a variant that never acts qualify; a rule written again should require at least one exit on the design days.
 
 **What the money was made of** (means over the 15 bot days; the five parts add up to the total on every run):
 
@@ -1096,7 +1098,7 @@ With an exit added, the higher thresholds make at most 87,760 and 80,450 (1.2 wi
 
 - **An exit costs spread and saves little.** Leaving as the side lapses sends a group flat 227 times a day, because the same bot trades again soon after and the position has to be bought back: the lots taken nearly double and so does the spread, for 6 thousand more from positions. Waiting three half-lives saves 12 thousand in positions and costs 16 thousand in spread. Day 38's 56 thousand of spread (section 21) is the same bill, and each extra round trip adds to it.
 - **Trading only on strong signals halves the spread and gives up more than that.** At a threshold of 1.2 the takes fall from 15,673 lots to 8,538 and the spread by 22 thousand, and positions earn 42 thousand less while a side is set, with 13 thousand of that returning while none is set. It lost 14% on the design days and tied on the test days; by the rule it is dropped.
-- **No exit made the days steadier.** The standard deviation of the daily total is 52.7 to 56.0 thousand with an acting exit against 56.7 thousand, and the worst day is lower with each of them (−18,860 with `OUT` 1; 30,216 with `CLOCK` 1,000 against the entry's 30,255).
+- **The exits lowered the spread of days a little and the mean by more.** The standard deviation of the daily total is 52.7 to 56.0 thousand with an acting exit against 56.7 thousand. Relative to the mean only `CLOCK` 1,000 is steadier (0.595 against 0.620; the others 0.63 to 1.02), and the worst day is lower with each of them (−18,860 with `OUT` 1; 30,216 with `CLOCK` 1,000 against the entry's 30,255).
 
 **The noise check: is Day 38's −36 thousand while holding unusual?** For the entry, on the 15 bot days, positions made this while no side was set:
 
@@ -1104,25 +1106,120 @@ With an exit added, the higher thresholds make at most 87,760 and 80,450 (1.2 wi
 |---|---:|---:|---:|---:|
 | All positions while no side was set | −2,380 | 12,113 | −28,714 to +19,324 | 9 of 15 |
 | of which the position standing when the side lapsed | −5,087 | 13,523 | −33,894 to +20,586 | 11 of 15 |
-| of which lots that arrived on the quotes afterwards | +2,707 | 4,380 | −1,276 to +13,744 | 4 of 15 |
+| of which everything that arrived afterwards | +2,707 | 4,380 | −1,276 to +13,744 | 4 of 15 |
+| … lots that arrived on our resting quotes | −159 | 1,041 | −1,880 to +2,230 | 10 of 15 |
+| … the trader's own takes (jump orders and their return, a lot handed back at the limit) | +2,866 | 4,076 | −1,238 to +11,792 | 2 of 15 |
 
-Day 38's −36,474 (from the live fills, section 21) is lower than any of the 15 and 2.8 standard deviations below their mean. Day 37's replay gives −8,034 (−5,459 and −2,574). So the position left behind by a faded signal gave some back on 11 of 15 bot days, about 5 thousand a day on average. That average is not distinguishable from zero (its standard error is 3.5 thousand), and it is a third of what the gentlest `OUT` exit costs in spread. Day 38's loss is larger than the worst bot day's.
+Day 38's −36,474 (from the live fills, section 21) is lower than any of the 15 and 2.8 standard deviations below their mean. Day 37's replay gives −8,034 (−5,459 left behind, −3,904 on the resting quotes, +1,330 own takes). On bot days the lots that arrive on the resting quotes while no side is set make nothing either way; the +2,707 is the jump rule's lots.
+
+The position left behind gave some back on 11 of 15 bot days, 5,087 a day on average with a standard error of 3.5 thousand. That sum hides two parts with opposite signs. Split at the `OUT` 1/8 line (the lapsed side's confidence still at or above an eighth of the threshold, about three half-lives after the lapse):
+
+| The position left behind | Mean a day | Standard error | Sign | Days 22–29 | Days 30–36 |
+|---|---:|---:|---|---:|---:|
+| In the first three half-lives after the lapse | +7,583 | 2,719 | positive on 12 of 15 | +7,163 | +8,064 |
+| After that | −12,670 | 2,534 | negative on 14 of 15 | −13,528 | −11,690 |
+
+So on bot days a position held past three half-lives does lose, as Marco's reading of Day 38 said, by about 12.7 thousand a day. `OUT` 1/8 wins that back (+11.9 thousand in positions) and pays 16.4 thousand more spread. Both splits were made after the results were seen: the first (left behind against arrived) was added to the driver between the design-day commit and this one, and the second and the split by source were first cut by the reviewer and then added to the driver, whose figures agree with the reviewer's independent ones to 110 on a day. They describe; they were not tests.
 
 **What this shows and what it does not.**
 
-- It shows that on 15 bot days, in the local replay, taking a faded position off by crossing the spread makes less than holding at every setting tried, that the reason is the spread on the round trips, and that a higher bar to enter makes less or the same.
-- It does not show what an exit does with players present. Day 37's replay hears 36 trusted fills; its 27 results run from −19 thousand to +9 thousand in no order that matches the bot days (`CLOCK` 1,000, the cheapest acting exit on bot days, is the worst there at −13,104, and `OUT` 1/4 the best at +9,346). One position decides each figure.
-- It does not say where Day 38's 36 thousand went. There are two candidates, and they call for different rules. One is the stale position itself losing more when players trade against the bots' push; an exit of the kind tested here is the remedy, at a bot-day cost of about 4.5 thousand a day for `OUT` 1/8. The other is players' lots piling up while no side is set: players took 8,220 lots from the one-lot quotes on Day 38 and the price went their way afterwards (section 21), and an exit that fires once does nothing about lots that arrive later. The split in the table above (position left behind against lots that arrived) run on Day 38's files separates the two.
+- It shows that over 15 bot days, in the local replay, taking a faded position off by crossing the spread makes less than holding on average at every setting tried, that the reason is the spread on the round trips, and that a higher bar to enter makes less or the same. The slowest acting exit, `CLOCK` 1,000, is level with holding within its error.
+- It does not show what an exit does with players present. Day 37's replay hears 36 trusted fills; its 27 results run from −19 thousand to +9 thousand in no order that matches the bot days (`CLOCK` 1,000, the cheapest acting exit on bot days, is the worst at the entry's threshold there at −13,104, and `OUT` 1/4 the best at +9,346). A few positions decide each figure: the largest group carries 29% to 54% of each variant's difference from the entry.
+- It does not say where Day 38's 36 thousand went (part 3 does). There are two candidates, and they call for different rules. One is the stale position itself losing more when players trade against the bots' push; an exit of the kind tested here is the remedy, at a bot-day cost of about 4.5 thousand a day for `OUT` 1/8 (standard error 2.7 thousand). The other is players' lots piling up while no side is set: players took 8,220 lots from the one-lot quotes on Day 38 and the price went their way afterwards (section 21), and an exit that fires once does nothing about lots that arrive later. The four-way split below, run on Day 38's files, separates the two.
 - Every exit here leaves by taking. Leaving through resting orders was not tested and cannot be in this replay, which fills one lot per arrival.
 
-**Limits.** The local replay is not the exchange's engine (it puts the entry at 97,663 and 84,091 a day where the official bot-only backtests gave 112,154 and 94,851), its arrivals are those of the saved runs and do not react to us, and Day 37 is one day whose arrivals are flow v5's fills, not this trader's. The idea came from Day 38, so that day's replay, when run, describes and cannot confirm; the first untouched live day is Day 39. No live submission has occurred since December 7 at 10:59 PM Eastern.
+**The Day 38 split, written before that day's files are opened.** When the files are in the workspace, in this order:
+
+1. Replay the entry on Day 38's own arrivals. X3 stands: the replay's total must be within 10,000 of the real +45,324 for the rest to be read.
+2. Split the entry's result while no side was set, on that replay, four ways with `exit_study.py`: the position left behind in the first three half-lives after the lapse; the same position after that; lots that arrived on our resting quotes; our own takes. The bot-day means are +7.6, −12.7, −0.2 and +2.9 thousand a day.
+3. Read it by this rule. If the left-behind position after three half-lives carries more than half of the loss made while no side was set, the loss is the stale position's and an `OUT`-type exit is the remedy to test forward. If the lots that arrived on the resting quotes carry more than half, no exit of this kind touches it, and the rule to design is what to do with a lot a player gives us. Anything else is reported as mixed.
+4. Then the 27 variants on Day 38, as a description (X4).
+
+Section 21's −36,474 was read from the real fills and the replay's figure may differ; both are reported.
+
+**Limits.** The local replay is not the exchange's engine (it puts the entry at 97,663 and 84,091 a day where the official bot-only backtests gave 112,154 and 94,851), its arrivals are those of the saved runs and do not react to us, and Day 37 is one day whose arrivals are flow v5's fills, not this trader's. The idea came from Day 38, so that day's replay describes and cannot confirm; the first untouched live day is Day 39. No live submission has occurred since December 7 at 10:59 PM Eastern.
+
+The review found four edges in the variant file. They moved no reported number and are not fixed; they would need fixing and a rerun before an exit variant became a candidate. A group stays "going flat" until every one of its products is within two lots of zero, so if one contract could not be sold the others would be flattened again as resting fills moved them (the longest such spell on the recorded days is 12 ticks). A jump order that arrives while a group is going flat is flattened with the rest instead of returning to where it stood (seen once in 8 bot-day runs). After a followed player's position has gone home, the lapsed side's exit can send it flat as well, crossing the spread twice (Day 37's basket: once with `OUT` 1/8, twice with `CLOCK` 100); on Day 38 a player set the basket's side for 2,863 ticks, so this matters for that replay. And an exit is judged only when the confidence is read, so a clock exit can be up to 3 ticks late, with the knife-edge at exactly the threshold that the review of sections 12–14 recorded.
+
+### 22 result, part 3: Day 38. The replay matches the real day; the best exit would have added about 7 thousand; nothing passed
+
+Day 38's four files reached the workspace on December 8 at 2:20 PM Eastern, after the reading rule above was written and after the review (they are kept out of the repository). Tables: [`exits-live-day38.csv`](results/exits-live-day38.csv) and the Day 38 columns of [`exits-live-summary.csv`](results/exits-live-summary.csv). Variant file unchanged at d2a2f23.
+
+**X3, is the replay fit to judge the day: met.** The entry replayed on its own Day 38 arrivals makes 46,528 on all products against the real 45,324, a difference of 1,204.
+
+| The entry on Day 38 | Local replay | Read from the real fills (section 21) |
+|---|---:|---:|
+| Positions while a side was set | +115,310 | +113,833 |
+| Positions while none was set | −37,182 | −36,474 |
+| Spread paid on takes | −55,085 | −56,517 |
+| Resting fills, at the fill | +23,689 | +24,301 |
+| Lots taken | 16,374 | 16,461 |
+| B45 and B47 fills heard | 137 | 137 |
+
+**The split of the 37 thousand, by the rule written before the files were opened.**
+
+| Positions while no side was set | Day 38 | Day 37 | Bot-day mean | Bot-day range |
+|---|---:|---:|---:|---:|
+| The position left behind, first three half-lives after the lapse | −10,400 | +3,836 | +7,583 | −8,730 to +32,286 |
+| The position left behind, after that | −25,745 | −9,296 | −12,670 | −37,114 to +280 |
+| Lots that arrived on our resting quotes | −10,668 | −3,904 | −159 | −1,880 to +2,230 |
+| Our own takes (jump orders and their return, a lot handed back at the limit, going home) | +9,631 | +1,330 | +2,866 | −1,238 to +11,792 |
+| All | −37,182 | −8,034 | −2,380 | −28,714 to +19,324 |
+
+- **By the rule the loss is the stale position's.** The position left behind after three half-lives carries 25,745 of the 37,182, or 69%, so an `OUT`-type exit is the remedy to test forward. That part is also inside what bot days show (it loses on 14 of 15, by 12.7 thousand on average and by up to 37 thousand).
+- **Two other parts are outside anything a bot day showed.** In the first three half-lives after a lapse the position lost 10.4 thousand where bot days make 7.6 thousand, so on this day the bots' push did not carry on after the tally faded. And the lots that arrived on the resting quotes lost 10.7 thousand, five times the worst bot day. That part lost on Day 37 as well (−3,904 on a tenth of the fills) and grows with the time spent without a side: with the entry threshold at 1.2 and 1.9 it is −19,632 and −30,847 on Day 38 (−880 and −1,470 on bot days). No exit of the kind tested touches it.
+
+**X4: missed.** The pick, `CLOCK` 3,000, sent no group flat on Day 38 either, so it is the entry there too (+0 against the +10,000 needed). **No variant passed, and the entry stays as it is.**
+
+**The 27 variants on Day 38, a description of the day that suggested the idea:**
+
+| Exit, at the entry's threshold of 0.5 | Day 38 replay | Against holding | Times sent flat | Spread paid | Bot days, against holding | Day 37, against holding |
+|---|---:|---:|---:|---:|---:|---:|
+| None: hold (the entry) | 46,732 | | 0 | 55,085 | | |
+| `OUT` 1: as the side lapses | 27,968 | −18,764 | 151 | 86,256 | −39,770 | −4,454 |
+| `OUT` 1/2 | 48,252 | +1,520 | 105 | 71,672 | −16,250 | −1,738 |
+| `OUT` 1/4 | 51,816 | +5,084 | 90 | 68,066 | −6,682 | +3,774 |
+| `OUT` 1/8: three half-lives later | 54,088 | +7,356 | 78 | 65,827 | −4,535 | +1,914 |
+| `CLOCK` 100 | 32,018 | −14,714 | 82 | 71,890 | −13,058 | −11,893 |
+| `CLOCK` 300 | 39,827 | −6,905 | 32 | 61,822 | −5,316 | −12,830 |
+| `CLOCK` 1,000 | 45,823 | −909 | 1 | 55,110 | −1,167 | −18,676 |
+| `CLOCK` 3,000 | 46,732 | 0 | 0 | 55,085 | 0 | +184 |
+
+A threshold of 1.2 makes 40,978 holding and at most 47,428 with an exit (`OUT` 1/8); 1.9 makes 22,440 and at most 32,844 (`OUT` 1/2).
+
+- **On the day that lost 37 thousand while holding, the best exit adds 7 thousand.** `OUT` 1/8 turns the no-side result from −37,182 into −15,342, gives up 3,378 of the positions' gains while a side is set and pays 10,742 more spread. What is left of the no-side loss is the lots that arrived on the quotes (−10,310) and the first three half-lives.
+- **Leaving at the fade, or on a short clock, loses on every kind of day:** −18,764 here, −39,770 a day on bot days.
+- **`OUT` 1/8 across the three kinds of evidence:** −4,535 a day on bot days (standard error 2,721), +1,914 on Day 37, +7,356 on Day 38, which suggested it. That is not a result; it is the size of what an exit could be worth, a few thousand a day either way.
+
+**Forward check on Day 39, written on December 8 before that day runs.** It needs no submission: the replay reproduces a live day from the entry's own fills, so a variant can be scored on Day 39's files on paper. If the entry runs unchanged on December 9:
+
+1. The entry's replay must be within 10,000 of its real total.
+2. `OUT` 1/8 (the variant file as it is at d2a2f23) against the entry on that replay: support if it is ahead by 5,000 or more, against if it is behind, nothing in between. `CLOCK` 1,000 is reported beside it.
+3. Two forecasts for the four-way split: the lots that arrive on the resting quotes while no side is set lose more than the worst bot day (below −1,880), and the position left behind loses after three half-lives.
+
+Part 3 has not been reviewed by a second agent.
+
+### 22 review
+
+The review covers parts 1 and 2. A second Claude agent (same model, separate context) reviewed commit 1fbed90. Its verdict: no fault in the variant's logic and none in any published number it tested; faults in the text, corrected above; and the four code edges under Limits.
+
+- **Calculated independently** (`scripts/review5/indep_exit.py`, which imports none of the author's code), from fill logs and the raw price files, for 28 runs: the entry on all 16 days; `OUT` 1/8 on days 22, 30, 33 and 37; `OUT` 1 on 22 and 30; `CLOCK` 100 on 22 and 37; `CLOCK` 1,000 and 3,000 on 37; threshold 1.2 on day 30 and with `CLOCK` 3,000 on day 22. It recomputed the total, its parts, stale exposure and exits, and, by rebuilding the tallies, the read schedule and each group's state tick by tick, predicted every take. On the 23 bot-day runs 0 of 70,922 takes were unpredicted and 4 of 1,610,000 state cells differed; the largest money difference is 110.5 (day 26, between "side set" and "no side") and 0.05 otherwise. On Day 37 the largest is 198, and 35 of 783 takes of `CLOCK` 100 moved by 4 ticks. All of it is the threshold knife-edge: with the fading sum written as the trader writes it, no cell and no take differs. Its table is [`review5.csv`](results/review5.csv).
+- **Confirmed by its own count:** `CLOCK` 3,000 cannot fire on a bot day (the longest wait without a side on the entry's path is 2,394 ticks, day 30, POTATO futures); the stale-exposure measure is the pre-registered one; every figure in the tables above follows from the per-day files (`scripts/review5/check_tables.py`); the pick, step 2 and X1 are applied as written.
+- **Reran with the author's code:** the entry and the switches-off variant on days 22, 25, 29, 30, 33, 36 and 37 (fill logs byte-identical); `exit_study.py` at threshold 0.5 with all nine exits on days 22, 29, 33 and 37 (36 rows equal to the published files); `exit_summary.py` (reproduces the summary file).
+- **Only read:** the diff between the two trader files, the three scripts, sections 21 and 22, the git history, the status and index rows.
+- **Not checked:** the other 396 of 432 per-day rows, switches-off equality on the other 9 days, anything on Day 38, official backtests, the replay's fill model and arrivals, the close-marks file, CPU.
+- **Its corrections, applied above.** "Every exit that acts makes less than holding" was false for `CLOCK` 1,000 on the test days. The most a threshold of 1.2 makes with an exit on the test days is 83,871, not 80,450. The third row of the noise table was everything that arrived, not only resting-quote lots. "Not distinguishable from zero" hid the two parts of the left-behind position. "No exit made the days steadier" and "one position decides each figure" said more than the figures do. STATUS.md said a review was recorded before one was.
+- **Order of events.** Commit times on December 8 (UTC): 3d279fb 18:00, d2a2f23 18:06, 8fc4344 18:16, 1fbed90 18:43. The pre-registration text is unchanged since the first, the variant since the second and part 1 since the third. Nothing in the history contradicts the account in part 1; git cannot show that days 30–36 were not run before 8fc4344.
+- **One more figure from it.** After a lapse the entry's next side was the same way 1,941 times and the other way 1,437 over the 15 bot days, with a median wait of about 39 ticks. Leaving at the lapse therefore pays the spread twice more on 57% of lapses.
+- **The test it proposes next** is the four-way split of Day 38's loss, written down above before the files are opened.
+- The reviewer has not re-read the corrected text, the driver's added columns or the fixed summation order.
 
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
 - **Review of sections 12–14:** a second Claude agent (same model, separate context) on 87b5d27. Independent calculation: R0, W1, W3, W4, X1 and X2 at one look-ahead on all 15 days (largest difference 0.5 once the fading sum is written the same way), the Day 37 leads, episode counts and exact sign-flip *p* values of the four seeded families, and its own placebo for W1. Rerun: all 12 result tables of those sections, byte for byte. Read only: W2, G1, S1, S2, C1, the agreement table and section 12. Not checked: sections 11 and 15, the bootstrap intervals, the price cache against the raw files. No look-ahead found; an exit never adds to a position. Its corrections are marked in sections 12–14; its scripts are in `scripts/review2/` and its table is `results/review2.csv`. One knife-edge it found: a single fill puts a tally at exactly the threshold one half-life later, and whether that tick counts as beyond it depends on floating-point rounding; with a strict threshold rule v0 moves by +55 and −11 a day. One fault it found in `luck37.py`'s first table (a one-cluster sign flip reported 0.0 instead of 0.5) is fixed. **Sections 11, 15, 16 and 17 have not been reviewed by a second agent.**
 - **Day 38 live result (section 21):** author Claude (Fable 5.2); no second-agent review. Entry 9150e94. Data: Day 38's files read in the signed-in exchange page, not saved and not in the repository. Command: in that page, the functions of `scripts/day38_page.js` in order (`await load38(38); replay38(); tables38(); jumps38();`), which reproduce `results/day38-by-counterparty.csv`, `day38-by-group.csv`, `day38-leads.csv`, `day38-scorecard.csv` and `day38-jumps.csv`; `day38-official-by-product.csv` and `day38-leaderboard.csv` are the exchange's own figures. Limitations in the section. Question for a reviewer: does the JavaScript port of the listening state in `replay38` match `harvest_listen_v1_jump.py` line for line, in particular the order of fading and adding, and the `led` and "return home" cases?
-- **Exit study (section 22):** author Claude (Fable 5.2). Variant file `harvest_listen_v1_exit.py` at d2a2f23, comparator the entry at 9150e94. Days: bot-only 22–29 (design) and 30–36 (test), Day 37 locally; Day 38 not yet run (files not in the workspace); no official backtests (exchange tab unreachable). Commands, with `HARVEST_NPZ` and `HARVEST_FILLS` set as below: `python3 scripts/exit_study.py --days 22-29 --out DESIGN.csv`, the same with `--days 30-36` and `--days 37`, then `python3 scripts/exit_summary.py DESIGN.csv TEST.csv DAY37.csv`; `python3 scripts/replay_named.py ../../../strategies/forward-test/harvest_listen_v1_exit.py --days 22-37 --fills DIR` against the same for the entry shows equal fill logs with the switches off. Limitations in the section. **Question for the reviewer:** on Day 38's files, how much of the −36,474 made while no side was set came from the position standing when the side lapsed, and how much from lots that arrived on the quotes afterwards?
+- **Exit study (section 22):** author Claude (Fable 5.2). Variant file `harvest_listen_v1_exit.py` at d2a2f23, comparator the entry at 9150e94. Days: bot-only 22–29 (design) and 30–36 (test), Days 37 and 38 locally (Day 38's four files in `HARVEST_DAY38`, kept out of the repository); no official backtests (exchange tab unreachable). Commands, with `HARVEST_NPZ` and `HARVEST_FILLS` set as below: `python3 scripts/exit_study.py --days 22-29 --out DESIGN.csv`, the same with `--days 30-36`, `--days 37` and `--days 38`, then `python3 scripts/exit_summary.py DESIGN.csv TEST.csv DAY37.csv DAY38.csv`; `python3 scripts/replay_named.py ../../../strategies/forward-test/harvest_listen_v1_exit.py --days 22-37 --fills DIR` against the same for the entry shows equal fill logs with the switches off. Limitations in the section. **Review:** a second Claude agent (same model, separate context) on 1fbed90, with what it calculated independently, reran, only read and did not check listed under "22 review"; its scripts are in `scripts/review5/` and its table is `results/review5.csv`. It has not re-read the corrected text, and part 3 (Day 38) is unreviewed. **Question for the next reviewer:** does the probe's four-way split on Day 38 (−10,400, −25,745, −10,668, +9,631) reproduce from that day's fill log and price file without the probe, and how many of the lots behind the −10,668 came from players and how many from bots?
 - **Jump rule (sections 19–20):** author Claude (Fable 5.2); reviewer a second Claude agent (same model, separate context) on 9150e94, with what it tested itself, recalculated and reran listed in section 20; its scripts are `scripts/review4/jump_tests.py` and `indep_jump.py`. Days: bot-only 22–36 locally and officially, Day 37's bot-only backtest officially, Day 37 locally. Commands: `python3 scripts/jumps_b33.py`; `python3 scripts/replay_named.py ../../../strategies/forward-test/harvest_listen_v1_jump.py --days 22-36 [--set "JUMP_LEVELS=1"] [--set "JUMP_BOT=None"] --fills DIR`, then `python3 scripts/jump_check.py DIR`; `python3 scripts/jump_official.py` for the pass rule from the exchange's figures. The official runs need the signed-in exchange page and cannot be repeated from the repository. **Question for the next reviewer:** on Day 38's fills, how many of that day's BROCCOLI jumps did B33 announce on our quote two ticks before, and whose quotes did it trade on the other times?
 - **Build (section 18):** author Claude (Fable 5.2); reviewer a second Claude agent (same model, separate context) on f28f519, with what it recalculated, reran and only read listed in that section; fixed file 0b0028f, not re-read by the reviewer. Days: bot-only 22–36 locally and officially, Day 37 locally. Commands, with `HARVEST_NPZ` and `HARVEST_FILLS` set as below: `python3 scripts/replay_named.py ../../../strategies/forward-test/harvest_listen_v1.py --days 22-36 [--set "FLIP=-1"] [--out FILE.csv]`, `--days 37` for the live day; the reviewer's checks are `scripts/review3/fuzz.py`, `indep.py`, `paperrule.py`, `zed.py` and `led.py`. Official backtests need the signed-in exchange page and are not reproducible from the repository; their per-day results are in `results/listen-v1-official.csv`. **Question for the next reviewer:** on Day 38's files, how many of the trusted bots' trades would a one-lot quote one tick inside the best quote have received, against the number flow v5's quotes did receive?
 - **Revision:** 32f4096 on `claude/project-thread-dzxxwn` (reviewed); the review record was added in the following commit.

@@ -29,6 +29,7 @@ from collections import defaultdict
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)                                 # so that it also runs under python -I
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "execution", "player-days"))
 import replay  # noqa: E402
 
@@ -188,7 +189,7 @@ def run(trader_path, d, overrides=(), fills_out=None, loose=False, probe=None):
         if probe is not None:
             probe.tick(trader, ts, pos, last_mid, log)
     out = dict(day=d, spot=0.0, basket=0.0, futures=0.0, expiring=0.0, options=0.0)
-    for sym in set(cash) | set(pos):
+    for sym in sorted(set(cash) | set(pos)):             # a fixed order, so that reruns agree to the last digit
         out[family(sym, d)] += cash[sym] + pos[sym] * follow.MARKS.get((d, sym), last_mid.get(sym, 0.0))
     out["total"] = out["spot"] + out["basket"] + out["futures"]          # comparable with sections 5 to 16
     out["all"] = out["total"] + out["expiring"] + out["options"]
