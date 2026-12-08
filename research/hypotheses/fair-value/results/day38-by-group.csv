@@ -1,0 +1,8 @@
+group,official_pnl,take_lots,take_edge_at_fill,bot_lots_on_our_quote,bot_edge_at_fill,bot_at_500,player_lots_on_our_quote,player_edge_at_fill,player_at_500,position_pnl_signal_live,ticks_signal_live,position_pnl_holding,ticks_holding,side_changes
+CARROT_spot,6044,2799,-7752,629,1064,-1153,1514,1942,-3427,16226,5999,-5416,4000,23
+POTATO_spot,-13515,4504,-10191,878,1073,1083,2313,2185,-3456,5467,4626,-12019,5373,39
+BROCCOLI_spot,-1757,1298,-4186,525,1127,769,794,1165,-643,5490,3441,-5303,6558,27
+basket,22899,3520,-21145,644,3086,-4157,513,1186,-4078,39146,6876,535,3123,78
+CARROT_futures,28619,1803,-5472,1152,2315,985,1536,3014,-7586,35725,8024,-7818,1975,7
+POTATO_futures,-2986,1327,-3411,1098,1684,1806,980,1243,-1731,2023,7912,-3997,2087,6
+BROCCOLI_futures,6031,1210,-4360,971,2154,-939,570,1063,-2325,9756,6989,-2456,3010,7
