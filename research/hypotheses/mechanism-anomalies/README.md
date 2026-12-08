@@ -535,6 +535,42 @@ Two readings fit all three. **They know which dips are passing.** Something we h
 
 **Reproduce.** `scripts/live/follow_futures.py LIVE_DIR TAPE_37.csv CACHE_DIR results/follow-futures.csv` and `scripts/live/flow_response.py LIVE_DIR TAPE_37.csv CACHE_DIR results/`, with `TAPE_37.csv` the Day 37 tape without our own takes (written by `day37_replay.py`); figure by `scripts/figures.py`.
 
+## 15. What does a trader see at the tick the winners take?
+
+**Author:** Claude (lead agent), December 7, evening. **Status:** signals, comparison and pass rule written before any run. Marco's ask: "Can we not find more edges? Because I'm very sure there are. Look at Attis and Susie."
+
+**Why this design.** Sections 12 to 14 left two readings: the takers know which dips are passing, or the bots re-centre when a player takes. The first is a claim about something visible at the tick of the take. All entrants act on the same snapshot each tick, so whatever the takers react to is in the book and the observations at that tick or earlier. This section lists what could be there, from how the market is built, and asks of each: does it tell which way the takers take on Day 37, and does it do so only when players are present?
+
+**What can and cannot be tested before Day 38's files.** Marco's rule is that player days are for testing, not fitting. Three cases:
+
+- *Signals about the bots' own quotes* (a quote out of line with its outer layer, with its sibling contracts, with the crop, with the options). If the bots misprice, they do so on bot days too. Scales are set on days 22–29, the forecast is checked on days 30–36, and Day 37 and days 1–3 and 19–21 are tests.
+- *Signals about what the takers do* (which of the above they react to). Bot days have no takers of this kind, so this can only be read off a player day. Day 37 is used to describe, with every signal and scale fixed beforehand and nothing fitted, and bot days 30–36 are the control: a signal counts only if its link to taking on Day 37 lies outside what the bot takers show on every one of those seven days.
+- *Anything that needs the bots to answer a player's take* (the second reading) cannot be fitted or tested on bot days at all, and Day 37 alone cannot separate it from the first reading. That waits for Day 38's files and the size test written in section 14.
+
+For futures there is no earlier player day, so a futures signal found here has Day 38 as its first clean test. For crops and the basket, days 1–3 and 19–21 are a test today.
+
+**Signals, per futures contract at tick t, from the bots' book at t and earlier.** Signs are not presumed; each is reported as measured.
+
+| Family | Signal | Mechanism it stands for |
+|---|---|---|
+| Last move | mid now minus mid 1, 5 and 20 ticks ago; ask's own 1-tick move; bid's own 1-tick move | A quote redrawn lower offers a cheap ask for one tick |
+| Distance from recent price | mid minus its average over about 20 and about 200 ticks | A dip relative to a smoother fair value |
+| Outer layer | midpoint of the second level minus midpoint of the first | The outer bot's quotes sit on the true centre and the inner bot's wander |
+| Siblings | contract's mid minus the mean of the crop's other futures, less its own slow average | One contract out of line with the crop's shared level |
+| Crop | crop's futures average minus the crop's spot mid, less its slow average | Futures as a whole out of line with spot |
+| Spot leads | spot's 5-tick move minus the futures average's 5-tick move | Futures quotes that have not yet caught up with spot |
+| Options | forward implied by calls minus puts across strikes of the matching expiry, minus the future, less its slow average (CARROT day 45, POTATO day 49) | Options and futures of one expiry disagree |
+| Other crops | the other two crops' futures 5-tick moves, in their own units | A common move not yet in this crop |
+| Makers' inventory | the published inventory of the contract minus its slow average; its change over 20 ticks | The makers lean their quotes to shed inventory |
+| Book | size at the best bid minus size at the best ask over their sum, levels 1 and 2 | Displayed interest |
+| Weather | 1-tick change in temperature, sunshine, rainfall, humidity, wind, soil moisture | News the bots' quotes take in late |
+
+**Measure.** For each signal and crop: its correlation with the signed lots taken from the makers on that tick (buys minus sells, from the tape with our own takes removed), on Day 37 and on each of bot days 30–36. Signals are in units of their own standard deviation on days 22–29.
+
+**Pass rule for "the winners react to it".** In at least two of the three crops, Day 37's correlation lies outside the range of all seven bot days, with the same sign in every crop where it does. About 25 signals are read at once, so one or two passing by chance is expected to be rare but not impossible given seven control days; a pass is a lead for Day 38, not a result.
+
+**Second step, only for signals that pass.** Does the signal forecast the contract's own price change over the next 20, 100 and 500 ticks, on bot days 30–36 and on Day 37; and what does a taker earn after the spread when it acts on the signal's extreme 5% (cut set on days 22–29)? A signal that the winners react to and that forecasts on bot days as well is a mispricing anyone can take. One that forecasts on Day 37 only is either the bots answering the takers or something the takers add.
+
 ## What this does and does not show
 
 - The follower listens through our own fills. It only hears a bot when that bot trades with one of our resting quotes, so it needs quotes in the market to work, and it hears B45 in the basket about 15 times a day.
