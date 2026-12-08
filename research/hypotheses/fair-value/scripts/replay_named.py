@@ -2,8 +2,8 @@
 
 usage: replay_named.py TRADER.py [--days 22-36] [--set "NAME=python expression" ...] [--out FILE.csv] [--fills DIR]
        HARVEST_ROUND3 (default /home/user/data/raw/round_3/round_3) holds the exchange's price and observation files
-       and datamodel.py; HARVEST_DAY37 (default /home/user/data/raw/day37) the Day 37 files; HARVEST_NPZ, HARVEST_FILLS
-       as in follow.py.
+       and datamodel.py; HARVEST_DAY37 (default /home/user/data/raw/day37) the Day 37 files and HARVEST_DAY38
+       (default /home/user/data/raw/day38) the Day 38 files; HARVEST_NPZ, HARVEST_FILLS as in follow.py.
 
 Section 15b's assumptions, applied to the trader's own orders:
   books    the recorded bot-only book of each tick (three levels); nothing reacts to us.
@@ -12,9 +12,12 @@ Section 15b's assumptions, applied to the trader's own orders:
   ears     every fill of that day's saved official run (follow.ears) is a taker arriving on that side at that price. It
            fills one of our resting lots when our price is at least as good for the taker, at our price, one lot per
            arrival and at most our resting size. The trader sees the fill, with the taker's name, on the next tick.
-           Day 37: the arrivals are our own live fills on resting quotes (takes of ours removed), names as recorded.
+           Days 37 and 38 (live): the arrivals are our own live fills on resting quotes (takes of ours removed), names
+           as recorded. Day 38 has no close marks here, so its futures are valued at the closing mid.
   P&L      cash + position x the exchange's close mark for futures (close-marks.csv), closing mid otherwise.
 "--set" replaces a module constant of the trader before it is instantiated, for the controls and variants.
+run(..., probe=obj) calls obj.tick(trader, ts, pos, last_mid, log) after each tick's fills and adds obj.done(...) to
+the result; it changes nothing in the replay (section 22's exit study uses it).
 """
 import argparse
 import importlib.util
@@ -34,14 +37,15 @@ from common import RESULTS  # noqa: E402
 
 R3 = os.environ.get("HARVEST_ROUND3", "/home/user/data/raw/round_3/round_3")
 D37 = os.environ.get("HARVEST_DAY37", "/home/user/data/raw/day37")
+LIVE = {37: D37, 38: os.environ.get("HARVEST_DAY38", "/home/user/data/raw/day38")}     # live days: our own files
 TRUSTED = {"spot": ("B45",), "futures": ("B47",)}       # what "heard" counts (test T2)
 
 
 def arrivals(d):
     """{timestamp: [(product, side, price, name, lots)]}; side +1 = the taker buys from our ask."""
-    if d == 37:
-        o = pd.read_csv(f"{D37}/my_trades_day_37.csv", sep=";")
-        p = pd.read_csv(f"{D37}/prices_day_37.csv", sep=";", usecols=["timestamp", "product", "bid_price_1", "ask_price_1"])
+    if d in LIVE:
+        o = pd.read_csv(f"{LIVE[d]}/my_trades_day_{d}.csv", sep=";")
+        p = pd.read_csv(f"{LIVE[d]}/prices_day_{d}.csv", sep=";", usecols=["timestamp", "product", "bid_price_1", "ask_price_1"])
         o = o.merge(p, left_on=["timestamp", "symbol"], right_on=["timestamp", "product"], how="left")
         we_buy = o.buyer == "SUBMISSION"
         took = (we_buy & (o.price >= o.ask_price_1)) | (~we_buy & (o.price <= o.bid_price_1))
@@ -65,7 +69,7 @@ def family(sym, d):
     return "options" if replay.OPT_RE.match(sym) else "basket" if sym == "VEGGIE_BASKET" else "spot"
 
 
-def run(trader_path, d, overrides=(), fills_out=None, loose=False):
+def run(trader_path, d, overrides=(), fills_out=None, loose=False, probe=None):
     dm_spec = importlib.util.spec_from_file_location("datamodel", f"{R3}/datamodel.py")
     dm = importlib.util.module_from_spec(dm_spec)
     dm_spec.loader.exec_module(dm)
@@ -77,8 +81,8 @@ def run(trader_path, d, overrides=(), fills_out=None, loose=False):
         assert hasattr(mod, name), name
         setattr(mod, name, eval(expr))
     trader = mod.Trader()
-    prices = f"{D37}/prices_day_37.csv" if d == 37 else f"{R3}/prices_round_3_day_{d}.csv"
-    obs = replay.read_obs(f"{D37}/observations_day_37.csv" if d == 37 else f"{R3}/observations_round_3_day_{d}.csv")
+    prices = f"{LIVE[d]}/prices_day_{d}.csv" if d in LIVE else f"{R3}/prices_round_3_day_{d}.csv"
+    obs = replay.read_obs(f"{LIVE[d]}/observations_day_{d}.csv" if d in LIVE else f"{R3}/observations_round_3_day_{d}.csv")
     arr = arrivals(d)
     pos, cash, last_mid, limits = defaultdict(int), defaultdict(float), {}, {}
     st = dict(heard=0, ear_fills=0, ear_lots=0, take_lots=0, refused=0, errors=0, self_cross=0, arrivals=0)
@@ -181,12 +185,16 @@ def run(trader_path, d, overrides=(), fills_out=None, loose=False):
             own_now.setdefault(sym, []).append(dm.Trade(sym, r[0], n, name if sd > 0 else "SUBMISSION", "SUBMISSION" if sd > 0 else name, ts))
             log.append((ts, sym, -sd * n, r[0], name))
         own_prev = own_now
+        if probe is not None:
+            probe.tick(trader, ts, pos, last_mid, log)
     out = dict(day=d, spot=0.0, basket=0.0, futures=0.0, expiring=0.0, options=0.0)
     for sym in set(cash) | set(pos):
         out[family(sym, d)] += cash[sym] + pos[sym] * follow.MARKS.get((d, sym), last_mid.get(sym, 0.0))
     out["total"] = out["spot"] + out["basket"] + out["futures"]          # comparable with sections 5 to 16
     out["all"] = out["total"] + out["expiring"] + out["options"]
     out.update(st)
+    if probe is not None:
+        out.update(probe.done(d, pos, last_mid))
     out["cpu_us"] = round(1e6 * sum(cpu) / max(1, len(cpu)), 1)             # mean, as the exchange reports it; local Python
     out["cpu_median_us"] = round(1e6 * sorted(cpu)[len(cpu) // 2], 1) if cpu else 0.0
     if fills_out:
