@@ -1002,6 +1002,46 @@ It shows that listening works with players present (371 trusted fills heard, and
 
 **Limits.** Marks are last midpoints, not the exchange's close marks (192 apart in total). The split between "side set" and "held" rests on the rebuilt state, checked against the real positions as described. Results by counterparty at the close include the day's drift after the fill. Counts for single bots in single products are small (13 to 29 fills). The page script is a port of the trader's listening logic to JavaScript; the port, not the Python file, produced the sides, and its agreement with the real positions is the check on it.
 
+## 22. Exits: how long to hold after a signal (the test, written before any variant is run)
+
+**Asked by Marco** on December 8 after the Day 38 reading: "we need to find an optimal exit strategy, because it seems like our signal is able to make us big money. We just need to exit in time and trade more frequently with the right signal", with fixed holding times, holding times that vary with the signal, and trading only on strong signals as the things to try. Author: Claude (Fable 5.2). Written and committed before the variant file exists or any variant is run.
+
+**What is known going in.** On Day 38 positions made +113,833 while a side was set and −36,474 while only held after the confidence had faded ([section 21](#21-day-38-the-first-live-day-of-listen-v1-with-the-jump-rule-45324-fifth-of-eight)); getting into the positions cost 56,517 of spread, so an exit can win back at most the 36 thousand and every exit that is followed by a re-entry the same way pays the spread twice more. On bot days, on paper, holding until the confidence turns beat every exit: exit as the confidence fades made 23 to 33% less, a clock of two look-aheads 2 to 3% less and of five look-aheads the same as holding ([section 14b](#14b-result-holding-until-the-confidence-turns-makes-the-most-no-exit-made-the-days-steadier)); waiting for two voices to agree made about 15% less ([section 13](#13-result-weights-per-name-pass-waiting-for-agreement-and-scaling-in-both-make-less)). The idea comes from Day 38, so Day 38 cannot confirm it.
+
+**Hypothesis.** With players present, a position held after its signal has faded earns nothing or loses, so taking it back to flat some time after the fade makes more than holding. On bot days the same exit costs little if the hold is long enough, because by then the bot's look-ahead has passed and the price has no drift left.
+
+**Unit (comparator).** The live entry, `harvest_listen_v1_jump.py` at 9150e94: hold until the confidence turns.
+
+**Variant file.** `strategies/forward-test/harvest_listen_v1_exit.py`: the unit plus switches that are off by default. With them off it must send the unit's orders (check: identical fills in the local replay on days 22–37). An exit takes the group's positions back to within two lots of zero, once, by taking the bots' quotes; the position is then left free until a new side is set. Positions a followed player or the jump rule caused keep their own "return home" rule.
+
+- `OUT` (holding time that varies with the signal): exit once the group's confidence, having set a side, has faded to below `OUT` × the threshold. The tallies halve every half-life, so `OUT` = 1 exits as the side lapses and 1/2, 1/4, 1/8 hold one, two and three half-lives longer, and a side set by several fills or by a slower voice is held longer in ticks.
+- `CLOCK` (fixed holding time): exit this many ticks after the confidence last stood at or beyond the threshold.
+- `THR` (trade only on a strong signal): the confidence needed to set a side, 0.5 in the unit. At 1.2 a single fill of B45 or B16 no longer sets a side; at 1.9 it takes about two full-weight fills close together.
+
+**The 27 variants, fixed now.** `THR` in {0.5, 1.2, 1.9}, each with nine exits: none, `OUT` in {1, 1/2, 1/4, 1/8}, `CLOCK` in {100, 300, 1,000, 3,000}.
+
+**Instrument.** `scripts/replay_named.py`, the local replay of a real trader file on recorded books with named arrivals (section 18): bot days from the saved official runs' fills, Day 37 from that day's live fills on resting quotes, and Day 38 the same way once its files are in the workspace. The figure is `total` (spot, basket and futures).
+
+**Days.** Design: bot days 22–29. Test: bot days 30–36. Live check: Day 37 and Day 38, used only as below.
+
+**How the pick is made, on days 22–29 only.**
+
+1. Among the eight exits at `THR` 0.5, keep those that make at least 97% of the unit's mean daily profit. The pick is the one of these with the least *stale exposure*: lots × ticks held in groups whose side is not set, summed over the day. If none keeps 97%, there is no pick and the answer on bot days is "hold".
+2. A higher `THR` is carried forward only if, with any of its nine exits, it makes at least 97% of the unit. Otherwise it is reported and dropped.
+
+**Pass marks for the pick.**
+
+- X1 (cost on untouched bot days): at least 95% of the unit's mean on days 30–36 in the local replay.
+- X2 (the same in the exchange's engine): at least 95% of the unit's mean on days 30–36 in official bot-only backtests, with no errors or refused orders and CPU within 2 µs. Needs the signed-in exchange tab.
+- X3 (replay is fit to judge Day 38): the unit's Day 38 replay is within 10,000 of its real +45,324.
+- X4 (live days): ahead of the unit by at least 10,000 on Day 38's replay, and not behind by more than 2,000 on Day 37's.
+
+X4 on Day 38 is necessary and not sufficient, since that day suggested the idea; Day 37 has only 36 trusted fills. The first untouched live day would be Day 39.
+
+**Also reported, not used to choose.** All 27 variants on Day 37 and Day 38, labelled as a description. And a noise check on the idea itself: the unit's position result while no side is set, by bot day (15 values), against Day 38's −36 thousand.
+
+**Decision.** If the pick passes X1 to X4 it is a forward-test candidate and the choice of entry is Marco's; otherwise the entry stays as it is. Nothing is submitted without his request. A second agent reviews the variant file and the numbers at the tested commit.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
