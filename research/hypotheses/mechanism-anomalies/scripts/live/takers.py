@@ -1,7 +1,7 @@
 """What takers earned at each price level, and the price path around takes at the bots' quotes (section 12).
 
 usage: takers.py LIVE_DIR OUT_DIR
-LIVE_DIR holds prices_day_37.csv and trades_day_37.csv; bot days 34-36 (the same 65 listings) come from HARVEST_DATA.
+LIVE_DIR holds prices_day_37.csv and trades_day_37.csv (or Day 38's, with HARVEST_LIVE_DAY=38); bot days 34-36 (the same 65 listings) come from HARVEST_DATA.
 The side a print's price is closer to is the taker's side; prints exactly at the mid have none. A taker's result is
 measured against the mid h ticks later, after what was paid to cross. Writes takers-by-level.csv and taker-path.csv.
 """
@@ -52,7 +52,8 @@ def day(pp, tp):
 
 if __name__ == '__main__':
     live, out = sys.argv[1], sys.argv[2]
-    sets = {'day 37': [(f'{live}/prices_day_37.csv', f'{live}/trades_day_37.csv')],
+    D = int(os.environ.get('HARVEST_LIVE_DAY', '37'))        # the live day in LIVE_DIR (37 or 38)
+    sets = {f'day {D}': [(f'{live}/prices_day_{D}.csv', f'{live}/trades_day_{D}.csv')],
             'bot days 34-36': [(raw_path('prices', 3, d), raw_path('trades', 3, d)) for d in (34, 35, 36)]}
     lev, path = [], []
     for name, files in sets.items():
