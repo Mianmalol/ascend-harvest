@@ -1,6 +1,6 @@
 # Fair value from first principles, and a compact way to trade it
 
-**Status: research, and since the evening of December 7 a built and tested trader ([section 18](#18-the-build-harvest_listen_v1py)), submitted as the Day 38 entry at 8:12 PM Eastern at Marco's request.** It replaced flow v5. A jump rule for BROCCOLI added later that evening passed its test on bot days ([section 20](#20-a-jump-rule-for-b33-the-test-written-before-the-rule-exists)), and at Marco's request listen v1 with that rule replaced listen v1 as the Day 38 entry at 10:59 PM Eastern. Written by Claude (Fable 5.2) on December 7, 2026, at Marco's request to stop adding layers, work out what fair value really is in this market, and design a simple strategy from what the research folder already knows. [Figures](../../plots/fair-value/README.md)
+**Status: research, and since the evening of December 7 a built and tested trader ([section 18](#18-the-build-harvest_listen_v1py)), submitted as the Day 38 entry at 8:12 PM Eastern at Marco's request.** It replaced flow v5. A jump rule for BROCCOLI added later that evening passed its test on bot days ([section 20](#20-a-jump-rule-for-b33-the-test-written-before-the-rule-exists)), and at Marco's request listen v1 with that rule replaced listen v1 as the Day 38 entry at 10:59 PM Eastern. **Day 38 ran on December 8: +45,324, fifth of eight entrants ([section 21](#21-day-38-the-first-live-day-of-listen-v1-with-the-jump-rule-45324-fifth-of-eight)).** Written by Claude (Fable 5.2) on December 7, 2026, at Marco's request to stop adding layers, work out what fair value really is in this market, and design a simple strategy from what the research folder already knows. [Figures](../../plots/fair-value/README.md)
 
 **In one paragraph.** The price the exchange pays us at is, to within a couple of points, the bots' own midpoint, so a cleverer estimate of fair value *now* is worth almost nothing. The money is in where the midpoint will be a few hundred ticks *later*. No price, weather or order-book series we tested forecasts that. The exchange gives it away another way: five named bots trade on the price a fixed number of ticks ahead (20, 50, 100, 200 and about 1,000), every fill we receive names the bot, and one such fill predicts the whole crop (spot, all five futures and the basket). A rule fixed before it was run, "go to the limit across the crop in the direction B45 and B47 last traded, by taking the bots' quotes", made **+81.8 thousand a day on days 22–29 and +61.2 thousand on days 30–36 on paper, positive on 15 of 15 days**, and loses 117–134 thousand a day when its direction is flipped. On Day 37, with the 41 such fills we really heard, the same rule made +12.3 thousand on paper. The proposal is a trader of about 100 lines that listens with one-lot quotes and follows, with no option quotes and no resting size. It was built that evening as `harvest_listen_v1.py` (259 lines of code): 88 thousand a day in official backtests of days 30–36 and 106 thousand on days 22–29, about 96% of flow v5's bot-day profit with no options and a third of the CPU, and about +6 thousand in a local replay of Day 37. It has not run live.
 
@@ -764,7 +764,7 @@ Against flow v5 over the 15 days: 1,469,459 against 1,534,376, or 97,964 a day a
 
 **Decision and submission.** The choice was put to Marco on a decision card with three options: submit listen v1, submit flow v6 (flow v5 with the options guard), or keep flow v5. He chose "Submit listen v1 for Day 38" on December 7 at 8:11 PM Eastern. Claude submitted revision 0b0028f at 8:12 PM; the exchange's account record shows the submission for Day 38 stamped 8:12:31 PM, and the saved draft has the tested file's SHA-256 ([submission ledger](../../../submissions/README.md)). It runs on Tuesday, December 8 at noon Eastern and has never run with players present.
 
-**Next action** (Claude): after that run, read the day's fills by counterparty: how many trusted fills its quotes heard, what the scorecard did, and the forward check of section 9. *Later that evening listen v1 with the jump rule of section 20 replaced this file as the Day 38 entry; it sends this file's orders unless B33 trades on our BROCCOLI quote, so the same reading applies.*
+**Next action** (Claude): after that run, read the day's fills by counterparty: how many trusted fills its quotes heard, what the scorecard did, and the forward check of section 9. *Later that evening listen v1 with the jump rule of section 20 replaced this file as the Day 38 entry; it sends this file's orders unless B33 trades on our BROCCOLI quote, so the same reading applies.* *Done on December 8: [section 21](#21-day-38-the-first-live-day-of-listen-v1-with-the-jump-rule-45324-fifth-of-eight).*
 
 ## 19. Why BROCCOLI lost in the Day 37 bot-only backtest
 
@@ -879,7 +879,7 @@ Over the 15 bot days listen v1 with the rule makes 1,561,193, against 1,469,459 
 
 **What this shows and what it does not.** On bot days the rule is worth about 6 thousand a day on top of listen v1, on every day, with no firing that lost and nothing changed outside BROCCOLI and the basket. It shows nothing about a day with players. The rule can only fire when B33 trades on *our* quote, and on the live Day 37 B33 reached our BROCCOLI quote once in ten jumps, because players' quotes sat inside ours. On such a day two price levels may also be a few one-lot quotes of other players and not the bots' 26 lots. When it does not fire it sends listen v1's orders. A false firing was never seen in some 270 of B33's BROCCOLI trades (the saved runs' and these runs', on the same 16 days); it would cost the spread on the lots taken and handed back, some 500 to 750.
 
-**Status and decision.** By the rule written beforehand the variant is a forward test, reviewed at its commit, and the choice of entry is Marco's. It was put to him on a decision card with two options, submit the jump-rule version (recommended, with the caution above that it may rarely fire on a live day) or keep listen v1. He chose "Submit the jump-rule version" on December 7 at 10:58 PM Eastern. Claude submitted revision 9150e94 at 10:59 PM; the exchange's account record shows the submission for Day 38 stamped 10:59:05 PM, and the saved draft has the tested file's SHA-256 ([submission ledger](../../../submissions/README.md)). Listen v1 (0b0028f) was the entry from 8:12 PM until then and did not run. The Day 38 reading stands whichever file runs: count that day's BROCCOLI jumps and how many B33 announced on our quote two ticks before.
+**Status and decision.** By the rule written beforehand the variant is a forward test, reviewed at its commit, and the choice of entry is Marco's. It was put to him on a decision card with two options, submit the jump-rule version (recommended, with the caution above that it may rarely fire on a live day) or keep listen v1. He chose "Submit the jump-rule version" on December 7 at 10:58 PM Eastern. Claude submitted revision 9150e94 at 10:59 PM; the exchange's account record shows the submission for Day 38 stamped 10:59:05 PM, and the saved draft has the tested file's SHA-256 ([submission ledger](../../../submissions/README.md)). Listen v1 (0b0028f) was the entry from 8:12 PM until then and did not run. The Day 38 reading stands whichever file runs: count that day's BROCCOLI jumps and how many B33 announced on our quote two ticks before. *Day 38 result: six jumps, B33 on our BROCCOLI quote before four of them and two ticks ahead on two; the rule fired twice, both right, about +2,200 ([section 21](#the-jump-rule)).*
 
 ### 20, before the exchange runs: the file and its local replay
 
@@ -911,10 +911,102 @@ Ahead of listen v1 on 15 of 15 days. The rule fired 78 times, before 78 of the 1
 
 **Day 37 in the local replay** (flow v5's live arrivals): identical to listen v1, +5,572. The rule never fired. On the live day B33 reached flow v5's quotes four times, three of them on the basket, and its one BROCCOLI trade (tick 8,007, two ticks before the jump at 8,009) was on a bid above where listen v1's one lot would have rested. That is one BROCCOLI trade heard for ten jumps, against 16 in the bot-only backtest of the same day.
 
+## 21. Day 38, the first live day of listen v1 with the jump rule: +45,324, fifth of eight
+
+**Kind of work:** a description of one live day, written after the fact at Marco's request ("Today's results are in. Check what worked and what failed"). It is not a test and nothing is fitted to it. Author: Claude (Fable 5.2), December 8, 2026. Entry: `harvest_listen_v1_jump.py`, revision 9150e94, as submitted. Data: Day 38's own files (our fills with names, the books, the result), read inside the signed-in exchange page with [`scripts/day38_page.js`](scripts/day38_page.js); the files are not in the repository and were not saved to disk. Not reviewed by a second agent.
+
+### Result
+
+The exchange's result is **+45,323.60, fifth of the eight entrants**, on 30,578 lots, with no rejected orders and one error (below). Day 37, with flow v5, was −11,232. The others: Attis +292,880, Susie +191,256, Frank +71,448, Thomas +67,740, Jerry −5, Arien −1,888, Buju −104,135 ([`results/day38-leaderboard.csv`](results/day38-leaderboard.csv)). Over all counted days Marco is sixth of thirteen at +34,092.
+
+| Product group | Day 38, live | Same file, bot days 22–36, mean a day |
+|---|---|---|
+| CARROT futures | +28,619 | +23,680 |
+| Basket | +22,899 | +24,817 |
+| CARROT spot | +6,044 | +8,184 |
+| BROCCOLI futures | +6,031 | +13,645 |
+| BROCCOLI spot | −1,757 | +4,597 |
+| POTATO futures | −2,986 | +15,445 |
+| POTATO spot | −13,515 | +13,705 |
+| Total | +45,324 | +104,080 |
+
+CARROT and the basket came in at their bot-day level with players present. The shortfall against a bot day is POTATO (45 thousand of the 59) and BROCCOLI (14). POTATO spot was positive on all 15 bot days. Per product: [`results/day38-official-by-product.csv`](results/day38-official-by-product.csv).
+
+### What the money was made of
+
+Every fill is valued three ways: against the bots' midpoint at the fill, by the move of the position it joins, and at the last midpoint of the day (which gives 45,132 in total, 192 from the official figure). A *take* is an order of ours that crossed to the bots' quote; the rest are fills on our resting one-lot quotes. The trader's own state (tallies, sides, player cards) was rebuilt tick by tick from the day's fills and books; while a side had stood for 30 ticks, the real position was within 5 lots of the limit on that side on more than 99.9% of ticks in every group, so the rebuilt sides are the ones the trader held.
+
+| | Lots | Result |
+|---|---|---|
+| Positions, while a side was set (confidence at or beyond 0.5) | | +113,833 |
+| Positions, while only held after the confidence had faded | | −36,474 |
+| Spread paid on takes | 16,461 | −56,517 |
+| One-lot quotes hit by bots, at the fill | 5,897 | +12,503 |
+| One-lot quotes hit by players, at the fill | 8,220 | +11,798 |
+| Total at last midpoints | 30,578 | +45,143 |
+
+By group ([`results/day38-by-group.csv`](results/day38-by-group.csv)): the position result while a side was set was positive in all seven groups, and the result while the position was only held was negative in six of seven (the basket, +535, is the exception). POTATO spot: +5,467 while set, −12,019 while held, and −10,191 of spread on 39 changes of side.
+
+### What the quotes heard
+
+Fills strictly inside the bots' quote, which is the trader's own test of "our resting quote": B45 79, B16 77, B04 95, B29 62 and, on futures, B47 58: 371 trusted fills, against 95 that flow v5's quotes received on Day 37. From B45 and B47 alone it heard 137, against 224 to 259 a day in the bot-only backtests (section 18). They still lead the price with players present ([`results/day38-leads.csv`](results/day38-leads.csv); the move in the bot's direction from the midpoint at the fill, in points):
+
+| Name | Product | Fills | After 100 ticks | After 500 | After 1,000 | Right at 500 |
+|---|---|---|---|---|---|---|
+| B45 | CARROT | 29 | +4.2 | +16.3 | +13.5 | 86% |
+| B45 | BROCCOLI | 17 | +7.4 | +4.6 | +3.2 | 75% |
+| B45 | basket | 14 | +42.1 | +125.4 | +91.8 | 92% |
+| B45 | POTATO | 19 | +3.2 | −5.7 | −6.1 | 50% |
+| B16 | CARROT | 18 | +6.7 | +2.7 | −2.4 | 59% |
+| B16 | POTATO | 27 | +4.7 | +0.5 | −2.1 | 38% |
+| B16 | basket | 15 | +11.9 | +35.3 | +12.5 | 64% |
+| B47 | CARROT futures | 20 | +7.0 | +20.0 | +31.8 | 85% |
+| B47 | BROCCOLI futures | 25 | +6.2 | +12.2 | +5.5 | 59% |
+| B47 | POTATO futures | 13 | +4.7 | +6.9 | +12.7 | 58% |
+
+POTATO is where the voices failed on this day: B45's 19 fills there were followed by a move against it, and B16's and B04's lead was gone within 500 ticks. Nineteen fills is a small count, and this is one day.
+
+### Players on the one-lot quotes
+
+Players took 8,220 lots from the one-lot quotes: Thomas 2,916, Attis 1,920, Susie 1,531, Frank 1,522, Buju 279, Arien 52 ([`results/day38-by-counterparty.csv`](results/day38-by-counterparty.csv)). At the fill those lots were worth +11,798 to us (the half-spread); 500 ticks later they were worth −23,246, and at the close −29,498. The bots' 5,897 lots on the same quotes went from +12,503 at the fill to −1,606 after 500 ticks. On a bot day the one-lot quotes earn about 25 thousand; with players present they are a cost of about that size.
+
+Every large player led the price after hitting our quote. Thomas's 992 fills on CARROT futures were followed by +7.3 points after 500 ticks (half-spread 2.9), his 455 on POTATO futures by +4.7, his 313 on BROCCOLI futures by +5.0; Attis's 807 on POTATO by +3.0 after 500 and +10.9 after 1,000; Susie's 638 on POTATO by +4.1 and +7.3.
+
+### The scorecard
+
+Rebuilt from the day's fills ([`results/day38-scorecard.csv`](results/day38-scorecard.csv)): Susie's basket fills were followed from tick 754 and Thomas's from tick 1,181, both to the close; Attis's basket card ended at z 2.57 and was not followed. No player was followed in crops or futures.
+
+- **Following two players in the basket came to nothing.** While the basket's side was set by a followed player's tally (2,863 ticks) its position made +14,353 and its takes cost 14,647 of spread. On the other 7,137 ticks: +25,328 and 6,498.
+- **The scoring cannot count a player who never pauses.** An episode closes only when a name goes a full horizon without a fill (500 ticks on futures, 100 elsewhere), and a name needs ten episodes. Thomas's 1,760 futures fills and Attis's 536 never left such a gap, so each ended the day with no closed episode and could not qualify, with mean leads of 2.3 and 2.1 half-spreads. Susie's 1,211 crop fills closed two episodes. This is a property of the rule as written, visible without any outcome data. Thomas's crop card reached z 2.92 against the 3.0 needed.
+
+### The jump rule
+
+BROCCOLI jumped six times ([`results/day38-jumps.csv`](results/day38-jumps.csv)). B33 traded on our BROCCOLI quote before four of them: two ticks before on two, which the rule can use, and one tick before on two, which is seen only as the jump shows. The rule fired twice and both jumps followed on the next tick. At tick 3,358 it sold 117 lots to the bots' first two levels one tick before a 22-point fall (+1,854 to the next midpoint, +2,170 after 50 ticks); at tick 9,555 it bought 9 lots, the positions being already near their limits, before a 38-point rise (+312). B33's basket-only fills came before two other jumps and twice with no jump, as on bot days. So with players present B33 reached our quote in time before a third of the jumps, against one in ten for flow v5's quotes on Day 37.
+
+### The timeout
+
+The day's log has one line: at timestamp 925500 `Trader.run` took 1,293 ms against a limit of 400 ms and that tick's orders were ignored. No fill was lost that can be seen (there were fills on the ticks before and after). The cause is not known. The trader has no loop whose length depends on the day and took 33 µs a call in the exchange's backtests, so a pause of the exchange's machine is the likely cause, but nothing here proves it.
+
+### Section 9's forward check
+
+Not run: it needs the day's files in the workspace (`follow.py` on Day 38's named fills). The live result speaks to the same question more directly: the positions made +113,833 while the trusted names' confidence was beyond the threshold.
+
+### What this shows and what it does not
+
+It shows that listening works with players present (371 trusted fills heard, and their lead intact in CARROT, BROCCOLI and the basket), that a trader with no option quotes and no fair-value model made +45 thousand on a day when the two best players made 190 to 290 thousand, and where the result fell short of a bot day. It is one day. By Marco's rule a live day is for testing, not for fitting, so the following are questions for other data, not changes:
+
+1. **Hold or exit when the confidence fades.** On bot days holding beat every exit ([section 14b](#14b-result-holding-until-the-confidence-turns-makes-the-most-no-exit-made-the-days-steadier)). On Day 38 held positions lost 36 thousand. Day 37's replay is a second live day on which both can be run.
+2. **Episodes for a player who never pauses.** A rule that closes an episode after a fixed span would let Thomas and Attis be scored. Whether following them pays after the spread is a separate question for Day 37's fills and any later day.
+3. **POTATO.** One bad day in a product that never lost on bot days is not a pattern yet.
+4. **What the ears cost.** The one-lot quotes are what hear the bots, and players took 23 thousand from them. Whether a narrower set of quotes hears as much is untested.
+
+**Limits.** Marks are last midpoints, not the exchange's close marks (192 apart in total). The split between "side set" and "held" rests on the rebuilt state, checked against the real positions as described. Results by counterparty at the close include the day's drift after the fill. Counts for single bots in single products are small (13 to 29 fills). The page script is a port of the trader's listening logic to JavaScript; the port, not the Python file, produced the sides, and its agreement with the real positions is the check on it.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
 - **Review of sections 12–14:** a second Claude agent (same model, separate context) on 87b5d27. Independent calculation: R0, W1, W3, W4, X1 and X2 at one look-ahead on all 15 days (largest difference 0.5 once the fading sum is written the same way), the Day 37 leads, episode counts and exact sign-flip *p* values of the four seeded families, and its own placebo for W1. Rerun: all 12 result tables of those sections, byte for byte. Read only: W2, G1, S1, S2, C1, the agreement table and section 12. Not checked: sections 11 and 15, the bootstrap intervals, the price cache against the raw files. No look-ahead found; an exit never adds to a position. Its corrections are marked in sections 12–14; its scripts are in `scripts/review2/` and its table is `results/review2.csv`. One knife-edge it found: a single fill puts a tally at exactly the threshold one half-life later, and whether that tick counts as beyond it depends on floating-point rounding; with a strict threshold rule v0 moves by +55 and −11 a day. One fault it found in `luck37.py`'s first table (a one-cluster sign flip reported 0.0 instead of 0.5) is fixed. **Sections 11, 15, 16 and 17 have not been reviewed by a second agent.**
+- **Day 38 live result (section 21):** author Claude (Fable 5.2); no second-agent review. Entry 9150e94. Data: Day 38's files read in the signed-in exchange page, not saved and not in the repository. Command: in that page, the functions of `scripts/day38_page.js` in order (`await load38(38); replay38(); tables38(); jumps38();`), which reproduce `results/day38-by-counterparty.csv`, `day38-by-group.csv`, `day38-leads.csv`, `day38-scorecard.csv` and `day38-jumps.csv`; `day38-official-by-product.csv` and `day38-leaderboard.csv` are the exchange's own figures. Limitations in the section. Question for a reviewer: does the JavaScript port of the listening state in `replay38` match `harvest_listen_v1_jump.py` line for line, in particular the order of fading and adding, and the `led` and "return home" cases?
 - **Jump rule (sections 19–20):** author Claude (Fable 5.2); reviewer a second Claude agent (same model, separate context) on 9150e94, with what it tested itself, recalculated and reran listed in section 20; its scripts are `scripts/review4/jump_tests.py` and `indep_jump.py`. Days: bot-only 22–36 locally and officially, Day 37's bot-only backtest officially, Day 37 locally. Commands: `python3 scripts/jumps_b33.py`; `python3 scripts/replay_named.py ../../../strategies/forward-test/harvest_listen_v1_jump.py --days 22-36 [--set "JUMP_LEVELS=1"] [--set "JUMP_BOT=None"] --fills DIR`, then `python3 scripts/jump_check.py DIR`; `python3 scripts/jump_official.py` for the pass rule from the exchange's figures. The official runs need the signed-in exchange page and cannot be repeated from the repository. **Question for the next reviewer:** on Day 38's fills, how many of that day's BROCCOLI jumps did B33 announce on our quote two ticks before, and whose quotes did it trade on the other times?
 - **Build (section 18):** author Claude (Fable 5.2); reviewer a second Claude agent (same model, separate context) on f28f519, with what it recalculated, reran and only read listed in that section; fixed file 0b0028f, not re-read by the reviewer. Days: bot-only 22–36 locally and officially, Day 37 locally. Commands, with `HARVEST_NPZ` and `HARVEST_FILLS` set as below: `python3 scripts/replay_named.py ../../../strategies/forward-test/harvest_listen_v1.py --days 22-36 [--set "FLIP=-1"] [--out FILE.csv]`, `--days 37` for the live day; the reviewer's checks are `scripts/review3/fuzz.py`, `indep.py`, `paperrule.py`, `zed.py` and `led.py`. Official backtests need the signed-in exchange page and are not reproducible from the repository; their per-day results are in `results/listen-v1-official.csv`. **Question for the next reviewer:** on Day 38's files, how many of the trusted bots' trades would a one-lot quote one tick inside the best quote have received, against the number flow v5's quotes did receive?
 - **Revision:** 32f4096 on `claude/project-thread-dzxxwn` (reviewed); the review record was added in the following commit.

@@ -1,0 +1,7 @@
+jump_tick,jump_size,b33_fill_on_our_broccoli_quote_ticks_before,b33_basket_fill_ticks_before,rule_fired,lots_taken,gain_to_next_mid,gain_at_50_ticks
+1213,-39,1,1,no (seen as the jump showed),0,,
+2712,27.5,,2,no (basket fill is not a trigger),0,,
+3359,-22,2,2,yes,117,1854,2170
+3670,27.5,1,1,no (seen as the jump showed),0,,
+8483,28.5,,1,no (basket fill is not a trigger),0,,
+9556,38,2,,yes,9,312,311
