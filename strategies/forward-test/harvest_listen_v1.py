@@ -14,13 +14,15 @@ on that side by taking the bots' best quote, never more than the size shown. Whi
 held is kept, so a position is only undone by confidence the other way. Inside SLACK lots of the aim nothing is
 topped up, and one lot is handed back only at the full limit, so that both one-lot quotes can keep resting. A
 future expiring today is listened to and not traded. Confidence is read at every trusted fill and otherwise every
-EVERY ticks, since between fills it only fades.
+EVERY ticks.
+
+Only a fill on one of our resting quotes counts, for bots and players alike; our own takes are never read as a signal.
 
 Players. A name that is not a bot code is scored on its fills against our resting quotes: the move its way after
 100 ticks (500 for futures) in half-spreads, counted by episode (fills less than one horizon apart share an
 outcome). It is followed while its episode score and mean lead are high enough, and then each of its fills adds
-NEW_W to a separate tally that fades quickly. When that tally fades, a position it caused goes back to the side the
-bots last gave, or to flat if they gave none.
+NEW_W to a separate tally that fades quickly. When that tally fades, a position it caused goes back to where it stood
+before the player's tally took over.
 SEEDS are the Day 37 basket episodes of three players, which leave them just under the line.
 
 Evidence and tests: research/hypotheses/fair-value/README.md, sections 5 and 12 to 18.
@@ -83,9 +85,9 @@ class Trader:
         self.members = [[k for k in self.idx if self.grp[k] == g] for g in GROUPS]
         self.lo = [1 - L for L in self.lim]              # positions inside [lo, hi] need no order
         self.hi = [L - 1 for L in self.lim]
-        self.side = [0] * 7                              # per group: 0 keep the position, 1 or -1 move to that side, 2 go flat
-        self.bots = [0] * 7                              # the side the bots' own confidence last gave
+        self.side = [0] * 7                              # per group: 0 keep the position, 1 or -1 move to that side, 2 go home
         self.led = set()                                 # groups whose position a followed player caused
+        self.home = [0] * n                              # where each position stood when the player's tally took over
         # every fading tally in one list: a row of four per voice (three crops and the basket), a row of three per
         # futures voice (the crops), then one per group for the followed players
         a, b = 4 * len(VOICES), 4 * len(VOICES) + 3 * len(FUT_VOICES)
@@ -115,7 +117,7 @@ class Trader:
             return {}, 0, ""
 
         # ---- listen: last tick's fills, by name
-        roles, ix, adds = self.roles, self.ix, []
+        roles, ix, adds, pb, pa = self.roles, self.ix, [], self.pb, self.pa
         for trades in filter(None, map(state.own_trades.get, syms)):
             for tr in trades:
                 if tr.buyer == "SUBMISSION":
@@ -126,16 +128,19 @@ class Trader:
                 if role is None:
                     role = self._role(name)
                 kind = role[0]
+                if not kind:
+                    continue
+                k = ix[tr.symbol]
+                if pb is None or not pb[k] < tr.price < pa[k]:
+                    continue                             # not a fill on our resting quote: a take of ours says nothing
                 if kind == 1:
-                    j = self.col[ix[tr.symbol]]
-                    if j >= 0:
-                        adds.append((role[1] + j, s * role[2]))
+                    if self.col[k] >= 0:
+                        adds.append((role[1] + self.col[k], s * role[2]))
                 elif kind == 2:
-                    k = ix[tr.symbol]
                     if self.col[k] < 0:
                         adds.append((role[1] + self.crop[k], s * role[2]))
-                elif kind == 3:
-                    self._heard(role, ix[tr.symbol], s, tr.price, t, adds)
+                else:
+                    self._heard(role, k, s, t, adds)
 
         # ---- confidence per group, and what it asks of the position
         ps = list(map(state.position.get, syms, self.zeros))
@@ -155,8 +160,6 @@ class Trader:
                 for g, s in zip(GROUPS, conf):
                     w = 1 if s >= THR else -1 if s <= -THR else 0
                     if w != side[g]:
-                        if w:
-                            self.bots[g] = w
                         self._aim(g, w)
 
         # ---- books and the two one-lot quotes of every product
@@ -208,23 +211,24 @@ class Trader:
 
     def _sides(self, conf, ps):
         """The sides when a followed player's tally can be live: it adds to the bots' confidence for a while."""
-        side, bots, led, lo, hi = self.side, self.bots, self.led, self.lo, self.hi
+        side, led, lo, hi = self.side, self.led, self.lo, self.hi
         P = self.X[self.pbase:]
         P[3] += 0.5 * (P[0] + P[1] + P[2])
         for g, s, e in zip(GROUPS, conf, P):
             w = b = 1 if s >= THR else -1 if s <= -THR else 0
-            if b:
-                bots[g] = b
             if e:
                 s += e
                 w = 1 if s >= THR else -1 if s <= -THR else 0
-                if w != b:
-                    led.add(g)                           # this group's position is the player's doing
-                elif w:
-                    led.discard(g)
-            if not w and g in led:                       # the player's tally has faded: back to the bots' last side, or flat
-                w = bots[g] or 2
-                if w == side[g] and all(lo[k] <= ps[k] <= hi[k] for k in self.members[g]):
+            if w and w != b:                             # the player's tally makes or turns this side
+                if g not in led:
+                    led.add(g)
+                    for k in self.members[g]:
+                        self.home[k] = ps[k]
+            elif w:                                      # the bots' own confidence is in charge
+                led.discard(g)
+            elif g in led:                               # the player's tally has faded: back to where the position stood
+                w = 2
+                if side[g] == 2 and all(lo[k] <= ps[k] <= hi[k] for k in self.members[g]):
                     led.discard(g)
                     w = 0
             if w != side[g]:
@@ -235,9 +239,9 @@ class Trader:
         self.side[g] = w
         for k in self.members[g]:
             L = self.lim[k]
-            a = w * (L - RESERVE)
-            self.lo[k], self.hi[k] = ((1 - L, L - 1) if not w else (-SLACK, SLACK) if w == 2 else
-                                      (a - SLACK, L - 1) if w > 0 else (1 - L, a + SLACK))
+            a, h = w * (L - RESERVE), self.home[k]
+            self.lo[k], self.hi[k] = ((1 - L, L - 1) if not w else (max(1 - L, h - SLACK), min(L - 1, h + SLACK)) if w == 2
+                                      else (a - SLACK, L - 1) if w > 0 else (1 - L, a + SLACK))
 
     def _act(self, k, p, bb, ba, depth, quotes):
         """A product outside its band: take toward the aim, or hand one lot back at the full limit."""
@@ -247,7 +251,7 @@ class Trader:
         buy = sell = 0
         w = self.side[g] if g < 7 else 0
         if w:
-            need = (0 if w == 2 else w * (L - RESERVE)) - p
+            need = (self.home[k] if w == 2 else w * (L - RESERVE)) - p
             if need > SLACK:
                 buy = need
             elif need < -SLACK:
@@ -280,10 +284,8 @@ class Trader:
         self.roles[name] = role
         return role
 
-    def _heard(self, role, k, s, price, t, adds):
+    def _heard(self, role, k, s, t, adds):
         pb = self.pb
-        if pb is None or not pb[k] < price < self.pa[k]:
-            return                                       # not a fill on our resting quote
         j = self.col[k]
         f, g = (2, 4 + self.crop[k]) if j < 0 else (1, 3) if j == 3 else (0, j)
         card = role[1].get(f)
