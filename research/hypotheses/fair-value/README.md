@@ -1216,6 +1216,30 @@ The review covers parts 1 and 2. A second Claude agent (same model, separate con
 - **The test it proposes next** is the four-way split of Day 38's loss, written down above before the files are opened.
 - The reviewer has not re-read the corrected text, the driver's added columns or the fixed summation order.
 
+## 23. The slow exit as a candidate for Day 39 (written before the file exists)
+
+**Asked by Marco** on December 8 at 2:36 PM Eastern, "keep going", after the recommendation at the end of section 22 to stop and keep the entry. Read as: make the slow exit a real candidate for the December 9 run, with the exchange's own backtests, and do not submit it. Author from this section on: Claude (Opus 5.5), same thread; sections 1 to 22 were written by Claude (Fable 5.2).
+
+**Candidate.** `strategies/forward-test/harvest_listen_v1_slowexit.py`: the entry (9150e94) plus section 22's `OUT` exit, switched on at 1/8, with `CLOCK` left out. It takes a group back to flat once the confidence of its lapsed side has faded below an eighth of the threshold, about three half-lives after the lapse. The review's four edges are handled like this:
+
+- **E1, fixed.** Going flat is released product by product. A product within two lots of zero is freed and is not flattened again, and the group's exit ends when every product is freed or after `FLAT_MAX` = 50 ticks, whichever comes first.
+- **E3, fixed.** When a followed player's tally fades in a group whose lapsed side is due to exit, the position goes to zero in one step, instead of going home and then flat.
+- **E2, kept and written down.** A jump order that arrives while a group is going flat is taken back to flat with the rest, since flat is where that group was going.
+- **E4, kept.** An exit is judged only when the confidence is read, at a trusted fill or every four ticks.
+
+**Comparator.** The entry in the exchange's bot-only backtests: the saved per-day figures in [`jump-official.csv`](results/jump-official.csv), which average 112,154 a day on days 22–29 and 94,851 on days 30–36, and 46,573 on Day 37's book. The entry is run again in the same session on days 30–36 and on Day 38's book, for CPU and for that day's comparison.
+
+**Days.** Bot-only backtests of days 22–36 and of Day 37's and Day 38's books (the exchange's replays of those days without players, so bot days too). Local replay of days 22–38 with section 22's instrument, with live arrivals on Days 37 and 38.
+
+**Pass marks.**
+
+- **C1, the cost on bot days.** The official mean on days 30–36 is at least 95% of the entry's, that is at least 90,108. This is X2 of section 22, unchanged. The local replay of the unfixed variant gives 94.6%, so this mark may fail.
+- **C2, clean running.** No errors and no refused orders, and a mean CPU within 2 µs of the entry's in the same session.
+- **C3, the fixes do only what they say.** In the local replay of days 22–38 the candidate's fills equal the section 22 variant file's at `OUT` 1/8, except on ticks where E1 or E3 act. Every difference is listed and traced.
+- **Reported, not a mark.** The local replay of Days 37 and 38 against the entry. Day 38 suggested the idea, and Day 37 has 36 trusted fills.
+
+**Decision.** If C1 to C3 pass, Claude recommends the candidate to Marco as a choice for the December 9 run, with its cost on bot days and its live-day figures. If any of them fails, the candidate still goes to Marco, described as a bet with the same numbers, and Claude's recommendation is to keep the entry. A second agent reviews the file before it is offered. Nothing is submitted without Marco's request. Section 22's forward check on Day 39 applies whichever file runs.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
