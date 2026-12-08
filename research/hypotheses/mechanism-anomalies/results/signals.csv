@@ -1,0 +1,1076 @@
+day,crop,signal,sd,with_taking,with_taking_direction,lots,with_next_20,with_next_100,with_next_500
+22,CARROT,"last move: mid, 1 tick",1.44213,-0.01064,-0.03801,8620.0,-0.01891,-0.00249,-0.01977
+22,CARROT,"last move: mid, 5 ticks",3.0835,-0.00596,-0.03004,8620.0,-0.01822,0.00531,-0.04076
+22,CARROT,"last move: mid, 20 ticks",5.99342,-0.00611,-0.02463,8620.0,-0.01366,0.02001,-0.07888
+22,CARROT,"last move: ask alone, 1 tick",1.63941,-0.00696,-0.01789,8620.0,-0.01641,-0.00186,-0.01734
+22,CARROT,"last move: bid alone, 1 tick",1.63536,-0.01178,-0.04889,8620.0,-0.01689,-0.00253,-0.01736
+22,CARROT,distance: mid minus 20-tick average,2.86668,-0.0092,-0.0383,8620.0,-0.01892,0.01978,-0.08108
+22,CARROT,distance: mid minus 200-tick average,9.48467,-0.00529,-0.01299,8620.0,0.00807,0.016,-0.24332
+22,CARROT,outer layer: second-level mid minus first,1.06989,0.00045,0.00592,8620.0,0.06498,0.03734,0.02821
+22,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.49648,-0.00135,-0.00306,8620.0,-0.03369,-0.0258,-0.04408
+22,CARROT,"book: bid size minus ask size, level 1",0.24363,-0.01309,-0.03038,8620.0,-0.00078,0.0012,0.00138
+22,CARROT,"book: bid size minus ask size, level 2",0.19104,0.00168,0.0186,8620.0,-0.0111,0.00062,-0.00543
+22,CARROT,makers' inventory: minus its slow average,7.02468,0.00936,0.03169,8620.0,0.00478,0.04259,0.06963
+22,CARROT,makers' inventory: change over 20 ticks,4.71708,0.00189,-0.0035,8620.0,0.00305,-0.00491,0.02029
+22,CARROT,"crop: futures minus spot, less slow average",6.93389,-0.00438,-0.00372,8620.0,0.01871,0.01416,-0.19974
+22,CARROT,spot leads: spot 5-tick move minus futures',2.2724,0.00343,0.00618,8620.0,-0.01591,-0.0113,0.02466
+22,CARROT,other crops: 5-tick move,0.85186,-0.00543,-0.02704,8620.0,-0.01651,0.0015,-0.04398
+22,CARROT,"options: implied forward minus future, less slow average",3.56841,0.00469,0.02331,8620.0,-0.00832,0.01784,0.02273
+22,CARROT,weather: 1-tick change in temperature,1.7141,-0.00288,0.00011,8620.0,0.01968,0.00771,0.00273
+22,CARROT,weather: 1-tick change in sunshine,128.84391,4e-05,-0.00768,8620.0,-0.00218,0.00051,0.00056
+22,CARROT,weather: 1-tick change in rainfall,0.24161,-0.00545,-0.01963,8620.0,-0.00062,0.00144,-6e-05
+22,CARROT,weather: 1-tick change in humidity,7.17149,-0.00844,-0.02317,8620.0,-0.00273,-0.00235,-0.00362
+22,CARROT,weather: 1-tick change in wind_speed,4.90843,0.00341,0.01957,8620.0,-0.00262,-0.00104,-4e-05
+22,CARROT,weather: 1-tick change in soil_moisture,3.56202,0.00066,0.00994,8620.0,-0.00265,1e-05,-0.00045
+22,POTATO,"last move: mid, 1 tick",0.95177,0.00297,-0.00149,7912.0,-0.03192,-0.00919,-0.02075
+22,POTATO,"last move: mid, 5 ticks",1.98624,0.00461,0.02577,7912.0,-0.03682,-0.0039,-0.04122
+22,POTATO,"last move: mid, 20 ticks",3.81135,-0.0073,-0.03462,7912.0,-0.03729,0.00708,-0.07726
+22,POTATO,"last move: ask alone, 1 tick",1.14474,-0.00111,-0.00593,7912.0,-0.02662,-0.0071,-0.01718
+22,POTATO,"last move: bid alone, 1 tick",1.14393,0.00605,0.00351,7912.0,-0.02647,-0.00819,-0.01722
+22,POTATO,distance: mid minus 20-tick average,1.82678,-0.00518,-0.0214,7912.0,-0.04592,0.00655,-0.07957
+22,POTATO,distance: mid minus 200-tick average,5.90237,-0.01148,-0.06348,7912.0,-0.00809,0.01711,-0.22059
+22,POTATO,outer layer: second-level mid minus first,0.86584,-0.00718,-0.03804,7912.0,0.12953,0.06113,0.03271
+22,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.81268,-0.00016,0.00046,7912.0,-0.06685,-0.00863,0.01563
+22,POTATO,"book: bid size minus ask size, level 1",0.24611,-0.00919,-0.02214,7912.0,0.01671,0.00637,-0.00081
+22,POTATO,"book: bid size minus ask size, level 2",0.1907,-0.00223,-0.03708,7912.0,-0.00089,0.0021,-0.00287
+22,POTATO,makers' inventory: minus its slow average,8.16473,0.00541,0.00801,7912.0,-0.0106,-0.00471,0.10385
+22,POTATO,makers' inventory: change over 20 ticks,5.28545,0.00585,-0.02448,7912.0,-0.01128,-0.03333,0.02033
+22,POTATO,"crop: futures minus spot, less slow average",6.93717,-0.00723,-0.03448,7912.0,-0.02481,-0.00484,-0.20093
+22,POTATO,spot leads: spot 5-tick move minus futures',2.39101,-0.00309,-0.01678,7912.0,-0.00413,0.00687,0.03098
+22,POTATO,other crops: 5-tick move,0.85144,-0.00477,-0.0237,7912.0,-0.01595,0.00127,-0.04304
+22,POTATO,weather: 1-tick change in temperature,1.7141,-0.00229,-0.00869,7912.0,0.01929,0.00815,0.00272
+22,POTATO,weather: 1-tick change in sunshine,128.84391,0.0068,0.00394,7912.0,-0.00295,0.00044,0.00046
+22,POTATO,weather: 1-tick change in rainfall,0.24161,-0.00137,-0.0188,7912.0,-0.00035,0.00133,0.00014
+22,POTATO,weather: 1-tick change in humidity,7.17149,0.00035,-0.02829,7912.0,-0.0025,-0.00213,-0.00347
+22,POTATO,weather: 1-tick change in wind_speed,4.90843,-0.00488,-0.03359,7912.0,-0.00241,-0.00116,-6e-05
+22,POTATO,weather: 1-tick change in soil_moisture,3.56202,-0.00452,-0.02178,7912.0,-0.00291,-0.00024,-0.00053
+22,BROCCOLI,"last move: mid, 1 tick",1.53379,0.01151,0.05974,10301.0,-0.02979,-0.01068,-0.00595
+22,BROCCOLI,"last move: mid, 5 ticks",3.27518,0.00465,0.01675,10301.0,-0.04767,-0.01406,-0.00935
+22,BROCCOLI,"last move: mid, 20 ticks",6.2478,-0.00516,-0.02218,10301.0,-0.04484,-0.00962,-0.01097
+22,BROCCOLI,"last move: ask alone, 1 tick",1.73446,0.01021,0.04203,10301.0,-0.02591,-0.00948,-0.0051
+22,BROCCOLI,"last move: bid alone, 1 tick",1.75195,0.01004,0.05772,10301.0,-0.0265,-0.00931,-0.00531
+22,BROCCOLI,distance: mid minus 20-tick average,2.99193,0.00047,0.00114,10301.0,-0.05433,-0.01022,-0.01334
+22,BROCCOLI,distance: mid minus 200-tick average,9.49088,0.0085,0.02787,10301.0,-0.01995,-0.00335,-0.06844
+22,BROCCOLI,outer layer: second-level mid minus first,1.18717,-0.00889,-0.02682,10301.0,0.08576,0.04289,0.04036
+22,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.44867,0.00653,0.01187,10301.0,-0.05516,-0.06747,-0.07084
+22,BROCCOLI,"book: bid size minus ask size, level 1",0.24308,-0.00173,0.02677,10301.0,0.00352,-0.00282,-0.00264
+22,BROCCOLI,"book: bid size minus ask size, level 2",0.19037,-0.00197,-0.00224,10301.0,-0.00297,0.00418,-0.00224
+22,BROCCOLI,makers' inventory: minus its slow average,10.89085,-0.03546,-0.08682,10301.0,0.00179,-0.03071,-0.05986
+22,BROCCOLI,makers' inventory: change over 20 ticks,5.61571,-0.01656,-0.04698,10301.0,0.02116,-0.00243,-0.01532
+22,BROCCOLI,"crop: futures minus spot, less slow average",6.0378,0.00383,0.01552,10301.0,0.07207,0.16397,0.07341
+22,BROCCOLI,spot leads: spot 5-tick move minus futures',1.97932,-0.00533,-0.02647,10301.0,0.01304,-0.02708,-0.02933
+22,BROCCOLI,other crops: 5-tick move,0.99765,-0.00257,-0.01766,10301.0,-0.00265,0.01931,0.0001
+22,BROCCOLI,weather: 1-tick change in temperature,1.7141,0.00355,-0.0075,10301.0,0.02056,0.01,0.00589
+22,BROCCOLI,weather: 1-tick change in sunshine,128.84391,0.00135,-0.00499,10301.0,-0.00152,-0.00197,0.00297
+22,BROCCOLI,weather: 1-tick change in rainfall,0.24161,-0.00095,0.00515,10301.0,0.0041,0.00308,-0.00073
+22,BROCCOLI,weather: 1-tick change in humidity,7.17149,-0.00451,-0.01891,10301.0,-0.00469,-0.00165,-0.00435
+22,BROCCOLI,weather: 1-tick change in wind_speed,4.90843,0.0019,-0.00819,10301.0,-0.00078,0.0015,0.00017
+22,BROCCOLI,weather: 1-tick change in soil_moisture,3.56202,0.00367,0.00128,10301.0,-0.00026,0.00026,-0.0011
+23,CARROT,"last move: mid, 1 tick",2.32524,0.00711,0.03699,10778.0,-0.00027,0.0103,0.00544
+23,CARROT,"last move: mid, 5 ticks",5.12155,-0.00252,-0.01714,10778.0,0.01364,0.02532,0.01276
+23,CARROT,"last move: mid, 20 ticks",10.13864,-0.00014,0.00358,10778.0,0.05612,0.0554,0.02958
+23,CARROT,"last move: ask alone, 1 tick",2.44741,0.00571,0.03452,10778.0,-0.00048,0.00982,0.00517
+23,CARROT,"last move: bid alone, 1 tick",2.44473,0.0078,0.03534,10778.0,-4e-05,0.00977,0.00518
+23,CARROT,distance: mid minus 20-tick average,4.86218,-0.00215,-0.00972,10778.0,0.04298,0.05066,0.02769
+23,CARROT,distance: mid minus 200-tick average,17.0698,-0.00206,-0.00321,10778.0,0.04793,0.00487,0.09603
+23,CARROT,outer layer: second-level mid minus first,1.07425,-0.00804,-0.00719,10778.0,0.04551,-0.00047,0.01309
+23,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.42409,0.00729,0.00338,10778.0,-0.03063,-0.04072,-0.04382
+23,CARROT,"book: bid size minus ask size, level 1",0.24316,-0.00486,0.00315,10778.0,0.00376,0.00023,0.00436
+23,CARROT,"book: bid size minus ask size, level 2",0.19144,0.00403,0.00745,10778.0,-0.0043,0.00261,-0.00225
+23,CARROT,makers' inventory: minus its slow average,9.95007,-0.01595,-0.02332,10778.0,0.0,-0.02238,0.01295
+23,CARROT,makers' inventory: change over 20 ticks,5.66433,0.0022,0.03346,10778.0,0.0227,-0.00417,-0.00061
+23,CARROT,"crop: futures minus spot, less slow average",15.29929,-0.00421,-0.01563,10778.0,0.05249,0.00142,0.06716
+23,CARROT,spot leads: spot 5-tick move minus futures',4.71585,0.00424,0.03198,10778.0,-0.01907,-0.02732,-0.01274
+23,CARROT,other crops: 5-tick move,0.92147,-0.00383,-0.02706,10778.0,0.01042,0.0227,0.01911
+23,CARROT,"options: implied forward minus future, less slow average",3.50298,0.00516,0.01768,10778.0,-0.04383,-0.02599,-0.07649
+23,CARROT,weather: 1-tick change in temperature,1.72299,-0.00563,-0.01928,10778.0,0.03201,0.01556,0.00629
+23,CARROT,weather: 1-tick change in sunshine,127.80845,-0.00163,0.00836,10778.0,0.00105,-0.00116,0.00021
+23,CARROT,weather: 1-tick change in rainfall,0.37656,0.00399,0.01867,10778.0,0.00784,0.00506,0.00167
+23,CARROT,weather: 1-tick change in humidity,7.15524,-0.00015,-0.02288,10778.0,-0.00302,0.00021,-0.0007
+23,CARROT,weather: 1-tick change in wind_speed,4.96153,0.00207,0.01627,10778.0,0.00111,-0.00079,0.00056
+23,CARROT,weather: 1-tick change in soil_moisture,3.52391,0.00261,0.02849,10778.0,-0.00024,0.00015,0.00059
+23,POTATO,"last move: mid, 1 tick",1.47041,-0.00712,-0.0278,9861.0,-0.00441,0.00706,0.00345
+23,POTATO,"last move: mid, 5 ticks",3.20384,-0.0056,-0.02012,9861.0,0.00843,0.02115,0.01002
+23,POTATO,"last move: mid, 20 ticks",6.30725,-0.00177,-0.00558,9861.0,0.05063,0.04988,0.0256
+23,POTATO,"last move: ask alone, 1 tick",1.60649,-0.00764,-0.02921,9861.0,-0.00406,0.00618,0.0031
+23,POTATO,"last move: bid alone, 1 tick",1.60696,-0.00538,-0.02207,9861.0,-0.004,0.00674,0.00323
+23,POTATO,distance: mid minus 20-tick average,3.02852,-0.00324,-0.00821,9861.0,0.0362,0.04453,0.02331
+23,POTATO,distance: mid minus 200-tick average,10.529,0.00109,0.01567,9861.0,0.04177,-0.00119,0.08813
+23,POTATO,outer layer: second-level mid minus first,0.86822,-0.00678,0.00649,9861.0,0.06117,0.01131,0.00235
+23,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.61063,0.00115,0.0101,9861.0,-0.03753,-0.03832,-0.04322
+23,POTATO,"book: bid size minus ask size, level 1",0.24498,-0.00523,0.02394,9861.0,0.00762,-0.00211,0.0005
+23,POTATO,"book: bid size minus ask size, level 2",0.19009,0.00152,-0.00171,9861.0,-0.00051,0.00021,-0.00254
+23,POTATO,makers' inventory: minus its slow average,8.37724,-0.00191,0.00191,9861.0,0.03847,0.04319,0.02144
+23,POTATO,makers' inventory: change over 20 ticks,5.16617,0.00841,0.03719,9861.0,0.02285,0.0452,0.01265
+23,POTATO,"crop: futures minus spot, less slow average",11.55922,-0.0028,-0.00437,9861.0,0.03494,-0.00477,0.0588
+23,POTATO,spot leads: spot 5-tick move minus futures',3.49913,0.00642,0.01654,9861.0,-0.00433,-0.01656,-0.01061
+23,POTATO,other crops: 5-tick move,0.9213,-0.00557,-0.01262,9861.0,0.01133,0.02313,0.01872
+23,POTATO,weather: 1-tick change in temperature,1.72299,-0.00038,-0.00017,9861.0,0.03166,0.01565,0.00637
+23,POTATO,weather: 1-tick change in sunshine,127.80845,-0.00487,-0.0111,9861.0,0.0013,-0.0008,0.00028
+23,POTATO,weather: 1-tick change in rainfall,0.37656,-0.00696,-0.04309,9861.0,0.008,0.00533,0.00191
+23,POTATO,weather: 1-tick change in humidity,7.15524,0.00996,0.02853,9861.0,-0.00313,0.00023,-0.00077
+23,POTATO,weather: 1-tick change in wind_speed,4.96153,0.00902,0.01947,9861.0,0.00119,-0.00045,0.00067
+23,POTATO,weather: 1-tick change in soil_moisture,3.52391,-0.00231,0.01179,9861.0,-0.00026,0.00013,0.00056
+23,BROCCOLI,"last move: mid, 1 tick",1.85349,0.00206,0.01637,7586.0,-0.015,-0.00872,0.00457
+23,BROCCOLI,"last move: mid, 5 ticks",4.03538,-0.00385,-0.03594,7586.0,-0.02313,-0.01238,0.01433
+23,BROCCOLI,"last move: mid, 20 ticks",7.83767,-0.00744,-0.04128,7586.0,-0.00315,-0.01156,0.03521
+23,BROCCOLI,"last move: ask alone, 1 tick",2.02611,-0.00086,-0.00716,7586.0,-0.01258,-0.00753,0.0043
+23,BROCCOLI,"last move: bid alone, 1 tick",2.04008,0.0046,0.03686,7586.0,-0.01478,-0.00836,0.00404
+23,BROCCOLI,distance: mid minus 20-tick average,3.74983,-0.00526,-0.03393,7586.0,-0.01695,-0.01542,0.03289
+23,BROCCOLI,distance: mid minus 200-tick average,12.18057,-0.0106,-0.05241,7586.0,-0.00941,-0.02113,0.12043
+23,BROCCOLI,outer layer: second-level mid minus first,1.16895,-0.01085,-0.03265,7586.0,0.0846,0.04297,-0.00525
+23,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.8243,-0.0051,-0.04216,7586.0,-0.01376,-0.02368,-0.00528
+23,BROCCOLI,"book: bid size minus ask size, level 1",0.24214,-0.00894,-0.00415,7586.0,0.0021,0.00353,0.00743
+23,BROCCOLI,"book: bid size minus ask size, level 2",0.19113,0.00509,0.0223,7586.0,-0.00041,0.00669,0.00381
+23,BROCCOLI,makers' inventory: minus its slow average,8.3663,-0.00618,-0.01082,7586.0,0.01421,0.05322,-0.01494
+23,BROCCOLI,makers' inventory: change over 20 ticks,5.04117,-0.0035,0.01266,7586.0,0.00931,0.01262,-0.00915
+23,BROCCOLI,"crop: futures minus spot, less slow average",9.23307,-0.00375,-0.0211,7586.0,-0.00998,-0.07139,0.08053
+23,BROCCOLI,spot leads: spot 5-tick move minus futures',2.99794,0.00571,0.04074,7586.0,-0.00114,-0.00149,-0.01315
+23,BROCCOLI,other crops: 5-tick move,1.00176,-0.00791,-0.04426,7586.0,0.02274,0.02522,0.02667
+23,BROCCOLI,weather: 1-tick change in temperature,1.72299,0.00121,0.00051,7586.0,0.02738,0.01283,0.00438
+23,BROCCOLI,weather: 1-tick change in sunshine,127.80845,0.00155,0.00261,7586.0,0.0042,-0.00044,0.0013
+23,BROCCOLI,weather: 1-tick change in rainfall,0.37656,-0.00621,0.00691,7586.0,0.00597,0.0054,0.00121
+23,BROCCOLI,weather: 1-tick change in humidity,7.15524,0.00974,0.06405,7586.0,-0.00537,-0.00123,-0.00189
+23,BROCCOLI,weather: 1-tick change in wind_speed,4.96153,0.00481,0.01516,7586.0,-0.00266,-0.00083,0.00019
+23,BROCCOLI,weather: 1-tick change in soil_moisture,3.52391,-0.00091,-0.02285,7586.0,-0.00108,0.00041,0.00017
+24,CARROT,"last move: mid, 1 tick",1.41944,-0.00121,-0.01418,7354.0,-0.03164,-0.00943,0.0107
+24,CARROT,"last move: mid, 5 ticks",3.04504,-0.00756,-0.02875,7354.0,-0.05414,-0.01432,0.0287
+24,CARROT,"last move: mid, 20 ticks",5.71379,-0.01131,-0.05281,7354.0,-0.05063,0.00259,0.07114
+24,CARROT,"last move: ask alone, 1 tick",1.61678,0.00035,-0.01565,7354.0,-0.02794,-0.00808,0.00936
+24,CARROT,"last move: bid alone, 1 tick",1.61093,-0.00249,-0.00898,7354.0,-0.02772,-0.00851,0.00945
+24,CARROT,distance: mid minus 20-tick average,2.75456,-0.011,-0.04456,7354.0,-0.06161,-0.00515,0.06762
+24,CARROT,distance: mid minus 200-tick average,8.98967,-0.01241,-0.04207,7354.0,0.00096,0.0803,0.23111
+24,CARROT,outer layer: second-level mid minus first,1.07391,-0.0067,-0.00896,7354.0,0.11028,0.03533,-0.0029
+24,CARROT,"siblings: contract minus the crop's other futures, less slow average",4.11958,-0.00165,-0.00104,7354.0,-0.03623,0.00204,-0.00103
+24,CARROT,"book: bid size minus ask size, level 1",0.24229,-0.00574,0.02796,7354.0,-0.00224,-0.00448,-0.00435
+24,CARROT,"book: bid size minus ask size, level 2",0.19025,-0.00179,-0.00782,7354.0,-0.00539,-0.0045,-0.00314
+24,CARROT,makers' inventory: minus its slow average,8.33544,-0.00831,-0.03003,7354.0,-0.00306,-0.01911,-0.02493
+24,CARROT,makers' inventory: change over 20 ticks,4.95709,-0.00343,-0.01239,7354.0,0.00909,-0.00054,-0.01138
+24,CARROT,"crop: futures minus spot, less slow average",6.21377,-0.00997,-0.03495,7354.0,-0.01562,-0.02643,0.04062
+24,CARROT,spot leads: spot 5-tick move minus futures',2.21059,0.00737,0.03904,7354.0,0.01725,0.0109,-0.00065
+24,CARROT,other crops: 5-tick move,0.85,-0.00856,-0.02643,7354.0,-0.01554,-0.00095,0.03544
+24,CARROT,"options: implied forward minus future, less slow average",3.67072,0.00087,0.00629,7354.0,-0.01587,-0.16549,-0.28882
+24,CARROT,weather: 1-tick change in temperature,1.70555,-0.00095,0.0084,7354.0,0.02394,0.01111,0.00381
+24,CARROT,weather: 1-tick change in sunshine,125.34024,-0.0028,-0.03155,7354.0,0.0013,-0.00018,-0.00092
+24,CARROT,weather: 1-tick change in rainfall,0.36287,0.00587,0.03246,7354.0,-0.0035,-0.00148,0.00085
+24,CARROT,weather: 1-tick change in humidity,7.17446,0.00306,0.02338,7354.0,-0.00453,-1e-05,0.00094
+24,CARROT,weather: 1-tick change in wind_speed,4.92667,-0.00143,-0.04256,7354.0,-0.00263,-0.00101,-0.00016
+24,CARROT,weather: 1-tick change in soil_moisture,3.58014,-0.00265,-0.00707,7354.0,-0.00071,0.00021,0.00144
+24,POTATO,"last move: mid, 1 tick",0.91128,-0.00144,-0.02155,10478.0,-0.04657,-0.01475,0.00641
+24,POTATO,"last move: mid, 5 ticks",1.8906,-0.00316,-0.03047,10478.0,-0.07067,-0.01815,0.02356
+24,POTATO,"last move: mid, 20 ticks",3.47168,-0.00591,-0.02801,10478.0,-0.06614,0.0011,0.06714
+24,POTATO,"last move: ask alone, 1 tick",1.10863,0.00216,-0.011,10478.0,-0.03924,-0.01193,0.00521
+24,POTATO,"last move: bid alone, 1 tick",1.1095,-0.00452,-0.02413,10478.0,-0.03729,-0.01231,0.00531
+24,POTATO,distance: mid minus 20-tick average,1.68444,-0.00683,-0.03854,10478.0,-0.08089,-0.00884,0.0619
+24,POTATO,distance: mid minus 200-tick average,5.39244,-0.00268,0.00666,10478.0,-0.00936,0.05946,0.22172
+24,POTATO,outer layer: second-level mid minus first,0.859,-0.00015,0.00167,10478.0,0.1195,0.04713,0.01344
+24,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.63731,-0.00425,-0.01062,10478.0,-0.06466,-0.09113,-0.06581
+24,POTATO,"book: bid size minus ask size, level 1",0.24548,0.00041,0.01293,10478.0,0.01027,0.00762,0.01006
+24,POTATO,"book: bid size minus ask size, level 2",0.18981,-0.00495,-0.02059,10478.0,-0.00155,-0.00253,-0.00347
+24,POTATO,makers' inventory: minus its slow average,10.57401,-0.02868,-0.08577,10478.0,-0.02893,-0.06091,-0.05588
+24,POTATO,makers' inventory: change over 20 ticks,5.64447,-0.0141,-0.05141,10478.0,-0.00607,-0.0374,-0.03117
+24,POTATO,"crop: futures minus spot, less slow average",6.68234,0.00453,0.02544,10478.0,-0.00566,0.06464,0.32373
+24,POTATO,spot leads: spot 5-tick move minus futures',2.36684,-0.00306,-0.00295,10478.0,0.03072,0.01015,-0.03063
+24,POTATO,other crops: 5-tick move,0.85228,0.00205,-0.01075,10478.0,-0.01544,-0.00084,0.03214
+24,POTATO,weather: 1-tick change in temperature,1.70555,-0.00455,-0.02183,10478.0,0.02413,0.01092,0.00362
+24,POTATO,weather: 1-tick change in sunshine,125.34024,-0.00257,-0.00634,10478.0,0.00329,0.00038,-0.00081
+24,POTATO,weather: 1-tick change in rainfall,0.36287,-0.00213,-0.00077,10478.0,-0.00351,-0.00206,0.00064
+24,POTATO,weather: 1-tick change in humidity,7.17446,0.00061,-0.00624,10478.0,-0.00494,-0.00019,0.00101
+24,POTATO,weather: 1-tick change in wind_speed,4.92667,0.00259,0.01503,10478.0,-0.00365,-0.00136,-9e-05
+24,POTATO,weather: 1-tick change in soil_moisture,3.58014,0.00035,-0.0138,10478.0,-0.00088,-0.00047,0.00152
+24,BROCCOLI,"last move: mid, 1 tick",1.42582,-0.00606,-0.02774,8918.0,-0.0367,-0.01965,-0.00915
+24,BROCCOLI,"last move: mid, 5 ticks",3.05787,-0.00501,-0.02709,8918.0,-0.06037,-0.03766,-0.01545
+24,BROCCOLI,"last move: mid, 20 ticks",5.83025,0.00147,-0.01446,8918.0,-0.0967,-0.06753,-0.01218
+24,BROCCOLI,"last move: ask alone, 1 tick",1.65512,-0.00105,-0.01229,8918.0,-0.03272,-0.01728,-0.00812
+24,BROCCOLI,"last move: bid alone, 1 tick",1.64936,-0.00943,-0.03683,8918.0,-0.03062,-0.01666,-0.00772
+24,BROCCOLI,distance: mid minus 20-tick average,2.76234,-0.00342,-0.0308,8918.0,-0.09432,-0.066,-0.01589
+24,BROCCOLI,distance: mid minus 200-tick average,8.31142,0.00432,0.01445,8918.0,-0.07247,-0.04083,0.05456
+24,BROCCOLI,outer layer: second-level mid minus first,1.17144,0.00408,0.02767,8918.0,0.11122,0.0597,0.02232
+24,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.76514,0.00174,0.00532,8918.0,-0.03971,-0.05486,-0.12397
+24,BROCCOLI,"book: bid size minus ask size, level 1",0.24213,-0.00839,-0.00841,8918.0,0.01117,-0.00165,-0.00062
+24,BROCCOLI,"book: bid size minus ask size, level 2",0.1906,-0.00984,-0.05383,8918.0,-0.00742,-0.00183,0.004
+24,BROCCOLI,makers' inventory: minus its slow average,7.9549,-0.0078,-0.03415,8918.0,0.01267,0.02715,-0.01816
+24,BROCCOLI,makers' inventory: change over 20 ticks,4.84996,-0.0077,-0.02701,8918.0,0.0201,0.01232,0.00565
+24,BROCCOLI,"crop: futures minus spot, less slow average",6.22993,0.00151,0.00811,8918.0,0.00712,0.06242,0.02957
+24,BROCCOLI,spot leads: spot 5-tick move minus futures',2.08282,0.00302,0.01736,8918.0,0.01168,-0.00687,0.00426
+24,BROCCOLI,other crops: 5-tick move,0.99398,-0.00249,-0.02354,8918.0,0.00263,0.00961,0.03334
+24,BROCCOLI,weather: 1-tick change in temperature,1.70555,-0.00657,-0.03525,8918.0,0.02545,0.01158,0.00484
+24,BROCCOLI,weather: 1-tick change in sunshine,125.34024,0.00744,0.01824,8918.0,-0.00166,-0.00128,-0.00073
+24,BROCCOLI,weather: 1-tick change in rainfall,0.36287,-0.00426,-0.01631,8918.0,-0.00453,-0.00228,-0.00066
+24,BROCCOLI,weather: 1-tick change in humidity,7.17446,-0.0024,0.01036,8918.0,-0.00342,-0.0036,-0.00024
+24,BROCCOLI,weather: 1-tick change in wind_speed,4.92667,0.00177,-0.01084,8918.0,-0.00283,-0.00146,-0.00151
+24,BROCCOLI,weather: 1-tick change in soil_moisture,3.58014,-0.00146,-0.00963,8918.0,-0.00359,-0.00108,0.00072
+25,CARROT,"last move: mid, 1 tick",1.36304,-0.00232,-0.02499,8786.0,-0.04098,-0.01243,0.00498
+25,CARROT,"last move: mid, 5 ticks",2.91566,0.00374,0.01712,8786.0,-0.07703,-0.01903,0.01587
+25,CARROT,"last move: mid, 20 ticks",5.40415,-0.00141,-0.0182,8786.0,-0.08859,-0.0095,0.0522
+25,CARROT,"last move: ask alone, 1 tick",1.57099,-0.00158,-0.0185,8786.0,-0.0367,-0.01104,0.00426
+25,CARROT,"last move: bid alone, 1 tick",1.56089,-0.00245,-0.02468,8786.0,-0.03464,-0.01061,0.00441
+25,CARROT,distance: mid minus 20-tick average,2.60379,0.00316,-0.0001,8786.0,-0.10411,-0.01349,0.04798
+25,CARROT,distance: mid minus 200-tick average,8.08602,-0.00042,-0.02469,8786.0,-0.03828,0.06422,0.22751
+25,CARROT,outer layer: second-level mid minus first,1.07769,-0.00505,-0.0178,8786.0,0.08879,0.0169,-0.00069
+25,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.48102,0.00378,0.01022,8786.0,-0.04983,-0.03264,-0.02296
+25,CARROT,"book: bid size minus ask size, level 1",0.24168,-0.00362,0.00365,8786.0,0.01284,0.0037,-0.00112
+25,CARROT,"book: bid size minus ask size, level 2",0.19116,-0.002,-0.0277,8786.0,0.00075,0.00504,0.01006
+25,CARROT,makers' inventory: minus its slow average,7.87221,-0.00533,-0.01309,8786.0,-0.00503,0.03392,0.05727
+25,CARROT,makers' inventory: change over 20 ticks,4.90187,-0.0062,-0.0142,8786.0,-0.02833,-0.00941,0.0151
+25,CARROT,"crop: futures minus spot, less slow average",5.80884,-0.00417,-0.03521,8786.0,-0.00633,0.09602,0.24488
+25,CARROT,spot leads: spot 5-tick move minus futures',1.96298,-0.00272,0.00303,8786.0,0.03731,-0.00397,-0.02331
+25,CARROT,other crops: 5-tick move,0.84222,0.00277,-0.0063,8786.0,-0.03255,0.01965,0.04814
+25,CARROT,"options: implied forward minus future, less slow average",0.79478,0.00075,0.01668,8786.0,0.02496,-0.00735,0.01391
+25,CARROT,weather: 1-tick change in temperature,1.72154,-0.00424,-0.02724,8786.0,0.02025,0.00944,0.00474
+25,CARROT,weather: 1-tick change in sunshine,123.32895,0.00377,0.01708,8786.0,0.00106,0.00137,3e-05
+25,CARROT,weather: 1-tick change in rainfall,0.26099,0.00276,0.0164,8786.0,-0.00021,-0.00124,0.00039
+25,CARROT,weather: 1-tick change in humidity,7.18507,0.00447,0.02897,8786.0,-0.00073,-0.0019,-0.00141
+25,CARROT,weather: 1-tick change in wind_speed,5.00082,0.00135,-0.02046,8786.0,-0.00551,-0.00201,-0.00023
+25,CARROT,weather: 1-tick change in soil_moisture,3.56085,0.00297,0.02344,8786.0,0.00115,0.001,-0.00019
+25,POTATO,"last move: mid, 1 tick",0.9123,0.0008,0.00782,7382.0,-0.05136,-0.02149,0.00123
+25,POTATO,"last move: mid, 5 ticks",1.88605,0.00631,0.02155,7382.0,-0.08198,-0.02925,0.01169
+25,POTATO,"last move: mid, 20 ticks",3.46606,0.0026,0.02227,7382.0,-0.09016,-0.0257,0.04735
+25,POTATO,"last move: ask alone, 1 tick",1.11241,-0.00481,-0.00961,7382.0,-0.0418,-0.01715,0.00107
+25,POTATO,"last move: bid alone, 1 tick",1.11497,0.00611,0.0223,7382.0,-0.04235,-0.01807,0.00094
+25,POTATO,distance: mid minus 20-tick average,1.67379,0.00763,0.03995,7382.0,-0.10796,-0.03071,0.04263
+25,POTATO,distance: mid minus 200-tick average,5.1116,0.00349,0.04482,7382.0,-0.04858,0.04452,0.23141
+25,POTATO,outer layer: second-level mid minus first,0.87881,-0.00825,-0.01776,7382.0,0.14445,0.064,0.02989
+25,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.88702,0.00399,0.01769,7382.0,-0.06806,-0.07461,-0.01885
+25,POTATO,"book: bid size minus ask size, level 1",0.24599,-0.00266,0.00499,7382.0,0.017,0.00811,-0.0043
+25,POTATO,"book: bid size minus ask size, level 2",0.19106,-0.01234,-0.01682,7382.0,-0.00129,-0.00027,-0.00441
+25,POTATO,makers' inventory: minus its slow average,8.31025,-0.00621,-0.00947,7382.0,-0.02263,-0.01021,-0.00471
+25,POTATO,makers' inventory: change over 20 ticks,5.05602,-0.00027,0.01391,7382.0,-0.01554,-0.02069,-0.01326
+25,POTATO,"crop: futures minus spot, less slow average",5.59543,0.00377,0.01888,7382.0,-0.05438,0.04194,0.21027
+25,POTATO,spot leads: spot 5-tick move minus futures',2.31818,0.00013,-0.00308,7382.0,0.04739,0.0362,-0.00695
+25,POTATO,other crops: 5-tick move,0.8437,0.00339,0.0288,7382.0,-0.03084,0.02114,0.04935
+25,POTATO,weather: 1-tick change in temperature,1.72154,-0.00173,-0.03567,7382.0,0.01902,0.00882,0.00477
+25,POTATO,weather: 1-tick change in sunshine,123.32895,0.00463,0.0036,7382.0,0.00089,0.00173,-0.00012
+25,POTATO,weather: 1-tick change in rainfall,0.26099,-0.00589,-0.04512,7382.0,-0.00024,-0.00111,0.00051
+25,POTATO,weather: 1-tick change in humidity,7.18507,-0.00669,-0.00467,7382.0,-0.00057,-0.00206,-0.00135
+25,POTATO,weather: 1-tick change in wind_speed,5.00082,-0.00234,0.00779,7382.0,-0.00475,-0.00192,-7e-05
+25,POTATO,weather: 1-tick change in soil_moisture,3.56085,0.00494,0.035,7382.0,0.00045,0.00046,-0.00027
+25,BROCCOLI,"last move: mid, 1 tick",1.51023,-0.00066,-0.01063,10016.0,-0.02457,-0.01495,0.01142
+25,BROCCOLI,"last move: mid, 5 ticks",3.23086,-0.00593,-0.04283,10016.0,-0.03573,-0.02402,0.03204
+25,BROCCOLI,"last move: mid, 20 ticks",6.14935,-0.00823,-0.05048,10016.0,-0.02408,-0.0215,0.07766
+25,BROCCOLI,"last move: ask alone, 1 tick",1.71688,-0.00132,-0.01358,10016.0,-0.02129,-0.01291,0.0101
+25,BROCCOLI,"last move: bid alone, 1 tick",1.72951,0.00016,-0.00589,10016.0,-0.02178,-0.0133,0.00996
+25,BROCCOLI,distance: mid minus 20-tick average,2.95717,-0.00756,-0.05176,10016.0,-0.04374,-0.02738,0.07528
+25,BROCCOLI,distance: mid minus 200-tick average,9.48106,8e-05,-0.02017,10016.0,-0.01476,0.06206,0.3188
+25,BROCCOLI,outer layer: second-level mid minus first,1.18789,0.00455,0.0233,10016.0,0.10216,0.05293,0.0353
+25,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.01121,-0.00073,-0.01164,10016.0,-0.03637,-0.01975,-0.02399
+25,BROCCOLI,"book: bid size minus ask size, level 1",0.24242,-0.00163,0.0431,10016.0,0.00725,-0.0062,-0.00192
+25,BROCCOLI,"book: bid size minus ask size, level 2",0.19077,-0.00091,-0.00134,10016.0,0.00134,-0.00377,0.00171
+25,BROCCOLI,makers' inventory: minus its slow average,9.67086,-0.02281,-0.04885,10016.0,-0.01244,-0.02445,0.00417
+25,BROCCOLI,makers' inventory: change over 20 ticks,5.3053,-0.00647,-0.00389,10016.0,-0.00243,-0.01172,-0.00928
+25,BROCCOLI,"crop: futures minus spot, less slow average",5.72231,0.00401,-0.01806,10016.0,-0.00089,0.09802,0.2647
+25,BROCCOLI,spot leads: spot 5-tick move minus futures',1.9689,0.00423,0.03009,10016.0,0.01732,0.00221,-0.02573
+25,BROCCOLI,other crops: 5-tick move,0.99585,-0.00599,-0.02978,10016.0,-0.01961,0.02101,0.03537
+25,BROCCOLI,weather: 1-tick change in temperature,1.72154,-0.00382,-0.01447,10016.0,0.02051,0.00805,0.00402
+25,BROCCOLI,weather: 1-tick change in sunshine,123.32895,0.00076,0.01488,10016.0,-0.00037,-0.00015,0.00035
+25,BROCCOLI,weather: 1-tick change in rainfall,0.26099,-0.00176,0.00682,10016.0,0.00091,-0.00143,-0.00013
+25,BROCCOLI,weather: 1-tick change in humidity,7.18507,0.00215,-0.00107,10016.0,0.00276,-0.00316,-0.0013
+25,BROCCOLI,weather: 1-tick change in wind_speed,5.00082,0.0015,0.03471,10016.0,-0.00056,-0.0004,0.00078
+25,BROCCOLI,weather: 1-tick change in soil_moisture,3.56085,0.00014,0.00914,10016.0,0.00115,-0.00013,-0.00014
+26,CARROT,"last move: mid, 1 tick",1.14517,-0.00918,-0.05263,10078.0,-0.02879,-0.01487,-0.01265
+26,CARROT,"last move: mid, 5 ticks",2.37872,-0.00021,-0.03429,10078.0,-0.02736,-0.01366,-0.02157
+26,CARROT,"last move: mid, 20 ticks",4.43254,-0.00065,-0.02176,10078.0,0.00661,0.00611,-0.02984
+26,CARROT,"last move: ask alone, 1 tick",1.37518,-0.00688,-0.03263,10078.0,-0.02337,-0.01216,-0.01058
+26,CARROT,"last move: bid alone, 1 tick",1.37688,-0.0084,-0.05733,10078.0,-0.02455,-0.01259,-0.0105
+26,CARROT,distance: mid minus 20-tick average,2.15253,-0.00134,-0.03494,10078.0,-0.01824,-0.00339,-0.03445
+26,CARROT,distance: mid minus 200-tick average,6.8499,0.00095,0.00518,10078.0,-0.01153,0.00745,-0.10175
+26,CARROT,outer layer: second-level mid minus first,1.07655,-0.00826,-0.0311,10078.0,0.12337,0.08437,0.04023
+26,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.55246,0.0007,0.01199,10078.0,-0.03506,-0.00552,-0.05219
+26,CARROT,"book: bid size minus ask size, level 1",0.24249,-0.00751,-0.02734,10078.0,0.00884,0.00128,-0.00315
+26,CARROT,"book: bid size minus ask size, level 2",0.19103,-0.00159,-0.00695,10078.0,-0.0025,-0.00194,-0.00375
+26,CARROT,makers' inventory: minus its slow average,10.84792,-0.03637,-0.10136,10078.0,-0.02902,-0.05116,-0.02997
+26,CARROT,makers' inventory: change over 20 ticks,5.57857,-0.01282,-0.0233,10078.0,-0.02201,-0.03451,-0.01733
+26,CARROT,"crop: futures minus spot, less slow average",4.03621,0.00245,0.01052,10078.0,0.00578,0.00237,0.0751
+26,CARROT,spot leads: spot 5-tick move minus futures',1.28835,-4e-05,0.00826,10078.0,-0.01127,-0.00039,-0.00121
+26,CARROT,other crops: 5-tick move,0.79302,-0.00022,-0.01865,10078.0,0.00153,-0.01539,-0.00549
+26,CARROT,"options: implied forward minus future, less slow average",0.77494,0.00603,0.02541,10078.0,0.01514,0.04678,0.04022
+26,CARROT,weather: 1-tick change in temperature,1.70033,-0.00043,0.00966,10078.0,0.00841,0.00375,0.00088
+26,CARROT,weather: 1-tick change in sunshine,128.03409,0.00736,0.04326,10078.0,0.00121,0.00059,6e-05
+26,CARROT,weather: 1-tick change in rainfall,0.33533,-0.01001,-0.05317,10078.0,0.00317,-0.00325,2e-05
+26,CARROT,weather: 1-tick change in humidity,7.15491,0.00598,0.04567,10078.0,0.00229,-0.00362,0.00083
+26,CARROT,weather: 1-tick change in wind_speed,5.00631,-0.00084,-0.02832,10078.0,0.00219,0.00031,0.00062
+26,CARROT,weather: 1-tick change in soil_moisture,3.58546,0.01082,0.04762,10078.0,-0.00218,-0.00084,0.00245
+26,POTATO,"last move: mid, 1 tick",0.79559,-0.00378,-0.01232,9001.0,-0.04675,-0.02326,-0.01781
+26,POTATO,"last move: mid, 5 ticks",1.59242,0.00238,0.01096,9001.0,-0.0483,-0.02537,-0.0281
+26,POTATO,"last move: mid, 20 ticks",2.93725,0.00414,0.01639,9001.0,-0.01957,-0.01598,-0.04105
+26,POTATO,"last move: ask alone, 1 tick",1.02768,-0.00258,-0.01035,9001.0,-0.03669,-0.01872,-0.01417
+26,POTATO,"last move: bid alone, 1 tick",1.01529,-0.00332,-0.009,9001.0,-0.03614,-0.0175,-0.01361
+26,POTATO,distance: mid minus 20-tick average,1.42897,0.00366,0.02112,9001.0,-0.04724,-0.02545,-0.04582
+26,POTATO,distance: mid minus 200-tick average,4.39308,0.00449,0.0133,9001.0,-0.0339,-0.03462,-0.10234
+26,POTATO,outer layer: second-level mid minus first,0.87225,-0.00454,-0.01983,9001.0,0.15522,0.08506,0.03975
+26,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.75435,0.00808,0.04612,9001.0,-0.06832,-0.07163,-0.06118
+26,POTATO,"book: bid size minus ask size, level 1",0.24453,-0.00773,-0.02742,9001.0,0.01244,0.01336,0.01076
+26,POTATO,"book: bid size minus ask size, level 2",0.19208,-0.00184,-0.0129,9001.0,0.00059,-0.00082,-0.00743
+26,POTATO,makers' inventory: minus its slow average,7.32782,0.0085,0.04736,9001.0,-0.02658,-0.03547,0.01067
+26,POTATO,makers' inventory: change over 20 ticks,4.88444,0.00982,0.03089,9001.0,-0.01768,-0.02547,-0.00855
+26,POTATO,"crop: futures minus spot, less slow average",5.45601,0.00273,0.00167,9001.0,-0.0271,-0.03406,-0.164
+26,POTATO,spot leads: spot 5-tick move minus futures',2.1164,0.00064,0.01669,9001.0,0.01815,0.0095,0.02966
+26,POTATO,other crops: 5-tick move,0.79446,0.00327,-0.00062,9001.0,0.00434,-0.01134,-0.00943
+26,POTATO,weather: 1-tick change in temperature,1.70033,-0.00137,0.00898,9001.0,0.00832,0.0032,0.00064
+26,POTATO,weather: 1-tick change in sunshine,128.03409,0.00016,0.02614,9001.0,0.001,0.00058,0.00026
+26,POTATO,weather: 1-tick change in rainfall,0.33533,0.00245,0.0161,9001.0,0.004,-0.00221,0.00099
+26,POTATO,weather: 1-tick change in humidity,7.15491,0.0005,-0.01633,9001.0,0.00247,-0.00287,0.00099
+26,POTATO,weather: 1-tick change in wind_speed,5.00631,-0.00666,-0.04597,9001.0,0.00202,0.00063,0.00055
+26,POTATO,weather: 1-tick change in soil_moisture,3.58546,0.00777,0.02727,9001.0,-0.00042,8e-05,0.00256
+26,BROCCOLI,"last move: mid, 1 tick",1.23957,0.00313,-0.01224,7028.0,-0.04532,-0.01548,-0.00988
+26,BROCCOLI,"last move: mid, 5 ticks",2.59503,0.00688,0.02578,7028.0,-0.07485,-0.01919,-0.01669
+26,BROCCOLI,"last move: mid, 20 ticks",4.71766,0.00912,0.01625,7028.0,-0.04228,-0.00258,-0.01887
+26,BROCCOLI,"last move: ask alone, 1 tick",1.49049,0.00156,-0.02185,7028.0,-0.03766,-0.0122,-0.00796
+26,BROCCOLI,"last move: bid alone, 1 tick",1.49799,0.00363,0.00196,7028.0,-0.03755,-0.01347,-0.00827
+26,BROCCOLI,distance: mid minus 20-tick average,2.30172,0.00936,0.02236,7028.0,-0.07072,-0.01222,-0.02246
+26,BROCCOLI,distance: mid minus 200-tick average,7.39245,0.00219,0.00378,7028.0,-0.00546,0.00888,-0.02492
+26,BROCCOLI,outer layer: second-level mid minus first,1.18633,-0.00641,-0.01494,7028.0,0.12249,0.03643,0.00289
+26,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.62074,0.00044,-0.01338,7028.0,-0.02667,-0.04973,-0.05506
+26,BROCCOLI,"book: bid size minus ask size, level 1",0.24174,-0.01391,-0.01715,7028.0,0.00741,-0.00351,-0.00742
+26,BROCCOLI,"book: bid size minus ask size, level 2",0.19087,-0.0009,-0.01576,7028.0,-0.00598,-0.00344,0.00237
+26,BROCCOLI,makers' inventory: minus its slow average,8.07622,-0.01083,-0.02782,7028.0,-0.00854,-0.03362,0.01675
+26,BROCCOLI,makers' inventory: change over 20 ticks,4.88255,-0.0046,0.0107,7028.0,0.0129,-0.00305,-0.00605
+26,BROCCOLI,"crop: futures minus spot, less slow average",4.39757,0.00981,0.04579,7028.0,0.04158,0.05072,0.05893
+26,BROCCOLI,spot leads: spot 5-tick move minus futures',1.44194,-0.01085,-0.05182,7028.0,0.00359,-0.01427,-0.00052
+26,BROCCOLI,other crops: 5-tick move,0.99066,0.00392,-0.00476,7028.0,0.017,0.00677,-0.00598
+26,BROCCOLI,weather: 1-tick change in temperature,1.70033,-0.00142,0.00354,7028.0,0.01085,0.00477,0.00274
+26,BROCCOLI,weather: 1-tick change in sunshine,128.03409,-0.00311,-0.00102,7028.0,-0.00309,-0.00175,8e-05
+26,BROCCOLI,weather: 1-tick change in rainfall,0.33533,-0.00132,0.01093,7028.0,0.00475,0.00195,-0.00134
+26,BROCCOLI,weather: 1-tick change in humidity,7.15491,0.00032,-0.00148,7028.0,0.00071,-0.00239,-0.00237
+26,BROCCOLI,weather: 1-tick change in wind_speed,5.00631,-0.00393,-0.01936,7028.0,-0.00128,0.00122,0.00129
+26,BROCCOLI,weather: 1-tick change in soil_moisture,3.58546,0.00598,0.01527,7028.0,0.00291,9e-05,-0.00089
+27,CARROT,"last move: mid, 1 tick",1.21956,0.00184,0.0026,7369.0,-0.02789,-0.01345,-0.00091
+27,CARROT,"last move: mid, 5 ticks",2.61423,-0.00141,0.00707,7369.0,-0.04332,-0.01895,0.00218
+27,CARROT,"last move: mid, 20 ticks",4.86135,-0.00205,-0.0098,7369.0,-0.01909,0.01019,0.02014
+27,CARROT,"last move: ask alone, 1 tick",1.44068,0.00138,0.01449,7369.0,-0.02348,-0.01108,-0.00069
+27,CARROT,"last move: bid alone, 1 tick",1.44188,0.00174,-0.00986,7369.0,-0.02373,-0.0117,-0.00085
+27,CARROT,distance: mid minus 20-tick average,2.35292,-0.00325,-0.01108,7369.0,-0.03734,0.00246,0.01618
+27,CARROT,distance: mid minus 200-tick average,7.70907,-0.00501,-0.01382,7369.0,0.00431,0.07367,-0.00388
+27,CARROT,outer layer: second-level mid minus first,1.0696,0.00737,0.04042,7369.0,0.12631,0.07123,0.03177
+27,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.92766,-0.00083,0.0005,7369.0,-0.06097,-0.05996,-0.07457
+27,CARROT,"book: bid size minus ask size, level 1",0.24307,-0.0003,0.00122,7369.0,0.00432,0.00213,-0.00202
+27,CARROT,"book: bid size minus ask size, level 2",0.19152,-0.00443,-0.02523,7369.0,0.00071,-0.00318,0.00118
+27,CARROT,makers' inventory: minus its slow average,8.2258,-0.00911,-0.0252,7369.0,-0.05333,-0.10111,-0.07407
+27,CARROT,makers' inventory: change over 20 ticks,4.98153,-0.00418,-0.01997,7369.0,-0.03779,-0.04111,-0.03043
+27,CARROT,"crop: futures minus spot, less slow average",5.56916,-0.01013,-0.04161,7369.0,-0.00206,0.00465,0.06466
+27,CARROT,spot leads: spot 5-tick move minus futures',1.61535,0.01332,0.0628,7369.0,0.00733,0.00888,-0.01488
+27,CARROT,other crops: 5-tick move,0.80542,-0.00479,-0.02244,7369.0,0.00989,0.00768,0.00557
+27,CARROT,"options: implied forward minus future, less slow average",0.75937,0.00205,0.01111,7369.0,0.06125,-0.00545,0.01301
+27,CARROT,weather: 1-tick change in temperature,1.71898,0.00599,0.04143,7369.0,0.01786,0.00695,0.00424
+27,CARROT,weather: 1-tick change in sunshine,128.29609,0.00491,0.02381,7369.0,0.004,-0.00088,0.00036
+27,CARROT,weather: 1-tick change in rainfall,0.40262,-0.00298,0.00347,7369.0,0.0028,0.01492,-0.00475
+27,CARROT,weather: 1-tick change in humidity,7.11135,-0.0042,-0.0343,7369.0,-0.00165,0.00116,5e-05
+27,CARROT,weather: 1-tick change in wind_speed,4.98293,0.01364,0.06105,7369.0,0.00303,0.00084,0.00049
+27,CARROT,weather: 1-tick change in soil_moisture,3.54525,0.00926,0.05498,7369.0,-0.00058,-0.0007,-0.0021
+27,POTATO,"last move: mid, 1 tick",0.80325,-0.01039,-0.04261,10344.0,-0.04387,-0.02556,-0.0063
+27,POTATO,"last move: mid, 5 ticks",1.65894,-0.00329,-0.01414,10344.0,-0.06355,-0.03863,-0.00565
+27,POTATO,"last move: mid, 20 ticks",3.04037,-0.00629,-0.02575,10344.0,-0.04887,-0.02669,0.00742
+27,POTATO,"last move: ask alone, 1 tick",1.02867,-0.01097,-0.06835,10344.0,-0.03483,-0.02013,-0.00507
+27,POTATO,"last move: bid alone, 1 tick",1.02102,-0.00529,0.00183,10344.0,-0.03393,-0.01996,-0.00483
+27,POTATO,distance: mid minus 20-tick average,1.4743,-0.00653,-0.03084,10344.0,-0.06901,-0.03415,0.00314
+27,POTATO,distance: mid minus 200-tick average,4.60811,-0.01108,-0.06658,10344.0,-0.02782,0.03593,-0.00414
+27,POTATO,outer layer: second-level mid minus first,0.86138,-0.00126,0.00438,10344.0,0.14287,0.04931,0.01873
+27,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.59756,-0.00585,-0.03369,10344.0,-0.10049,-0.09524,-0.0665
+27,POTATO,"book: bid size minus ask size, level 1",0.24638,0.00097,0.02965,10344.0,0.0261,0.00598,0.01118
+27,POTATO,"book: bid size minus ask size, level 2",0.19052,0.00015,-0.00096,10344.0,0.00051,0.00111,-0.0043
+27,POTATO,makers' inventory: minus its slow average,11.34155,-0.03844,-0.1236,10344.0,-0.01615,-0.02247,-0.08413
+27,POTATO,makers' inventory: change over 20 ticks,5.75393,-0.01509,-0.04559,10344.0,-0.02816,-0.01925,-0.02801
+27,POTATO,"crop: futures minus spot, less slow average",6.10383,-0.00543,-0.03829,10344.0,-0.00856,0.04399,0.01595
+27,POTATO,spot leads: spot 5-tick move minus futures',2.1723,-0.00023,-0.00543,10344.0,0.03506,0.02943,0.00144
+27,POTATO,other crops: 5-tick move,0.80526,-0.0016,-0.01077,10344.0,0.00852,0.008,0.00398
+27,POTATO,weather: 1-tick change in temperature,1.71898,0.00569,0.01156,10344.0,0.01712,0.00661,0.00433
+27,POTATO,weather: 1-tick change in sunshine,128.29609,-0.0035,-0.00801,10344.0,0.00611,-0.00053,0.00061
+27,POTATO,weather: 1-tick change in rainfall,0.40262,-0.00035,-0.00348,10344.0,0.00111,0.01447,-0.00409
+27,POTATO,weather: 1-tick change in humidity,7.11135,0.00086,-0.00121,10344.0,-0.0025,0.00129,-0.00013
+27,POTATO,weather: 1-tick change in wind_speed,4.98293,0.0031,0.01637,10344.0,0.00328,0.00115,0.00062
+27,POTATO,weather: 1-tick change in soil_moisture,3.54525,0.00451,0.01181,10344.0,0.00042,-0.00122,-0.00212
+27,BROCCOLI,"last move: mid, 1 tick",1.31215,-0.00502,-0.01871,9520.0,-0.02749,-0.02004,-0.02905
+27,BROCCOLI,"last move: mid, 5 ticks",2.7872,0.00259,0.01539,9520.0,-0.04094,-0.03395,-0.06098
+27,BROCCOLI,"last move: mid, 20 ticks",5.28021,0.00523,0.02082,9520.0,-0.05875,-0.04214,-0.11198
+27,BROCCOLI,"last move: ask alone, 1 tick",1.5608,-0.00134,-0.00215,9520.0,-0.02407,-0.01671,-0.02459
+27,BROCCOLI,"last move: bid alone, 1 tick",1.55633,-0.00712,-0.03006,9520.0,-0.02222,-0.01705,-0.02443
+27,BROCCOLI,distance: mid minus 20-tick average,2.53061,0.00601,0.01691,9520.0,-0.06411,-0.04873,-0.11243
+27,BROCCOLI,distance: mid minus 200-tick average,7.19703,0.00263,0.00593,9520.0,-0.10273,-0.17539,-0.23277
+27,BROCCOLI,outer layer: second-level mid minus first,1.17104,-0.01001,-0.05315,9520.0,0.09147,0.03255,0.03191
+27,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.49245,0.01028,0.05068,9520.0,-0.0628,-0.08326,-0.11617
+27,BROCCOLI,"book: bid size minus ask size, level 1",0.24124,-0.0023,0.03121,9520.0,0.00492,-0.00208,0.00286
+27,BROCCOLI,"book: bid size minus ask size, level 2",0.19066,0.00292,0.01302,9520.0,0.00862,-0.0019,0.00625
+27,BROCCOLI,makers' inventory: minus its slow average,8.37401,-0.00594,-0.05249,9520.0,0.02397,0.04076,0.10507
+27,BROCCOLI,makers' inventory: change over 20 ticks,5.1927,-0.00508,-0.0414,9520.0,0.00242,0.03308,0.04251
+27,BROCCOLI,"crop: futures minus spot, less slow average",5.28922,0.00182,0.00107,9520.0,-0.03272,-0.1275,-0.06957
+27,BROCCOLI,spot leads: spot 5-tick move minus futures',1.59293,0.00241,0.00151,9520.0,-0.02224,0.00649,0.01784
+27,BROCCOLI,other crops: 5-tick move,0.98867,-0.00522,-0.00689,9520.0,0.02593,0.00921,-0.02294
+27,BROCCOLI,weather: 1-tick change in temperature,1.71898,-0.00789,-0.01918,9520.0,0.01975,0.00929,0.0069
+27,BROCCOLI,weather: 1-tick change in sunshine,128.29609,0.00568,0.02585,9520.0,0.00012,-0.00231,0.00177
+27,BROCCOLI,weather: 1-tick change in rainfall,0.40262,0.00098,-0.00407,9520.0,0.00476,0.01116,-0.00542
+27,BROCCOLI,weather: 1-tick change in humidity,7.11135,0.00099,0.01309,9520.0,-0.00039,-0.00012,-0.00068
+27,BROCCOLI,weather: 1-tick change in wind_speed,4.98293,-0.00475,-0.01048,9520.0,-0.00063,9e-05,0.00073
+27,BROCCOLI,weather: 1-tick change in soil_moisture,3.54525,0.00318,0.00707,9520.0,-0.00174,-0.00264,-0.0022
+28,CARROT,"last move: mid, 1 tick",1.31138,0.00609,0.01883,8627.0,-0.0334,-0.02021,-0.00957
+28,CARROT,"last move: mid, 5 ticks",2.80022,-0.00499,-0.03029,8627.0,-0.05281,-0.03905,-0.01805
+28,CARROT,"last move: mid, 20 ticks",5.28284,0.00049,-0.00319,8627.0,-0.03957,-0.05792,-0.02626
+28,CARROT,"last move: ask alone, 1 tick",1.51806,0.00705,0.02343,8627.0,-0.02894,-0.01726,-0.00806
+28,CARROT,"last move: bid alone, 1 tick",1.52767,0.00345,0.00922,8627.0,-0.02859,-0.01754,-0.00839
+28,CARROT,distance: mid minus 20-tick average,2.5508,-0.00179,-0.0171,8627.0,-0.05765,-0.06259,-0.03022
+28,CARROT,distance: mid minus 200-tick average,7.88038,-0.00584,-0.02756,8627.0,-0.0394,-0.03489,-0.14463
+28,CARROT,outer layer: second-level mid minus first,1.075,0.0011,0.00788,8627.0,0.0837,0.01306,-0.00599
+28,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.94922,-0.00091,-0.01058,8627.0,-0.02158,0.00192,-0.06748
+28,CARROT,"book: bid size minus ask size, level 1",0.24261,-0.00436,0.01801,8627.0,0.00618,0.00533,8e-05
+28,CARROT,"book: bid size minus ask size, level 2",0.19114,-0.00559,-0.01613,8627.0,-0.00494,0.00295,0.00717
+28,CARROT,makers' inventory: minus its slow average,7.81344,-0.00668,-0.04028,8627.0,-0.00402,0.00512,-0.06814
+28,CARROT,makers' inventory: change over 20 ticks,4.78186,-0.01091,-0.06381,8627.0,0.00034,0.00465,-0.0098
+28,CARROT,"crop: futures minus spot, less slow average",5.5577,-0.00462,-0.0106,8627.0,0.0233,0.00605,0.04426
+28,CARROT,spot leads: spot 5-tick move minus futures',1.85222,0.00653,0.02272,8627.0,-0.00837,0.01082,-0.01312
+28,CARROT,other crops: 5-tick move,0.82152,-0.00554,-0.02225,8627.0,-0.02364,-0.02369,-0.02548
+28,CARROT,"options: implied forward minus future, less slow average",4.07417,-0.01076,-0.06645,8627.0,0.04761,0.0273,0.17099
+28,CARROT,weather: 1-tick change in temperature,1.72731,-0.00182,0.01348,8627.0,0.02062,0.01089,0.00623
+28,CARROT,weather: 1-tick change in sunshine,124.81547,0.00625,0.04501,8627.0,0.00056,0.00111,-0.00102
+28,CARROT,weather: 1-tick change in rainfall,0.29986,-0.00283,-0.0102,8627.0,-0.00074,0.00115,-0.00041
+28,CARROT,weather: 1-tick change in humidity,7.23841,0.0043,0.02334,8627.0,-0.00267,-0.00136,-0.00012
+28,CARROT,weather: 1-tick change in wind_speed,4.95508,-0.00624,-0.01799,8627.0,-0.00076,0.00092,1e-05
+28,CARROT,weather: 1-tick change in soil_moisture,3.53441,-0.00016,0.00094,8627.0,0.00135,-0.00072,-0.00088
+28,POTATO,"last move: mid, 1 tick",0.88616,-0.00128,0.00122,7169.0,-0.04544,-0.02645,-0.01432
+28,POTATO,"last move: mid, 5 ticks",1.83371,0.00731,0.01316,7169.0,-0.06596,-0.04514,-0.02575
+28,POTATO,"last move: mid, 20 ticks",3.40562,0.00559,0.02176,7169.0,-0.04939,-0.06557,-0.03758
+28,POTATO,"last move: ask alone, 1 tick",1.08513,-0.00097,-0.00486,7169.0,-0.03585,-0.02087,-0.01146
+28,POTATO,"last move: bid alone, 1 tick",1.09745,-0.00111,0.00659,7169.0,-0.03794,-0.02209,-0.01174
+28,POTATO,distance: mid minus 20-tick average,1.64936,0.00688,0.02011,7169.0,-0.07176,-0.0709,-0.04259
+28,POTATO,distance: mid minus 200-tick average,4.97614,0.0138,0.04553,7169.0,-0.05487,-0.06748,-0.16061
+28,POTATO,outer layer: second-level mid minus first,0.86672,-0.01238,-0.017,7169.0,0.10858,0.03389,0.05591
+28,POTATO,"siblings: contract minus the crop's other futures, less slow average",3.07608,0.00126,0.00205,7169.0,-0.05323,-0.07642,-0.08341
+28,POTATO,"book: bid size minus ask size, level 1",0.24593,-0.00597,-0.0285,7169.0,0.01076,0.004,0.00197
+28,POTATO,"book: bid size minus ask size, level 2",0.18949,-0.00267,-0.00947,7169.0,-0.00458,0.00015,0.00606
+28,POTATO,makers' inventory: minus its slow average,7.77971,-0.00268,0.00752,7169.0,-0.0128,-0.01134,0.02658
+28,POTATO,makers' inventory: change over 20 ticks,4.88721,0.00053,0.00436,7169.0,-0.00546,-0.00227,-0.00067
+28,POTATO,"crop: futures minus spot, less slow average",5.83228,0.00125,0.00214,7169.0,-0.06583,-0.11679,-0.06082
+28,POTATO,spot leads: spot 5-tick move minus futures',2.25892,-0.00253,-0.00196,7169.0,0.01977,0.03417,0.0172
+28,POTATO,other crops: 5-tick move,0.82679,0.00606,0.01263,7169.0,-0.01647,-0.02315,-0.02242
+28,POTATO,weather: 1-tick change in temperature,1.72731,0.00977,0.02975,7169.0,0.01916,0.01085,0.00597
+28,POTATO,weather: 1-tick change in sunshine,124.81547,-0.00225,-0.00161,7169.0,-0.00139,0.00044,-0.00115
+28,POTATO,weather: 1-tick change in rainfall,0.29986,-0.00645,-0.03849,7169.0,-0.00117,0.00081,-0.00044
+28,POTATO,weather: 1-tick change in humidity,7.23841,-0.00318,-0.00872,7169.0,-0.00294,-0.00108,-3e-05
+28,POTATO,weather: 1-tick change in wind_speed,4.95508,-0.00556,-0.01737,7169.0,5e-05,0.00094,1e-05
+28,POTATO,weather: 1-tick change in soil_moisture,3.53441,0.00818,0.03691,7169.0,0.00154,-0.00028,-0.00086
+28,BROCCOLI,"last move: mid, 1 tick",1.41882,-0.00372,-0.0178,10967.0,-0.02747,-0.01886,-0.01233
+28,BROCCOLI,"last move: mid, 5 ticks",2.99849,-0.00569,-0.03264,10967.0,-0.03485,-0.0312,-0.02372
+28,BROCCOLI,"last move: mid, 20 ticks",5.69499,0.00078,-0.00406,10967.0,-0.02951,-0.03773,-0.02867
+28,BROCCOLI,"last move: ask alone, 1 tick",1.64593,-0.00541,-0.02313,10967.0,-0.02327,-0.01606,-0.01045
+28,BROCCOLI,"last move: bid alone, 1 tick",1.64224,-0.00102,-0.00759,10967.0,-0.02415,-0.01638,-0.01057
+28,BROCCOLI,distance: mid minus 20-tick average,2.74084,-0.0035,-0.02656,10967.0,-0.0436,-0.04757,-0.03357
+28,BROCCOLI,distance: mid minus 200-tick average,8.11943,0.00341,-0.00041,10967.0,-0.06444,-0.09163,-0.03587
+28,BROCCOLI,outer layer: second-level mid minus first,1.17828,-0.00771,-0.04108,10967.0,0.09408,0.04674,0.02878
+28,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.64267,0.00332,-0.00501,10967.0,-0.06151,-0.08494,-0.00036
+28,BROCCOLI,"book: bid size minus ask size, level 1",0.24124,-0.00787,-0.02183,10967.0,0.00507,0.0001,0.00245
+28,BROCCOLI,"book: bid size minus ask size, level 2",0.19177,-0.00442,-0.00713,10967.0,-0.00227,-0.00233,-0.00106
+28,BROCCOLI,makers' inventory: minus its slow average,10.5518,-0.02448,-0.04844,10967.0,0.00886,0.01969,0.08206
+28,BROCCOLI,makers' inventory: change over 20 ticks,5.68744,-0.00321,-0.00407,10967.0,0.0072,-0.00297,0.03098
+28,BROCCOLI,"crop: futures minus spot, less slow average",5.76216,0.00175,-0.00534,10967.0,0.04759,0.02184,0.03294
+28,BROCCOLI,spot leads: spot 5-tick move minus futures',1.88608,0.0039,0.0211,10967.0,-0.02501,-0.02747,-0.01507
+28,BROCCOLI,other crops: 5-tick move,0.99333,0.00011,0.01327,10967.0,0.01545,0.0113,-0.00263
+28,BROCCOLI,weather: 1-tick change in temperature,1.72731,-0.00185,0.00391,10967.0,0.02039,0.01083,0.00626
+28,BROCCOLI,weather: 1-tick change in sunshine,124.81547,-0.00437,-0.00329,10967.0,0.00104,0.00589,0.00079
+28,BROCCOLI,weather: 1-tick change in rainfall,0.29986,0.0046,0.02658,10967.0,-0.00258,-0.00457,-0.0029
+28,BROCCOLI,weather: 1-tick change in humidity,7.23841,0.00441,0.00041,10967.0,-0.00575,-0.00574,-0.00208
+28,BROCCOLI,weather: 1-tick change in wind_speed,4.95508,0.00269,0.00776,10967.0,-0.0006,0.00251,6e-05
+28,BROCCOLI,weather: 1-tick change in soil_moisture,3.53441,-0.0032,-0.01467,10967.0,0.00145,-0.00052,-0.00027
+29,CARROT,"last move: mid, 1 tick",1.16409,0.00598,0.00045,9893.0,-0.03045,-0.01165,-0.01686
+29,CARROT,"last move: mid, 5 ticks",2.43799,0.00571,0.01517,9893.0,-0.0408,-0.01108,-0.03096
+29,CARROT,"last move: mid, 20 ticks",4.58396,0.00349,0.00486,9893.0,-0.01747,0.00848,-0.05183
+29,CARROT,"last move: ask alone, 1 tick",1.39829,0.00516,-0.0153,9893.0,-0.02549,-0.00986,-0.01404
+29,CARROT,"last move: bid alone, 1 tick",1.38776,0.00483,0.01613,9893.0,-0.02541,-0.00962,-0.0142
+29,CARROT,distance: mid minus 20-tick average,2.20797,0.00372,0.00483,9893.0,-0.03527,-0.00108,-0.05399
+29,CARROT,distance: mid minus 200-tick average,7.01242,0.00132,-0.01069,9893.0,-0.02252,-0.03228,-0.12997
+29,CARROT,outer layer: second-level mid minus first,1.07651,-0.00577,-0.00192,9893.0,0.13589,0.07588,0.03873
+29,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.85961,-0.00239,-0.0358,9893.0,-0.03593,-0.0177,-0.08289
+29,CARROT,"book: bid size minus ask size, level 1",0.24453,-0.00966,-0.00251,9893.0,0.00994,0.00606,0.00578
+29,CARROT,"book: bid size minus ask size, level 2",0.19162,0.00149,0.0087,9893.0,-0.00102,6e-05,-0.002
+29,CARROT,makers' inventory: minus its slow average,10.31926,-0.03205,-0.08928,9893.0,0.00664,-0.006,0.05695
+29,CARROT,makers' inventory: change over 20 ticks,5.44904,-0.01731,-0.05046,9893.0,0.01922,-0.00149,0.00999
+29,CARROT,"crop: futures minus spot, less slow average",4.19485,0.0001,-0.00555,9893.0,0.01435,-0.04598,-0.1518
+29,CARROT,spot leads: spot 5-tick move minus futures',1.32548,0.00411,0.04022,9893.0,-0.01435,-0.02175,0.02576
+29,CARROT,other crops: 5-tick move,0.74803,0.00013,-0.02044,9893.0,-0.02362,0.00055,-0.02557
+29,CARROT,"options: implied forward minus future, less slow average",3.63515,0.00023,0.03208,9893.0,-0.02813,-0.07039,-0.12021
+29,CARROT,weather: 1-tick change in temperature,1.71738,-0.0039,-0.03351,9893.0,0.00429,0.00216,0.00023
+29,CARROT,weather: 1-tick change in sunshine,127.1981,-0.00128,-0.01705,9893.0,-0.00469,-0.00091,-0.00173
+29,CARROT,weather: 1-tick change in rainfall,0.34302,0.00682,0.03651,9893.0,-0.00188,-0.00068,-0.00078
+29,CARROT,weather: 1-tick change in humidity,7.03089,-0.00033,-0.00914,9893.0,0.00208,-0.00086,0.00043
+29,CARROT,weather: 1-tick change in wind_speed,5.035,0.00414,-0.00287,9893.0,-0.0037,0.00023,-0.00104
+29,CARROT,weather: 1-tick change in soil_moisture,3.55112,-9e-05,0.01653,9893.0,0.00168,0.00075,0.00138
+29,POTATO,"last move: mid, 1 tick",0.80586,-0.00494,0.0051,9004.0,-0.04699,-0.01585,-0.01372
+29,POTATO,"last move: mid, 5 ticks",1.63031,-0.00672,-0.02812,9004.0,-0.05737,-0.01195,-0.02099
+29,POTATO,"last move: mid, 20 ticks",2.99852,-0.00275,-0.0039,9004.0,-0.02835,0.01502,-0.02792
+29,POTATO,"last move: ask alone, 1 tick",1.03212,-0.00446,-0.00102,9004.0,-0.03649,-0.01234,-0.01073
+29,POTATO,"last move: bid alone, 1 tick",1.02617,-0.00327,0.0089,9004.0,-0.03711,-0.0125,-0.0108
+29,POTATO,distance: mid minus 20-tick average,1.45694,-0.00365,-0.0055,9004.0,-0.05397,0.00273,-0.0316
+29,POTATO,distance: mid minus 200-tick average,4.63806,-0.00172,0.00656,9004.0,-0.0168,-0.00921,-0.07766
+29,POTATO,outer layer: second-level mid minus first,0.87546,0.00424,0.03124,9004.0,0.15589,0.05615,0.00318
+29,POTATO,"siblings: contract minus the crop's other futures, less slow average",3.21033,-0.00209,-0.00284,9004.0,-0.01949,0.0194,-0.00931
+29,POTATO,"book: bid size minus ask size, level 1",0.24652,-0.00308,-9e-05,9004.0,0.01205,0.00883,0.0015
+29,POTATO,"book: bid size minus ask size, level 2",0.19022,0.00025,-0.00454,9004.0,-0.00519,0.00185,0.00154
+29,POTATO,makers' inventory: minus its slow average,7.74775,0.00027,0.02532,9004.0,0.01677,0.02129,-0.08035
+29,POTATO,makers' inventory: change over 20 ticks,4.87162,0.00157,0.00707,9004.0,0.00838,0.00902,-0.00601
+29,POTATO,"crop: futures minus spot, less slow average",6.02251,0.00051,0.00117,9004.0,0.02191,0.05362,-0.03195
+29,POTATO,spot leads: spot 5-tick move minus futures',2.17704,0.00599,0.04549,9004.0,0.00728,-0.01503,0.00604
+29,POTATO,other crops: 5-tick move,0.74854,-0.00221,0.00264,9004.0,-0.02015,0.00023,-0.01907
+29,POTATO,weather: 1-tick change in temperature,1.71738,-0.00826,-0.02525,9004.0,0.00425,0.00225,0.00042
+29,POTATO,weather: 1-tick change in sunshine,127.1981,-0.00052,0.01057,9004.0,-0.00226,-0.00058,-0.00121
+29,POTATO,weather: 1-tick change in rainfall,0.34302,-0.00219,0.01788,9004.0,-0.00216,-0.00039,-0.00087
+29,POTATO,weather: 1-tick change in humidity,7.03089,-0.00018,0.00191,9004.0,0.00151,-0.00139,0.00017
+29,POTATO,weather: 1-tick change in wind_speed,5.035,0.00895,0.02805,9004.0,-0.00301,-0.00027,-0.00095
+29,POTATO,weather: 1-tick change in soil_moisture,3.55112,0.00476,0.04611,9004.0,0.00081,0.00098,0.0009
+29,BROCCOLI,"last move: mid, 1 tick",1.35321,0.00337,0.02793,7350.0,-0.03185,-0.02678,-0.0219
+29,BROCCOLI,"last move: mid, 5 ticks",2.90403,-0.00629,-0.03963,7350.0,-0.05502,-0.04836,-0.04416
+29,BROCCOLI,"last move: mid, 20 ticks",5.47848,-0.00496,-0.03455,7350.0,-0.06959,-0.06782,-0.08713
+29,BROCCOLI,"last move: ask alone, 1 tick",1.58823,0.00453,0.01665,7350.0,-0.0276,-0.023,-0.01878
+29,BROCCOLI,"last move: bid alone, 1 tick",1.58965,0.00122,0.0281,7350.0,-0.02667,-0.02263,-0.0186
+29,BROCCOLI,distance: mid minus 20-tick average,2.63444,-0.00196,-0.025,7350.0,-0.07539,-0.07597,-0.08649
+29,BROCCOLI,distance: mid minus 200-tick average,7.43617,0.00801,0.02139,7350.0,-0.10344,-0.17601,-0.221
+29,BROCCOLI,outer layer: second-level mid minus first,1.16045,-0.00595,-0.01236,7350.0,0.08826,0.06842,0.0093
+29,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.48977,0.00787,0.042,7350.0,-0.02122,-0.0158,-0.08354
+29,BROCCOLI,"book: bid size minus ask size, level 1",0.24014,-0.00145,0.04061,7350.0,0.00117,0.00087,-0.00515
+29,BROCCOLI,"book: bid size minus ask size, level 2",0.19022,-0.00228,0.0108,7350.0,-0.00249,0.00277,0.00741
+29,BROCCOLI,makers' inventory: minus its slow average,7.5612,0.00269,0.02612,7350.0,-0.01555,-0.01084,0.02888
+29,BROCCOLI,makers' inventory: change over 20 ticks,4.86174,0.00746,0.0241,7350.0,-0.03992,-0.00484,0.00303
+29,BROCCOLI,"crop: futures minus spot, less slow average",3.89675,0.00567,0.03024,7350.0,0.02236,0.02773,-0.05409
+29,BROCCOLI,spot leads: spot 5-tick move minus futures',1.36366,-0.00045,0.00912,7350.0,-0.0137,-0.01704,-0.00016
+29,BROCCOLI,other crops: 5-tick move,0.98508,-0.0015,-0.01513,7350.0,-0.02093,0.00489,-0.0296
+29,BROCCOLI,weather: 1-tick change in temperature,1.71738,0.00259,-0.00699,7350.0,0.00649,0.00404,0.00305
+29,BROCCOLI,weather: 1-tick change in sunshine,127.1981,0.00233,0.01496,7350.0,0.00046,-0.00013,3e-05
+29,BROCCOLI,weather: 1-tick change in rainfall,0.34302,0.00181,0.01521,7350.0,-0.00948,-0.00079,-0.00756
+29,BROCCOLI,weather: 1-tick change in humidity,7.03089,-0.00324,0.0069,7350.0,0.00128,-0.0006,-0.0006
+29,BROCCOLI,weather: 1-tick change in wind_speed,5.035,0.00254,-0.0086,7350.0,-0.00452,0.00122,0.00072
+29,BROCCOLI,weather: 1-tick change in soil_moisture,3.55112,0.01593,0.04794,7350.0,-0.00073,-0.0001,-0.00058
+30,CARROT,"last move: mid, 1 tick",1.11485,0.01327,0.04948,7995.0,-0.02613,-0.01434,-0.00653
+30,CARROT,"last move: mid, 5 ticks",2.37472,0.00146,0.00736,7995.0,-0.02656,-0.0216,-0.01096
+30,CARROT,"last move: mid, 20 ticks",4.52075,-0.00223,-0.0084,7995.0,-0.01198,-0.01857,-0.01893
+30,CARROT,"last move: ask alone, 1 tick",1.35319,0.00962,0.04706,7995.0,-0.02198,-0.01191,-0.00544
+30,CARROT,"last move: bid alone, 1 tick",1.35275,0.01224,0.03514,7995.0,-0.02106,-0.0117,-0.00532
+30,CARROT,distance: mid minus 20-tick average,2.17563,0.00055,0.00153,7995.0,-0.02604,-0.02512,-0.01972
+30,CARROT,distance: mid minus 200-tick average,6.93057,-0.00576,-0.02414,7995.0,-0.0131,-0.01452,-0.08204
+30,CARROT,outer layer: second-level mid minus first,1.07102,-0.00645,-0.03228,7995.0,0.0897,0.04736,-0.00108
+30,CARROT,"siblings: contract minus the crop's other futures, less slow average",4.03187,0.00171,0.00691,7995.0,-0.04728,-0.04578,-0.066
+30,CARROT,"book: bid size minus ask size, level 1",0.24254,-0.00305,-0.02021,7995.0,-0.00201,-0.00387,-0.00527
+30,CARROT,"book: bid size minus ask size, level 2",0.19044,0.00028,-0.00749,7995.0,0.00227,0.00259,0.00578
+30,CARROT,makers' inventory: minus its slow average,8.59617,-0.00267,-0.00126,7995.0,0.0026,0.03829,0.0083
+30,CARROT,makers' inventory: change over 20 ticks,5.31522,-0.00075,-0.01241,7995.0,-0.02356,0.01568,-0.00713
+30,CARROT,"crop: futures minus spot, less slow average",2.68998,-0.00243,-0.00188,7995.0,-0.03633,-0.01805,-0.05952
+30,CARROT,spot leads: spot 5-tick move minus futures',1.03887,-0.00505,-0.03488,7995.0,0.00956,0.01885,0.02068
+30,CARROT,other crops: 5-tick move,0.7212,-0.00057,0.01452,7995.0,-0.01238,-0.00263,-0.01872
+30,CARROT,"options: implied forward minus future, less slow average",3.58129,0.00047,-0.00255,7995.0,-0.04727,0.00346,-0.00694
+30,CARROT,weather: 1-tick change in temperature,1.72215,0.00409,0.01987,7995.0,-0.00568,0.00049,-0.00052
+30,CARROT,weather: 1-tick change in sunshine,127.33019,-0.0002,-0.00165,7995.0,0.00249,-0.00095,-0.00055
+30,CARROT,weather: 1-tick change in rainfall,0.28774,-0.00077,0.00722,7995.0,-0.00406,-0.00081,-0.00019
+30,CARROT,weather: 1-tick change in humidity,7.21306,-0.00488,-0.00903,7995.0,-0.00193,0.00139,0.00088
+30,CARROT,weather: 1-tick change in wind_speed,4.96412,0.01141,0.05319,7995.0,-0.00333,9e-05,0.00015
+30,CARROT,weather: 1-tick change in soil_moisture,3.56906,-0.003,-0.00258,7995.0,0.00185,0.0013,0.00122
+30,POTATO,"last move: mid, 1 tick",0.75643,-0.00026,-0.00698,10499.0,-0.05192,-0.02661,-0.01601
+30,POTATO,"last move: mid, 5 ticks",1.54018,-0.00207,0.00257,10499.0,-0.06337,-0.04042,-0.02787
+30,POTATO,"last move: mid, 20 ticks",2.81749,0.00383,0.0168,10499.0,-0.04354,-0.04003,-0.0449
+30,POTATO,"last move: ask alone, 1 tick",0.987,0.00147,0.00403,10499.0,-0.0396,-0.02043,-0.01204
+30,POTATO,"last move: bid alone, 1 tick",0.98916,-0.00187,-0.01453,10499.0,-0.03987,-0.02029,-0.01247
+30,POTATO,distance: mid minus 20-tick average,1.37008,0.00271,0.01482,10499.0,-0.06914,-0.05113,-0.04799
+30,POTATO,distance: mid minus 200-tick average,4.12643,-0.00451,-0.0094,10499.0,-0.04888,-0.04571,-0.12289
+30,POTATO,outer layer: second-level mid minus first,0.86979,0.00019,0.00524,10499.0,0.14893,0.06883,0.03727
+30,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.44819,0.00611,0.00892,10499.0,-0.0979,-0.10862,-0.09889
+30,POTATO,"book: bid size minus ask size, level 1",0.24624,-0.00052,-0.00056,10499.0,0.01238,0.01055,0.01066
+30,POTATO,"book: bid size minus ask size, level 2",0.19023,-0.00182,-0.02022,10499.0,-0.00554,-0.00352,-0.00157
+30,POTATO,makers' inventory: minus its slow average,10.35843,-0.02439,-0.04713,10499.0,0.01612,0.03405,0.07319
+30,POTATO,makers' inventory: change over 20 ticks,5.6765,-0.01039,-0.01904,10499.0,0.01255,0.01318,0.03498
+30,POTATO,"crop: futures minus spot, less slow average",5.49108,0.00438,0.01841,10499.0,-0.02404,-0.03845,-0.02399
+30,POTATO,spot leads: spot 5-tick move minus futures',2.11101,-0.0019,-0.02164,10499.0,0.01106,0.01091,0.00419
+30,POTATO,other crops: 5-tick move,0.72059,-0.00326,-0.01377,10499.0,-0.00702,0.00096,-0.01708
+30,POTATO,weather: 1-tick change in temperature,1.72215,-0.00207,0.00398,10499.0,-0.00452,0.00036,-0.00046
+30,POTATO,weather: 1-tick change in sunshine,127.33019,0.0018,0.00574,10499.0,0.00086,-0.00119,-0.00102
+30,POTATO,weather: 1-tick change in rainfall,0.28774,-0.00564,-0.04193,10499.0,-0.00287,-0.00026,-0.00034
+30,POTATO,weather: 1-tick change in humidity,7.21306,0.00578,0.02948,10499.0,-0.00145,0.00213,0.00123
+30,POTATO,weather: 1-tick change in wind_speed,4.96412,-0.00341,-0.01229,10499.0,-0.00347,-0.00013,3e-05
+30,POTATO,weather: 1-tick change in soil_moisture,3.56906,0.00012,0.00604,10499.0,0.00071,0.00113,0.00115
+30,BROCCOLI,"last move: mid, 1 tick",1.07534,0.01153,0.07079,9359.0,-0.04442,-0.01569,-0.02887
+30,BROCCOLI,"last move: mid, 5 ticks",2.22393,0.00012,-0.00204,9359.0,-0.06682,-0.01566,-0.057
+30,BROCCOLI,"last move: mid, 20 ticks",4.09716,-0.00024,-0.00315,9359.0,-0.05052,-0.00534,-0.09719
+30,BROCCOLI,"last move: ask alone, 1 tick",1.36369,0.00851,0.03433,9359.0,-0.0344,-0.01249,-0.02286
+30,BROCCOLI,"last move: bid alone, 1 tick",1.36551,0.00966,0.07562,9359.0,-0.03562,-0.01224,-0.02271
+30,BROCCOLI,distance: mid minus 20-tick average,1.98573,0.00069,0.00355,9359.0,-0.06945,-0.01364,-0.10215
+30,BROCCOLI,distance: mid minus 200-tick average,6.02095,-0.00248,-0.01405,9359.0,-0.04911,-0.11487,-0.30735
+30,BROCCOLI,outer layer: second-level mid minus first,1.20201,-0.01202,-0.05753,9359.0,0.13379,0.06909,0.03629
+30,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.82242,0.00225,0.006,9359.0,-0.05888,-0.08846,-0.12248
+30,BROCCOLI,"book: bid size minus ask size, level 1",0.24204,-0.00388,0.00413,9359.0,0.00859,0.00202,0.00317
+30,BROCCOLI,"book: bid size minus ask size, level 2",0.19153,0.0046,0.01592,9359.0,0.00295,-0.00315,-0.00515
+30,BROCCOLI,makers' inventory: minus its slow average,7.90409,-0.00078,-0.00596,9359.0,-0.00108,-0.03528,-0.06292
+30,BROCCOLI,makers' inventory: change over 20 ticks,4.98884,0.00518,0.00878,9359.0,0.0238,-0.00029,-0.0156
+30,BROCCOLI,"crop: futures minus spot, less slow average",2.54364,0.00465,0.01579,9359.0,-0.00946,-0.09457,-0.22978
+30,BROCCOLI,spot leads: spot 5-tick move minus futures',0.93606,-0.00271,0.00295,9359.0,0.01532,-0.00228,0.03372
+30,BROCCOLI,other crops: 5-tick move,0.98683,-0.00771,-0.05126,9359.0,0.00913,0.01088,0.00094
+30,BROCCOLI,weather: 1-tick change in temperature,1.72215,0.00199,-0.00303,9359.0,0.00425,0.00184,0.0024
+30,BROCCOLI,weather: 1-tick change in sunshine,127.33019,0.00065,0.00337,9359.0,0.00451,0.00392,0.00148
+30,BROCCOLI,weather: 1-tick change in rainfall,0.28774,0.00756,0.05093,9359.0,-0.0006,-0.00248,-0.00014
+30,BROCCOLI,weather: 1-tick change in humidity,7.21306,-0.00669,-0.0224,9359.0,-0.00161,-0.00228,-0.0005
+30,BROCCOLI,weather: 1-tick change in wind_speed,4.96412,0.00318,0.02358,9359.0,-0.00053,0.00178,0.00018
+30,BROCCOLI,weather: 1-tick change in soil_moisture,3.56906,-0.00204,-0.01131,9359.0,-0.00247,-0.00262,0.0005
+31,CARROT,"last move: mid, 1 tick",1.76871,-0.00337,-0.01544,8722.0,-0.00942,0.0022,0.00132
+31,CARROT,"last move: mid, 5 ticks",3.87307,0.0015,0.03925,8722.0,-0.00785,0.00982,0.00462
+31,CARROT,"last move: mid, 20 ticks",7.7454,0.00315,0.03532,8722.0,-0.00072,0.02922,0.0107
+31,CARROT,"last move: ask alone, 1 tick",1.93265,-0.00156,-0.00205,8722.0,-0.00929,0.00193,0.00125
+31,CARROT,"last move: bid alone, 1 tick",1.93018,-0.00462,-0.02616,8722.0,-0.00796,0.0021,0.00117
+31,CARROT,distance: mid minus 20-tick average,3.67712,-0.00125,0.02208,8722.0,-0.0034,0.02473,0.01002
+31,CARROT,distance: mid minus 200-tick average,12.41011,-0.00108,0.00568,8722.0,0.01481,0.0107,0.05198
+31,CARROT,outer layer: second-level mid minus first,1.07094,0.00186,0.00096,8722.0,0.06347,0.00535,0.01338
+31,CARROT,"siblings: contract minus the crop's other futures, less slow average",4.03814,-0.00303,-0.01713,8722.0,-0.01799,-0.02055,-0.04171
+31,CARROT,"book: bid size minus ask size, level 1",0.24239,-0.00915,-0.01337,8722.0,0.00601,0.00728,0.00376
+31,CARROT,"book: bid size minus ask size, level 2",0.19094,-0.00255,0.00155,8722.0,-0.00159,0.00153,-0.00662
+31,CARROT,makers' inventory: minus its slow average,7.72682,-0.00607,-0.02148,8722.0,0.01337,0.02507,0.01454
+31,CARROT,makers' inventory: change over 20 ticks,4.86093,-0.00729,-0.01524,8722.0,0.01874,0.01049,0.00311
+31,CARROT,"crop: futures minus spot, less slow average",10.72572,0.00295,0.01886,8722.0,0.03436,0.04317,0.13628
+31,CARROT,spot leads: spot 5-tick move minus futures',3.21154,-0.00209,-0.03283,8722.0,-0.01974,-0.02382,-0.02111
+31,CARROT,other crops: 5-tick move,0.84792,0.00384,0.04876,8722.0,0.00987,0.01634,-0.00906
+31,CARROT,"options: implied forward minus future, less slow average",1.92837,-0.00369,-0.00561,8722.0,0.00316,0.0805,0.07692
+31,CARROT,weather: 1-tick change in temperature,1.72103,-0.00042,-0.0057,8722.0,-0.02817,-0.01149,-0.00589
+31,CARROT,weather: 1-tick change in sunshine,124.71609,0.0019,0.03382,8722.0,0.00134,-0.00123,0.00015
+31,CARROT,weather: 1-tick change in rainfall,0.26158,0.00646,0.02335,8722.0,0.00301,-0.00441,-0.00211
+31,CARROT,weather: 1-tick change in humidity,7.06339,0.00042,0.00302,8722.0,0.00674,0.00493,0.0009
+31,CARROT,weather: 1-tick change in wind_speed,4.94424,0.00787,0.03911,8722.0,-0.00347,-0.00108,-0.00049
+31,CARROT,weather: 1-tick change in soil_moisture,3.56824,-0.00706,-0.01313,8722.0,0.00222,0.0009,0.0007
+31,POTATO,"last move: mid, 1 tick",1.14224,0.00098,0.00036,7309.0,-0.01629,-0.00182,-0.00059
+31,POTATO,"last move: mid, 5 ticks",2.44697,0.00455,0.02154,7309.0,-0.01373,0.00489,0.00298
+31,POTATO,"last move: mid, 20 ticks",4.85748,0.00586,0.04168,7309.0,-0.01207,0.02316,0.00865
+31,POTATO,"last move: ask alone, 1 tick",1.30854,0.00099,0.00584,7309.0,-0.01476,-0.00176,-0.00053
+31,POTATO,"last move: bid alone, 1 tick",1.30454,0.00072,-0.00523,7309.0,-0.01372,-0.00143,-0.0005
+31,POTATO,distance: mid minus 20-tick average,2.30852,0.00655,0.03239,7309.0,-0.0144,0.01833,0.00781
+31,POTATO,distance: mid minus 200-tick average,7.70475,-0.00196,-0.0011,7309.0,0.00838,0.00949,0.04829
+31,POTATO,outer layer: second-level mid minus first,0.86404,-0.00018,-0.00322,7309.0,0.09143,0.04489,0.02632
+31,POTATO,"siblings: contract minus the crop's other futures, less slow average",3.23145,0.00289,-0.00703,7309.0,-0.03792,-0.03972,-0.05479
+31,POTATO,"book: bid size minus ask size, level 1",0.24548,-0.00916,-0.0176,7309.0,0.01008,0.00107,0.00702
+31,POTATO,"book: bid size minus ask size, level 2",0.19146,-0.0043,-0.00841,7309.0,0.0039,0.00467,0.00779
+31,POTATO,makers' inventory: minus its slow average,7.73002,0.00285,0.03709,7309.0,0.0521,0.06592,0.16208
+31,POTATO,makers' inventory: change over 20 ticks,4.95249,0.00173,0.04052,7309.0,0.05245,0.04114,0.06321
+31,POTATO,"crop: futures minus spot, less slow average",8.20754,-0.0044,-0.0081,7309.0,0.02666,0.02645,0.05305
+31,POTATO,spot leads: spot 5-tick move minus futures',2.78528,-0.00648,-0.02293,7309.0,-0.00973,-0.02736,-0.00862
+31,POTATO,other crops: 5-tick move,0.84871,0.00077,0.00584,7309.0,0.01762,0.01833,-0.00846
+31,POTATO,weather: 1-tick change in temperature,1.72103,-0.0072,-0.04931,7309.0,-0.02635,-0.0111,-0.00564
+31,POTATO,weather: 1-tick change in sunshine,124.71609,0.00635,0.03872,7309.0,0.00103,-0.00081,0.00026
+31,POTATO,weather: 1-tick change in rainfall,0.26158,-0.00589,-0.02247,7309.0,0.00215,-0.00438,-0.00225
+31,POTATO,weather: 1-tick change in humidity,7.06339,0.00069,-0.00368,7309.0,0.00705,0.00481,0.00093
+31,POTATO,weather: 1-tick change in wind_speed,4.94424,-0.00365,-0.01447,7309.0,-0.00295,-0.00071,-0.00051
+31,POTATO,weather: 1-tick change in soil_moisture,3.56824,-0.01038,-0.06534,7309.0,0.00221,0.00077,0.00057
+31,BROCCOLI,"last move: mid, 1 tick",1.60315,-0.00028,0.01431,9970.0,-0.04335,-0.01856,-0.01483
+31,BROCCOLI,"last move: mid, 5 ticks",3.44201,0.00085,0.02097,9970.0,-0.07604,-0.03395,-0.03034
+31,BROCCOLI,"last move: mid, 20 ticks",6.40019,0.00238,0.04032,9970.0,-0.08721,-0.04037,-0.05026
+31,BROCCOLI,"last move: ask alone, 1 tick",1.80045,-0.00041,0.00903,9970.0,-0.03835,-0.01661,-0.01324
+31,BROCCOLI,"last move: bid alone, 1 tick",1.80675,-8e-05,0.01464,9970.0,-0.03872,-0.0164,-0.01318
+31,BROCCOLI,distance: mid minus 20-tick average,3.08444,-0.00032,0.0231,9970.0,-0.09908,-0.04707,-0.05213
+31,BROCCOLI,distance: mid minus 200-tick average,9.10782,-0.0059,-0.01407,9970.0,-0.07165,-0.1089,-0.09634
+31,BROCCOLI,outer layer: second-level mid minus first,1.17657,-0.00863,-0.02566,9970.0,0.0882,0.03608,0.01412
+31,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.5713,0.00229,0.0114,9970.0,-0.04339,-0.03281,-0.06151
+31,BROCCOLI,"book: bid size minus ask size, level 1",0.24237,-0.00257,0.01756,9970.0,0.0124,-0.00114,-0.01041
+31,BROCCOLI,"book: bid size minus ask size, level 2",0.18991,0.00026,0.00357,9970.0,0.00398,0.00362,0.00731
+31,BROCCOLI,makers' inventory: minus its slow average,10.22834,-0.03033,-0.07089,9970.0,0.0014,-0.01635,-0.02736
+31,BROCCOLI,makers' inventory: change over 20 ticks,5.4213,-0.01263,-0.04276,9970.0,-0.00197,0.00667,-0.01305
+31,BROCCOLI,"crop: futures minus spot, less slow average",5.68563,-0.00374,-0.02595,9970.0,-0.01471,-0.0325,0.01262
+31,BROCCOLI,spot leads: spot 5-tick move minus futures',1.75412,-0.00441,-0.02537,9970.0,0.03302,-0.01079,-0.00323
+31,BROCCOLI,other crops: 5-tick move,1.00284,0.00427,0.0337,9970.0,-0.01317,0.02215,0.00658
+31,BROCCOLI,weather: 1-tick change in temperature,1.72103,0.00399,0.02524,9970.0,-0.01514,-0.00873,-0.00309
+31,BROCCOLI,weather: 1-tick change in sunshine,124.71609,0.00249,-0.01151,9970.0,0.00378,0.00053,0.00047
+31,BROCCOLI,weather: 1-tick change in rainfall,0.26158,0.00667,0.03134,9970.0,0.00375,-0.00263,-0.00146
+31,BROCCOLI,weather: 1-tick change in humidity,7.06339,0.00145,0.01043,9970.0,0.0008,0.00196,0.00048
+31,BROCCOLI,weather: 1-tick change in wind_speed,4.94424,-0.00039,0.01511,9970.0,-0.00093,-0.00078,-9e-05
+31,BROCCOLI,weather: 1-tick change in soil_moisture,3.56824,0.00437,0.0094,9970.0,0.00403,0.00156,0.0016
+32,CARROT,"last move: mid, 1 tick",1.25336,0.00573,0.0421,10308.0,-0.03729,-0.03213,-0.01264
+32,CARROT,"last move: mid, 5 ticks",2.68961,-0.00194,-0.0169,10308.0,-0.06687,-0.06537,-0.02176
+32,CARROT,"last move: mid, 20 ticks",5.04058,0.00151,0.0051,10308.0,-0.09867,-0.10819,-0.02694
+32,CARROT,"last move: ask alone, 1 tick",1.46733,0.00345,0.02853,10308.0,-0.03154,-0.02741,-0.01071
+32,CARROT,"last move: bid alone, 1 tick",1.47029,0.00633,0.04423,10308.0,-0.03211,-0.02745,-0.0109
+32,CARROT,distance: mid minus 20-tick average,2.41751,0.00214,0.01058,10308.0,-0.10382,-0.11298,-0.02854
+32,CARROT,distance: mid minus 200-tick average,6.85152,0.00449,0.00702,10308.0,-0.1105,-0.14189,0.06825
+32,CARROT,outer layer: second-level mid minus first,1.06574,-0.00068,0.03632,10308.0,0.1245,0.06115,0.01722
+32,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.4449,-0.00075,-0.0205,10308.0,-0.04317,-0.0104,0.01064
+32,CARROT,"book: bid size minus ask size, level 1",0.2432,-0.01025,-0.01091,10308.0,0.0088,0.00851,0.00389
+32,CARROT,"book: bid size minus ask size, level 2",0.1907,-0.00308,0.01233,10308.0,-0.00113,0.00275,-0.00407
+32,CARROT,makers' inventory: minus its slow average,10.94798,-0.03604,-0.11824,10308.0,-0.01916,-0.00421,-0.00937
+32,CARROT,makers' inventory: change over 20 ticks,5.70154,-0.0237,-0.07843,10308.0,-0.02566,-0.01804,-0.00775
+32,CARROT,"crop: futures minus spot, less slow average",4.2097,8e-05,-0.01331,10308.0,-0.14401,-0.21467,-0.07915
+32,CARROT,spot leads: spot 5-tick move minus futures',1.75807,0.00555,0.01089,10308.0,0.01875,0.06429,0.03052
+32,CARROT,other crops: 5-tick move,0.77311,0.00198,-0.00184,10308.0,-0.0179,-0.03444,-0.00804
+32,CARROT,"options: implied forward minus future, less slow average",1.26267,-0.0005,0.01472,10308.0,0.04053,0.02265,0.06981
+32,CARROT,weather: 1-tick change in temperature,1.68367,-0.004,-0.01965,10308.0,-0.01913,-0.00782,-0.00611
+32,CARROT,weather: 1-tick change in sunshine,126.08912,-0.00576,-0.04171,10308.0,0.00082,-0.00099,-0.00233
+32,CARROT,weather: 1-tick change in rainfall,0.37429,-0.00202,-0.01275,10308.0,0.00166,0.00222,0.00878
+32,CARROT,weather: 1-tick change in humidity,7.05817,0.00466,0.02085,10308.0,-0.0034,-0.00103,0.00105
+32,CARROT,weather: 1-tick change in wind_speed,4.90631,0.0043,0.02733,10308.0,-0.00215,-0.00169,0.00031
+32,CARROT,weather: 1-tick change in soil_moisture,3.53336,0.00568,0.00959,10308.0,0.00192,0.00247,0.00121
+32,POTATO,"last move: mid, 1 tick",0.85174,-0.00112,0.00462,9801.0,-0.04899,-0.03432,-0.0168
+32,POTATO,"last move: mid, 5 ticks",1.76492,-0.00035,-0.02487,9801.0,-0.07509,-0.06333,-0.02782
+32,POTATO,"last move: mid, 20 ticks",3.23714,-0.00815,-0.04736,9801.0,-0.08965,-0.09416,-0.03838
+32,POTATO,"last move: ask alone, 1 tick",1.06595,-0.00136,-0.00584,9801.0,-0.03806,-0.02728,-0.01323
+32,POTATO,"last move: bid alone, 1 tick",1.06559,-0.00043,0.01329,9801.0,-0.04025,-0.02763,-0.01367
+32,POTATO,distance: mid minus 20-tick average,1.56696,-0.00492,-0.03451,9801.0,-0.10277,-0.10214,-0.04106
+32,POTATO,distance: mid minus 200-tick average,4.48709,-0.00677,-0.04199,9801.0,-0.096,-0.12712,0.01373
+32,POTATO,outer layer: second-level mid minus first,0.86714,0.00229,0.01986,9801.0,0.11988,0.05897,0.05771
+32,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.86122,-0.00424,-0.02157,9801.0,-0.03884,-0.02542,-0.06644
+32,POTATO,"book: bid size minus ask size, level 1",0.24545,-0.00043,0.01678,9801.0,0.00442,0.00629,0.00977
+32,POTATO,"book: bid size minus ask size, level 2",0.18987,0.00264,0.01912,9801.0,0.00157,-0.0029,0.00011
+32,POTATO,makers' inventory: minus its slow average,9.04635,-0.01295,-0.04053,9801.0,0.00684,-0.00949,-0.07952
+32,POTATO,makers' inventory: change over 20 ticks,5.3341,-0.01071,-0.03211,9801.0,0.00919,0.00954,-0.01793
+32,POTATO,"crop: futures minus spot, less slow average",5.65202,0.00457,0.01763,9801.0,-0.03576,-0.05567,0.05323
+32,POTATO,spot leads: spot 5-tick move minus futures',2.26221,0.0025,0.00406,9801.0,0.03046,0.00882,-0.00143
+32,POTATO,other crops: 5-tick move,0.77523,-0.0022,-0.02044,9801.0,-0.0186,-0.03334,-0.00785
+32,POTATO,weather: 1-tick change in temperature,1.68367,-0.00274,0.01565,9801.0,-0.0176,-0.00709,-0.00552
+32,POTATO,weather: 1-tick change in sunshine,126.08912,-0.00031,-0.01206,9801.0,-2e-05,-0.00126,-0.00168
+32,POTATO,weather: 1-tick change in rainfall,0.37429,0.00768,0.01885,9801.0,0.0015,0.00314,0.00788
+32,POTATO,weather: 1-tick change in humidity,7.05817,0.0046,0.01979,9801.0,-0.0028,-0.00044,0.00109
+32,POTATO,weather: 1-tick change in wind_speed,4.90631,0.00086,-0.00235,9801.0,-0.00157,-0.00173,0.00014
+32,POTATO,weather: 1-tick change in soil_moisture,3.53336,0.01122,0.0508,9801.0,0.0032,0.00191,0.00089
+32,BROCCOLI,"last move: mid, 1 tick",1.44661,-0.00197,-0.01002,7041.0,-0.0301,-0.01962,-0.02715
+32,BROCCOLI,"last move: mid, 5 ticks",3.10279,0.00067,0.01575,7041.0,-0.0541,-0.03396,-0.05816
+32,BROCCOLI,"last move: mid, 20 ticks",5.9417,0.0006,0.00862,7041.0,-0.08423,-0.06857,-0.1122
+32,BROCCOLI,"last move: ask alone, 1 tick",1.66422,0.00106,0.00203,7041.0,-0.026,-0.0168,-0.02356
+32,BROCCOLI,"last move: bid alone, 1 tick",1.66952,-0.00447,-0.01901,7041.0,-0.02626,-0.01727,-0.02365
+32,BROCCOLI,distance: mid minus 20-tick average,2.83917,-0.00065,0.00905,7041.0,-0.08465,-0.0682,-0.11387
+32,BROCCOLI,distance: mid minus 200-tick average,8.0686,0.00027,0.00673,7041.0,-0.10737,-0.22477,-0.30331
+32,BROCCOLI,outer layer: second-level mid minus first,1.19377,0.00445,0.04558,7041.0,0.10789,0.06037,0.04281
+32,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.70197,0.00324,0.04471,7041.0,-0.01331,-0.01743,-0.07148
+32,BROCCOLI,"book: bid size minus ask size, level 1",0.24077,-0.00872,0.00515,7041.0,-0.005,-0.00367,-0.00028
+32,BROCCOLI,"book: bid size minus ask size, level 2",0.19144,-0.0026,-0.01267,7041.0,-0.00679,-0.00105,0.00605
+32,BROCCOLI,makers' inventory: minus its slow average,7.0242,0.00783,0.0088,7041.0,-0.00528,-0.01801,0.00336
+32,BROCCOLI,makers' inventory: change over 20 ticks,4.75871,0.00292,0.00925,7041.0,-0.01295,-0.03051,0.00912
+32,BROCCOLI,"crop: futures minus spot, less slow average",3.64393,-0.00824,-0.03784,7041.0,-0.0156,-0.04547,-0.0366
+32,BROCCOLI,spot leads: spot 5-tick move minus futures',1.35204,0.00609,0.033,7041.0,0.01994,-0.00534,0.00281
+32,BROCCOLI,other crops: 5-tick move,0.9886,0.00276,-0.00704,7041.0,-0.02576,-0.00028,0.00014
+32,BROCCOLI,weather: 1-tick change in temperature,1.68367,-0.00102,-0.01712,7041.0,-0.00586,-0.00386,-0.0023
+32,BROCCOLI,weather: 1-tick change in sunshine,126.08912,0.00513,0.02314,7041.0,0.00451,-0.00036,-0.00053
+32,BROCCOLI,weather: 1-tick change in rainfall,0.37429,-0.00216,-0.01248,7041.0,-0.00426,-0.006,-0.00178
+32,BROCCOLI,weather: 1-tick change in humidity,7.05817,-0.00021,-0.02437,7041.0,0.00351,0.00118,0.00029
+32,BROCCOLI,weather: 1-tick change in wind_speed,4.90631,-0.01197,-0.05214,7041.0,-0.00383,0.0009,0.00177
+32,BROCCOLI,weather: 1-tick change in soil_moisture,3.53336,0.00781,0.03152,7041.0,0.00041,0.00136,-0.00037
+33,CARROT,"last move: mid, 1 tick",1.46288,0.00123,0.01095,7502.0,-0.03112,-0.01155,0.0091
+33,CARROT,"last move: mid, 5 ticks",3.12702,0.00144,0.00812,7502.0,-0.05186,-0.01533,0.02551
+33,CARROT,"last move: mid, 20 ticks",5.84201,0.00086,0.00329,7502.0,-0.03649,0.01263,0.06646
+33,CARROT,"last move: ask alone, 1 tick",1.65101,-0.00106,-0.00101,7502.0,-0.02797,-0.01077,0.00791
+33,CARROT,"last move: bid alone, 1 tick",1.64964,0.00324,0.02081,7502.0,-0.0272,-0.00971,0.00819
+33,CARROT,distance: mid minus 20-tick average,2.82847,0.00337,0.0153,7502.0,-0.05815,0.00066,0.06198
+33,CARROT,distance: mid minus 200-tick average,9.47506,-0.00363,-0.01265,7502.0,0.01983,0.13896,0.16052
+33,CARROT,outer layer: second-level mid minus first,1.07742,-0.00747,-0.02845,7502.0,0.10044,0.06424,0.00626
+33,CARROT,"siblings: contract minus the crop's other futures, less slow average",4.3461,-0.00325,-0.01206,7502.0,-0.00533,-0.00408,-0.01474
+33,CARROT,"book: bid size minus ask size, level 1",0.24364,-0.00054,0.02794,7502.0,-0.00097,-0.00208,-0.01188
+33,CARROT,"book: bid size minus ask size, level 2",0.19117,-0.00317,-0.01867,7502.0,0.0105,0.00088,-0.00364
+33,CARROT,makers' inventory: minus its slow average,8.30966,-0.009,-0.01552,7502.0,-0.01368,-0.04397,-0.06815
+33,CARROT,makers' inventory: change over 20 ticks,4.97042,-0.00112,0.00169,7502.0,0.0062,-0.00126,-0.01994
+33,CARROT,"crop: futures minus spot, less slow average",7.33772,-0.0015,0.00434,7502.0,0.01941,0.08834,0.03901
+33,CARROT,spot leads: spot 5-tick move minus futures',2.41963,0.00592,0.02205,7502.0,0.02345,0.00131,-0.01063
+33,CARROT,other crops: 5-tick move,0.81442,-0.00612,-0.02562,7502.0,-0.03308,-0.00871,0.02907
+33,CARROT,"options: implied forward minus future, less slow average",2.17422,-0.00521,-0.03021,7502.0,-0.03612,-0.1166,-0.07942
+33,CARROT,weather: 1-tick change in temperature,1.72502,0.00186,-0.00759,7502.0,-0.02577,-0.01322,-0.00688
+33,CARROT,weather: 1-tick change in sunshine,125.40849,-0.00285,-0.00379,7502.0,0.00692,-0.00032,-0.00125
+33,CARROT,weather: 1-tick change in rainfall,0.335,0.00328,0.00353,7502.0,-0.00354,0.00656,0.00491
+33,CARROT,weather: 1-tick change in humidity,6.96208,0.0082,0.0271,7502.0,0.00138,0.00353,0.00268
+33,CARROT,weather: 1-tick change in wind_speed,4.92918,-0.01042,-0.05539,7502.0,-0.00404,-0.00142,-0.00044
+33,CARROT,weather: 1-tick change in soil_moisture,3.4983,0.00889,0.03117,7502.0,0.00181,0.00176,0.0014
+33,POTATO,"last move: mid, 1 tick",0.9347,-0.00268,-0.00748,10892.0,-0.04498,-0.021,0.00497
+33,POTATO,"last move: mid, 5 ticks",1.94594,0.0001,-0.00486,10892.0,-0.07324,-0.03099,0.0198
+33,POTATO,"last move: mid, 20 ticks",3.57629,-0.00694,-0.02483,10892.0,-0.06318,-0.01471,0.05762
+33,POTATO,"last move: ask alone, 1 tick",1.12894,-0.00366,-0.00118,10892.0,-0.03755,-0.01751,0.00397
+33,POTATO,"last move: bid alone, 1 tick",1.13066,-0.00077,-0.01118,10892.0,-0.03686,-0.01723,0.00423
+33,POTATO,distance: mid minus 20-tick average,1.73536,-0.00519,-0.0195,10892.0,-0.08763,-0.02629,0.05311
+33,POTATO,distance: mid minus 200-tick average,5.58927,-0.00479,-0.01202,10892.0,-0.00652,0.11177,0.15626
+33,POTATO,outer layer: second-level mid minus first,0.85764,0.00331,0.00487,10892.0,0.12288,0.08405,0.04561
+33,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.5633,-0.00471,-0.00344,10892.0,-0.06055,-0.06215,-0.01866
+33,POTATO,"book: bid size minus ask size, level 1",0.24493,0.00117,0.00775,10892.0,0.01499,0.00675,0.00137
+33,POTATO,"book: bid size minus ask size, level 2",0.19073,0.00148,0.01588,10892.0,-0.00565,-0.00205,0.00556
+33,POTATO,makers' inventory: minus its slow average,10.25302,-0.02174,-0.04923,10892.0,0.01049,0.00786,0.07893
+33,POTATO,makers' inventory: change over 20 ticks,5.7661,-0.01062,-0.03712,10892.0,0.01561,0.01074,0.02676
+33,POTATO,"crop: futures minus spot, less slow average",6.75745,-0.00237,-0.00951,10892.0,-0.03498,0.01076,0.00918
+33,POTATO,spot leads: spot 5-tick move minus futures',2.44805,-0.00073,-0.00409,10892.0,0.02146,0.03176,0.00027
+33,POTATO,other crops: 5-tick move,0.81687,-0.00147,-0.01486,10892.0,-0.03454,-0.00737,0.03204
+33,POTATO,weather: 1-tick change in temperature,1.72502,0.00576,0.01319,10892.0,-0.02446,-0.01327,-0.00691
+33,POTATO,weather: 1-tick change in sunshine,125.40849,-0.00421,-0.01173,10892.0,0.00776,0.0001,-0.00106
+33,POTATO,weather: 1-tick change in rainfall,0.335,-0.00457,-0.02455,10892.0,-0.00322,0.00646,0.00473
+33,POTATO,weather: 1-tick change in humidity,6.96208,0.00019,-0.01706,10892.0,0.00198,0.00376,0.00257
+33,POTATO,weather: 1-tick change in wind_speed,4.92918,0.00649,0.02753,10892.0,-0.00444,-0.00122,-0.00057
+33,POTATO,weather: 1-tick change in soil_moisture,3.4983,-0.00794,-0.03645,10892.0,0.00266,0.00177,0.00145
+33,BROCCOLI,"last move: mid, 1 tick",1.44491,0.00483,0.02922,9428.0,-0.04939,-0.03217,-0.00597
+33,BROCCOLI,"last move: mid, 5 ticks",3.05628,0.00145,0.00722,9428.0,-0.08569,-0.05803,-0.00628
+33,BROCCOLI,"last move: mid, 20 ticks",5.56975,0.00174,0.03781,9428.0,-0.07163,-0.08102,0.00552
+33,BROCCOLI,"last move: ask alone, 1 tick",1.67202,0.00453,0.0215,9428.0,-0.04236,-0.02782,-0.00523
+33,BROCCOLI,"last move: bid alone, 1 tick",1.67243,0.00383,0.02948,9428.0,-0.04301,-0.02782,-0.0051
+33,BROCCOLI,distance: mid minus 20-tick average,2.70844,0.00304,0.02899,9428.0,-0.09621,-0.0877,0.0004
+33,BROCCOLI,distance: mid minus 200-tick average,8.13487,0.00384,0.02612,9428.0,-0.05499,-0.02503,0.11431
+33,BROCCOLI,outer layer: second-level mid minus first,1.16776,0.00293,0.03855,9428.0,0.11222,0.04453,0.00893
+33,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.15374,-9e-05,-0.00771,9428.0,-0.03737,-0.03645,-0.01435
+33,BROCCOLI,"book: bid size minus ask size, level 1",0.24113,-0.0116,-0.03888,9428.0,0.01171,0.00044,-0.00442
+33,BROCCOLI,"book: bid size minus ask size, level 2",0.19103,0.00486,-0.00305,9428.0,0.00195,-0.00195,-0.00263
+33,BROCCOLI,makers' inventory: minus its slow average,8.07297,-0.00041,0.00908,9428.0,-0.00241,-0.01406,0.00062
+33,BROCCOLI,makers' inventory: change over 20 ticks,5.1535,-8e-05,0.00385,9428.0,0.01536,-0.01848,0.0005
+33,BROCCOLI,"crop: futures minus spot, less slow average",4.56862,-0.00336,-0.01146,9428.0,-0.03694,0.00795,0.1309
+33,BROCCOLI,spot leads: spot 5-tick move minus futures',1.6567,0.0024,-0.0089,9428.0,0.03439,0.03993,-0.00501
+33,BROCCOLI,other crops: 5-tick move,0.99859,0.0004,0.01423,9428.0,5e-05,-0.01202,0.04187
+33,BROCCOLI,weather: 1-tick change in temperature,1.72502,-0.00223,-0.00949,9428.0,-0.01518,-0.00617,-0.0037
+33,BROCCOLI,weather: 1-tick change in sunshine,125.40849,0.00182,0.01167,9428.0,0.00313,-0.00455,-0.00254
+33,BROCCOLI,weather: 1-tick change in rainfall,0.335,0.00052,-0.00787,9428.0,0.00129,0.00011,0.00176
+33,BROCCOLI,weather: 1-tick change in humidity,6.96208,-0.00731,-0.03513,9428.0,0.00103,0.00396,0.00188
+33,BROCCOLI,weather: 1-tick change in wind_speed,4.92918,0.00266,0.02146,9428.0,-0.00769,-9e-05,-0.00049
+33,BROCCOLI,weather: 1-tick change in soil_moisture,3.4983,0.00032,0.00184,9428.0,-0.00303,0.00023,0.00084
+34,CARROT,"last move: mid, 1 tick",1.42253,0.00688,0.01906,8940.0,-0.0224,-0.00858,0.00457
+34,CARROT,"last move: mid, 5 ticks",3.06922,0.00468,0.00804,8940.0,-0.03027,-0.01003,0.01311
+34,CARROT,"last move: mid, 20 ticks",5.96377,0.00231,-0.02023,8940.0,-0.01055,-0.01065,0.03554
+34,CARROT,"last move: ask alone, 1 tick",1.61867,0.00905,0.02033,8940.0,-0.01961,-0.00741,0.00393
+34,CARROT,"last move: bid alone, 1 tick",1.62126,0.00304,0.0132,8940.0,-0.01972,-0.00764,0.00403
+34,CARROT,distance: mid minus 20-tick average,2.85383,0.00381,-0.00959,8940.0,-0.02196,-0.01355,0.03069
+34,CARROT,distance: mid minus 200-tick average,9.24616,0.00554,0.01974,8940.0,-0.01035,-0.01649,0.07631
+34,CARROT,outer layer: second-level mid minus first,1.089,-0.0071,-0.01061,8940.0,0.06489,0.04588,0.02584
+34,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.42429,-0.00121,-0.03058,8940.0,-0.05393,-0.05374,-0.03925
+34,CARROT,"book: bid size minus ask size, level 1",0.24266,-0.00641,-0.0226,8940.0,0.00025,0.00432,0.01051
+34,CARROT,"book: bid size minus ask size, level 2",0.19152,0.00325,0.01013,8940.0,0.0045,0.00532,0.00821
+34,CARROT,makers' inventory: minus its slow average,7.81047,-0.0015,0.00406,8940.0,0.01,-0.00151,-0.0275
+34,CARROT,makers' inventory: change over 20 ticks,4.87751,0.00282,0.01243,8940.0,0.01824,0.01423,-0.006
+34,CARROT,"crop: futures minus spot, less slow average",6.46385,0.00301,0.01101,8940.0,-0.02183,-0.04946,0.1897
+34,CARROT,spot leads: spot 5-tick move minus futures',2.29848,-0.00536,-0.02743,8940.0,-0.0064,0.01297,-0.03255
+34,CARROT,other crops: 5-tick move,0.83316,0.00146,0.00676,8940.0,-0.00069,-0.00395,0.02738
+34,CARROT,"options: implied forward minus future, less slow average",3.35804,0.0036,0.01881,8940.0,0.05857,0.05667,0.01363
+34,CARROT,weather: 1-tick change in temperature,1.69624,-0.00204,-0.00472,8940.0,0.01934,0.00683,0.00337
+34,CARROT,weather: 1-tick change in sunshine,124.94418,0.00618,0.00656,8940.0,-0.00098,-0.00113,0.00116
+34,CARROT,weather: 1-tick change in rainfall,0.37349,-0.00247,-0.00798,8940.0,-0.00174,3e-05,-0.00274
+34,CARROT,weather: 1-tick change in humidity,7.1077,0.00104,0.00088,8940.0,-0.00465,-0.00314,-0.00267
+34,CARROT,weather: 1-tick change in wind_speed,5.01999,0.0031,-0.00069,8940.0,-0.00351,-0.00116,-0.00057
+34,CARROT,weather: 1-tick change in soil_moisture,3.58633,0.00728,0.00751,8940.0,0.00365,-0.00092,0.00061
+34,POTATO,"last move: mid, 1 tick",0.94604,-0.00736,-0.02577,7787.0,-0.03118,-0.014,0.00136
+34,POTATO,"last move: mid, 5 ticks",1.98602,0.00209,-0.01031,7787.0,-0.03674,-0.01501,0.00865
+34,POTATO,"last move: mid, 20 ticks",3.8154,0.00437,0.0078,7787.0,-0.02243,-0.01249,0.02798
+34,POTATO,"last move: ask alone, 1 tick",1.14021,-0.00462,-0.01468,7787.0,-0.02582,-0.01129,0.00129
+34,POTATO,"last move: bid alone, 1 tick",1.14224,-0.00759,-0.02681,7787.0,-0.02586,-0.01188,0.00094
+34,POTATO,distance: mid minus 20-tick average,1.82999,0.00503,0.00124,7787.0,-0.03456,-0.01687,0.02298
+34,POTATO,distance: mid minus 200-tick average,5.86502,0.00871,0.0255,7787.0,-0.01683,-0.00513,0.05377
+34,POTATO,outer layer: second-level mid minus first,0.86974,-0.00406,-0.00414,7787.0,0.0982,0.06559,0.00834
+34,POTATO,"siblings: contract minus the crop's other futures, less slow average",3.18195,0.00405,0.0139,7787.0,-0.04791,-0.02079,-0.07938
+34,POTATO,"book: bid size minus ask size, level 1",0.24589,-0.00109,0.01622,7787.0,0.01639,0.00977,0.00641
+34,POTATO,"book: bid size minus ask size, level 2",0.19156,-0.00755,-0.02879,7787.0,0.00657,-0.01088,-0.00097
+34,POTATO,makers' inventory: minus its slow average,8.66966,-0.00769,0.004,7787.0,-0.0314,-0.06072,-0.21815
+34,POTATO,makers' inventory: change over 20 ticks,5.30748,-0.00714,0.00813,7787.0,-0.00804,-0.01364,-0.06792
+34,POTATO,"crop: futures minus spot, less slow average",7.27304,0.00261,0.01783,7787.0,0.02992,0.09572,0.26096
+34,POTATO,spot leads: spot 5-tick move minus futures',2.46957,0.00369,0.01804,7787.0,0.01566,-0.00223,-0.04145
+34,POTATO,other crops: 5-tick move,0.83277,0.0012,-0.01031,7787.0,-0.00528,-0.00674,0.02236
+34,POTATO,weather: 1-tick change in temperature,1.69624,-0.00294,0.00074,7787.0,0.01916,0.00647,0.00319
+34,POTATO,weather: 1-tick change in sunshine,124.94418,-0.00805,-0.04675,7787.0,-0.00117,-0.0008,0.00123
+34,POTATO,weather: 1-tick change in rainfall,0.37349,-0.00407,-0.03861,7787.0,8e-05,0.00027,-0.00246
+34,POTATO,weather: 1-tick change in humidity,7.1077,0.00691,0.04572,7787.0,-0.00299,-0.00279,-0.00258
+34,POTATO,weather: 1-tick change in wind_speed,5.01999,0.00224,0.02481,7787.0,-0.0037,-0.00099,-0.00087
+34,POTATO,weather: 1-tick change in soil_moisture,3.58633,0.00558,0.01147,7787.0,0.00417,-0.00113,0.0006
+34,BROCCOLI,"last move: mid, 1 tick",1.60035,0.0058,0.02316,9814.0,-0.01492,-0.02351,-0.01106
+34,BROCCOLI,"last move: mid, 5 ticks",3.50007,0.00612,0.02632,9814.0,-0.02516,-0.05159,-0.0221
+34,BROCCOLI,"last move: mid, 20 ticks",6.78055,0.00116,-0.00366,9814.0,-0.04808,-0.09443,-0.04135
+34,BROCCOLI,"last move: ask alone, 1 tick",1.79941,0.0014,0.00679,9814.0,-0.01373,-0.02073,-0.00998
+34,BROCCOLI,"last move: bid alone, 1 tick",1.79955,0.00892,0.03527,9814.0,-0.01268,-0.02089,-0.00955
+34,BROCCOLI,distance: mid minus 20-tick average,3.25836,0.00614,0.01853,9814.0,-0.04864,-0.09846,-0.04357
+34,BROCCOLI,distance: mid minus 200-tick average,8.98965,-0.00031,0.01751,9814.0,-0.11631,-0.22624,-0.12358
+34,BROCCOLI,outer layer: second-level mid minus first,1.17562,-0.00343,-0.008,9814.0,0.07581,0.06479,0.05889
+34,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.22139,0.00448,0.02591,9814.0,-0.02854,-0.03638,-0.03111
+34,BROCCOLI,"book: bid size minus ask size, level 1",0.24286,-0.00823,-0.00895,9814.0,0.00126,0.00316,-0.00126
+34,BROCCOLI,"book: bid size minus ask size, level 2",0.19071,-0.00428,-0.03943,9814.0,-0.00113,0.00043,0.00114
+34,BROCCOLI,makers' inventory: minus its slow average,10.70166,-0.03622,-0.11265,9814.0,0.00622,-0.00447,0.06943
+34,BROCCOLI,makers' inventory: change over 20 ticks,5.49293,-0.01676,-0.05533,9814.0,0.01268,-0.00398,0.02346
+34,BROCCOLI,"crop: futures minus spot, less slow average",5.79421,-0.00514,-0.01031,9814.0,-0.02995,-0.03917,0.07085
+34,BROCCOLI,spot leads: spot 5-tick move minus futures',1.94829,-0.00274,-0.00884,9814.0,0.00423,0.0323,-0.00191
+34,BROCCOLI,other crops: 5-tick move,0.99196,0.00367,0.01382,9814.0,0.00056,0.00945,0.02208
+34,BROCCOLI,weather: 1-tick change in temperature,1.69624,-0.00329,-0.02081,9814.0,0.01589,0.00574,0.0037
+34,BROCCOLI,weather: 1-tick change in sunshine,124.94418,-0.0149,-0.07414,9814.0,0.00094,-0.0007,0.00026
+34,BROCCOLI,weather: 1-tick change in rainfall,0.37349,0.00494,0.01086,9814.0,-0.00276,-0.00303,-0.0005
+34,BROCCOLI,weather: 1-tick change in humidity,7.1077,0.00845,0.05144,9814.0,-0.00201,-0.00174,-0.00161
+34,BROCCOLI,weather: 1-tick change in wind_speed,5.01999,-0.0027,-0.02728,9814.0,0.00046,0.00303,0.00124
+34,BROCCOLI,weather: 1-tick change in soil_moisture,3.58633,0.00166,-0.00145,9814.0,0.00315,-0.00168,-0.00071
+35,CARROT,"last move: mid, 1 tick",1.3982,-0.00247,-0.01223,9531.0,-0.01405,-0.00525,0.00043
+35,CARROT,"last move: mid, 5 ticks",2.97983,-0.00255,-0.02827,9531.0,-0.00861,9e-05,0.0062
+35,CARROT,"last move: mid, 20 ticks",5.84066,0.00086,-0.01628,9531.0,0.04827,0.01123,0.0194
+35,CARROT,"last move: ask alone, 1 tick",1.59054,0.00027,-0.0007,9531.0,-0.01201,-0.00451,0.00038
+35,CARROT,"last move: bid alone, 1 tick",1.59309,-0.0046,-0.02031,9531.0,-0.01268,-0.00472,0.00037
+35,CARROT,distance: mid minus 20-tick average,2.80989,-0.00187,-0.03258,9531.0,0.02615,0.00582,0.01526
+35,CARROT,distance: mid minus 200-tick average,9.80837,0.00417,-0.007,9531.0,0.03407,-0.01167,-0.02437
+35,CARROT,outer layer: second-level mid minus first,1.06977,-0.00529,-0.01433,9531.0,0.10114,0.04659,0.00304
+35,CARROT,"siblings: contract minus the crop's other futures, less slow average",4.1011,-0.00999,-0.03172,9531.0,-0.02793,-0.00621,-0.03396
+35,CARROT,"book: bid size minus ask size, level 1",0.24266,-0.00912,-0.03132,9531.0,0.00295,-0.00085,0.00323
+35,CARROT,"book: bid size minus ask size, level 2",0.19103,0.00206,0.00208,9531.0,-0.00902,-0.00276,-0.00571
+35,CARROT,makers' inventory: minus its slow average,9.93846,-0.0274,-0.0577,9531.0,-0.00327,-0.02427,-0.01012
+35,CARROT,makers' inventory: change over 20 ticks,5.34646,-0.00654,-0.00414,9531.0,0.00295,0.00415,-0.00363
+35,CARROT,"crop: futures minus spot, less slow average",7.96587,0.00531,-0.00839,9531.0,0.06458,0.05082,0.01159
+35,CARROT,spot leads: spot 5-tick move minus futures',2.16366,0.00923,0.05425,9531.0,-0.02263,-0.02086,-0.019
+35,CARROT,other crops: 5-tick move,0.83494,-0.00343,-0.03371,9531.0,0.0078,0.00535,0.01834
+35,CARROT,"options: implied forward minus future, less slow average",3.76767,-0.00053,-0.01383,9531.0,0.02162,0.00201,0.00056
+35,CARROT,weather: 1-tick change in temperature,1.69427,0.00744,0.04336,9531.0,0.02204,0.01017,0.00482
+35,CARROT,weather: 1-tick change in sunshine,126.74898,-0.00346,-0.0113,9531.0,-0.00036,0.00037,0.00024
+35,CARROT,weather: 1-tick change in rainfall,0.30625,0.00389,0.03786,9531.0,0.00061,-0.00059,0.00024
+35,CARROT,weather: 1-tick change in humidity,7.1686,-0.00384,-0.02927,9531.0,-0.00522,-0.00169,-0.00015
+35,CARROT,weather: 1-tick change in wind_speed,4.90647,0.0032,-0.00186,9531.0,0.00168,0.00077,0.00125
+35,CARROT,weather: 1-tick change in soil_moisture,3.51428,0.00169,0.00434,9531.0,-0.00366,-0.00069,0.0006
+35,POTATO,"last move: mid, 1 tick",0.93736,0.00155,0.00304,9507.0,-0.02478,-0.01209,-0.0035
+35,POTATO,"last move: mid, 5 ticks",1.9487,0.00285,0.01412,9507.0,-0.01995,-0.01063,0.00036
+35,POTATO,"last move: mid, 20 ticks",3.76559,0.00084,-0.01041,9507.0,0.03521,-0.00493,0.00875
+35,POTATO,"last move: ask alone, 1 tick",1.13882,0.00401,0.0008,9507.0,-0.02082,-0.00984,-0.00291
+35,POTATO,"last move: bid alone, 1 tick",1.1343,-0.00146,0.00434,9507.0,-0.02006,-0.0101,-0.00287
+35,POTATO,distance: mid minus 20-tick average,1.81699,0.00172,0.00684,9507.0,0.01027,-0.01101,0.00455
+35,POTATO,distance: mid minus 200-tick average,6.18826,-0.0036,-0.01035,9507.0,0.01879,-0.0281,-0.04167
+35,POTATO,outer layer: second-level mid minus first,0.87657,0.00291,0.015,9507.0,0.13008,0.05977,0.03104
+35,POTATO,"siblings: contract minus the crop's other futures, less slow average",3.09997,0.00047,0.01524,9507.0,-0.041,-0.03238,-0.06756
+35,POTATO,"book: bid size minus ask size, level 1",0.2457,-0.00305,-0.00868,9507.0,0.00894,0.00683,0.00718
+35,POTATO,"book: bid size minus ask size, level 2",0.18976,-0.00398,-0.00789,9507.0,0.00043,0.00138,0.0001
+35,POTATO,makers' inventory: minus its slow average,8.33015,-0.00546,-0.02744,9507.0,-0.00377,-0.0072,-0.04312
+35,POTATO,makers' inventory: change over 20 ticks,5.1508,-0.00376,-0.02687,9507.0,-0.0057,-0.00916,-0.01382
+35,POTATO,"crop: futures minus spot, less slow average",6.82641,-0.00311,-0.00055,9507.0,-0.01065,-0.04769,-0.08827
+35,POTATO,spot leads: spot 5-tick move minus futures',2.41036,-0.00419,-0.0371,9507.0,0.01926,0.00956,0.00887
+35,POTATO,other crops: 5-tick move,0.83429,0.00149,-0.00087,9507.0,0.0062,0.00553,0.02189
+35,POTATO,"options: implied forward minus future, less slow average",1.64428,0.00262,0.01084,9507.0,-0.0557,-0.12621,-0.0072
+35,POTATO,weather: 1-tick change in temperature,1.69427,0.0027,0.00236,9507.0,0.02006,0.0088,0.00458
+35,POTATO,weather: 1-tick change in sunshine,126.74898,-0.0084,-0.02827,9507.0,0.00113,0.00031,0.00062
+35,POTATO,weather: 1-tick change in rainfall,0.30625,-0.0028,-0.00495,9507.0,-0.0,-0.00098,8e-05
+35,POTATO,weather: 1-tick change in humidity,7.1686,0.00344,0.01845,9507.0,-0.00349,-0.00137,-0.00035
+35,POTATO,weather: 1-tick change in wind_speed,4.90647,-0.00504,-0.02211,9507.0,0.00212,0.00106,0.00128
+35,POTATO,weather: 1-tick change in soil_moisture,3.51428,-0.00114,-0.01706,9507.0,-0.0036,-0.00102,0.00063
+35,BROCCOLI,"last move: mid, 1 tick",1.57343,-0.00684,-0.03916,6956.0,-0.01764,-0.00481,-0.00347
+35,BROCCOLI,"last move: mid, 5 ticks",3.35742,-0.00251,-0.04577,6956.0,-0.01638,0.00204,-0.0025
+35,BROCCOLI,"last move: mid, 20 ticks",6.52992,-0.00182,-0.001,6956.0,-0.0107,-0.00773,0.0074
+35,BROCCOLI,"last move: ask alone, 1 tick",1.78078,-0.00363,-0.03263,6956.0,-0.01554,-0.00399,-0.00305
+35,BROCCOLI,"last move: bid alone, 1 tick",1.78288,-0.00845,-0.03875,6956.0,-0.01562,-0.00448,-0.00305
+35,BROCCOLI,distance: mid minus 20-tick average,3.12161,-0.00162,-0.01995,6956.0,-0.01544,-0.00771,0.00351
+35,BROCCOLI,distance: mid minus 200-tick average,9.82909,6e-05,-0.01409,6956.0,-0.03799,-0.09048,0.03952
+35,BROCCOLI,outer layer: second-level mid minus first,1.19956,0.0018,0.02753,6956.0,0.09256,0.03955,0.01442
+35,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",4.43079,0.00211,-0.00199,6956.0,-0.03385,-0.06079,-0.04408
+35,BROCCOLI,"book: bid size minus ask size, level 1",0.24201,-3e-05,0.03413,6956.0,0.00567,0.00873,0.00339
+35,BROCCOLI,"book: bid size minus ask size, level 2",0.19088,-0.00707,-0.03408,6956.0,-0.00354,-0.00373,0.00147
+35,BROCCOLI,makers' inventory: minus its slow average,7.48824,9e-05,0.01351,6956.0,0.01464,0.00847,-0.01297
+35,BROCCOLI,makers' inventory: change over 20 ticks,4.76365,-9e-05,-0.02703,6956.0,0.01288,0.0128,0.00728
+35,BROCCOLI,"crop: futures minus spot, less slow average",7.50272,-0.00315,-0.02877,6956.0,0.03857,0.09332,0.18141
+35,BROCCOLI,spot leads: spot 5-tick move minus futures',2.0928,-0.00041,0.01086,6956.0,-0.00678,-0.02778,-0.04018
+35,BROCCOLI,other crops: 5-tick move,0.98588,0.00038,0.0181,6956.0,0.01834,0.04843,0.04113
+35,BROCCOLI,weather: 1-tick change in temperature,1.69427,0.00199,0.00873,6956.0,0.0213,0.01009,0.00524
+35,BROCCOLI,weather: 1-tick change in sunshine,126.74898,-0.00445,-0.02604,6956.0,0.00064,-0.00264,-0.00097
+35,BROCCOLI,weather: 1-tick change in rainfall,0.30625,-0.00732,-0.00061,6956.0,0.00038,0.00177,0.0004
+35,BROCCOLI,weather: 1-tick change in humidity,7.1686,-0.00452,-0.02139,6956.0,-0.00081,0.0005,-0.00031
+35,BROCCOLI,weather: 1-tick change in wind_speed,4.90647,-0.00641,-0.05225,6956.0,0.00123,0.00054,0.00072
+35,BROCCOLI,weather: 1-tick change in soil_moisture,3.51428,0.00996,0.03708,6956.0,5e-05,0.0003,-0.00012
+36,CARROT,"last move: mid, 1 tick",1.18328,-0.00496,-0.03044,7398.0,-0.05544,-0.0354,-0.02363
+36,CARROT,"last move: mid, 5 ticks",2.49871,-0.00759,-0.0354,7398.0,-0.10265,-0.06346,-0.04741
+36,CARROT,"last move: mid, 20 ticks",4.56258,-0.00802,-0.03712,7398.0,-0.12462,-0.08295,-0.07128
+36,CARROT,"last move: ask alone, 1 tick",1.41126,-0.00564,-0.03132,7398.0,-0.04784,-0.02957,-0.02
+36,CARROT,"last move: bid alone, 1 tick",1.40795,-0.00268,-0.01958,7398.0,-0.04525,-0.02984,-0.01969
+36,CARROT,distance: mid minus 20-tick average,2.20391,-0.00721,-0.04056,7398.0,-0.13742,-0.09445,-0.07629
+36,CARROT,distance: mid minus 200-tick average,6.07669,-0.00409,-0.01833,7398.0,-0.12001,-0.15707,-0.17804
+36,CARROT,outer layer: second-level mid minus first,1.08597,-0.00412,-0.00364,7398.0,0.12135,0.06193,0.00839
+36,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.88259,-0.00052,-0.0111,7398.0,-0.05281,-0.03251,-0.08735
+36,CARROT,"book: bid size minus ask size, level 1",0.24194,-0.00267,0.0138,7398.0,0.00831,4e-05,0.00238
+36,CARROT,"book: bid size minus ask size, level 2",0.1904,-0.00387,-0.00467,7398.0,0.00498,0.00358,0.00091
+36,CARROT,makers' inventory: minus its slow average,8.11903,-0.00468,-0.0109,7398.0,0.00117,-0.01498,-0.08879
+36,CARROT,makers' inventory: change over 20 ticks,4.97101,0.00177,0.01579,7398.0,-0.01075,0.01122,-0.03173
+36,CARROT,"crop: futures minus spot, less slow average",3.78274,0.00782,0.04607,7398.0,-0.11228,-0.20372,-0.14638
+36,CARROT,spot leads: spot 5-tick move minus futures',1.37253,-0.01005,-0.03694,7398.0,0.06008,0.06125,0.04865
+36,CARROT,other crops: 5-tick move,0.797,-0.00088,0.00869,7398.0,-0.04635,-0.04334,-0.03259
+36,CARROT,"options: implied forward minus future, less slow average",3.6357,-8e-05,0.01053,7398.0,0.01493,-0.01032,-0.10477
+36,CARROT,weather: 1-tick change in temperature,1.70909,0.00077,0.00821,7398.0,0.01784,0.00691,0.0039
+36,CARROT,weather: 1-tick change in sunshine,124.14906,-0.00655,-0.04784,7398.0,0.00278,0.00361,0.00031
+36,CARROT,weather: 1-tick change in rainfall,0.31686,0.00332,-0.00324,7398.0,0.00225,-0.0006,0.00213
+36,CARROT,weather: 1-tick change in humidity,7.21257,9e-05,-0.00375,7398.0,0.00016,-0.00077,0.00091
+36,CARROT,weather: 1-tick change in wind_speed,4.84829,0.00593,0.0359,7398.0,-0.00091,3e-05,-0.00015
+36,CARROT,weather: 1-tick change in soil_moisture,3.5133,-0.00572,-0.03642,7398.0,-0.00156,0.00027,0.00016
+36,POTATO,"last move: mid, 1 tick",0.79073,0.00128,0.01026,10466.0,-0.07005,-0.04058,-0.0222
+36,POTATO,"last move: mid, 5 ticks",1.59613,0.00098,0.00688,10466.0,-0.10963,-0.06538,-0.03873
+36,POTATO,"last move: mid, 20 ticks",2.85232,0.00199,0.02009,10466.0,-0.12287,-0.08339,-0.04966
+36,POTATO,"last move: ask alone, 1 tick",1.01552,-0.00327,-0.00723,10466.0,-0.05515,-0.03176,-0.01746
+36,POTATO,"last move: bid alone, 1 tick",1.00775,0.00531,0.02303,10466.0,-0.05437,-0.03168,-0.01728
+36,POTATO,distance: mid minus 20-tick average,1.38864,0.00263,0.01708,10466.0,-0.1414,-0.0957,-0.05629
+36,POTATO,distance: mid minus 200-tick average,3.83071,-0.00234,-0.01245,10466.0,-0.11424,-0.14432,-0.08356
+36,POTATO,outer layer: second-level mid minus first,0.86543,-0.00574,0.00571,10466.0,0.1544,0.06827,0.03145
+36,POTATO,"siblings: contract minus the crop's other futures, less slow average",2.65169,0.00463,0.01482,10466.0,-0.05788,-0.0481,0.04736
+36,POTATO,"book: bid size minus ask size, level 1",0.24684,-0.00799,-0.01161,10466.0,0.01972,0.0001,0.00273
+36,POTATO,"book: bid size minus ask size, level 2",0.1905,-0.00663,-0.02414,10466.0,-0.0003,-0.00727,-0.00918
+36,POTATO,makers' inventory: minus its slow average,10.23788,-0.02439,-0.0675,10466.0,0.0045,-0.00872,0.03788
+36,POTATO,makers' inventory: change over 20 ticks,5.59015,-0.01182,-0.03792,10466.0,0.03127,-0.01092,0.00761
+36,POTATO,"crop: futures minus spot, less slow average",5.6657,-0.00617,-0.01824,10466.0,-0.03515,-0.02606,-0.03944
+36,POTATO,spot leads: spot 5-tick move minus futures',2.18577,0.00483,0.01256,10466.0,0.0305,0.0258,0.01299
+36,POTATO,other crops: 5-tick move,0.79841,0.00175,0.00703,10466.0,-0.04834,-0.0432,-0.03174
+36,POTATO,"options: implied forward minus future, less slow average",1.55786,-0.00234,-0.01279,10466.0,-0.02016,-0.05501,-0.0644
+36,POTATO,weather: 1-tick change in temperature,1.70909,0.00147,0.01239,10466.0,0.01597,0.00667,0.00318
+36,POTATO,weather: 1-tick change in sunshine,124.14906,0.00086,0.0082,10466.0,0.0024,0.00384,0.00024
+36,POTATO,weather: 1-tick change in rainfall,0.31686,0.00328,0.04345,10466.0,0.00251,-0.00105,0.00208
+36,POTATO,weather: 1-tick change in humidity,7.21257,-0.00415,-0.02329,10466.0,0.00075,-0.00109,0.00089
+36,POTATO,weather: 1-tick change in wind_speed,4.84829,-0.00922,-0.02128,10466.0,-0.00054,-0.00016,6e-05
+36,POTATO,weather: 1-tick change in soil_moisture,3.5133,-0.00321,-0.03443,10466.0,-0.00079,0.0009,0.00065
+36,BROCCOLI,"last move: mid, 1 tick",1.35905,0.00633,0.03377,9693.0,-0.03036,-0.0157,-0.01978
+36,BROCCOLI,"last move: mid, 5 ticks",2.90028,-0.00103,-0.00843,9693.0,-0.04129,-0.02706,-0.03895
+36,BROCCOLI,"last move: mid, 20 ticks",5.46642,-0.00147,-0.0061,9693.0,-0.03892,-0.02824,-0.06216
+36,BROCCOLI,"last move: ask alone, 1 tick",1.60191,0.003,0.01901,9693.0,-0.02681,-0.01334,-0.01694
+36,BROCCOLI,"last move: bid alone, 1 tick",1.59174,0.00778,0.03845,9693.0,-0.02486,-0.0134,-0.01682
+36,BROCCOLI,distance: mid minus 20-tick average,2.63312,-0.00093,-0.00645,9693.0,-0.04994,-0.03642,-0.06597
+36,BROCCOLI,distance: mid minus 200-tick average,7.84949,-0.00333,-0.01568,9693.0,-0.0662,-0.12687,-0.19864
+36,BROCCOLI,outer layer: second-level mid minus first,1.1733,-0.00896,-0.02573,9693.0,0.10193,0.06077,0.01917
+36,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.68985,-0.00411,-0.01336,9693.0,-0.05512,-0.05002,-0.02881
+36,BROCCOLI,"book: bid size minus ask size, level 1",0.2412,-0.01519,-0.05315,9693.0,0.01207,0.00299,0.01376
+36,BROCCOLI,"book: bid size minus ask size, level 2",0.19118,0.00184,0.006,9693.0,0.00354,0.00149,-0.0003
+36,BROCCOLI,makers' inventory: minus its slow average,7.62786,0.00529,0.04189,9693.0,0.03635,0.03385,-0.06946
+36,BROCCOLI,makers' inventory: change over 20 ticks,4.95598,0.00522,0.03081,9693.0,0.02661,0.03511,0.00773
+36,BROCCOLI,"crop: futures minus spot, less slow average",4.81877,0.00455,-0.00276,9693.0,-0.02242,-0.01204,0.04054
+36,BROCCOLI,spot leads: spot 5-tick move minus futures',1.5393,-0.00182,-0.01001,9693.0,0.01969,0.021,-0.00042
+36,BROCCOLI,other crops: 5-tick move,0.98281,0.00557,0.02713,9693.0,-0.03062,-0.00514,-0.01561
+36,BROCCOLI,weather: 1-tick change in temperature,1.70909,0.00738,0.04175,9693.0,0.01621,0.00761,0.00469
+36,BROCCOLI,weather: 1-tick change in sunshine,124.14906,4e-05,-0.01781,9693.0,0.00391,6e-05,0.00206
+36,BROCCOLI,weather: 1-tick change in rainfall,0.31686,-0.01582,-0.03925,9693.0,-0.0043,0.00037,-0.00482
+36,BROCCOLI,weather: 1-tick change in humidity,7.21257,0.0021,0.02291,9693.0,-0.00767,-0.00177,-0.00295
+36,BROCCOLI,weather: 1-tick change in wind_speed,4.84829,0.00815,0.03352,9693.0,0.00085,0.00056,0.00053
+36,BROCCOLI,weather: 1-tick change in soil_moisture,3.5133,-0.00155,0.00316,9693.0,-0.00184,-0.00131,-0.00076
+37,CARROT,"last move: mid, 1 tick",1.24429,-0.06525,-0.19983,27541.0,-0.03115,-0.00875,-0.00271
+37,CARROT,"last move: mid, 5 ticks",2.64911,-0.10684,-0.32494,27541.0,-0.05153,-0.00764,-0.00062
+37,CARROT,"last move: mid, 20 ticks",5.01425,-0.10566,-0.33599,27541.0,-0.03775,0.00738,0.00233
+37,CARROT,"last move: ask alone, 1 tick",1.46587,-0.05114,-0.18138,27541.0,-0.02564,-0.0074,-0.0023
+37,CARROT,"last move: bid alone, 1 tick",1.46404,-0.05971,-0.18299,27541.0,-0.02728,-0.00747,-0.00228
+37,CARROT,distance: mid minus 20-tick average,2.41304,-0.12895,-0.37701,27541.0,-0.05138,0.0068,0.00218
+37,CARROT,distance: mid minus 200-tick average,7.90226,-0.09602,-0.33121,27541.0,0.00071,0.05152,-0.06377
+37,CARROT,outer layer: second-level mid minus first,1.06532,0.09207,0.35295,27541.0,0.10305,0.05434,0.02545
+37,CARROT,"siblings: contract minus the crop's other futures, less slow average",3.86879,-0.0532,-0.23067,27541.0,-0.04727,-0.05163,-0.06015
+37,CARROT,"book: bid size minus ask size, level 1",0.24315,-0.04679,0.02141,27541.0,0.00652,0.00608,0.00276
+37,CARROT,"book: bid size minus ask size, level 2",0.19085,0.00227,0.02068,27541.0,-0.00383,-0.00344,-0.00113
+37,CARROT,makers' inventory: minus its slow average,21.66429,-0.02548,-0.13907,27541.0,-0.15769,-0.24646,-0.21938
+37,CARROT,makers' inventory: change over 20 ticks,14.53414,-0.06068,-0.20549,27541.0,-0.14301,-0.11336,-0.10455
+37,CARROT,"crop: futures minus spot, less slow average",4.99784,-0.0609,-0.19462,27541.0,0.01265,0.04435,-0.01967
+37,CARROT,spot leads: spot 5-tick move minus futures',1.62976,0.03254,0.09274,27541.0,-0.01048,-0.00454,-0.00813
+37,CARROT,other crops: 5-tick move,0.79189,-0.068,-0.21147,27541.0,-0.01424,0.01336,0.01078
+37,CARROT,"options: implied forward minus future, less slow average",0.77628,0.02188,0.09816,27541.0,0.06591,0.05786,0.04676
+37,CARROT,weather: 1-tick change in temperature,1.69466,0.03164,0.13257,27541.0,0.01417,0.00382,0.00384
+37,CARROT,weather: 1-tick change in sunshine,126.00508,0.00206,0.00978,27541.0,-0.00327,-0.00183,-0.00103
+37,CARROT,weather: 1-tick change in rainfall,0.24164,-0.00121,0.01596,27541.0,-0.00125,-0.00283,-0.00443
+37,CARROT,weather: 1-tick change in humidity,7.16378,-0.00973,-0.02642,27541.0,0.00073,-0.00066,-0.00112
+37,CARROT,weather: 1-tick change in wind_speed,4.93042,-0.00238,0.0042,27541.0,-0.00548,0.00085,-0.00038
+37,CARROT,weather: 1-tick change in soil_moisture,3.56757,0.00767,0.027,27541.0,0.00249,0.00096,-0.00015
+37,POTATO,"last move: mid, 1 tick",0.85233,-0.05955,-0.21073,9160.0,-0.04325,-0.01365,-0.00549
+37,POTATO,"last move: mid, 5 ticks",1.75229,-0.0893,-0.3656,9160.0,-0.06079,-0.01085,-0.00309
+37,POTATO,"last move: mid, 20 ticks",3.24467,-0.09444,-0.4028,9160.0,-0.03635,0.01525,0.00572
+37,POTATO,"last move: ask alone, 1 tick",1.05603,-0.04002,-0.18312,9160.0,-0.03429,-0.01053,-0.0042
+37,POTATO,"last move: bid alone, 1 tick",1.06401,-0.05569,-0.20373,9160.0,-0.03526,-0.0114,-0.00459
+37,POTATO,distance: mid minus 20-tick average,1.57334,-0.11376,-0.4368,9160.0,-0.05656,0.00889,0.00315
+37,POTATO,distance: mid minus 200-tick average,5.15014,-0.1068,-0.49206,9160.0,0.00602,0.049,-0.0381
+37,POTATO,outer layer: second-level mid minus first,0.87427,0.0986,0.50554,9160.0,0.11592,0.05934,0.01907
+37,POTATO,"siblings: contract minus the crop's other futures, less slow average",3.52418,-0.07315,-0.42129,9160.0,-0.01934,-0.03708,-0.01546
+37,POTATO,"book: bid size minus ask size, level 1",0.24522,-0.03078,0.02599,9160.0,0.01414,0.00159,0.00077
+37,POTATO,"book: bid size minus ask size, level 2",0.19083,-0.00391,0.00558,9160.0,-0.00182,-0.00058,-0.00309
+37,POTATO,makers' inventory: minus its slow average,15.53032,-0.04656,-0.28234,9160.0,-0.07325,-0.13346,-0.1817
+37,POTATO,makers' inventory: change over 20 ticks,9.22999,-0.08003,-0.3371,9160.0,-0.0749,-0.04372,-0.08267
+37,POTATO,"crop: futures minus spot, less slow average",5.86486,-0.06317,-0.33374,9160.0,-0.06384,-0.11482,-0.11562
+37,POTATO,spot leads: spot 5-tick move minus futures',2.2319,0.03951,0.21015,9160.0,0.02612,0.03492,0.01812
+37,POTATO,other crops: 5-tick move,0.79333,-0.03421,-0.15657,9160.0,-0.01421,0.01534,0.01127
+37,POTATO,"options: implied forward minus future, less slow average",1.72978,0.02071,0.12471,9160.0,0.0232,-0.014,-0.00079
+37,POTATO,weather: 1-tick change in temperature,1.69466,0.01348,0.08219,9160.0,0.0142,0.00354,0.00365
+37,POTATO,weather: 1-tick change in sunshine,126.00508,-0.00073,-0.01424,9160.0,-0.00242,-0.00212,-0.00137
+37,POTATO,weather: 1-tick change in rainfall,0.24164,0.00629,0.04684,9160.0,8e-05,-0.00148,-0.00363
+37,POTATO,weather: 1-tick change in humidity,7.16378,0.00039,-0.0032,9160.0,0.00077,-0.00077,-0.00109
+37,POTATO,weather: 1-tick change in wind_speed,4.93042,-0.00262,-0.02264,9160.0,-0.00556,0.00115,-0.00039
+37,POTATO,weather: 1-tick change in soil_moisture,3.56757,0.00166,-0.00035,9160.0,0.00234,0.00082,1e-05
+37,BROCCOLI,"last move: mid, 1 tick",1.42097,-0.14616,-0.19535,20810.0,-0.03197,-0.01356,-0.00579
+37,BROCCOLI,"last move: mid, 5 ticks",3.00681,-0.22101,-0.35078,20810.0,-0.04714,-0.01763,-0.00897
+37,BROCCOLI,"last move: mid, 20 ticks",5.62999,-0.17467,-0.42666,20810.0,-0.02732,0.01029,-0.00997
+37,BROCCOLI,"last move: ask alone, 1 tick",1.64001,-0.12852,-0.19678,20810.0,-0.02771,-0.01167,-0.00501
+37,BROCCOLI,"last move: bid alone, 1 tick",1.64956,-0.12404,-0.18561,20810.0,-0.02753,-0.01177,-0.0049
+37,BROCCOLI,distance: mid minus 20-tick average,2.72242,-0.23282,-0.4242,20810.0,-0.04197,-0.00196,-0.01298
+37,BROCCOLI,distance: mid minus 200-tick average,8.84611,-0.14053,-0.44398,20810.0,-0.00332,0.04017,-0.08432
+37,BROCCOLI,outer layer: second-level mid minus first,1.18476,0.09875,0.40829,20810.0,0.10621,0.05542,0.0335
+37,BROCCOLI,"siblings: contract minus the crop's other futures, less slow average",3.59249,-0.04242,-0.21511,20810.0,-0.04262,-0.06284,-0.04428
+37,BROCCOLI,"book: bid size minus ask size, level 1",0.24206,-0.03621,0.0267,20810.0,0.00963,0.00547,0.0058
+37,BROCCOLI,"book: bid size minus ask size, level 2",0.19092,0.00283,0.00908,20810.0,-0.0004,0.00193,0.00211
+37,BROCCOLI,makers' inventory: minus its slow average,18.67833,-0.03985,-0.21476,20810.0,-0.13182,-0.18331,-0.13108
+37,BROCCOLI,makers' inventory: change over 20 ticks,11.36849,-0.06609,-0.26939,20810.0,-0.09202,-0.12078,-0.08567
+37,BROCCOLI,"crop: futures minus spot, less slow average",4.5452,-0.05777,-0.22114,20810.0,0.0532,0.19776,0.07225
+37,BROCCOLI,spot leads: spot 5-tick move minus futures',1.46562,0.04453,0.1745,20810.0,0.01784,-0.02094,-0.03154
+37,BROCCOLI,other crops: 5-tick move,0.99161,-0.0186,-0.08238,20810.0,0.00206,0.05462,0.03781
+37,BROCCOLI,weather: 1-tick change in temperature,1.69466,0.04315,0.19728,20810.0,0.00985,0.00596,0.0038
+37,BROCCOLI,weather: 1-tick change in sunshine,126.00508,0.00617,0.01076,20810.0,0.00433,-0.00181,0.00025
+37,BROCCOLI,weather: 1-tick change in rainfall,0.24164,-0.00065,-0.0131,20810.0,0.00194,-0.00025,-0.00208
+37,BROCCOLI,weather: 1-tick change in humidity,7.16378,-0.00731,-0.02859,20810.0,-0.00229,0.00153,-0.00231
+37,BROCCOLI,weather: 1-tick change in wind_speed,4.93042,-0.00169,0.00796,20810.0,0.00151,0.00236,0.00055
+37,BROCCOLI,weather: 1-tick change in soil_moisture,3.56757,-0.00828,-0.02761,20810.0,-0.00287,-0.00148,-0.00121
