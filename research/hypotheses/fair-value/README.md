@@ -839,6 +839,38 @@ Also reported: the same figures on days 22–29, firings and lots taken a day, a
 
 **What bot days cannot show.** Whether we hear B33 when players are present. B33 trades on the best quote there is, and on Day 37 players' quotes sat inside ours: B33 reached flow v5 four times live, against 16 times for listen v1 in the bot-only backtest of the same day. Other players are named B33 on their own fills too and may take the same quotes on the same tick. Day 38 measures this with no change to the entry, because listen v1's fills name B33 even though it ignores it. Written now: count the BROCCOLI jumps on Day 38 and how many were announced on our quote two ticks before; under a third and the rule is bot-day money only.
 
+### 20 result so far: the file and its local replay (this does not decide the test)
+
+**The file.** `strategies/forward-test/harvest_listen_v1_jump.py`, revision 9150e94, SHA-256 `f5ffac6d…2e63a0`: listen v1 (0b0028f) with 57 added lines and one changed. The submitted file is untouched. Checks before any exchange run: with `JUMP_BOT = None` its local replay of days 22–36 equals listen v1's in every column; the reviewer's fuzz (`scripts/review3/fuzz.py`, now with B33 among the names and sweeps allowed) ran 252,000 ticks in seven configurations with no error, no limit breach and no order crossing our own. The fuzz's first run found the rule sending an order into a one-sided book; the rule now leaves a missing, one-sided or crossed book alone, as the rest of the file does, and that fix is in the tested revision.
+
+**Local replay, days 22–36** (`scripts/replay_named.py`, the harness of section 18; `results/jump-local-by-day.csv`, firings from `scripts/jump_check.py` in `results/jump-local-firings.csv`). The arrivals are the saved runs' fills, so B33 reaches our quote when and where it reached theirs.
+
+| Day | Listen v1 | With the jump rule | Difference | of which spot | basket | futures | Best level only | Jumps | Firings | Followed by a jump |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 22 | 78,913 | 85,019 | +6,106 | +833 | +390 | +4,883 | +2,369 | 9 | 3 | 3 |
+| 23 | 238,266 | 248,281 | +10,015 | +836 | +1,330 | +7,849 | +5,586 | 11 | 11 | 11 |
+| 24 | 92,487 | 97,958 | +5,471 | +330 | +86 | +5,055 | +2,758 | 6 | 5 | 5 |
+| 25 | 69,255 | 77,327 | +8,072 | +1,500 | +606 | +5,966 | +3,596 | 9 | 7 | 7 |
+| 26 | 79,864 | 80,109 | +245 | +145 | +52 | +48 | +245 | 2 | 2 | 2 |
+| 27 | 99,602 | 101,310 | +1,708 | +48 | +64 | +1,596 | +838 | 4 | 1 | 1 |
+| 28 | 55,517 | 60,376 | +4,859 | +710 | +252 | +3,897 | +2,739 | 6 | 5 | 5 |
+| 29 | 19,728 | 30,923 | +11,195 | +2,003 | +960 | +8,232 | +5,535 | 12 | 8 | 8 |
+| **22–29, a day** | 91,704 | 97,663 | **+5,959** | +801 | +468 | +4,691 | +2,958 | 59 in all | 42 | 42 |
+| 30 | 59,333 | 61,897 | +2,564 | +118 | −27 | +2,473 | +933 | 1 | 1 | 1 |
+| 31 | 113,798 | 128,250 | +14,452 | +1,481 | +744 | +12,227 | +6,425 | 11 | 8 | 8 |
+| 32 | 38,431 | 46,680 | +8,249 | +1,439 | +944 | +5,866 | +3,855 | 10 | 7 | 7 |
+| 33 | 165,277 | 166,263 | +986 | +204 | +189 | +593 | +986 | 7 | 4 | 4 |
+| 34 | 93,327 | 102,579 | +9,252 | +380 | +923 | +7,949 | +4,031 | 8 | 6 | 6 |
+| 35 | 50,205 | 52,714 | +2,509 | +325 | −903 | +3,087 | +749 | 8 | 7 | 7 |
+| 36 | 28,627 | 30,255 | +1,628 | +880 | +315 | +433 | +637 | 7 | 3 | 3 |
+| **30–36, a day** | 78,428 | 84,091 | **+5,663** | +690 | +312 | +4,661 | +2,517 | 52 in all | 36 | 36 |
+
+Ahead of listen v1 on 15 of 15 days. The rule fired 78 times, before 78 of the 111 jumps, and every firing was followed by a jump its way on the next tick. On the other occasions B33's fill arrived with the jump already showing (24 times) and the rule did nothing. A firing took about 8 lots of spot, 42 to 56 of futures and 6 or 7 baskets, worth about 1,350 to the next tick's midpoint, or 7,000 a day; handing the lots back costs about 1,200 a day of that. Taking only the best level makes half as much. Four fifths of the gain is in the futures, whose five contracts have the room.
+
+**Day 37 in the local replay** (flow v5's live arrivals): identical to listen v1, +5,572. The rule never fired. On the live day B33 reached flow v5's quotes four times, three of them on the basket, and its one BROCCOLI trade (tick 8,007, two ticks before the jump at 8,009) was on a bid above where listen v1's one lot would have rested. That is one BROCCOLI trade heard for ten jumps, against 16 in the bot-only backtest of the same day.
+
+**Not yet run: the exchange's own backtests**, which are what J1 to J5 are judged on. They need the signed-in exchange page on Marco's computer, which could not be reached when the file was ready (December 7, about 8:40 PM Eastern).
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
