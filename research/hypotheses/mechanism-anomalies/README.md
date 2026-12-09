@@ -1,6 +1,6 @@
 # Mechanism anomalies: where the market departs from a naive model, and why
 
-**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** flow v5, the tripwire (section 6), passed its test and was submitted as the Day 37 entry at Marco's request on December 7 at 11:44 AM ET. **Day 37 live result (section 7): −11,232.** The basket made +8,715; the option quotes, unchanged since flow v1, lost 21,552, nearly all of it to one player. Flow v4 (section 5) gained about 4.7 thousand a day over flow v1 but missed its pass rule by one day. **Day 38 (section 18):** every check registered in sections 14, 16 and 17 was run once on Day 38's files; takes at the bots' quotes after dips paid again, futures takers followed the temperature forecast more than on Day 37, a take's size does not push the price at one tick (open beyond that), and spot CARROT's drift with temperature held on a fresh day.
+**Author:** Claude (lead agent), December 6–7. **Asked by Marco:** stop following flow as a pattern; think about how the market is built, plot distributions that are not simply normal or uniform, and work back from each oddity to its cause. **Status:** flow v5, the tripwire (section 6), passed its test and was submitted as the Day 37 entry at Marco's request on December 7 at 11:44 AM ET. **Day 37 live result (section 7): −11,232.** The basket made +8,715; the option quotes, unchanged since flow v1, lost 21,552, nearly all of it to one player. Flow v4 (section 5) gained about 4.7 thousand a day over flow v1 but missed its pass rule by one day. **Day 38 (section 18):** every check registered in sections 14, 16 and 17 was run once on Day 38's files; takes at the bots' quotes after dips paid again, futures takers followed the temperature forecast more than on Day 37, a take's size does not push the price at one tick (open beyond that), and spot CARROT's drift with temperature held on a fresh day. **Makers and takers (section 19):** on both live days the other entrants' money is in orders that cross to the bots' quotes (+260 to +492 thousand at the close); the resting side inside the spread kept −60 to +67 thousand, and Attis and Susie crossed the mid on 89 to 98% of the lots they traded with us.
 
 **Days.** Discovery on bot days 22–29. Check on bot days 30–36, with the rule written down in section 4 before those days were read. The six player days were not used anywhere in this topic.
 
@@ -762,6 +762,75 @@ All three of section 14's statements hold again at 5 and 20 ticks: the price mov
 **Review.** A second Claude agent (same model, separate context) on 1a16b0f, from the raw files with its own code. Reproduced independently: the removal of our takes (Day 37 623 prints and 3,220 lots, Day 38 5,201 and 16,461), the size test's 6,114 crop-ticks and every slope to four decimals, the takers table (+288,793 and +492,130, rounding), the take-side correlations (0.750, 0.795, 0.689 with its own forecast code; the repository's forecast function equals its own to 1e-13, and changing readings after a tick leaves the forecast at that tick unchanged), the shift check, the 5-tick forecast correlations, and the drift correlations, placebo and bands. Reran: `flow_response.py` with its own Day 38 tape; the 135 bot-day rows are unchanged and the Day 38 rows equal the tables here. Not checked: the drift paper rule, the named players' gains. No look-ahead found. Its corrections, applied above: the size test's wording and design (its alternative design and standard errors are quoted), the classification of takes and the comparison with the entrants' P&L, the burst ratio, the 100-tick control, the paper taker's trades, the few hot samples, the reading's "every point", the basket's drift, and that section 14's coefficients include our takes. Its scripts are in [`fair-value/scripts/review7/`](../fair-value/scripts/review7/) (`a1_*` size test, `a2_*` takers, `a3_*` and `lookahead.py` temperature takes, `a4_*` drift).
 
 **Question for the next reviewer.** Does `size_push.py` pick the right crop-ticks (every print in the crop's far futures a one-way take at the best quote, each contract cleared to exactly the displayed size), and does an independent count of those ticks on Day 38 give the same slope at one and two ticks?
+
+## 19. Are the winners market makers? Makers and takers on Days 37 and 38
+
+**Asked by Marco, December 8, 9:29 PM ET:** "I think what they're really doing is just market making and target the fair value correctly. But somehow we are still never able to figure out the correct fair value and make a good enough bid-ask spread to capture all the profit. Verify if this is true that Attis and Susie are primary market makers, or their trading pattern reveals some different strategy." **Author:** Claude (lead agent). A description of the two live days from the exchange's files. Nothing was fitted, nothing was built, and no live submission was made.
+
+**The two predictions.** If the winners are market makers with a good fair value, most of their lots are fills on their own resting quotes, they earn the edge at the fill, and the resting side of trades inside the bots' spread keeps money afterwards. Section 12's reading of Day 37 predicts the opposite: the winners cross the middle of the market on most lots, they pay at the fill, and the money sits in orders that take the bots' quotes.
+
+**What the files can show.** The tape names nobody; only our own fills name the other side. Each print is placed against the bots' best quotes at its tick. *At the bots* means the price is at or through the bots' best bid or ask: an order priced to cross the whole spread. *Inside* means the price is strictly between them: at least one side was an order priced inside the spread. The *taker* is the side that crossed the mid (bought above it or sold below it) and the *maker* is the other side. Every fill of ours is removed from the tape first, so the tables are everyone else. Section 12 kept the lots where others hit our quotes, which is why its Day 37 totals differ a little. Results are against mid prices.
+
+**Where the other entrants' money is.**
+
+| | Day 37 | Day 38 | Bot days 34–36, a day |
+|---|---:|---:|---:|
+| Lots at the bots' quotes | 104,591 | 197,325 | 81,204 |
+| Spread those takers paid | 319,461 | 587,789 | 270,120 |
+| Takers' result after 500 ticks, spread paid | **+388,314** | **+304,384** | −228,225 |
+| Takers' result at the close | +260,358 | +491,976 | −222,915 |
+| Lots inside the spread | 111,644 | 151,066 | 0 |
+| Edge those makers collected at the fill | 138,725 | 208,575 | |
+| Makers' result after 500 ticks | **+780** | **−59,718** | |
+| Makers' result at the close | +67,030 | −54,837 | |
+| What the other entrants made that day (leaderboard) | 403k | 517k | |
+
+By family the takers at the bots' quotes were ahead after 500 ticks in every family on both days (Day 37: basket +13.2 a lot, crops +3.8, futures +2.4, options +2.4; Day 38: +6.5, +1.9, +1.0, +2.2). The makers inside the spread were ahead in the basket, futures and options on Day 37 and behind in the crops; on Day 38 they were behind in the basket, crops and futures and level in options. Split by distance from the mid (thirds of the half spread, [`makers-takers-bands.csv`](results/makers-takers-bands.csv)), no band keeps its edge in every family on both days: the innermost third of futures and options did (+0.7 to +2.1 a lot at 500 ticks), the crops lost in the inner two thirds on both days, and the outer third of futures lost 2.5 and 3.7 a lot.
+
+On bot days nothing prints inside the spread, and the orders that take the bots' quotes are the taker bots, which lose their spread. On the live days the same kind of order makes money. The taker bots are still there on a live day and the tape cannot tell them from players, so the players' share of the takers' result is at least what the table shows if the taker bots still lose.
+
+**By name: our own fills.** A player who trades with us either crossed the mid to do it (it paid) or earned the edge (we crossed the mid). "With a take" is the share of its lots on ticks where the rest of the tape also shows a take at the bots' quote in the same product and direction; across all ticks that happens in 5% of crop cells and 6% of futures cells on Day 38.
+
+| Day | Player (its P&L that day) | Lots with us | It crossed the mid | It paid, a lot | Its result at 100 ticks | at 500 ticks | Mid's move its way in the 100 ticks before | With a take |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 38 | Attis (+292.9k) | 1,956 | 97% | 1.35 | +1.71 | +3.43 | −3.3 | 43% |
+| 38 | Susie (+191.3k) | 1,558 | 98% | 1.45 | +1.73 | +2.41 | −2.8 | 36% |
+| 38 | Thomas (+67.7k) | 2,928 | 99% | 1.92 | +2.82 | +3.87 | −5.0 | 93% |
+| 38 | Frank (+71.4k) | 1,530 | 98% | 1.31 | +0.65 | +0.93 | −2.0 | 28% |
+| 38 | Buju (−104.1k) | 430 | 26% | | | | | |
+| 38 | Arien (−1.9k) | 97 | 40% | | | | | |
+| 37 | Attis (+175.7k) | 1,855 | 92% | 0.94 | +0.85 | +2.11 | −0.2 | 21% |
+| 37 | Susie (+168.6k) | 2,547 | 89% | 1.57 | +1.49 | +4.57 | −2.3 | 4% |
+| 37 | Thomas | 423 | 100% | 2.33 | +4.47 | +9.18 | −2.1 | 100% |
+
+Results are after what the player paid, for the lots where it crossed the mid. The two players we met mostly on the earning side are Buju (320 of 430 lots, +3.20 a lot at the fill, −3.97 after 500 ticks) and Arien (58 of 97, +2.84, −9.2), the two who lost money on Day 38. Attis earned the edge on 59 lots and Susie on 31. In crops on Day 38, Attis, Susie and Frank met our one-lot quote with no take at the bots' quote on the same tick about three times in four (with a take: 23%, 26%, 28%); in futures and the basket they came with a take 71 to 100% of the time. Thomas comes with a take nearly always. Where our resting quote was filled at the bots' own price, one tick better for us than our quote (the other order was priced at the bots' quote), the lots were Thomas 621, Susie 129, Attis 105 on Day 38.
+
+**Against our own signal (Day 38, the entry replayed).** Of the lots where they crossed the mid to trade with us:
+
+| | We had no side | The same side as ours | Against our side |
+|---|---:|---:|---:|
+| Attis: lots, and its result at 500 ticks | 814, +1.86 | 633, +5.07 | 437, +3.90 |
+| Susie | 752, +1.44 | 449, +4.67 | 310, +1.18 |
+| Thomas | 910, +4.34 | 1,056, +8.14 | 931, −1.45 |
+| Frank | 808, +1.26 | 389, −0.52 | 296, +1.93 |
+
+**Inventory.** The files show no player's position. Against our quotes alone, on Day 38 their fills come in one-way runs: 79 to 88% of Attis's, Susie's and Frank's crop fills are on the same side as that player's previous fill in the product. Susie bought 177 more POTATO from our quotes than she sold to them and the running net travelled 191 lots; Attis sold 135 more than he bought (range 156); Frank sold 92 more CARROT (range 111). The limits are 100 and 80 lots each way. Thomas in futures is close to two-way (56 to 60% same side, net under 30). The exchange's inventory columns for the bot makers swing one to two times as far on the live days as on bot days ([`makers-takers-inventory.csv`](results/makers-takers-inventory.csv)) and cannot separate players from taker bots, so they add nothing by name.
+
+**Reading.** The winners are not earning the spread. On both days the orders that crossed to the bots' quotes took +260 to +492 thousand, about what the other entrants made in total, and the resting side of everything that printed inside the spread took between −60 and +67 thousand. By name, Attis and Susie crossed the mid on 89 to 98% of the lots they traded with us, paid 0.9 to 1.6 a lot to do it, and were ahead 2.1 to 4.6 a lot 500 ticks later. The players we did find resting inside the spread lost money. Day 38 says the same as Day 37.
+
+What holds in Marco's idea is the fair value. They act on a price of their own that differs from the bots' mid, and they are right about it: the mid moved 2 to 5 against them over the 100 ticks before they traded and their way afterwards. In the crops they often do not cross the whole spread; their order is priced short of the bots' quote, which is where our one-lot quotes sit. So in the crops the order looks like a quote around a different fair value. But the profit is the move that follows, not the spread: a quote that earns the edge at the fill, ours or anyone's, kept nothing on these days.
+
+Their fair value is not our signal. On Day 38, 43 to 53% of Attis's, Susie's and Frank's lots came when our signal had no side and a fifth to a quarter went against it; Attis and Susie made money in all three cases. It is not a moving average of the price either: their side agrees with the sign of (average − mid) on 50 to 78% of lots across spans of 20 to 1,000 ticks, and for Attis's futures on Day 37 on fewer than half (a scratch check, no table). Sections 12 to 16 already found what it partly is: takes come after a short fall and before a recovery, and in futures they follow the temperature forecast.
+
+**Other explanations, and what would tell them apart.** A quoter around a better fair value and a taker with a forecast send the same orders when their price is far from the mid, so the fills against us cannot separate them. They differ when the price is near the mid: the quoter rests on both sides there and collects from taker bots, the forecaster is absent. The resting side's result is the evidence for the second, with one caution: it is a total over all players, and a profitable quoter could be hidden behind a losing one of similar size (Buju lost 104 thousand on Day 38). Our own takes meet the bots' quotes before any player's, so our fills cannot show how much a player rests.
+
+**Registered for Day 39's files** (one run, same script): takers at the bots' quotes ahead after 500 ticks in all four families; the resting side inside the spread below +70 thousand at 500 ticks and at the close; Attis and Susie cross the mid on at least 85% of the lots they trade with us.
+
+**Limits.** Two live days. Names only where a player met our orders, which were one-lot quotes on Day 38 and flow v5's larger quotes on Day 37. Mid prices, not the exchange's marks. Prints at the mid (about 4 to 6% of inside lots) have no taker and are left out of the results. A print inside the spread between two players is zero-sum between them, so the makers' totals mix lots lost to other players with lots won from taker bots.
+
+**Reproduce.** `HARVEST_DATA=<round 3 root> python3 scripts/live/makers_takers.py OUT DAY37_DIR:37 DAY38_DIR:38 --sides 38` writes the six `makers-takers-*.csv` tables here. The live-day files are not in the repository.
+
+**Review.** Not yet reviewed by a second agent. **Question for the reviewer:** rebuild the tape without our fills and the at-the-bots and inside totals from the raw files with your own code, and check whether classing the taker by the side of the mid can turn the sign of the makers' result inside the spread (for example when the bots' quote moved within the tick).
 
 ## What this does and does not show
 
