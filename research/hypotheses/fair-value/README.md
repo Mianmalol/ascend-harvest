@@ -1395,6 +1395,19 @@ Being choosy loses: waiting for the cheapest tenth of ticks gives back more in d
 
 **The trader, and its test written before it is run.** [`harvest_listen_v1_patient.py`](../../../strategies/forward-test/harvest_listen_v1_patient.py) is the entry plus the first arm: a take that builds a position waits while the tick is dearer than its group's frozen median cost, for up to 5 ticks from the first tick the take was wanted; jump takes and the lot handed back at the full limit never wait; with `PATIENT = 0` it takes the entry's code path. Comparator the entry in the local replay, days 22–36 and Days 37 and 38 with live arrivals. **Pass rule:** fill logs equal the entry's on days 22–36 with `PATIENT = 0`; ahead of the entry on days 30–36 by at least 1,000 a day and on at least 5 of 7 days; and not behind the entry on Days 37 and 38 taken together. Days 22–29 are reported as the design block. If it passes it is a candidate for the exchange's own backtests, which need Marco's signed-in page; a submission needs his request.
 
+**Result of the replay: it passes, by a small margin** ([`patient-replay.csv`](results/patient-replay.csv); `replay_named.py` on days 22–38 for both files).
+
+| A day | Entry | Patient takes | Difference | Days ahead |
+|---|---:|---:|---:|---:|
+| Days 22–29 (design) | 97,663 | 99,761 | +2,098 | 6 of 8 |
+| Days 30–36 (test) | 84,091 | 85,508 | **+1,417** | 6 of 7 |
+| Day 37 | 5,572 | 7,026 | +1,454 | |
+| Day 38 | 46,732 | 51,020 | +4,288 | |
+
+Against the pass rule: fill logs with `PATIENT = 0` equal the entry's on all 17 days; days 30–36 are ahead by 1,417 a day on 6 of 7 days (the rule asked 1,000 and 5); Days 37 and 38 are both ahead. Over the 15 bot days the gain is +1,780 a day (standard error 674, ahead on 12, median +1,473), about 2% of the day's result and a little under the paper sizing (2,300 and 2,465): spot +1,059, basket +263, futures +458. The worst day is day 31 (−3,284) and the best day 27 (+6,998), so single days swing by more than the mean. The rule takes about 1% fewer lots (15,419 against 15,673 a day), hears the trusted bots as often (206 against 206 fills a day) and rests as many lots. Local CPU rises from about 55 to 61 microseconds a call in this harness (noisy; the exchange's figure is needed).
+
+**What this is and is not.** A small, mechanical saving on the spread bill, not a forecast: it holds on 14 of 17 days and on both live days, and the test block alone is 1.3 standard errors from zero. Not yet run in the exchange's own backtests, which is where CPU and the official fills are measured. **Not submitted; the entry is unchanged.**
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
