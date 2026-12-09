@@ -65,6 +65,7 @@ NEW_W = 0.4                        # weight of a followed name's fill
 H = (100, 100, 500)                # scoring horizon and fade of a followed name: crops, basket, futures
 EP_MIN, EP_TODAY, Z_ON, Z_OFF, X_ON, X_OFF = 10, 5, 3.0, 2.0, 1.0, 0.5
 WINDOW = 1                         # 1: an episode is one horizon from its first fill; 0: it ends at a pause (the entry)
+PFLIP = 1                          # -1: a followed player's fills count the wrong way (the control)
 WIDE = 1 << 14                     # quote cache key; two books can only share a key if a spread exceeds this
 EVERY = 4                          # with no trusted fill, confidence is read again every this many ticks
 
@@ -370,7 +371,7 @@ class Trader:
             ep[1] += 1
             self.due.setdefault(t - 1 + H[f], []).append((card, k, s, (pb[k] + self.pa[k]) / 2, (self.pa[k] - pb[k]) / 2, ep))
             if card[7]:
-                adds.append((self.pbase + g, s * NEW_W * FLIP))
+                adds.append((self.pbase + g, s * NEW_W * FLIP * PFLIP))
             return
         if t - card[5] >= H[f]:                          # a new episode: close the last one
             if card[6]:
@@ -382,7 +383,7 @@ class Trader:
         card[5] = t
         self.due.setdefault(t - 1 + H[f], []).append((card, k, s, (pb[k] + self.pa[k]) / 2, (self.pa[k] - pb[k]) / 2))
         if card[7]:
-            adds.append((self.pbase + g, s * NEW_W * FLIP))
+            adds.append((self.pbase + g, s * NEW_W * FLIP * PFLIP))
 
     def _fold(self, card, ep):
         card[0] += 1

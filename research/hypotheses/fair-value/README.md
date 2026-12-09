@@ -1334,6 +1334,26 @@ The first tick is worth 9.9 thousand a day, almost all of it the jump rule (BROC
 
 CARROT's gain comes mostly from day 23, the hottest day (+9,672). Pointing the lean at every tick with no side set, not only the stale ones (`--every`), loses in all four products (−3.7 to −6.8 thousand a day). **Not built:** about a thousand a day in one product, carried by one day, is less than a candidate needs, and every turn of a 78-lot position pays about 220 in spread against a forecast that explains a few percent of the move. Days 30–36 were not read for this.
 
+## 26. Players who never pause: windowed episodes on the scorecard (the test, written before any run)
+
+**Why.** Section 21 found a flaw in the entry's player scorecard: an episode closes only at a pause of one horizon (100 ticks in crops and the basket, 500 in futures), so a player who trades with our quotes all day has one endless episode and can never reach the ten episodes needed to be followed. On Day 38 that kept out Thomas (1,760 futures fills) and Attis (536). The mechanism note's section 19 shows both were ahead 3 to 4 a lot 500 ticks after trading with us. Marco asked on December 8 at 9:27 PM ET whether more edges can be found; this is the first lead on the list. Author: Claude (Fable 5.2). **Written before the variant was run on any day.**
+
+**Hypothesis.** If an episode is counted as one horizon from its first fill, whatever the pauses, the players who lead prices qualify during the day, and following them adds to the day's result after the spread.
+
+**Variant.** [`harvest_listen_v1_cont.py`](../../../strategies/forward-test/harvest_listen_v1_cont.py): the entry (revision 9150e94) plus the `WINDOW` switch. No constant is new or changed: the horizons, the ten-episode minimum, the five episodes today, the entry and exit scores and the weight of a followed fill are the entry's. `PFLIP = -1` counts a followed player's fills the wrong way and is the control. With `WINDOW = 0` the file takes the entry's code path.
+
+**Comparator and days.** The entry in the local replay with live arrivals ([`replay_named.py`](scripts/replay_named.py)) on Days 37 and 38. On bot days there are no players, so the variant must send the entry's orders; that is checked on days 22–36 by comparing fill logs, and is a check of the code, not evidence. There is no bot-day design block for this question because bots are not scored, so the only evidence is the two live days, read once each.
+
+**Runs.**
+
+- **T1.** `WINDOW = 1` with the entry's seeds (the Day 37 basket episodes of Thomas, Susie and Attis), Day 37 and Day 38.
+- **T2.** Day 38 with seeds carried from Day 37: every scorecard at the end of T1's Day 37 run (episodes counted, their sum and sum of squares, fills scored) becomes that player's seed for Day 38. This is how the file would be prepared for a next day.
+- **Control.** T2 with `PFLIP = -1`.
+
+**Pass rule.** The variant becomes a candidate to put in front of Marco only if all four hold: (1) fill logs equal the entry's on days 22–36; (2) T2 is ahead of the entry on Day 38 by at least 5,000; (3) the control is behind T2; (4) T1 on Day 37 is not behind the entry by more than 2,000. Otherwise it is recorded as failed and left. Also reported whatever the outcome: who qualified, in which family and at what tick, and the result of the stretches a player led (moves and spread).
+
+**Limits known beforehand.** One day is out of sample for T2. Day 37's named fills come from flow v5's quotes, which were larger and placed differently from this trader's. Section 19's sizing is not encouraging: after a player's fill the mid moves 2 to 6 its way over 500 ticks, and following costs about 2.4 to 2.9 a lot in spread each way.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
