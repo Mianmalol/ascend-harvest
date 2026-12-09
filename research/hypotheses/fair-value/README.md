@@ -1354,6 +1354,23 @@ CARROT's gain comes mostly from day 23, the hottest day (+9,672). Pointing the l
 
 **Limits known beforehand.** One day is out of sample for T2. Day 37's named fills come from flow v5's quotes, which were larger and placed differently from this trader's. Section 19's sizing is not encouraging: after a player's fill the mid moves 2 to 6 its way over 500 ticks, and following costs about 2.4 to 2.9 a lot in spread each way.
 
+**Result: failed. Following the players the right way costs more spread than the moves pay; the entry stays.** One run of each, [`cont_test.py`](scripts/cont_test.py), tables [`cont-runs.csv`](results/cont-runs.csv), [`cont-followed.csv`](results/cont-followed.csv), seeds [`cont-seeds.json`](results/cont-seeds.json).
+
+| Run | Day | Total | Spot | Basket | Futures | Lots taken |
+|---|---:|---:|---:|---:|---:|---:|
+| Entry | 37 | 5,572 | −3,508 | −3,110 | 12,190 | 2,915 |
+| T1 | 37 | 5,572 | −3,508 | −3,110 | 12,190 | 2,915 |
+| Entry | 38 | 46,732 | −10,293 | 25,970 | 31,056 | 16,374 |
+| T1 | 38 | 25,726 | −25,426 | 22,357 | 28,796 | 45,159 |
+| T2 | 38 | **22,118** | −24,566 | 17,554 | 29,131 | 45,553 |
+| Control | 38 | −129,497 | −91,450 | −36,012 | −2,036 | 38,522 |
+
+Against the pass rule: (1) fill logs equal the entry's on all 15 bot days: holds. (2) T2 ahead of the entry on Day 38 by 5,000: **fails**, it is 24,614 behind. (3) The control behind T2: holds, by 151,615. (4) T1 on Day 37 within 2,000 of the entry: holds, it is equal (on Day 37 only the three seeded basket players qualified, and the stretches they led took the same orders). Rule 2 decides: not a candidate.
+
+The switch did what it was written for. In T2 on Day 38 the players followed were Attis, Susie and Thomas in the basket from ticks 705 to 1,039, Frank, Susie and Thomas in the crops from ticks 2,175 to 2,801, Thomas in futures from tick 6,189, Attis in the crops from 9,645 and Susie in futures from 9,800. The stretches a player led made +41,609 in price moves and paid 106,131 in spread on 35,711 lots taken; the entry took 16,374 lots all day. The control shows the direction is information: followed the wrong way the same stretches made −76,981 in moves. So these players do lead the price, by about a third of what it costs to follow them by taking. This matches the mechanism note's section 19: they pay 1 to 2 a lot to get in and are ahead 2 to 4 after 500 ticks, and a follower pays a whole spread one tick later for what is left.
+
+**Limits.** One live day decides it, and T2's seeds come from flow v5's quotes on Day 37. The weight of a followed fill and the horizons were the entry's and were not tuned; a slower follow (a higher bar, or only the futures) was not tried, because choosing it now would be choosing on Day 38. **Review.** Not yet reviewed by a second agent. **Question for the reviewer:** does the windowed scorecard count each fill's outcome once and only once, and does `PFLIP` change nothing but the sign of a followed player's fills?
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.

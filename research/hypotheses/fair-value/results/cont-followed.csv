@@ -1,0 +1,51 @@
+run,day,player,family,followed_from_tick,still_followed_at_close,ticks,lots_taken,moves,spread
+T1,37,Thomas,basket,4544.0,True,,,,
+T1,37,Susie,basket,4923.0,True,,,,
+T1,37,Attis,basket,9495.0,True,,,,
+T1,37,(stretches a player led),basket,,,1026.0,168.0,2993.5,977.5
+T1,38,Susie,basket,754.0,True,,,,
+T1,38,Thomas,basket,1261.0,True,,,,
+T1,38,Frank,crops,2169.0,True,,,,
+T1,38,Susie,crops,2379.0,True,,,,
+T1,38,Thomas,crops,3912.0,True,,,,
+T1,38,Thomas,futures,6299.0,True,,,,
+T1,38,Attis,crops,9645.0,True,,,,
+T1,38,Susie,futures,9800.0,True,,,,
+T1,38,(stretches a player led),CARROT,,,3643.0,8177.0,6391.5,22593.0
+T1,38,(stretches a player led),POTATO,,,4814.0,12736.0,12328.0,28989.0
+T1,38,(stretches a player led),BROCCOLI,,,4896.0,4840.0,4058.5,15930.5
+T1,38,(stretches a player led),basket,,,4520.0,2989.0,18443.5,17916.5
+T1,38,(stretches a player led),CARROT futures,,,1329.0,1217.0,697.0,3704.0
+T1,38,(stretches a player led),POTATO futures,,,649.0,2984.0,2688.0,7743.0
+T1,38,(stretches a player led),BROCCOLI futures,,,833.0,2517.0,3907.0,8736.5
+T2,38,Attis,basket,705.0,True,,,,
+T2,38,Susie,basket,753.0,True,,,,
+T2,38,Thomas,basket,1039.0,True,,,,
+T2,38,Frank,crops,2175.0,True,,,,
+T2,38,Susie,crops,2238.0,True,,,,
+T2,38,Thomas,crops,2801.0,True,,,,
+T2,38,Thomas,futures,6189.0,True,,,,
+T2,38,Attis,crops,9645.0,True,,,,
+T2,38,Susie,futures,9800.0,True,,,,
+T2,38,(stretches a player led),CARROT,,,3748.0,8239.0,6066.5,22633.5
+T2,38,(stretches a player led),POTATO,,,4771.0,13127.0,12286.5,29811.0
+T2,38,(stretches a player led),BROCCOLI,,,5020.0,4362.0,3310.0,14289.5
+T2,38,(stretches a player led),basket,,,4927.0,3278.0,13665.5,19795.5
+T2,38,(stretches a player led),CARROT futures,,,1165.0,1227.0,1565.0,3817.5
+T2,38,(stretches a player led),POTATO futures,,,652.0,3744.0,2300.5,9730.5
+T2,38,(stretches a player led),BROCCOLI futures,,,664.0,1734.0,2415.0,6053.5
+control,38,Attis,basket,705.0,True,,,,
+control,38,Susie,basket,753.0,True,,,,
+control,38,Thomas,basket,1144.0,True,,,,
+control,38,Frank,crops,2175.0,True,,,,
+control,38,Susie,crops,2238.0,True,,,,
+control,38,Thomas,crops,2781.0,True,,,,
+control,38,Thomas,futures,6189.0,True,,,,
+control,38,Attis,crops,8497.0,True,,,,
+control,38,(stretches a player led),CARROT,,,5006.0,8043.0,-16310.0,21807.0
+control,38,(stretches a player led),POTATO,,,5202.0,9592.0,-15746.5,22030.5
+control,38,(stretches a player led),BROCCOLI,,,5335.0,3831.0,-5987.0,12579.5
+control,38,(stretches a player led),basket,,,5632.0,3479.0,-25641.0,20941.0
+control,38,(stretches a player led),CARROT futures,,,2045.0,1752.0,-10092.0,5375.0
+control,38,(stretches a player led),POTATO futures,,,1235.0,1561.0,-4387.5,4014.0
+control,38,(stretches a player led),BROCCOLI futures,,,391.0,709.0,1183.0,2447.5
