@@ -1480,6 +1480,30 @@ The account record now carries a second board, labelled as the standings **witho
 
 One live day at +17 thousand after one at +45 thousand, with the same file. Nothing here was predicted beforehand except by the registered checks, which wait for the files. Two things to carry into them, as questions and not as findings: whether the futures loss is B47 failing to lead or the position held after the signal lapsed (section 22's four-way split answers it), and whether the slow exit and the patient-takes copy would have been ahead (sections 23 and 27).
 
+## 30. Day 39 traced back, and futures that defer to the spot side (the test, written before the trader is run)
+
+**Kind of work:** Marco asked, after Day 39, to "back track gains and losses and see if we can find edges we previously missed". Author: Claude (Fable 5.2), December 9, 2026. The account of the day comes first (below, once run); then one idea that the account suggested, sized on design days only, and the test for it written here before the trader is run on any day.
+
+**The idea, and where it came from.** On Day 39 the futures lost in three long stretches where B47 had them long while the same crop's spot side, set by the other trusted bots, was short (section 29). The entry sets a crop's spot side and its futures side from different voices and never compares them. Day 39 suggested the idea, so Day 39 can only describe it.
+
+**Sizing on design days 22–29** ([`scripts/conflict_size.py`](scripts/conflict_size.py), the entry's replay with a probe that changes nothing; `results/conflict-design.csv`). What each futures group's position made, a day, split by the state of the same crop's spot side:
+
+| Futures side | Spot side agrees | Spot side not set | Spot side set against | Days negative when against |
+|---|---|---|---|---|
+| set | +30,250 | +25,231 | +230 | 6 of 8 |
+| lapsed (position held) | +6,182 | −1,110 | −5,939 | 7 of 8 |
+
+The futures earn their money when the spot side agrees or is silent. When the spot side is set against them they earn nothing while their own side is set and lose about 5.9 thousand a day once it has lapsed. The spot side is not hurt the other way round: spot positions set against the futures side still made +13,354 a day (0 of 8 days negative). So when the two disagree, the spot voices are the ones to believe. This is position money only; acting on it costs spread.
+
+**The trader.** [`harvest_listen_v1_agree.py`](../../../strategies/forward-test/harvest_listen_v1_agree.py) is the entry with one switch, `AGREE`; `AGREE = 0` sends the entry's orders. When a crop's spot side is set against its futures (the futures' side, or the sign of their net position when that side has lapsed): `AGREE = 1` stops the futures building or topping up that way and keeps the position; `AGREE = 2` takes the futures flat. Groups a followed player leads are left alone.
+
+**The test, written before any run of this file.** Comparator: the entry (9150e94) in the same local replay, with the same arrivals.
+1. `AGREE = 0` must give the entry's fills exactly on days 22–29.
+2. Design days 22–29 choose between `AGREE = 1` and `AGREE = 2`: the one with the larger mean gain over the entry. If neither gains 1,000 a day, the idea stops there and days 30–36 are not read for it.
+3. Test days 30–36, the chosen value only: **pass** if it is ahead of the entry by at least 1,000 a day on average and on at least 5 of the 7 days.
+4. Days 37 and 38 are reported as live checks; Day 39, which suggested the idea, is reported and cannot count.
+5. If it passes, the exchange's own bot-only backtests of days 22–36 are run from the signed-in page, and a second agent reviews the same commit. Nothing is submitted without Marco's request.
+
 ## Handoff
 
 - **Author:** Claude (Fable 5.2), thread "Rebuild strategy from first principles". **Review:** a second Claude agent (same model, separate context) made an independent calculation of section 5 from the raw files, reran the author's code, and spot-checked `results/horizons.csv` for B45 and B47; it read, and did not recalculate, sections 2, 4, 6 and 7. Its findings are in section 5 and `results/review.csv`. Its proposed next test: official backtests of days 29 and 33 with the rule logged on paper inside the engine and one real order for the displayed size, compared with `follow.py` on that run's own fill export.
