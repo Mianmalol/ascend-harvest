@@ -25,7 +25,7 @@ Only a fill on one of our resting quotes counts, for bots and players alike; our
 Players. A name that is not a bot code is scored on its fills against our resting quotes: the move its way after
 100 ticks (500 for futures) in half-spreads, counted by episode. In the entry an episode ends at a pause of one
 horizon, so a player who never pauses has one endless episode and can never qualify. With WINDOW on, an episode is the
-fills of one horizon from its first fill, whatever the pauses, and it counts once all its outcomes are in. It is followed while its episode score and mean lead are high enough, and then each of its fills adds
+fills of one horizon from its first fill, whatever the pauses, and its sum is folded into the card once all its outcomes are in; until then it counts with the outcomes read so far. It is followed while its episode score and mean lead are high enough, and then each of its fills adds
 NEW_W to a separate tally that fades quickly. When that tally fades, a position it caused goes back to where it stood
 before the player's tally took over.
 SEEDS are the Day 37 basket episodes of three players, which leave them just under the line.
