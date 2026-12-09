@@ -1,0 +1,5 @@
+day,block,product,mean_temperature,corr,day_move,paper_main,lots_main,turns_main,flipped_main,paper_wide,lots_wide,turns_wide,flipped_wide,paper_main_3_ticks_late
+38,Day 38,CARROT,20.31,0.376,5.0,9267.0,1520,10,-17439.0,-839.0,80,1,426.0,9632.0
+38,Day 38,POTATO,20.31,0.133,-2.0,4662.0,1100,6,-9674.0,0.0,100,1,-421.0,4747.0
+38,Day 38,BROCCOLI,20.31,0.056,45.5,-614.0,760,10,-4492.0,1630.0,40,1,-1901.0,-365.0
+38,Day 38,VEGGIE_BASKET,20.31,0.268,46.0,10722.0,570,10,-17459.0,845.0,30,1,-1173.0,10976.0

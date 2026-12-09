@@ -6,7 +6,7 @@ Model, fitted on days 22-29 only, per crop: one-tick change of the crop's future
 T0 is found by grid search on the same days. Everything after that uses the frozen w and T0.
 Writes: temperature-lag-weights.csv, temperature-by-day.csv, weather-series.csv, temperature-day37-takes.csv,
 temperature-day37-names.csv, temperature-day37-control.csv,
-temperature-takes-by-forecast.csv.
+temperature-takes-by-forecast.csv. With HARVEST_LIVE_DAY=38 the live day is Day 38 and the day37 files are named day38.
 """
 import sys
 
@@ -195,7 +195,7 @@ out = [dict(crop="all", forecast_points=k, lots=g.quantity.sum(), gain_10=wmean(
        for k, g in tp.groupby("forecast_points", observed=True)]
 out += [dict(crop=c, forecast_points="correlation of side with forecast, by lots", lots=g.quantity.sum(),
              gain_10=wcorr(g.side, g.forecast, g.quantity)) for c, g in tp.groupby("crop")]
-pd.DataFrame(out).round(3).to_csv(f"{OUT}/temperature-day37-takes.csv", index=False)
+pd.DataFrame(out).round(3).to_csv(f"{OUT}/temperature-day{wc.LIVE}-takes.csv", index=False)
 
 my = pd.read_csv(MY_TRADES, sep=";")
 my = my[my.symbol.isin([s for c in wc.CROPS for s in e["fut"][c]])].copy()
@@ -217,7 +217,7 @@ for key in ("group", "name"):
                          corr_side_forecast=np.corrcoef(g.side, g.forecast)[0, 1] if g.side.nunique() > 1 else np.nan,
                          forecast_their_way=wmean(g.assign(v=g.forecast * g.side), "v"),
                          their_gain_10=wmean(g, "gain_10"), their_gain_100=wmean(g, "gain_100"), their_gain_500=wmean(g, "gain_500")))
-pd.DataFrame(rows).round(3).to_csv(f"{OUT}/temperature-day37-names.csv", index=False)
+pd.DataFrame(rows).round(3).to_csv(f"{OUT}/temperature-day{wc.LIVE}-names.csv", index=False)
 
 # ---- Day 37: does the forecast account for "prices follow recent taking" (section 14)?
 rows = []
@@ -235,4 +235,4 @@ for crop in wc.CROPS:
         both = co([x_flow, x_fc])
         rows.append(dict(crop=crop, ticks=H, taking_alone=co([x_flow])[0], taking_with_forecast=both[0],
                          forecast_with_taking=both[1], forecast_alone=co([x_fc])[0], corr_taking_forecast=np.corrcoef(x_flow, x_fc)[0, 1]))
-pd.DataFrame(rows).round(3).to_csv(f"{OUT}/temperature-day37-control.csv", index=False)
+pd.DataFrame(rows).round(3).to_csv(f"{OUT}/temperature-day{wc.LIVE}-control.csv", index=False)

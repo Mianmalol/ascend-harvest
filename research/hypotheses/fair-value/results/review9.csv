@@ -1,0 +1,32 @@
+item,quantity,block,author,reviewer,kind
+2,candidate minus entry a day,days 22-29,2098,2098,rerun
+2,candidate minus entry a day,days 30-36,1417,1417,rerun
+2,candidate minus entry,Day 37,1454,1454,rerun
+2,candidate minus entry,Day 38,4288,4288,rerun
+2,fill logs equal with PATIENT=0 (days of 17),days 22-38,17,17,rerun
+2,largest difference from patient-replay.csv in any cell,days 22-38,,0.0,rerun
+3,lower cost on lots both arms take (a day),days 22-36,,2100 (SE 68; 15 of 15),independent
+3,drift while waiting on those lots (a day),days 22-36,,-1110 (SE 348; matching window 5 to 50 ticks: -1058 to -1721),independent
+3,takes made by one arm only: 238 fewer lots net (a day),days 22-36,,1050 (SE 204),independent
+3,jump and handed-back takes (a day),days 22-36,,47 (SE 49),independent
+3,resting fills (a day),days 22-36,,18 (SE 7),independent
+3,position differences apart from the wait (a day),days 22-36,,-325 (SE 635),independent
+3,cheaper + drift (a day),days 22-29 / 30-36,,728 (SE 262) / 1290 (SE 694),independent
+4,test block mean; SE; t,days 30-36,1417; -; 1.3,1417; 1128; 1.26,independent
+4,exact sign-flip p one-sided / two-sided,days 30-36,,0.156 / 0.312,independent
+4,mean without day 34,days 30-36,,512,independent
+4,15 bot days mean; SE; sign-flip p one-sided / two-sided,days 22-36,1780; 674; -,1780; 674; 0.008 / 0.015,independent
+4,control: every take waits 2 ticks (minus entry a day),days 22-29 / 30-36,,1375 / -3325,rerun with --set
+4,control: every take waits 5 ticks,days 22-29 / 30-36,,1665 / -1969,rerun with --set
+4,control: wait while the tick is cheap,days 22-29 / 30-36,,-751 / -3770,rerun of a one-line copy
+4,take lots beyond the size or prices shown,days 22-38 both arms,,0,independent
+4,share of take lots on the tick after a take of ours on that side (entry / candidate),days 30-36,,0.73 / 0.65,independent
+1,ticks on which the candidate's orders differ from the reviewer's statement of the rule,17 real day-runs and 27 perturbed,,0,independent oracle on the author's harness
+1,longest stretch of waiting ticks,the same,5 (claimed),5,independent oracle
+1,limit-rule breaches or own orders crossing,the same,0,0,independent oracle
+5,first arm saving a day (design / test),days 22-29 / 30-36,2299.6 / 2465.4,2299.6 / 2465.4,independent
+5,the same with handed-back lots trading at once as in the trader,days 22-29 / 30-36,,1805.6 / 1988.6,independent
+5,thresholds from days 22-29,,2.75 2.25 3.25 6.0 3.0 2.5 3.25,the same (and the same on days 30-36),independent
+5,patient-size.csv and patient-size-test.csv,,published,byte-equal,rerun
+5,Day 37 sized once with frozen thresholds (first / second arm),Day 37,not reported,1146 / 2225,rerun
+6,local CPU microseconds a call (entry / candidate),day 30 three alternating runs,55 / 61,27.7 / 27.1,rerun

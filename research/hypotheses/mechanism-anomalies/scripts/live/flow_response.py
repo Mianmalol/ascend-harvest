@@ -24,9 +24,10 @@ import load                      # noqa: E402
 import features                  # noqa: E402
 
 LIVE_DIR, TAPE, CACHE, OUT = sys.argv[1:5]
-load.DAYS[3] = tuple(range(22, 38))
+LIVE = int(os.environ.get("HARVEST_LIVE_DAY", "37"))      # the live day read from LIVE_DIR (37 or 38)
+load.DAYS[3] = (*range(22, 37), LIVE)
 _raw = load.raw_path
-load.raw_path = lambda kind, rnd, day: (TAPE if kind == "trades" else f"{LIVE_DIR}/{kind}_day_37.csv") if day == 37 else _raw(kind, rnd, day)
+load.raw_path = lambda kind, rnd, day: (TAPE if kind == "trades" else f"{LIVE_DIR}/{kind}_day_{LIVE}.csv") if day == LIVE else _raw(kind, rnd, day)
 _default = load.CACHE
 FUT = re.compile(r"^(CARROT|POTATO|BROCCOLI)_F(\d+)$")
 CROPS = ("CARROT", "POTATO", "BROCCOLI")
@@ -39,8 +40,8 @@ def z(x):
 
 
 reg, path = [], []
-for day in range(22, 38):
-    load.CACHE = CACHE if day == 37 else _default
+for day in load.DAYS[3]:
+    load.CACHE = CACHE if day == LIVE else _default
     o = load.obs(day)
     p = load.prices(day)
     names = sorted(p["product"].unique())
@@ -88,11 +89,11 @@ for day in range(22, 38):
 pd.DataFrame(reg).to_csv(f"{OUT}/flow-response.csv", index=False)
 pd.DataFrame(path).to_csv(f"{OUT}/burst-path.csv", index=False)
 R = pd.DataFrame(reg)
-R["sample"] = np.where(R.day == 37, "Day 37", "bot days")
+R["sample"] = np.where(R.day == LIVE, f"Day {LIVE}", "bot days")
 print(R.groupby(["window", "crop", "sample"]).mean(numeric_only=True).drop(columns="day").round(3).to_string())
 print(R[R["sample"] == "bot days"].groupby(["window", "crop"])[["return_on_past_flow", "flow_on_past_return"]].agg(["min", "max", "std"]).round(3).to_string())
 P = pd.DataFrame(path)
-P["sample"] = np.where(P.day == 37, "Day 37", "bot days")
+P["sample"] = np.where(P.day == LIVE, f"Day {LIVE}", "bot days")
 g = P.groupby(["sample", "crop"]).sum(numeric_only=True)
 print(g[[c for c in g if c.startswith(("mid_", "follower", "first"))]].div(g.bursts, axis=0).round(2).T.to_string())
 print(g[["bursts"]].T.to_string())
