@@ -38,7 +38,8 @@ from common import RESULTS  # noqa: E402
 
 R3 = os.environ.get("HARVEST_ROUND3", "/home/user/data/raw/round_3/round_3")
 D37 = os.environ.get("HARVEST_DAY37", "/home/user/data/raw/day37")
-LIVE = {37: D37, 38: os.environ.get("HARVEST_DAY38", "/home/user/data/raw/day38")}     # live days: our own files
+LIVE = {37: D37, 38: os.environ.get("HARVEST_DAY38", "/home/user/data/raw/day38"),
+        39: os.environ.get("HARVEST_DAY39", "/home/user/data/raw/day39")}     # live days: our own files
 TRUSTED = {"spot": ("B45",), "futures": ("B47",)}       # what "heard" counts (test T2)
 
 
