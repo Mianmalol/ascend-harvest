@@ -1,0 +1,13 @@
+day,kind,distance_from_mid,lots,maker_edge_a_lot,maker_100_a_lot,maker_500_a_lot,maker_total_500,maker_total_close
+39,basket,inner third,2748,1.099,-3.484,-11.118,-30552.5,-63645.0
+39,basket,middle third,1878,2.89,2.506,3.883,7293.0,32433.0
+39,basket,outer third,4011,4.782,-1.949,-2.326,-9329.5,-49616.0
+39,crops,inner third,19024,0.624,-0.402,-0.72,-13697.5,-34535.0
+39,crops,middle third,31841,1.275,-0.512,-1.018,-32413.0,-44867.0
+39,crops,outer third,1307,2.603,-1.295,0.11,143.5,-1757.0
+39,futures,inner third,16426,0.66,0.789,1.285,21112.0,39734.5
+39,futures,middle third,19823,1.496,0.608,1.016,20132.0,-54843.5
+39,futures,outer third,3992,2.736,1.006,0.511,2040.5,-21086.0
+39,options,inner third,17585,0.524,0.536,0.711,12495.5,20987.5
+39,options,middle third,13141,1.768,0.983,0.783,10293.5,503.5
+39,options,outer third,6609,3.209,1.25,1.205,7965.5,31883.5
